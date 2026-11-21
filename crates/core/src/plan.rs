@@ -121,8 +121,12 @@ pub const DEFAULT_FINAL_DAYS: u32 = 10;
 /// The furthest exam day the planner takes, in days from today: a typo like
 /// 2207 would otherwise spread the items to a trickle over decades (#249).
 pub const MAX_DAYS_AHEAD: i32 = 3 * 366;
-/// The highest daily review cap the planner suggests or accepts.
+/// The highest daily review cap the planner accepts (set by hand).
 pub const MAX_REVIEW_CAP: u32 = 1000;
+/// The highest daily review cap a tight plan suggests, twice the default:
+/// past it the plan says high-yield first. 700 a day was offered as the
+/// calm fix (Mohamed chose this ceiling, 2026-11-21, #1437).
+pub const MAX_SUGGESTED_CAP: u32 = 2 * DEFAULT_REVIEW_CAP;
 
 /// An exam day the planner accepts: after today and within [`MAX_DAYS_AHEAD`].
 pub fn exam_day_ok(today: Day, exam: Day) -> bool {
@@ -239,7 +243,7 @@ pub enum PlanStatus {
 pub enum TightFix {
     /// This many more study days a week.
     MoreDays(u32),
-    /// A daily review cap of this much (up to [`MAX_REVIEW_CAP`]).
+    /// A daily review cap of this much (up to [`MAX_SUGGESTED_CAP`]).
     HigherCap(u32),
     /// Neither is enough before the final window: high-yield first.
     HighYield,
@@ -463,7 +467,7 @@ fn tight_fix(settings: &PlanSettings, input: PlanInput, exam: Day) -> TightFix {
     }
     let mut higher = settings.clone();
     let mut cap = (settings.review_cap / 50 + 1) * 50;
-    while cap <= MAX_REVIEW_CAP {
+    while cap <= MAX_SUGGESTED_CAP {
         higher.review_cap = cap;
         if build(&higher, input, exam).left_over == 0 {
             return TightFix::HigherCap(cap);
@@ -627,7 +631,7 @@ mod tests {
         let PlanStatus::Tight { fix: TightFix::HigherCap(cap), .. } = input(&some) else {
             panic!("{:?}", input(&some))
         };
-        assert!(cap > 60 && cap <= MAX_REVIEW_CAP && cap % 50 == 0);
+        assert!(cap > 60 && cap <= MAX_SUGGESTED_CAP && cap % 50 == 0);
         let mut raised = s.clone();
         raised.review_cap = cap;
         assert!(!matches!(
@@ -636,6 +640,25 @@ mod tests {
         ));
         let huge = [lecture("hb.L01", 100_000, 0)];
         assert!(matches!(input(&huge), PlanStatus::Tight { fix: TightFix::HighYield, .. }));
+    }
+
+    #[test]
+    fn a_cap_past_twice_the_default_is_not_suggested() {
+        // #1437: the note offered 700 reviews a day as the fix.
+        let today = day(2026, 10, 27);
+        let mut s = settings(day(2026, 12, 15));
+        s.weekdays = [true; 7];
+        let lectures = [lecture("hb.L01", 5_000, 0)];
+        let status =
+            |s: &PlanSettings| plan(s, PlanInput { today, lectures: &lectures, review_forecast: &[] }).status;
+        let fits = |cap: u32| {
+            !matches!(status(&PlanSettings { review_cap: cap, ..s.clone() }), PlanStatus::Tight { .. })
+        };
+        // A cap past the ceiling would fit, the one at the ceiling would not:
+        // the case #1437 saw.
+        assert!(!fits(MAX_SUGGESTED_CAP));
+        assert!((MAX_SUGGESTED_CAP..=MAX_REVIEW_CAP).step_by(50).any(fits));
+        assert!(matches!(status(&s), PlanStatus::Tight { fix: TightFix::HighYield, .. }), "{:?}", status(&s));
     }
 
     #[test]

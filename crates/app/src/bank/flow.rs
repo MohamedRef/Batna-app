@@ -127,8 +127,15 @@ fn a_tutor_set_checks_each_answer_once_and_logs_it() {
     assert_eq!(t.count("button.q-option[data-state=wrong]"), 1);
     assert_eq!(t.count("button.q-option[data-state=missed]"), 1);
     assert_eq!(logged(), 2);
-    // Leaving a tutor set just ends it: nothing is kept to resume.
+    // Leaving an in-progress tutor set asks once, then ends it with nothing kept to resume.
     t.click("button.run-leave");
+    assert_eq!(t.count("[role=alertdialog]"), 1);
+    assert!(t.text().contains(tx::LEAVE_TUTOR_TITLE));
+    t.click_text("[role=alertdialog] button", tx::LEAVE_TUTOR_STAY);
+    assert_eq!(t.count("[role=alertdialog]"), 0);
+    assert_eq!(t.texts("span.run-count"), ["2 / 10"]);
+    t.click("button.run-leave");
+    t.click_text("[role=alertdialog] button", tx::LEAVE);
     assert!(t.text().contains(tx::START_TUTOR));
     assert_eq!(t.count(".paused"), 0);
     assert_eq!(saved_papers(), 0, "tutor sets are not papers");

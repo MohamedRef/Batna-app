@@ -87,14 +87,16 @@ pub fn StepMark(of: String, page: u32) -> Element {
         return rsx! {};
     };
     let lib = Library::get();
-    if on_page(lib, &weak, &crate::pagesheet::scope(lib, &of), page).is_empty() {
+    let scope = crate::pagesheet::scope(lib, &of);
+    if on_page(lib, &weak, &scope, page).is_empty() {
         return rsx! {};
     }
+    let slide = matches!(scope, Scope::Slides(_));
     rsx! {
         style { {CSS.text()} }
         button {
             class: "weak-mark",
-            title: tx::WHY,
+            title: if slide { tx::WHY_SLIDE } else { tx::WHY },
             onclick: move |_| crate::pagesheet::open(page, &of, None, false, None),
             {tx::MARK}
         }

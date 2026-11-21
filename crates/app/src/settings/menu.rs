@@ -118,7 +118,6 @@ pub fn use_menu_events() {
 /// Settings… opens the sheet's list, Keyboard Shortcuts its sheet, and a Go
 /// item closes both and shows that screen. Other ids (the system's) pass.
 fn on_menu(id: &str, ui: Ui, settings: SettingsNav) {
-    let mut screen = ui.screen;
     match id {
         SETTINGS => {
             crate::shortcuts::open_sheet(false);
@@ -129,7 +128,7 @@ fn on_menu(id: &str, ui: Ui, settings: SettingsNav) {
             if let Some((_, _, _, s)) = GO.iter().find(|(go, ..)| *go == id) {
                 crate::shortcuts::open_sheet(false);
                 settings.close();
-                screen.set(*s);
+                ui.go(*s);
             }
         }
     }

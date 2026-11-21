@@ -48,6 +48,14 @@ pub fn open_calculators(mut ui: crate::Ui) {
     ui.screen.set(crate::Screen::Cases);
 }
 
+/// The Cases screen's own entry (`Ui::go`): back to the cases when the
+/// Calculators tab is on show, so «حالات» never opens the calculators.
+pub fn leave_calculators() {
+    if *TAB.peek() == Tab::Calculators {
+        *TAB.write() = Tab::Cases;
+    }
+}
+
 /// Open one case, or one calc item (`calc`), from a search result (#1350).
 pub fn open_item(mut ui: crate::Ui, id: &str, calc: bool) {
     *START_TAB.write() = None;

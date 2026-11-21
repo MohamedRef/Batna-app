@@ -15,6 +15,16 @@ pub struct Ui {
 }
 
 impl Ui {
+    /// A screen's own entry (sidebar, More, the Go menu, quick search).
+    /// Cases shares its screen with the calculators, so its own entry
+    /// leaves the Calculators tab a visit to الحاسبات left on show.
+    pub fn go(mut self, screen: Screen) {
+        if screen == Screen::Cases {
+            crate::case::leave_calculators();
+        }
+        self.screen.set(screen);
+    }
+
     /// One update-and-save path for every device preference control.
     pub fn update_prefs(mut self, update: impl FnOnce(&mut prefs::DevicePrefs)) {
         let mut next = *self.prefs.peek();

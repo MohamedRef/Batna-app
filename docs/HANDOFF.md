@@ -949,6 +949,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-21: a tight plan suggests a higher review cap only up to `plan::MAX_SUGGESTED_CAP` (300, twice the default); past it the note says high-yield first (#1437, Mohamed chose the ceiling). The cap he sets by hand still goes to 1000.
 - 2026-11-21: a screen's own entry (sidebar, More, Go menu, quick search) goes through `Ui::go`; for Cases it leaves the Calculators tab (`case::leave_calculators`), so «حالات» no longer opens the calculators after a visit to الحاسبات.
 - 2026-11-21: the web deploy runs `scripts/version.sh preview` (full history), so the web app shows the preview's version and build in Settings › عن باطنة instead of `2026.11.0` with no build.
 - 2026-11-21: Updates parity with Kabar (#732): a failed feed check preserves Ready/Installing/NeedsPermission/Installed and `download_locked` reuses an already-verified build; full builds' content packs wait for their APK before advancing `shown_build` or `last_run`; `set_channel` serializes under `job`, poisoned update locks recover, notification downloads ask `MeteredConfirm`, What's new deduplicates preview/release lines and preserves unseen baselines, and Arabic counts handle 0 and 100+.

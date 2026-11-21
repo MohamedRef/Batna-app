@@ -33,6 +33,7 @@ version people read from a build number that only grows.
 | Mac `CFBundleShortVersionString` / `CFBundleVersion` | The version / the build | `2026.11.1` / `812` |
 | In the app (Settings › About, Updates) | Version and build | `2026.11.1 · بناء 812` |
 | Preview build | The latest release's version, its own build | `2026.11.1 · بناء 845` |
+| Web app (`web-deploy.yml`) | Like a preview: the latest release's version, the build of its commit | `2026.11.20 · بناء 1172` |
 
 `scripts/version.sh release` prints the next release's version and build,
 `scripts/version.sh preview` a preview's, and `scripts/version.sh apply V`

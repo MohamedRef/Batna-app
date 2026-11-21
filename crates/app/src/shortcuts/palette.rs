@@ -242,12 +242,12 @@ fn content_hits(query: &str, lib: &Library, hits: &mut Vec<Hit>) {
 
 /// Follow the same navigation code paths as tapping the existing screen,
 /// lecture and lesson controls; no task or review is silently discarded.
-fn activate(target: Destination, mut ui: Ui, settings: SettingsNav) {
+fn activate(target: Destination, ui: Ui, settings: SettingsNav) {
     open_palette(false);
     match target {
         Destination::Screen(screen) => {
             settings.close();
-            ui.screen.set(screen);
+            ui.go(screen);
         }
         Destination::Settings => settings.show(None),
         Destination::SettingsSection(section) => settings.show(Some(section)),

@@ -356,7 +356,7 @@ fn screen_body(screen: Screen) -> Element {
 
 #[component]
 fn NavButton(screen: Screen, class: &'static str) -> Element {
-    let mut ui = use_context::<Ui>();
+    let ui = use_context::<Ui>();
     // Calculators live in a Cases tab but have their own tool button,
     // which is the one marked while they show.
     let active = *ui.screen.read() == screen && !(screen == Screen::Cases && case::calculators_shown(ui));
@@ -365,7 +365,7 @@ fn NavButton(screen: Screen, class: &'static str) -> Element {
             class,
             "aria-current": if active { "page" } else { "false" },
             "aria-label": screen.label(),
-            onclick: move |_| ui.screen.set(screen),
+            onclick: move |_| ui.go(screen),
             span { class: "glyph", {icons::nav(screen)} }
             span { class: "label", {screen.label()} }
         }

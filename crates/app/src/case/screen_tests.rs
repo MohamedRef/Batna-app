@@ -199,6 +199,7 @@ fn today_and_more_open_the_right_tab() {
             p { class: "t-screen", "{on:?}" }
             button { class: "t-due", onclick: move |_| open_due(ui, true), "due" }
             button { class: "t-calc", onclick: move |_| open_calculators(ui), "calc" }
+            button { class: "t-cases", onclick: move |_| ui.go(Screen::Cases), "cases" }
             if on == Screen::Cases { CasesScreen {} }
         }
     }
@@ -210,6 +211,9 @@ fn today_and_more_open_the_right_tab() {
     let mut d = Dom::new(opener);
     d.click(is("t-calc"));
     assert_eq!(d.find(tab(tx::TAB_CALCULATORS)).remove(0).attr("aria-selected"), Some("true"));
+    // «حالات» (sidebar, More, Go menu) after the calculators opens the cases.
+    d.click(is("t-cases"));
+    assert_eq!(d.find(tab(tx::TAB_CASES)).remove(0).attr("aria-selected"), Some("true"));
 }
 
 #[test]

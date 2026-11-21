@@ -162,6 +162,11 @@ Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
    wait for green CI on that commit, then **squash-merge yourself**.
    It's fine to merge when CI is green and only slightly behind main with no
    overlap. Never force-push `main`. If main is red, look for an open fix PR first.
+   Since 2026-11-21 (Mohamed) `main` requires the two PR checks,
+   «fmt, clippy, tests, content» and «Android arm64 compiles» (not strict:
+   the branch need not be up to date), and the repo allows auto-merge, so
+   `gh pr merge <n> --auto --squash --delete-branch` merges the PR once both
+   pass. Admins could bypass the checks; don't.
 5. A session may only push its own designated branch; deleting other
    branches returns 403.
 
@@ -949,6 +954,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-21: merge gate (Mohamed): `main` requires «fmt, clippy, tests, content» and «Android arm64 compiles», and auto-merge is allowed; `gh pr merge <n> --auto --squash --delete-branch` merges once both pass (§ 5).
 - 2026-11-21: a tight plan suggests a higher review cap only up to `plan::MAX_SUGGESTED_CAP` (300, twice the default); past it the note says high-yield first (#1437, Mohamed chose the ceiling). The cap he sets by hand still goes to 1000.
 - 2026-11-21: a screen's own entry (sidebar, More, Go menu, quick search) goes through `Ui::go`; for Cases it leaves the Calculators tab (`case::leave_calculators`), so «حالات» no longer opens the calculators after a visit to الحاسبات.
 - 2026-11-21: the web deploy runs `scripts/version.sh preview` (full history), so the web app shows the preview's version and build in Settings › عن باطنة instead of `2026.11.0` with no build.

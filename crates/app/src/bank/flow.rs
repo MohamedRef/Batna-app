@@ -271,6 +271,40 @@ fn a_full_right_paper_offers_a_new_one_and_praises_strong_topics() {
 }
 
 #[test]
+fn opening_a_search_result_keeps_a_timed_paper_running_or_paused() {
+    let mut t = mount();
+    t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);
+    t.click_text("button.chip.toggle", "10");
+    t.click("button.bank-go");
+    let right = right_option(&mut t);
+    tap_option(&mut t, right);
+    let id = paper(&mut t).questions[0].id.clone();
+    let before = crate::store::shared().local_setting::<Paper>(OPEN_KEY).unwrap();
+    let search = |t: &mut TestDom| {
+        t.in_root(|| {
+            let ui = UI.with(|slot| slot.borrow().unwrap());
+            crate::search::open_item(ui, &id);
+        });
+    };
+
+    search(&mut t);
+    assert_eq!(paper(&mut t).questions.len(), 10);
+    assert_eq!(t.count("button.q-option[aria-pressed=true]"), 1);
+    assert_eq!(
+        serde_json::to_value(crate::store::shared().local_setting::<Paper>(OPEN_KEY).unwrap()).unwrap(),
+        serde_json::to_value(before).unwrap()
+    );
+
+    t.click("button.run-leave");
+    let finished = saved_papers();
+    search(&mut t);
+    assert_eq!(saved_papers(), finished);
+    t.click_text(".paused button", tx::RESUME);
+    assert_eq!(t.texts("span.run-count"), ["1 / 10"]);
+    assert_eq!(t.count("button.q-option[aria-pressed=true]"), 1);
+}
+
+#[test]
 fn leaving_a_timed_paper_keeps_it_across_a_relaunch() {
     let mut t = mount();
     t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);

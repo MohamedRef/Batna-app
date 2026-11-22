@@ -954,6 +954,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-22: opening an MCQ from search returns to the bank and keeps a running or saved paper available without replacing or submitting it.
 - 2026-11-21: merge gate (Mohamed): `main` requires «fmt, clippy, tests, content» and «Android arm64 compiles», and auto-merge is allowed; `gh pr merge <n> --auto --squash --delete-branch` merges once both pass (§ 5).
 - 2026-11-21: a tight plan suggests a higher review cap only up to `plan::MAX_SUGGESTED_CAP` (300, twice the default); past it the note says high-yield first (#1437, Mohamed chose the ceiling). The cap he sets by hand still goes to 1000.
 - 2026-11-21: a screen's own entry (sidebar, More, Go menu, quick search) goes through `Ui::go`; for Cases it leaves the Calculators tab (`case::leave_calculators`), so «حالات» no longer opens the calculators after a visit to الحاسبات.

@@ -305,6 +305,12 @@ pub fn paper_open() -> bool {
     PAUSED.peek().is_some() || matches!(&*PHASE.peek(), Phase::Running(p) if p.mode.timed())
 }
 
+/// Search must leave a running, paused, or restored paper available in the bank.
+pub(crate) fn keep_paper_for_search() -> bool {
+    restore_open();
+    paper_open() || matches!(*PHASE.peek(), Phase::Running(_))
+}
+
 /// Oldest first, each paper once (the legacy list and the per-paper keys
 /// can both hold one).
 fn merge_papers(mut papers: Vec<Outcome>) -> Vec<Outcome> {

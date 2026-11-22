@@ -93,6 +93,13 @@ const MARK_JS: &str = include_str!("mark.js");
 /// question; a case or a calc item on the Cases screen.
 pub fn open_item(mut ui: Ui, id: &str) {
     let Some((lecture, it)) = item(id) else { return };
+    if matches!(it.body, Body::Mcq { .. }) {
+        ui.screen.set(crate::Screen::Bank);
+        crate::lecture::close_all();
+        if crate::bank::keep_paper_for_search() {
+            return;
+        }
+    }
     crate::courses::focus::follow(lecture);
     match &it.body {
         Body::Mcq { .. } => {
@@ -103,7 +110,6 @@ pub fn open_item(mut ui: Ui, id: &str) {
                 .collect();
             let questions = batna_core::exam::practice(&pool, 1, crate::store::now_ms() as u64);
             crate::bank::start(batna_core::exam::Mode::Tutor, questions);
-            ui.screen.set(crate::Screen::Bank);
         }
         Body::Case { .. } | Body::Calc { .. } => crate::case::open_item(ui, id, it.body.kind() == "calc"),
         _ => {

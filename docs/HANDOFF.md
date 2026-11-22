@@ -954,6 +954,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-22: review rating keyboard numbers use the selected button’s foreground colour and outline.
 - 2026-11-22: released `v2026.11.21` on alpha for Mac and Android, including the navigation fix to protect the running or paused exam when opening a question from search (#1443).
 - 2026-11-22: opening an MCQ from search returns to the bank and keeps a running or saved paper available without replacing or submitting it.
 - 2026-11-21: merge gate (Mohamed): `main` requires «fmt, clippy, tests, content» and «Android arm64 compiles», and auto-merge is allowed; `gh pr merge <n> --auto --squash --delete-branch` merges once both pass (§ 5).

@@ -141,9 +141,9 @@ fn due_elsewhere(store: &StudyStoreHandle) -> usize {
 
 static SESSION: GlobalSignal<Session> = Signal::global(Session::default);
 static PHASE: GlobalSignal<Phase> = Signal::global(|| Phase::Setup);
-pub(super) static STARTED_DAY: GlobalSignal<Option<i64>> = Signal::global(|| None);
+pub(super) static STARTED_DAY: GlobalSignal<Option<i32>> = Signal::global(|| None);
 
-pub(super) fn study_today() -> i64 {
+pub(super) fn study_today() -> i32 {
     crate::store::zone().study_day(now_ms()).0
 }
 

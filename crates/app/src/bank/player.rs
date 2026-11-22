@@ -288,6 +288,8 @@ fn ConfirmSubmit(
 
 #[component]
 fn ConfirmLeaveTutor(answered: usize, left: usize, onclose: EventHandler<()>) -> Element {
+    let body =
+        if answered > 0 { tx::leave_tutor_body(left) } else { tx::LEAVE_TUTOR_UNANSWERED.to_string() };
     rsx! {
         div { class: "sheet-backdrop", onclick: move |_| onclose.call(()) }
         div {
@@ -296,13 +298,7 @@ fn ConfirmLeaveTutor(answered: usize, left: usize, onclose: EventHandler<()>) ->
             "aria-modal": "true",
             "aria-labelledby": "bank-leave-title",
             h2 { id: "bank-leave-title", {tx::LEAVE_TUTOR_TITLE} }
-            p {
-                if answered > 0 {
-                    {tx::leave_tutor_body(left)}
-                } else {
-                    {tx::LEAVE_TUTOR_UNANSWERED}
-                }
-            }
+            p { "{body}" }
             div { class: "start-row",
                 button {
                     class: "btn btn-primary",

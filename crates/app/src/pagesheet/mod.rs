@@ -173,6 +173,12 @@ pub fn BookSheet() -> Element {
     };
     let slide = matches!(scope, Scope::Slides(_));
     let title = if slide { tx::SLIDE_TITLE } else { tx::TITLE };
+    let no_lecture = if slide { tx::NO_LECTURE_SLIDE } else { tx::NO_LECTURE };
+    let quote_held = if slide { tx::QUOTE_HELD_SLIDE } else { tx::QUOTE_HELD };
+    let made = if slide { tx::MADE_SLIDE } else { tx::MADE };
+    let nothing_yet = if slide { tx::NOTHING_YET_SLIDE } else { tx::NOTHING_YET };
+    let not_explained = if slide { tx::NOT_EXPLAINED_SLIDE } else { tx::NOT_EXPLAINED };
+    let study = if slide { tx::STUDY_SLIDE } else { tx::STUDY };
     // Only the chip's own quote: another item's line from the same page
     // reads as the source of this one and points at the wrong fact
     // (Mohamed, 2026-10-29).
@@ -184,6 +190,7 @@ pub fn BookSheet() -> Element {
     let (weak_facts, weak_questions) =
         weak.as_ref().map(|w| weak_on_page(lib, page, &scope, w)).unwrap_or_default();
     let weak_ids: Vec<String> = weak_facts.iter().map(|i| i.id.clone()).collect();
+    let weak_line = (weak_questions > 0).then(|| crate::i18n::weak::questions_in(weak_questions, slide));
     let book = scope.book().to_string();
     let explained = explain::explains(lib, page, &scope);
 
@@ -202,8 +209,7 @@ pub fn BookSheet() -> Element {
                                 bdi { {lib.crumb(&e.id)} }
                             }
                         } else {
-                            let none = if slide { tx::NO_LECTURE_SLIDE } else { tx::NO_LECTURE };
-                            rsx! { p { class: "muted small", {none} } }
+                            p { class: "muted small", {no_lecture} }
                         }
                     }
                 }
@@ -217,11 +223,11 @@ pub fn BookSheet() -> Element {
                         HookCard { hook: h }
                     }
                 } else if held {
-                    p { class: "bk-quote muted", {if slide { tx::QUOTE_HELD_SLIDE } else { tx::QUOTE_HELD }} }
+                    p { class: "bk-quote muted", {quote_held} }
                 }
                 if n + content.mcqs + content.cases > 0 {
                     p { class: "bk-made",
-                        {if slide { tx::MADE_SLIDE } else { tx::MADE }}
+                        {made}
                         " "
                         span { class: "bk-counts",
                             {
@@ -234,14 +240,13 @@ pub fn BookSheet() -> Element {
                         }
                     }
                 } else {
-                    p { class: "muted", {if slide { tx::NOTHING_YET_SLIDE } else { tx::NOTHING_YET }} }
+                    p { class: "muted", {nothing_yet} }
                 }
                 // The lesson steps that explain this page (#831).
                 section { class: "bk-explain", aria_labelledby: "bk-explain-title",
                     h3 { id: "bk-explain-title", class: "bk-explain-title", {tx::EXPLAINED} }
                     if explained.is_empty() {
-                        let none = if slide { tx::NOT_EXPLAINED_SLIDE } else { tx::NOT_EXPLAINED };
-                        rsx! { p { class: "muted small", {none} } }
+                        p { class: "muted small", {not_explained} }
                     } else {
                         ul { class: "tap-list bk-explain-list",
                             for e in explained.iter() {
@@ -279,9 +284,8 @@ pub fn BookSheet() -> Element {
                                 }
                             }
                         }
-                        if weak_questions > 0 {
-                            let line = crate::i18n::weak::questions_in(weak_questions, slide);
-                            rsx! { p { class: "muted small", {line} } }
+                        if let Some(line) = &weak_line {
+                            p { class: "muted small", "{line}" }
                         }
                         if !weak_ids.is_empty() {
                             button {
@@ -328,7 +332,7 @@ pub fn BookSheet() -> Element {
                                 screen.set(Screen::Study);
                             }
                         },
-                        "{if slide { tx::STUDY_SLIDE } else { tx::STUDY }} ({n})"
+                        "{study} ({n})"
                     }
                 }
                 if let Some(id) = lecture_id {

@@ -473,7 +473,7 @@ Add a bullet here when a PR adds something a later agent must know.
 
 - **Video links** (2026-11-21): a lesson's optional `videos:` list
   (`batna_core::lesson::Video`: YouTube id, start second, label, who) shows
-  as buttons in the player header (`learn/player.rs` `VideoLink`, class
+  inside a collapsed «مقاطع الشرح» list with the clip count in the player header (`learn/player.rs` `VideoLink`, class
   `ls-video`). Each opens `https://youtu.be/<id>?t=<at>` through
   `cloud::open_url`. The links point into Dr. Allam's revision course,
   mapped by hand from his sealed transcripts (docs/ALLAM.md). Rules:
@@ -954,6 +954,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-23: the lesson header folds its timestamped clips into one labeled disclosure.
 - 2026-11-22: released `v2026.11.22` on alpha for Mac and Android, including readable keyboard numbers on the highlighted review rating (#1445).
 - 2026-11-22: review rating keyboard numbers use the selected button’s foreground colour and outline.
 - 2026-11-22: released `v2026.11.21` on alpha for Mac and Android, including the navigation fix to protect the running or paused exam when opening a question from search (#1443).

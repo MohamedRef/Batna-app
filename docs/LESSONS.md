@@ -142,8 +142,8 @@ lessons:
 A lesson's `videos:` list points to the second in a lecturer's YouTube video
 where its subject is explained. Today that means Dr. Mahmoud Allam's 24-day
 revision course (Mohamed, 2026-11-21; his transcripts are sealed in
-`content/allam/`, see [ALLAM.md](ALLAM.md)). The lesson header shows one button
-per link: «▶ label · 3:39». It opens `https://youtu.be/<id>?t=<at>` in the
+`content/allam/`, see [ALLAM.md](ALLAM.md)). The lesson header shows «مقاطع الشرح» and the count. Expanding it lists
+each title and start time. Selecting a clip opens `https://youtu.be/<id>?t=<at>` in the
 browser or the YouTube app, and the app never plays or fetches a video itself.
 
 - `youtube`: the 11-character video id. `at`: the second where he **starts**

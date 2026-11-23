@@ -15,13 +15,23 @@ pub struct SessionCheckpoint {
     version: u32,
     review_marker: String,
     session: Session,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    saved_ms: Option<i64>,
 }
 
 impl SessionCheckpoint {
     pub const VERSION: u32 = 1;
 
     pub fn new(session: &Session, review_marker: String) -> Self {
-        Self { version: Self::VERSION, review_marker, session: session.clone() }
+        Self { version: Self::VERSION, review_marker, session: session.clone(), saved_ms: None }
+    }
+
+    pub fn at(session: &Session, review_marker: String, saved_ms: i64) -> Self {
+        Self { version: Self::VERSION, review_marker, session: session.clone(), saved_ms: Some(saved_ms) }
+    }
+
+    pub fn saved_ms(&self) -> Option<i64> {
+        self.saved_ms
     }
 
     /// Version prefix lets the app validate old checkpoints once, using the
@@ -73,8 +83,9 @@ mod tests {
         let mut session = Session::new(vec![plan("a"), plan("b")]);
         session.grade_logged(Grade::Again, Some("review-a".into()), |_| false);
         let logged = HashMap::from([("review-a".into(), event("a", Grade::Again))]);
-        let raw = serde_json::to_string(&SessionCheckpoint::new(&session, "1:0".into())).unwrap();
+        let raw = serde_json::to_string(&SessionCheckpoint::at(&session, "1:0".into(), 123_456)).unwrap();
         let copy: SessionCheckpoint = serde_json::from_str(&raw).unwrap();
+        assert_eq!(copy.saved_ms(), Some(123_456));
         let mut restored = copy.recover("1:0", &logged, |_| true).unwrap();
         assert_eq!(restored.progress(), (1, 3));
         assert_eq!(restored.current().unwrap().item_id, "b");

@@ -956,6 +956,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-23: Lesson scheduling uses the same pinned study-libs crate as the other apps. This app supplies eligible lessons, days and time budgets.
+
 - 2026-11-23: Today leads with the assigned lesson names grouped by course, with a button to open the first unfinished lesson.
 
 - 2026-11-23. Summarized repeated outside-book labels and added scoped, full-text hints for inline citations and lesson references. Wide exercises and notes use more of the reading surface. Browser CI retries Chromium's system dependencies on another Ubuntu mirror if package downloads fail.

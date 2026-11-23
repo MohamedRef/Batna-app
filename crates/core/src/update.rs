@@ -33,6 +33,8 @@ use base64::Engine as _;
 #[cfg(test)]
 use base64::engine::general_purpose::STANDARD as B64;
 use serde::{Deserialize, Serialize};
+use study_update_verify::ManifestError;
+pub use study_update_verify::{VerifyingKey, is_plain_file_name, key_line};
 
 /// Bumped when the manifest changes incompatibly. A device ignores feeds with
 /// a newer format and says Batna itself needs a manual update.

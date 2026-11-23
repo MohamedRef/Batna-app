@@ -231,10 +231,16 @@ fn a_download_shows_its_size_its_progress_and_what_it_brings() {
     assert!(has(&page, tx::WHATS_NEW) && has(&page, "Faster cards"), "{page}");
     assert!(has(&page, tx::WHATS_NEW_ASK), "an offer opens the sheet: {page}");
 
-    let page =
-        html(Which::Section, Some(status(Phase::Downloading { offer: o.clone(), done: 1024 }, Mode::Auto)));
-    assert!(has(&page, "<progress") && page.contains("value=\"1024\""), "{page}");
+    let page = html(
+        Which::Section,
+        Some(status(Phase::Downloading { offer: o.clone(), done: 1024 * 1024 }, Mode::Auto)),
+    );
+    assert!(has(&page, "<progress") && page.contains("value=\"1048576\""), "{page}");
     assert!(page.contains(&format!("max=\"{}\"", 3 * 1024 * 1024)), "{page}");
+
+    for expected in ["33%", "1.0 ", "2.0 ", "3.0 ", "فاضل", "المثبّتة", "<details"] {
+        assert!(page.contains(expected), "missing {expected}: {page}");
+    }
 
     // Changelog lines replace the old notes, without the "What's new:" label.
     let o = with_changes(

@@ -33,7 +33,7 @@ pub fn exam_in(days: i32) -> String {
         n => format!("فاضل {} على الامتحان", super::count::count(n, &super::count::DAY)),
     }
 }
-pub const PLAN_TODAY: &str = "خطة النهارده:";
+pub const PLAN_TODAY: &str = "الكروت والمراجعات ·";
 pub const PLAN_NEW: &str = "جديد";
 pub const ABOUT: &str = "حوالي";
 pub const RING_LABEL: &str = "اللي خلّصته من خطة النهارده";

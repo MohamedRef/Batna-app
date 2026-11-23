@@ -1078,8 +1078,33 @@ button.ls-soon .coll-title { color: var(--muted); }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
     align-items: start;
   }
-  .ls-stage > .ls-rich { max-inline-size: 72ch; inline-size: 100%; margin-inline: auto; }
+  .ls-stage-main > .ls-rich { max-inline-size: 72ch; inline-size: 100%; margin-inline: auto; }
 }
 
 .ls-source-legend { color: var(--muted); font-weight: 500; font-size: var(--fs-sm); }
 .ls-aside-label .ls-source-legend { margin-inline-start: .7em; }
+
+.ls-stage-main { display: contents; }
+@container lesson-room (min-width: 44rem) {
+  .ls-player:has(> .ls-stage:not([hidden]) > .ls-lecturer) {
+    max-inline-size: 88rem;
+  }
+  .ls-stage:not([hidden]):has(> .ls-lecturer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .ls-stage:has(> .ls-lecturer) > .ls-stage-main {
+    display: grid;
+    gap: var(--sp-3);
+    min-inline-size: 0;
+  }
+  .ls-stage:has(> .ls-lecturer) > .ls-lecturer {
+    display: flex;
+    min-inline-size: 0;
+  }
+  .ls-stage:has(> .ls-lecturer) > :is(.ls-retry, .ls-src) { grid-column: 1 / -1; }
+}
+.ls-stage :is(.ls-sort, .ls-q, .ls-chiplet, .ls-bin-cards) { min-inline-size: 0; }
+.ls-stage :is(.ls-chiplet, .ls-bin-name) { overflow-wrap: anywhere; }

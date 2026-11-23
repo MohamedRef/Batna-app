@@ -18,6 +18,12 @@ pub(super) const UPDATE_CSS: &str = r#"
 .update-state { display: grid; gap: var(--sp-2); padding: var(--sp-3);
   border-radius: var(--radius); background: var(--accent-soft); }
 .update-state progress { inline-size: 100%; accent-color: var(--accent); }
+.update-transfer { display: grid; gap: .45rem; }
+.update-transfer progress { display: block; inline-size: 100%; block-size: .65rem; accent-color: var(--accent); }
+.update-transfer-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; justify-content: space-between; }
+.update-transfer bdi { font-variant-numeric: tabular-nums; }
+.update-summary > summary { cursor: pointer; inline-size: fit-content; padding-block: .35rem; }
+.update-versions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .update-notes { white-space: pre-line; }
 .update-banner { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3);
   border-inline-start: 4px solid var(--accent); margin-block-end: var(--sp-3); }
@@ -230,9 +236,9 @@ pub(super) fn UpdatesView(status: Signal<Option<Status>>) -> Element {
             } else if let Some(s) = s.clone() {
                 // The feed itself out of reach is one line, not two.
                 if feed_down {
-                    PhaseView { phase: s.phase.clone(), queued: queued(&s), label: false }
+                    PhaseView { phase: s.phase.clone(), installed: "{s.version} ({s.build})", queued: queued(&s), label: false }
                 } else {
-                    PhaseView { phase: s.phase.clone(), queued: queued(&s), label: true }
+                    PhaseView { phase: s.phase.clone(), installed: "{s.version} ({s.build})", queued: queued(&s), label: true }
                     ContentResult { status: s.clone() }
                 }
                 p { class: "muted small ur-last",
@@ -375,8 +381,35 @@ fn ContentResult(status: Status) -> Element {
     }
 }
 
+/// Used by both Settings and the update sheet, including resumed downloads.
 #[component]
-fn PhaseView(phase: Phase, queued: bool, label: bool) -> Element {
+pub(super) fn DownloadProgress(done: u64, total: u64) -> Element {
+    let (label, of, remaining_label, verify) = ("تقدّم التنزيل", "من", "فاضل", "بنتأكّد من الملف…");
+    let total = total.max(1);
+    let done = done.min(total);
+    let percent = u128::from(done) * 100 / u128::from(total);
+    let percent = percent.to_string();
+    let received = megabytes(done);
+    let size = megabytes(total);
+    let remaining = megabytes(total - done);
+    rsx! {
+        div { class: "update-transfer",
+            div { class: "update-transfer-line",
+                span { bdi { dir: "ltr", "{received}" } " {of} " bdi { dir: "ltr", "{size}" } }
+                strong { bdi { dir: "ltr", "{percent}%" } }
+            }
+            progress { aria_label: label, max: "{total}", value: "{done}" }
+            if done < total {
+                span { class: "muted small", "{remaining_label} " bdi { dir: "ltr", "{remaining}" } }
+            } else {
+                span { class: "muted small", "{verify}" }
+            }
+        }
+    }
+}
+
+#[component]
+fn PhaseView(phase: Phase, installed: String, queued: bool, label: bool) -> Element {
     let Some(st) = stage(&phase, cfg!(target_os = "android")) else { return rsx! {} };
     let failed = st.failed;
     let what_new = st.offer.as_ref().map(|o| notes(o, 3)).filter(|n| !n.is_empty() && !failed);
@@ -395,22 +428,35 @@ fn PhaseView(phase: Phase, queued: bool, label: bool) -> Element {
                 }
                 if let Some(o) = st.offer.as_ref().filter(|_| !failed) {
                     " "
-                    bdi { dir: "ltr", "{o.label()}" }
+
                     if matches!(phase, Phase::Available(_)) {
                         span { class: "muted", " · " bdi { dir: "ltr", "{megabytes(o.asset.size)}" } }
                     }
                 }
             }
+            if let Some(o) = st.offer.as_ref().filter(|_| !failed) {
+                div { class: "update-versions muted small",
+                    span { {"المثبّتة"} " " bdi { dir: "ltr", "{installed}" } }
+                    span { {"التحديث"} " " bdi { dir: "ltr", "{o.label()}" } }
+                }
+            }
             if let Some((done, total)) = st.progress {
-                progress { max: "{total}", value: "{done}" }
+                DownloadProgress { done, total }
             }
             StageExtras { stage: st.clone() }
             if let Some(n) = what_new {
+                if matches!(phase, Phase::Downloading { .. }) {
+                    details { class: "update-summary",
+                        summary { {tx::WHATS_NEW} }
+                        p { class: "update-notes", "{n}" }
+                    }
+                } else {
                 p { class: "update-notes",
                     if prefix {
                         span { class: "muted", {tx::WHATS_NEW} ": " }
                     }
                     "{n}"
+                }
                 }
             }
             StageButtons { phase: phase.clone(), acts: st.acts.clone(), size: st.offer.as_ref().map(|o| o.asset.size), class: "row" }

@@ -13,7 +13,7 @@ fn available(day: &DayPlan, minutes: u32) -> u32 {
     minutes * 2 / 3
 }
 
-fn catalog(today: batna_core::plan::Day) -> Vec<(&'static Lesson, &'static str, u32, bool)> {
+fn catalog(today: batna_core::plan::Day) -> Vec<LessonEntry> {
     let lib = Library::get();
     let zone = crate::store::zone();
     lib.all_lessons()
@@ -36,6 +36,81 @@ fn catalog(today: batna_core::plan::Day) -> Vec<(&'static Lesson, &'static str, 
         .collect()
 }
 
+type LessonEntry = (&'static Lesson, &'static str, u32, bool);
+
+fn lesson_schedule(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> batna_core::assignments::Schedule {
+    let work: Vec<_> = lessons
+        .iter()
+        .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
+        .collect();
+    let capacities: Vec<_> = plan.days.iter().map(|d| available(d, daily)).collect();
+    schedule(&work, &capacities)
+}
+
+#[component]
+pub(crate) fn TodayLessons(plan: Plan) -> Element {
+    let ui = use_context::<Ui>();
+    let today = plan.days.first().map(|first| first.day);
+    let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
+    let lessons = catalog.read();
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let agenda = lesson_schedule(&plan, &lessons, daily);
+    let Some(rows) = agenda.days.first().filter(|rows| !rows.is_empty()) else { return rsx! {} };
+    let next = rows.iter().find(|p| !lessons[p.lesson].3);
+    let total: u32 = rows.iter().map(|p| p.minutes).sum();
+    let mut courses: Vec<(&str, Vec<_>)> = Vec::new();
+    for row in rows {
+        let group = lessons[row.lesson].1;
+        match courses.iter_mut().find(|(name, _)| *name == group) {
+            Some((_, group_rows)) => group_rows.push(row),
+            None => courses.push((group, vec![row])),
+        }
+    }
+    rsx! {
+        section { class: "td-lesson-plan",
+            h3 { "الدروس المطلوبة النهارده · {total} د" }
+            ul { class: "td-course-plan",
+                for (course, rows) in courses {
+                    li { key: "{course}",
+                        strong { "{course}" }
+                        ul {
+                            for row in rows {
+                                {
+                                    let (lesson, _, estimate, done) = lessons[row.lesson];
+                                    let id = lesson.id.as_str();
+                                    rsx! {
+                                        li { key: "{id}",
+                                            button { class: "btn-link", onclick: move |e: MouseEvent| {
+                                                e.stop_propagation();
+                                                crate::learn::open(ui, id);
+                                            }, "{lesson.title}" }
+                                            small { " · {row.minutes} د"
+                                                if row.minutes < estimate { " · جزء من الدرس" }
+                                                if done { " · خلصته ✓" }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some(next) = next {
+                {
+                    let lesson = lessons[next.lesson].0;
+                    rsx! {
+                        button { class: "btn btn-secondary", onclick: move |e: MouseEvent| {
+                            e.stop_propagation();
+                            crate::learn::open(ui, &lesson.id);
+                        }, "ابدأ بأول درس" }
+                    }
+                }
+            }
+        }
+    }
+}
+
 #[component]
 pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let ui = use_context::<Ui>();
@@ -50,12 +125,7 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let day = &plan.days[day_index];
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let lessons = catalog.read();
-    let work: Vec<_> = lessons
-        .iter()
-        .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
-        .collect();
-    let capacities: Vec<_> = plan.days.iter().map(|d| available(d, daily)).collect();
-    let agenda = schedule(&work, &capacities);
+    let agenda = lesson_schedule(&plan, &lessons, daily);
     let rows = &agenda.days[day_index];
     let remaining = agenda.unassigned_minutes;
     let planned: u32 = rows.iter().map(|p| p.minutes).sum();

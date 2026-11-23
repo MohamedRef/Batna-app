@@ -157,6 +157,27 @@ async function screenChecks(page, item, name) {
 // each label inside its picture. A label past the viewBox edge is cut off on
 // the phone ("first decompensation: insidiou", 2026-11-01). The viewBox is
 // in user units, so one width shows every overflow.
+async function wideLessonNotes(page, fixtures) {
+  for (const width of [390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(pathToFileURL(path.join(fixtures, 'learn', 'lesson-sort-with-notes.html')).href);
+    const layout = await page.evaluate(() => {
+      const pane = document.querySelector('main.content');
+      const stage = pane.querySelector('.ls-stage:not([hidden])');
+      const activity = stage.querySelector('.ls-stage-main').getBoundingClientRect();
+      const note = stage.querySelector('.ls-lecturer').getBoundingClientRect();
+      return {
+        visible: note.width > 0,
+        alongside: activity.width > 0 && (activity.left >= note.right - 1 || note.left >= activity.right - 1),
+        overflow: pane.scrollWidth - pane.clientWidth,
+      };
+    });
+    assert(layout.visible, `lecturer notes visible at ${width}px`);
+    assert.equal(layout.alongside, width > 390, `lesson columns at ${width}px`);
+    assert(layout.overflow <= 1, `lesson overflows at ${width}px: ${layout.overflow}px`);
+  }
+}
+
 async function figureChecks(page, fixtures) {
   await page.setViewportSize({ width: 384, height: 900 });
   await page.goto(pathToFileURL(path.join(fixtures, 'figures', 'figures.html')).href);
@@ -531,6 +552,7 @@ async function run() {
       }
     };
     await group('figures', () => figureChecks(page, fixtures));
+    await group('wide lesson notes', () => wideLessonNotes(page, fixtures));
     await group('marks on a picture', () => marksChecks(page, fixtures, output));
     await group('compact touch controls', () => mobileControlChecks(page, fixtures));
     await group('keyboard focus', () => keyboardFocusChecks(browser));

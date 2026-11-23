@@ -288,8 +288,7 @@ fn ConfirmSubmit(
 
 #[component]
 fn ConfirmLeaveTutor(answered: usize, left: usize, onclose: EventHandler<()>) -> Element {
-    let body =
-        if answered > 0 { tx::leave_tutor_body(left) } else { tx::LEAVE_TUTOR_UNANSWERED.to_string() };
+    let body = if answered > 0 { tx::leave_tutor_body(left) } else { tx::LEAVE_TUTOR_UNANSWERED.to_string() };
     rsx! {
         div { class: "sheet-backdrop", onclick: move |_| onclose.call(()) }
         div {

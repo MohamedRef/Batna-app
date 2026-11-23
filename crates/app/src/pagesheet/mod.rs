@@ -528,12 +528,21 @@ mod render_tests {
         let row = |e: &crate::test_dom::El| {
             e.attr("aria-controls") == Some(format!("bk-step-{}-{k}", l.id).as_str())
         };
-        let previous = d.read(|| crate::learn::OPEN.peek().clone());
+        let original = "source-lesson-for-preview";
+        let place = format!("lessonpos.{original}");
+        let mut attempt = batna_core::response::Attempt::new(3, 100);
+        attempt.at = 1;
+        attempt.answers[0] = Some(true);
+        d.read(|| {
+            *crate::learn::OPEN.write() = Some(original.into());
+            crate::store::shared().put_place(&place, &attempt).unwrap();
+        });
         d.click(row);
         assert_eq!(d.find(row)[0].attr("aria-expanded"), Some("true"));
         assert!(d.find(|e| e.has_class("bk-step-preview")).iter().any(|e| !e.text.trim().is_empty()));
         assert_eq!(d.read(open_page), Some(page));
-        assert_eq!(d.read(|| crate::learn::OPEN.peek().clone()), previous);
+        assert_eq!(d.read(|| crate::learn::OPEN.peek().clone()).as_deref(), Some(original));
+        assert_eq!(d.read(|| crate::store::shared().place(&place)), Some(attempt));
         d.click(row);
         assert!(d.find(|e| e.has_class("bk-step-preview")).is_empty());
         // A page no step cites says so.

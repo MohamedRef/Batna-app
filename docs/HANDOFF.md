@@ -491,8 +491,8 @@ Add a bullet here when a PR adds something a later agent must know.
   (videos and lecturer notes).
 - **Focus layout** (#767, replaces #739's two-pane grid): from 840px up the
   player is one centred column (40rem; 44rem with 1.125rem text from
-  1200px, ≈ 60–75 characters a line), its top at the same height on every
-  step, the lesson name a muted header above the card, Back/Next following
+  1200px, ≈ 60–75 characters a line), short steps centred vertically and tall
+  steps aligned below the toolbar on entry, the lesson name a muted header above the card, Back/Next following
   the card (sticky while a long step scrolls). Phones keep the bottom nav.
   `crates/app/src/learn/learn.css`; `screens-browser.cjs` asserts it at
   840/1280/1600px. Research basis: [LESSONS.md](LESSONS.md) § Reading layout.
@@ -503,10 +503,8 @@ Add a bullet here when a PR adds something a later agent must know.
   shows the same range beside the lecture title.
 - **Book page → lesson step** (#831): the page sheet lists the lesson
   steps citing the page in that book («الشرح في الدروس», rows «<lesson> ·
-  خطوة N», `pagesheet::explain::explains`) or says none does; a row calls
-  `learn::open_at(ui, lesson, step)`, which opens the player at that step
-  without saving (the saved place and first results change only once he
-  answers or moves; Back reaches earlier steps). «اشرحهولي» opens at the first
+  خطوة N», `pagesheet::explain::explains`) or says none does. A row expands a read-only preview
+  in the same sheet and a second tap folds it. «اشرحهولي» opens at the first
   step citing the card's `src.page` (`learn::step_on_page`). The lecture page
   has a collapsible «بترتيب الكتاب» outline (`lecture/outline.rs`): one row per
   page with the section (majority topic of its cards), the steps and the card

@@ -216,7 +216,14 @@ fn the_header_links_each_video_at_its_second() {
     // naming what he explains there and the clock it starts at.
     let (l, _) = claim(|l, k, _| k == 0 && !l.videos.is_empty());
     let d = open(l, 0);
-    let buttons = d.find(|e| e.tag == "button" && e.has_class("ls-video"));
+    let clips = |e: &El| e.tag == "details" && e.has_class("ls-videos");
+    let disclosures = d.find(clips);
+    assert_eq!(disclosures.len(), 1);
+    assert!(disclosures[0].attr("open").is_none());
+    let toggle = d.find_in(clips, |e| e.tag == "summary");
+    assert_eq!(toggle.len(), 1);
+    assert!(toggle[0].text.contains(&format!("{} ({})", tx::VIDEOS, l.videos.len())));
+    let buttons = d.find_in(clips, |e| e.tag == "button" && e.has_class("ls-video"));
     assert_eq!(buttons.len(), l.videos.len(), "{}", d.html());
     for (b, v) in buttons.iter().zip(&l.videos) {
         assert_eq!(b.attr("data-video"), Some(v.youtube.as_str()));

@@ -86,6 +86,32 @@ async function keyboardFocusChecks(browser) {
     assert.equal(await page.evaluate(() => document.activeElement.dataset.n), '2',
       'keyboard lesson navigation should focus the active stage');
 
+    const entry = await fs.readFile(path.join(__dirname, '../src/learn/step-focus.js'), 'utf8');
+    for (const height of [520, 820]) {
+      await page.setViewportSize({ width: height === 520 ? 384 : 1280, height });
+      await render('<style>body{margin:0}.content{height:100vh;overflow:auto}.ls-player{display:flex;flex-direction:column;min-height:100%;gap:8px;padding-bottom:var(--ls-scroll-room,0px)}' +
+        '.ls-bar,.ls-nav{position:sticky;height:48px;flex:none}.ls-bar{top:0}.ls-nav{bottom:0}.ls-stage{margin-top:var(--ls-entry-space,0px)}</style>' +
+        '<main class="content" data-screen="Learn"><div class="ls-player"><header class="ls-bar"></header>' +
+        '<header style="height:100px"><details><summary>مقاطع الشرح (2)</summary><button>Clip 1</button><button>Clip 2</button></details></header>' +
+        '<article tabindex="-1" class="ls-stage" style="height:160px"></article><footer class="ls-nav"></footer></div></main>');
+      for (const size of [160, 1000, 160]) {
+        await page.locator('.ls-stage').evaluate((el, px) => { el.style.height = px + 'px'; }, size);
+        await page.evaluate(entry);
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+        const pos = await page.locator('.ls-stage').evaluate(el => ({ top: el.getBoundingClientRect().top,
+          active: document.activeElement === el }));
+        assert.ok(pos.active);
+        assert.ok(Math.abs(pos.top - Math.max(56, (height - size) / 2)) <= 2, JSON.stringify({height, size, pos}));
+      }
+      const button = page.getByRole('button', {name: 'Clip 1'});
+      assert.equal(await button.isVisible(), false);
+      await page.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await button.isVisible());
+      await page.keyboard.press('Space');
+      assert.equal(await button.isVisible(), false);
+    }
+
     await render('<main class="content" data-screen="Study">' +
       '<article class="st-item"><textarea id="typed">Clinical answer</textarea></article></main>');
     await page.locator('#typed').focus();

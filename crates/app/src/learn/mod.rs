@@ -13,6 +13,8 @@ mod item_picture;
 pub use item_picture::ItemPicture;
 mod player;
 mod practice;
+mod preview;
+pub(crate) use preview::StepPreview;
 pub mod reading;
 mod remind;
 mod steps;

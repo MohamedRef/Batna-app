@@ -392,6 +392,13 @@ fn Stage(
     on_retry: EventHandler<()>,
     on_answer: EventHandler<bool>,
 ) -> Element {
+    let held = use_memo(use_reactive!(|quote_held| quote_held));
+    use_context_provider(|| super::inline_ref::Source {
+        id: seed.clone(),
+        page: step.page,
+        quote: step.quote.clone(),
+        held: Some(held),
+    });
     use_context_provider(|| StepAt(k));
     use_context_provider(|| super::steps::MarksStart(marks_shown));
     let try_done = before.is_some() && matches!(step.body, StepBody::Try { .. });

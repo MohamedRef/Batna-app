@@ -201,10 +201,13 @@ pub(crate) fn Aside(tone: Tone, text: String) -> Element {
         Tone::Analogy => ("analogy", tx::ANALOGY, "🔁"),
         Tone::Joke => ("joke", tx::JOKE, "😄"),
     };
+    let marked = text.contains(tx::OUTSIDE_BOOK_MARKER);
     rsx! {
         div { class: "ls-aside", "data-tone": name,
-            p { class: "ls-aside-label", span { aria_hidden: "true", "{glyph} " } {label} }
-            Rich { text }
+            p { class: "ls-aside-label", span { aria_hidden: "true", "{glyph} " } {label}
+                if marked { small { class: "ls-source-legend", {tx::OUTSIDE_BOOK_LEGEND} } }
+            }
+            Rich { text, legend_in_header: true }
         }
     }
 }

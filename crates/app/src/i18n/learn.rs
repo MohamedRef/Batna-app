@@ -228,3 +228,6 @@ pub const REMIND_FROM: &str = "من درس";
 pub const REMIND_FROM_HINT: &str = "افتح الدرس اللي التحشيشة دي اتشرحت فيه";
 pub const FINISH_UNSAVED: &str = "ما عرفتش أسجّل إن الدرس خلص، فلسه على آخر خطوة وإجاباتك زي ما هي. جرّب تاني.";
 pub const PLACE_UNSAVED: &str = "ما عرفتش أحفظ مكانك في الدرس. إجاباتك لسه هنا؛ جرّب تاني قبل ما تقفل.";
+
+pub const OUTSIDE_BOOK_MARKER: &str = "(مش في الكتاب)";
+pub const OUTSIDE_BOOK_LEGEND: &str = "◇ إضافة من خارج الكتاب";

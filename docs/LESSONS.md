@@ -376,6 +376,8 @@ How to do one lecture:
 
 ## Reading layout
 
+On a wide reading surface, sorting bins, answer choices and lecturer notes can use separate columns. Plain prose and the explicit narrow reading mode keep their measure. A diamond marks individual outside-book statements and its meaning appears once per block. Inline page references reveal the saved passage in place. When several passages exist and none identifies the point, the hint labels them as page excerpts.
+
 How the lesson player is laid out, and why (Mohamed, 2026-11-08: "study where the eye rests"). Change it only with evidence.
 
 | Choice | Evidence |

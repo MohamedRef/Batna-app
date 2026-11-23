@@ -4,7 +4,13 @@ use batna_core::lesson::{Step, StepBody};
 use dioxus::prelude::*;
 
 #[component]
-pub(crate) fn StepPreview(step: &'static Step) -> Element {
+pub(crate) fn StepPreview(step: &'static Step, of: String) -> Element {
+    use_context_provider(|| super::inline_ref::Source {
+        id: of.clone(),
+        page: step.page,
+        quote: step.quote.clone(),
+        held: None,
+    });
     let body = match &step.body {
         StepBody::Figure { title, svg, image, alt, caption, marks } => rsx! {
             figure {

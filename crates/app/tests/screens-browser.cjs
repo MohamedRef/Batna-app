@@ -47,7 +47,11 @@ function readingColumn() {
   const m = main.getBoundingClientRect();
   const style = getComputedStyle(main);
   const inner = (m.left + parseFloat(style.paddingLeft) + m.right - parseFloat(style.paddingRight)) / 2;
-  return { stageWidth: stage.width, stageTop: stage.top, contextBottom: context.bottom,
+  const available = main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const activity = player.querySelector(':scope > .ls-stage:not([hidden]) :is(.ls-lecturer,.ls-bins,.ls-options,.ls-table-scroll)');
+  const wideActivity = Boolean(activity) && player.dataset.readWidth !== 'narrow' && available >= 52 * rem;
+  return { expectedWide: wideActivity ? Math.min(80 * rem, available) : null, stageWidth: stage.width, stageTop: stage.top, contextBottom: context.bottom,
     // A long step scrolls under Back/Next, which then stick to the bottom.
     navGap: nav.top - stage.bottom, navStuck: nav.bottom >= m.bottom - parseFloat(style.paddingBottom) - 2, navBottom: nav.bottom, mainBottom: m.bottom, offCentre: (stage.left + stage.right) / 2 - inner };
 }
@@ -76,7 +80,7 @@ function measure([floor, known]) {
       `${Math.round(r.width)}x${Math.round(r.height)}@${Math.round(r.left)}`;
   };
   // Links inside running text are exempt from the target size (WCAG 2.5.8).
-  const inline = el => el.tagName === 'A' && getComputedStyle(el).display === 'inline';
+  const inline = el => (el.tagName === 'A' || (el.matches('button.inline-ref') && el.closest('p, li'))) && getComputedStyle(el).display === 'inline';
   const controls = [...main.querySelectorAll(
     'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=radio], [role=checkbox], [role=tab], [tabindex]:not([tabindex="-1"])',
   )].filter(el => shown(el) && !el.disabled);
@@ -412,10 +416,10 @@ async function run() {
                 if (screen === 'learn' && (width === 1280 || width === 840) && scheme === 'light' &&
                     appearance === 'calm' && size === 'normal' && item.view === 'steps') {
                   const col = await page.evaluate(readingColumn);
-                  assert.ok(col.stageWidth >= 480 && col.stageWidth <= 760 &&
+                  assert.ok(col.stageWidth >= 480 && (col.expectedWide === null ? col.stageWidth <= 760 : Math.abs(col.stageWidth - col.expectedWide) <= 2) &&
                     col.contextBottom <= col.stageTop + 1 && (col.navGap >= 0 || col.navStuck) && col.navGap <= 48 &&
                     Math.abs(col.offCentre) <= 2,
-                    `${name}: lesson must be one centred reading column with its controls under the card: ${JSON.stringify(col)}`);
+                    `${name}: lesson must be a centred card at the width appropriate for that step: ${JSON.stringify(col)}`);
                 }
                 // Real production SSR + styles, now including the desktop sidebar.
                 // One representative Steps lesson and one running study item
@@ -444,10 +448,10 @@ async function run() {
                     `${name}: Mac canvas must use both sides of the window: ${JSON.stringify(desktop)}`);
                   if (screen === 'learn') {
                     const col = await page.evaluate(readingColumn);
-                    assert.ok(col.stageWidth >= 560 && col.stageWidth <= 760 &&
+                    assert.ok(col.stageWidth >= 560 && (col.expectedWide === null ? col.stageWidth <= 760 : Math.abs(col.stageWidth - col.expectedWide) <= 2) &&
                       col.contextBottom <= col.stageTop + 1 && (col.navGap >= 0 || col.navStuck) && col.navGap <= 48 &&
                       Math.abs(col.offCentre) <= 2,
-                    `${name}: a wide Mac window keeps one centred reading column, not a pane per side: ${JSON.stringify(col)}`);
+                    `${name}: a wide Mac window centres the card and uses the available activity width: ${JSON.stringify(col)}`);
                   } else {
                     assert.ok(desktop.studyWidth >= 1000,
                       `${name}: study card should use the wide desktop canvas: ${JSON.stringify(desktop)}`);

@@ -13,25 +13,16 @@ fn available(day: &DayPlan, minutes: u32) -> u32 {
     minutes * 2 / 3
 }
 
-#[component]
-pub(crate) fn LessonAgenda(plan: Plan) -> Element {
-    let ui = use_context::<Ui>();
-    let mut selected = use_signal(|| 0usize);
-    let mut notice = use_signal(|| None::<String>);
-    let Some(first) = plan.days.first() else { return rsx! {} };
-    let day_index = selected().min(plan.days.len() - 1);
-    let day = &plan.days[day_index];
-    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+fn catalog(today: batna_core::plan::Day) -> Vec<(&'static Lesson, &'static str, u32, bool)> {
     let lib = Library::get();
     let zone = crate::store::zone();
-    let lessons: Vec<_> = lib
-        .all_lessons()
+    lib.all_lessons()
         .filter(|(lecture, lesson)| {
             crate::courses::takes_new(lecture) && lesson.status != batna_core::content::Status::Rejected
         })
         .filter_map(|(lecture, lesson)| {
             let mark = crate::learn::mark(&lesson.id);
-            if mark.is_some_and(|m| zone.study_day(m.done_ms) < first.day) {
+            if mark.is_some_and(|m| zone.study_day(m.done_ms) < today) {
                 return None;
             }
             let steps = lesson.steps.len().max(1);
@@ -42,7 +33,23 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
             let group = course.map_or(lecture, |c| c.short.as_str());
             Some((lesson, group, minutes, mark.is_some()))
         })
-        .collect();
+        .collect()
+}
+
+#[component]
+pub(crate) fn LessonAgenda(plan: Plan) -> Element {
+    let ui = use_context::<Ui>();
+    let mut selected = use_signal(|| 0usize);
+    let mut notice = use_signal(|| None::<String>);
+    let today = plan.days.first().map(|first| first.day);
+    let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
+    if today.is_none() {
+        return rsx! {};
+    }
+    let day_index = selected().min(plan.days.len() - 1);
+    let day = &plan.days[day_index];
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let lessons = catalog.read();
     let work: Vec<_> = lessons
         .iter()
         .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
@@ -56,7 +63,7 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let date = day.day.iso();
     let reserve = if day.focus == Focus::Rest { 0 } else { daily.saturating_sub(planned) };
     rsx! {
-        section { class: "card lesson-agenda",
+        crate::ui::Card { class: "lesson-agenda",
             div { class: "section-head", h2 { "واجب الدروس" }
                 label { "الوقت اليومي "
                     select { aria_label: "وقت المذاكرة في اليوم", value: "{daily}",
@@ -118,7 +125,7 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
 }
 
 fn start_quiz(mut ui: Ui, lesson: &Lesson) -> bool {
-    if crate::bank::has_open_assignment_paper() {
+    if crate::bank::keep_open_paper() {
         ui.screen.set(Screen::Bank);
         return true;
     }

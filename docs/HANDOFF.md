@@ -955,6 +955,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-23: Today and Planner now assign named lessons across active courses with a synced daily time budget, reserve time for review and offer a matching question paper without replacing a running exam.
 - 2026-11-23: opening or moving through a lesson brings its card into focus. Book-page explanations now expand inside the sheet.
 - 2026-11-23: the lesson header folds its timestamped clips into one labeled disclosure.
 - 2026-11-22: released `v2026.11.22` on alpha for Mac and Android, including readable keyboard numbers on the highlighted review rating (#1445).

@@ -1,6 +1,9 @@
 //! The exam planner tab: Mohamed sets the exam day and his study days, and
 //! `batna_core::plan` spreads what's left over the days before it.
 
+mod agenda;
+pub(crate) use agenda::LessonAgenda;
+
 use std::rc::Rc;
 
 use batna_core::plan::{self, Day, DayPlan, Focus, Plan, PlanInput, PlanSettings, PlanStatus, TightFix};
@@ -166,6 +169,7 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
     rsx! {
         StatusCard { p: p.clone(), exam: settings.exam }
         TodayCard { p: p.clone() }
+        LessonAgenda { plan: p.clone() }
         LoadCard { p: p.clone(), cap: settings.review_cap }
         PaceCard { p: p.clone(), past: past_pace(&data) }
         ProgressCard { p: now }

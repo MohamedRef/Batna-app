@@ -204,12 +204,16 @@ pub fn lookup(id: &str) -> Option<(&'static Lecture, Item)> {
 /// (`courses::focus`) as Mohamed should see them: his ✎ edits applied, his
 /// ✗ items left out.
 pub fn study_lectures() -> Vec<Lecture> {
+    study_lectures_where(crate::courses::focus::shows)
+}
+
+pub(crate) fn study_lectures_where(keep: impl Fn(&str) -> bool) -> Vec<Lecture> {
     let store = try_consume_context::<StudyStoreHandle>();
     let store = store.as_ref().map(|s| s.0.borrow());
     Library::get()
         .lectures
         .values()
-        .filter(|l| crate::courses::focus::shows(&l.lecture))
+        .filter(|l| keep(&l.lecture))
         .map(|l| Lecture {
             items: l
                 .items
@@ -377,6 +381,11 @@ fn keep_open() {
 /// Once per launch: a timed paper the app was killed in comes back as the
 /// left paper, with "continue" and "submit now". Its clock kept running,
 /// as it does after Leave.
+pub(crate) fn has_open_assignment_paper() -> bool {
+    restore_open();
+    PAUSED.peek().is_some() || matches!(*PHASE.peek(), Phase::Running(_))
+}
+
 fn restore_open() {
     if PAUSED.peek().is_some() || !matches!(*PHASE.peek(), Phase::Setup) {
         return;

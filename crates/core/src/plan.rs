@@ -136,6 +136,9 @@ pub fn exam_day_ok(today: Day, exam: Day) -> bool {
 /// What Mohamed sets in the planner. LWW-synced as one settings row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlanSettings {
+    /// Daily time available for lessons, review and practice together.
+    #[serde(default = "default_daily_minutes")]
+    pub daily_minutes: u32,
     /// The exam day. `None` until Mohamed sets it in the app.
     pub exam: Option<Day>,
     /// Study days of the week, indexed like [`Day::weekday`] (Saturday first).
@@ -144,9 +147,14 @@ pub struct PlanSettings {
     pub final_days: u32,
 }
 
+fn default_daily_minutes() -> u32 {
+    60
+}
+
 impl Default for PlanSettings {
     fn default() -> Self {
         Self {
+            daily_minutes: default_daily_minutes(),
             exam: None,
             // Saturday to Thursday; Friday off.
             weekdays: [true, true, true, true, true, true, false],

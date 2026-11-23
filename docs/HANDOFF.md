@@ -471,9 +471,12 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Lessons
 
+- Opening a lesson or changing step focuses its active card. Short cards centre between the sticky controls and tall cards open at the heading.
+- The book page sheet expands referenced lesson steps in place as read-only previews, preserving the active attempt and answer lock.
+
 - **Video links** (2026-11-21): a lesson's optional `videos:` list
   (`batna_core::lesson::Video`: YouTube id, start second, label, who) shows
-  as buttons in the player header (`learn/player.rs` `VideoLink`, class
+  inside a collapsed «مقاطع الشرح» list with the clip count in the player header (`learn/player.rs` `VideoLink`, class
   `ls-video`). Each opens `https://youtu.be/<id>?t=<at>` through
   `cloud::open_url`. The links point into Dr. Allam's revision course,
   mapped by hand from his sealed transcripts (docs/ALLAM.md). Rules:
@@ -488,8 +491,8 @@ Add a bullet here when a PR adds something a later agent must know.
   (videos and lecturer notes).
 - **Focus layout** (#767, replaces #739's two-pane grid): from 840px up the
   player is one centred column (40rem; 44rem with 1.125rem text from
-  1200px, ≈ 60–75 characters a line), its top at the same height on every
-  step, the lesson name a muted header above the card, Back/Next following
+  1200px, ≈ 60–75 characters a line), short steps centred vertically and tall
+  steps aligned below the toolbar on entry, the lesson name a muted header above the card, Back/Next following
   the card (sticky while a long step scrolls). Phones keep the bottom nav.
   `crates/app/src/learn/learn.css`; `screens-browser.cjs` asserts it at
   840/1280/1600px. Research basis: [LESSONS.md](LESSONS.md) § Reading layout.
@@ -500,10 +503,8 @@ Add a bullet here when a PR adds something a later agent must know.
   shows the same range beside the lecture title.
 - **Book page → lesson step** (#831): the page sheet lists the lesson
   steps citing the page in that book («الشرح في الدروس», rows «<lesson> ·
-  خطوة N», `pagesheet::explain::explains`) or says none does; a row calls
-  `learn::open_at(ui, lesson, step)`, which opens the player at that step
-  without saving (the saved place and first results change only once he
-  answers or moves; Back reaches earlier steps). «اشرحهولي» opens at the first
+  خطوة N», `pagesheet::explain::explains`) or says none does. A row expands a read-only preview
+  in the same sheet and a second tap folds it. «اشرحهولي» opens at the first
   step citing the card's `src.page` (`learn::step_on_page`). The lecture page
   has a collapsible «بترتيب الكتاب» outline (`lecture/outline.rs`): one row per
   page with the section (majority topic of its cards), the steps and the card
@@ -906,7 +907,7 @@ further; don't change FSRS or Undo speculatively.
   `apt-mirrors.txt`) to the chosen mirror and time-boxes each try (on
   2026-11-11 both ubuntu.com names failed DNS and jobs hung for an hour).
 
-## 11. Current state (2026-11-21)
+## 11. Current state (2026-11-22)
 
 Refresh this table (and its date) in any PR that changes one of its rows.
 Releases are not in git: `gh release list -R MohamedRef/Batna-app` (or the
@@ -916,7 +917,7 @@ come from `batna-tools packs build --check` (its last line).
 | Area | State |
 |---|---|
 | App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 102 calculators, stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
-| Releases | `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews every 4 h. The stable feed is not published (the app reads its 404 as "nothing here yet") |
+| Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews every 4 h. The stable feed is not published (the app reads its 404 as "nothing here yet") |
 | Content | 9 courses, 141 lectures, 1,059 lessons in 141 lesson files, 15,557 items, 936 lesson pictures (18 MB, book figures and open-licence images; 2026-11-16). 2026-11-13 to 11-15: lesson depth passes, book figures placed in lessons at their pages (#983) and on cards/MCQs/cases (#1154). `res` L01–L20 written and checked against the enriched lecture copies. Approved by Mohamed: none yet (`content/approved.txt` holds no ids) 2026-11-19 review round (#1385): first-mention spell-outs fixed in every course (#1383), every question the 11-16 option rewrite changed read against its page (no key turned wrong), and the lesson text of hb, hem and res checked against the book; printed lesson copies keep the printed options (#1402). 2026-11-21: Dr. Allam's revision course (docs/ALLAM.md) gives 771 video links on 432 lessons and 412 lecturer notes on 263 lessons in eight courses (all but res), every note checked against the book by a separate agent |
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
 | Study resume | Same-process resume, Today Continue and durable checkpoint merged (§ 10); process death not yet tested on a device |
@@ -951,9 +952,17 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-23. Slide citations use slide-specific copy, leaving a tutor set asks for confirmation, and Today restores a saved session only on its study day. Older checkpoints without a saved date retain the existing compatibility path.
+
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-23: opening or moving through a lesson brings its card into focus. Book-page explanations now expand inside the sheet.
+- 2026-11-23: the lesson header folds its timestamped clips into one labeled disclosure.
+- 2026-11-22: released `v2026.11.22` on alpha for Mac and Android, including readable keyboard numbers on the highlighted review rating (#1445).
+- 2026-11-22: review rating keyboard numbers use the selected button’s foreground colour and outline.
+- 2026-11-22: released `v2026.11.21` on alpha for Mac and Android, including the navigation fix to protect the running or paused exam when opening a question from search (#1443).
+- 2026-11-22: opening an MCQ from search returns to the bank and keeps a running or saved paper available without replacing or submitting it.
 - 2026-11-21: merge gate (Mohamed): `main` requires «fmt, clippy, tests, content» and «Android arm64 compiles», and auto-merge is allowed; `gh pr merge <n> --auto --squash --delete-branch` merges once both pass (§ 5).
 - 2026-11-21: a tight plan suggests a higher review cap only up to `plan::MAX_SUGGESTED_CAP` (300, twice the default); past it the note says high-yield first (#1437, Mohamed chose the ceiling). The cap he sets by hand still goes to 1000.
 - 2026-11-21: a screen's own entry (sidebar, More, Go menu, quick search) goes through `Ui::go`; for Cases it leaves the Calculators tab (`case::leave_calculators`), so «حالات» no longer opens the calculators after a visit to الحاسبات.

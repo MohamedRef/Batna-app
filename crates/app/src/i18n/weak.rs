@@ -14,10 +14,6 @@ pub fn study(n: usize) -> String {
 /// "وفيه سؤال واحد من الصفحة دي محتاج تبص عليه تاني."; the verb and
 /// pronoun follow the number like the noun does («سؤالين … محتاجين تبص
 /// عليهم», as `cloud::pending`).
-pub fn questions(n: usize) -> String {
-    questions_in(n, false)
-}
-
 pub fn questions_in(n: usize, slide: bool) -> String {
     let plural = n == 2 || (3..=10).contains(&(n % 100));
     let tail = if plural { "محتاجين تبص عليهم" } else { "محتاج تبص عليه" };

@@ -142,8 +142,8 @@ lessons:
 A lesson's `videos:` list points to the second in a lecturer's YouTube video
 where its subject is explained. Today that means Dr. Mahmoud Allam's 24-day
 revision course (Mohamed, 2026-11-21; his transcripts are sealed in
-`content/allam/`, see [ALLAM.md](ALLAM.md)). The lesson header shows one button
-per link: «▶ label · 3:39». It opens `https://youtu.be/<id>?t=<at>` in the
+`content/allam/`, see [ALLAM.md](ALLAM.md)). The lesson header shows «مقاطع الشرح» and the count. Expanding it lists
+each title and start time. Selecting a clip opens `https://youtu.be/<id>?t=<at>` in the
 browser or the YouTube app, and the app never plays or fetches a video itself.
 
 - `youtube`: the 11-character video id. `at`: the second where he **starts**
@@ -381,7 +381,7 @@ How the lesson player is laid out, and why (Mohamed, 2026-11-08: "study where th
 | Choice | Evidence |
 |---|---|
 | ≈ 60–75 characters a line (40rem column, 44rem with larger type from 1200px) | 55 characters a line gave the best on-screen comprehension (Dyson & Haselgrove, IJHCS 2001); 45–75 with 66 ideal (Bringhurst); moderate lengths are the easiest to read on screen (Dyson & Kipping 1998). |
-| One centred column whose top stays put on every step; step heading at the top start (right) | Readers fixate the top and line starts; Arabic readers follow a mirrored F (NN/g eyetracking, 2006/2017). A fixed spot saves the eye hunting after each step. |
+| On lesson entry and step changes, focus the current card and centre it between toolbar and navigation. Tall cards start below the toolbar. | Mohamed’s reading preference (2026-11-23). In-step answers and sheet interactions keep their focus and scroll position. |
 | Back/Next right under the card (sticky while a long step scrolls); phones keep them at the bottom | Fitts's law: nearer, larger targets are faster; on phones the bottom is the thumb's reach. |
 | Lesson name muted above the card, not a second card | One focal point; the step is what to read. |
 | Text colour by importance: `==key==` pill in the theme's opposite hue (`--mark`), then heading and `**terms**` in full text colour, body softened, meta muted | Signaling principle: cues on the few relevant words improve learning (Mayer; Cambridge Handbook of Multimedia Learning ch. 11). Hence max 3 marks a step. |

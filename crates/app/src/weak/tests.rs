@@ -137,7 +137,7 @@ fn the_page_sheet_lists_the_facts_to_go_over_again() {
     assert!(html.contains("bk-weak"), "{html}");
     assert_eq!(html.matches(r#"class="weak-fact""#).count(), 1, "the card, not the MCQ");
     if mcq.is_some() {
-        assert!(html.contains(&tx::questions(1)));
+        assert!(html.contains(&tx::questions_in(1, false)));
     }
     assert!(html.contains(&tx::study(1)));
     assert!(!render("sheet", &[]).contains("bk-weak"));

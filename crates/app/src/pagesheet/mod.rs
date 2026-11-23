@@ -248,27 +248,7 @@ pub fn BookSheet() -> Element {
                     if explained.is_empty() {
                         p { class: "muted small", {not_explained} }
                     } else {
-                        ul { class: "tap-list bk-explain-list",
-                            for e in explained.iter() {
-                                li { key: "{e.lesson}#{e.step}",
-                                    button {
-                                        class: "tap tap-row bk-explain-row",
-                                        onclick: {
-                                            let (lesson, step) = (e.lesson.clone(), e.step);
-                                            move |_| {
-                                                close();
-                                                crate::learn::open_at(ui, &lesson, step);
-                                            }
-                                        },
-                                        span { class: "tap-row-main",
-                                            crate::learn::text::Line { text: e.title.clone() }
-                                            span { class: "muted small", {crate::i18n::learn::step_n(e.step + 1)} }
-                                        }
-                                        span { class: "chev", aria_hidden: "true" }
-                                    }
-                                }
-                            }
-                        }
+                        explain::ExplanationList { key: "{book}#{page}", entries: explained, held }
                     }
                 }
                 if !weak_facts.is_empty() || weak_questions > 0 {
@@ -542,7 +522,7 @@ mod render_tests {
     }
 
     #[test]
-    fn a_page_lists_the_lesson_steps_that_explain_it_and_opens_one() {
+    fn a_page_expands_a_cited_step_without_leaving_the_current_lesson() {
         use crate::test_dom::Screen as Dom;
         let lib = Library::get();
         let (lec, l) = lib.all_lessons().find(|(lec, _)| lec.starts_with("hem.")).unwrap();
@@ -553,9 +533,26 @@ mod render_tests {
         let html = d.html();
         assert!(html.contains(tx::EXPLAINED), "{html}");
         assert!(html.contains(&crate::i18n::learn::step_n(k + 1)), "{html}");
-        d.click(|e| e.has_class("bk-explain-row") && e.text.contains(&crate::i18n::learn::step_n(k + 1)));
-        assert_eq!(d.read(|| crate::learn::OPEN.peek().clone()), Some(l.id.clone()));
-        assert_eq!(d.read(open_page), None, "the sheet closes");
+        let row = |e: &crate::test_dom::El| {
+            e.attr("aria-controls") == Some(format!("bk-step-{}-{k}", l.id).as_str())
+        };
+        let original = "source-lesson-for-preview";
+        let place = format!("lessonpos.{original}");
+        let mut attempt = batna_core::response::Attempt::new(3, 100);
+        attempt.at = 1;
+        attempt.answers[0] = Some(true);
+        d.read(|| {
+            *crate::learn::OPEN.write() = Some(original.into());
+            crate::store::shared().put_place(&place, &attempt).unwrap();
+        });
+        d.click(row);
+        assert_eq!(d.find(row)[0].attr("aria-expanded"), Some("true"));
+        assert!(d.find(|e| e.has_class("bk-step-preview")).iter().any(|e| !e.text.trim().is_empty()));
+        assert_eq!(d.read(open_page), Some(page));
+        assert_eq!(d.read(|| crate::learn::OPEN.peek().clone()).as_deref(), Some(original));
+        assert_eq!(d.read(|| crate::store::shared().place(&place)), Some(attempt));
+        d.click(row);
+        assert!(d.find(|e| e.has_class("bk-step-preview")).is_empty());
         // A page no step cites says so.
         let none = render(Some((9_999, scope, None, false, None)));
         assert!(none.contains(tx::NOT_EXPLAINED), "{none}");

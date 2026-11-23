@@ -19,3 +19,4 @@ pub const SLIDE_HINT: &str = "افتح سلايد المحاضرة";
 pub const EXPLAINED: &str = "الشرح في الدروس";
 pub const NOT_EXPLAINED: &str = "مفيش شرح للصفحة دي في الدروس لسه.";
 pub const NOT_EXPLAINED_SLIDE: &str = "مفيش شرح للسلايد دي في الدروس لسه.";
+pub const EXPLANATION_HELD: &str = "الشرح هيظهر بعد ما تجاوب.";

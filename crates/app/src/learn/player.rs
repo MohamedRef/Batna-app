@@ -69,6 +69,11 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     let sigs = use_hook(|| lesson.steps.iter().map(|s| sig(&s.body)).collect::<Vec<_>>());
     let mut attempt = use_signal(|| start.clone());
     let mut at = use_signal(|| start.at);
+    use_effect(move || {
+        if at() < n {
+            document::eval(include_str!("step-focus.js"));
+        }
+    });
     // The last save of his place, or of the finished lesson, was refused.
     let mut unsaved = use_signal(|| false);
     let mut finishing = use_signal(|| false);
@@ -156,9 +161,9 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
             if to < n {
                 seen.write()[to] = true;
             }
-            document::eval(
-                "document.querySelector('.content')?.scrollTo({top: 0}); window.scrollTo({top: 0});",
-            );
+            if to == n {
+                document::eval("document.querySelector('main.content')?.scrollTo(0, 0);");
+            }
         }
     };
 
@@ -228,9 +233,14 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
                     super::BookPages { id: lesson.id.clone(), pages: lesson.pages }
                 }
                 if !lesson.videos.is_empty() {
-                    div { class: "ls-videos", role: "group", aria_label: tx::VIDEOS,
-                        for (k , v) in lesson.videos.iter().enumerate() {
-                            VideoLink { key: "{k}", video: v.clone() }
+                    details { key: "{lesson.id}", class: "ls-videos",
+                        summary { class: "ls-videos-toggle",
+                            "{tx::VIDEOS} ({lesson.videos.len()})"
+                        }
+                        ul { class: "ls-video-list",
+                            for (k , v) in lesson.videos.iter().enumerate() {
+                                li { key: "{k}", VideoLink { video: v.clone() } }
+                            }
                         }
                     }
                 }
@@ -622,7 +632,7 @@ mod ux_tests {
             let at = css.find(&format!("\n{sel} {{")).unwrap_or_else(|| panic!("no rule for {sel}"));
             css[at..].split('}').next().unwrap().to_string()
         };
-        for sel in [".ls-tile", ".ls-bin-head", ".ls-cell-hidden", "button.tap-chip.ls-video"] {
+        for sel in [".ls-tile", ".ls-bin-head", ".ls-cell-hidden", ".ls-video", ".ls-videos-toggle"] {
             assert!(rule(sel).contains("min-block-size: var(--target);"), "{sel}");
         }
         assert!(css.contains(".ls-chiplet { cursor: pointer; min-block-size: var(--target); }"));
@@ -652,7 +662,7 @@ fn VideoLink(video: Video) -> Element {
     let clock = video.clock();
     rsx! {
         button {
-            class: "chip tap-chip ls-video",
+            class: "ls-video",
             "data-video": "{video.youtube}",
             title: "{tx::VIDEO_HINT} ({video.by})",
             onclick: move |_| {

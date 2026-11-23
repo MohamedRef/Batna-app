@@ -9,6 +9,12 @@
 # try moves on to the next mirror.
 set -euo pipefail
 
+browser=
+if [[ ${1:-} == --chromium-deps ]]; then
+  browser=$2
+  shift 2
+fi
+
 mirrors=(
   http://azure.archive.ubuntu.com/ubuntu
   http://archive.ubuntu.com/ubuntu
@@ -22,6 +28,14 @@ point_apt_at() {
     -exec sed -E -i "s#https?://(azure\.archive|archive|security)\.ubuntu\.com/ubuntu|https?://mirrors\.(edge\.kernel\.org|mit\.edu)/ubuntu#$1#g" {} +
 }
 
+install_packages() {
+  if [[ -n "$browser" ]]; then
+    sudo timeout 600 "$browser" install-deps chromium
+  else
+    sudo timeout 600 apt-get "${opts[@]}" install -y "$@"
+  fi
+}
+
 for mirror in "${mirrors[@]}"; do
   host=${mirror#http://}
   host=${host%%/*}
@@ -31,7 +45,7 @@ for mirror in "${mirrors[@]}"; do
   fi
   point_apt_at "$mirror"
   if sudo timeout 240 apt-get "${opts[@]}" update &&
-    sudo timeout 600 apt-get "${opts[@]}" install -y "$@"; then
+    install_packages "$@"; then
     exit 0
   fi
   echo "::warning::apt via $host failed; trying the next mirror"

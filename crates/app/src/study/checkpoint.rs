@@ -61,12 +61,13 @@ fn load_at(backend: &StudyStoreHandle, now_ms: i64) -> Option<Session> {
 /// commit and its matching Session::grade_logged change: if a crash lands in
 /// that gap, the previous marker will fail closed on the next launch.
 pub(super) fn save_running(session: &Session) {
-    save_running_at(session, super::now_ms());
+    let now_ms = super::now_ms();
+    *STARTED_DAY.write() = Some(crate::store::zone().study_day(now_ms).0);
+    save_running_at(session, now_ms);
 }
 
 fn save_running_at(session: &Session, now_ms: i64) {
     let db = crate::store::shared();
-    *STARTED_DAY.write() = Some(crate::store::zone().study_day(now_ms).0);
     let result = db
         .study_review_marker()
         .and_then(|marker| db.put_local_setting(KEY, &SessionCheckpoint::at(session, marker, now_ms)));
@@ -76,7 +77,6 @@ fn save_running_at(session: &Session, now_ms: i64) {
 }
 
 pub(super) fn clear() {
-    *STARTED_DAY.write() = None;
     if let Err(error) = crate::store::shared().put_local_setting(KEY, &Option::<SessionCheckpoint>::None) {
         crate::diag::report!("clearing Study checkpoint: {error}");
     }
@@ -111,7 +111,7 @@ mod tests {
         let card = super::super::flow::first("card");
         let cloze = super::super::flow::first("cloze");
         let mut session = Session::new(vec![planned(&card.id), planned(&cloze.id)]);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         let backend = memory_backend();
         assert_eq!(load(&backend).unwrap().progress(), (0, 2));
 
@@ -128,7 +128,7 @@ mod tests {
             })
             .unwrap();
         session.grade_logged(Grade::Again, Some(logged.id.clone()), |_| false);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
 
         // Simulate a fresh loader reading SQLite rather than any global SESSION.
         let mut restored = load(&backend).expect("committed review and snapshot agree");
@@ -150,7 +150,7 @@ mod tests {
 
         let backend = memory_backend();
         assert!(load(&backend).is_some(), "v1 checkpoint should validate against the original log");
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         let modern = db.local_setting::<SessionCheckpoint>(KEY).unwrap();
         assert!(!modern.uses_legacy_review_marker(), "next checkpoint writes v2 revision");
         assert!(load(&backend).is_some(), "v2 checkpoint also recovers");
@@ -164,21 +164,11 @@ mod tests {
         let session = Session::new(vec![planned(&card.id)]);
         let day_one = 20_000 * 86_400_000 + 12 * 3_600_000;
         let two_days_later = day_one + 2 * 86_400_000;
-        fn with_dom<T>(f: impl FnOnce() -> T) -> T {
-            fn app() -> Element {
-                rsx! {}
-            }
-            let mut dom = VirtualDom::new(app);
-            dom.rebuild_in_place();
-            dom.in_scope(ScopeId::APP, f)
-        }
-        with_dom(|| {
-            save_running_at(&session, day_one);
-            let backend = memory_backend();
-            assert!(load_at(&backend, day_one + 3_600_000).is_some(), "same study day resumes");
-            assert!(load_at(&backend, two_days_later).is_none(), "later study day drops old session");
-            assert!(db.local_setting::<SessionCheckpoint>(KEY).is_none());
-        });
+        save_running_at(&session, day_one);
+        let backend = memory_backend();
+        assert!(load_at(&backend, day_one + 3_600_000).is_some(), "same study day resumes");
+        assert!(load_at(&backend, two_days_later).is_none(), "later study day drops old session");
+        assert!(db.local_setting::<SessionCheckpoint>(KEY).is_none());
     }
 
     #[test]
@@ -186,7 +176,7 @@ mod tests {
         let db = crate::store::use_thread_store();
         let card = super::super::flow::first("card");
         let session = Session::new(vec![planned(&card.id)]);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         db.append_review(ReviewEvent {
             confidence: None,
             reason: None,

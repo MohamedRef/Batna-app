@@ -909,6 +909,8 @@ further; don't change FSRS or Undo speculatively.
 
 ## 11. Current state (2026-11-22)
 
+Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
+
 Refresh this table (and its date) in any PR that changes one of its rows.
 Releases are not in git: `gh release list -R MohamedRef/Batna-app` (or the
 repo's Releases page) is the truth for the Releases row; content numbers
@@ -951,6 +953,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-23. Summarized repeated outside-book labels and added scoped, full-text hints for inline citations and lesson references. Wide exercises and notes use more of the reading surface.
 
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.

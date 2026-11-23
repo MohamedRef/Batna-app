@@ -58,7 +58,7 @@ pub(super) fn ExplanationList(entries: Vec<Explain>, held: bool) -> Element {
                             if held {
                                 p { class: "bk-step-preview muted", {crate::i18n::book::EXPLANATION_HELD} }
                             } else if let Some(step) = Library::get().lesson(&e.lesson).and_then(|(_, l)| l.steps.get(e.step)) {
-                                div { class: "bk-step-preview", crate::learn::StepPreview { step } }
+                                div { class: "bk-step-preview", crate::learn::StepPreview { step, of: e.lesson.clone() } }
                             }
                         }
                     }

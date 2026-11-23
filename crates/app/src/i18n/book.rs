@@ -14,3 +14,6 @@ pub const SLIDE_HINT: &str = "افتح سلايد المحاضرة";
 pub const EXPLAINED: &str = "الشرح في الدروس";
 pub const NOT_EXPLAINED: &str = "مفيش شرح للصفحة دي في الدروس لسه.";
 pub const EXPLANATION_HELD: &str = "الشرح هيظهر بعد ما تجاوب.";
+
+pub const NO_INLINE_QUOTE: &str = "مفيش نص من الكتاب محفوظ للمرجع ده.";
+pub const INLINE_PAGE_PASSAGES: &str = "المقاطع المحفوظة للصفحة دي";

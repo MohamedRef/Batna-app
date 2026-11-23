@@ -63,10 +63,10 @@ fn catchup_and_weak_lines_agree() {
     assert_eq!(catchup::per_day(14), "يعني حوالي 14 دقيقة مراجعة في اليوم، الأقدم الأول.");
     assert_eq!(catchup::today_left(2, 4), "فاضل النهارده مراجعتين، حوالي 4 دقايق.");
     assert_eq!(catchup::today_left(14, 1), "فاضل النهارده 14 مراجعة، حوالي دقيقة.");
-    assert_eq!(weak::questions(1), "وفيه سؤال واحد من الصفحة دي محتاج تبص عليه تاني.");
-    assert_eq!(weak::questions(2), "وفيه سؤالين من الصفحة دي محتاجين تبص عليهم تاني.");
-    assert_eq!(weak::questions(5), "وفيه 5 أسئلة من الصفحة دي محتاجين تبص عليهم تاني.");
-    assert_eq!(weak::questions(14), "وفيه 14 سؤال من الصفحة دي محتاج تبص عليه تاني.");
+    assert_eq!(weak::questions_in(1, false), "وفيه سؤال واحد من الصفحة دي محتاج تبص عليه تاني.");
+    assert_eq!(weak::questions_in(2, false), "وفيه سؤالين من الصفحة دي محتاجين تبص عليهم تاني.");
+    assert_eq!(weak::questions_in(5, false), "وفيه 5 أسئلة من الصفحة دي محتاجين تبص عليهم تاني.");
+    assert_eq!(weak::questions_in(14, false), "وفيه 14 سؤال من الصفحة دي محتاج تبص عليه تاني.");
     assert_eq!(weak::study(2), "ذاكر كارتين دلوقتي");
     assert_eq!(weak::study(5), "ذاكر 5 كروت دلوقتي");
 }

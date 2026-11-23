@@ -116,6 +116,13 @@ pub const CONFIRM_FLAGGED: &str = "متعلّم عليهم كنت عايز تر�
 pub const CONFIRM_BACK_TO: &str = "ارجع للسؤال";
 pub const CONFIRM_BACK: &str = "ارجع للامتحان";
 pub const CONFIRM_SUBMIT: &str = "سلّم كده";
+pub const LEAVE_TUTOR_TITLE: &str = "تخرج من التدريب؟";
+pub const LEAVE_TUTOR_UNANSWERED: &str = "لسه ما صحّحتش ولا سؤال. لو خرجت دلوقتي التدريب ده هيتقفل.";
+pub const LEAVE_TUTOR_STAY: &str = "كمّل التدريب";
+
+pub fn leave_tutor_body(left: usize) -> String {
+    format!("إجاباتك لحد دلوقتي محفوظة، ولسه فاضل {} في التدريب ده.", questions(left))
+}
 
 /// A question count the Egyptian way: سؤال واحد, سؤالين, 3–10 أسئلة,
 /// 11 and up سؤال.

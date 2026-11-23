@@ -171,7 +171,14 @@ pub fn BookSheet() -> Element {
         let b = review.backend.borrow();
         page_content(lib, page, &scope, |id| b.is_hidden(id))
     };
-    let title = if matches!(scope, Scope::Slides(_)) { tx::SLIDE_TITLE } else { tx::TITLE };
+    let slide = matches!(scope, Scope::Slides(_));
+    let title = if slide { tx::SLIDE_TITLE } else { tx::TITLE };
+    let no_lecture = if slide { tx::NO_LECTURE_SLIDE } else { tx::NO_LECTURE };
+    let quote_held = if slide { tx::QUOTE_HELD_SLIDE } else { tx::QUOTE_HELD };
+    let made = if slide { tx::MADE_SLIDE } else { tx::MADE };
+    let nothing_yet = if slide { tx::NOTHING_YET_SLIDE } else { tx::NOTHING_YET };
+    let not_explained = if slide { tx::NOT_EXPLAINED_SLIDE } else { tx::NOT_EXPLAINED };
+    let study = if slide { tx::STUDY_SLIDE } else { tx::STUDY };
     // Only the chip's own quote: another item's line from the same page
     // reads as the source of this one and points at the wrong fact
     // (Mohamed, 2026-10-29).
@@ -183,6 +190,7 @@ pub fn BookSheet() -> Element {
     let (weak_facts, weak_questions) =
         weak.as_ref().map(|w| weak_on_page(lib, page, &scope, w)).unwrap_or_default();
     let weak_ids: Vec<String> = weak_facts.iter().map(|i| i.id.clone()).collect();
+    let weak_line = (weak_questions > 0).then(|| crate::i18n::weak::questions_in(weak_questions, slide));
     let book = scope.book().to_string();
     let explained = explain::explains(lib, page, &scope);
 
@@ -201,7 +209,7 @@ pub fn BookSheet() -> Element {
                                 bdi { {lib.crumb(&e.id)} }
                             }
                         } else {
-                            p { class: "muted small", {tx::NO_LECTURE} }
+                            p { class: "muted small", {no_lecture} }
                         }
                     }
                 }
@@ -215,11 +223,11 @@ pub fn BookSheet() -> Element {
                         HookCard { hook: h }
                     }
                 } else if held {
-                    p { class: "bk-quote muted", {tx::QUOTE_HELD} }
+                    p { class: "bk-quote muted", {quote_held} }
                 }
                 if n + content.mcqs + content.cases > 0 {
                     p { class: "bk-made",
-                        {tx::MADE}
+                        {made}
                         " "
                         span { class: "bk-counts",
                             {
@@ -232,13 +240,13 @@ pub fn BookSheet() -> Element {
                         }
                     }
                 } else {
-                    p { class: "muted", {tx::NOTHING_YET} }
+                    p { class: "muted", {nothing_yet} }
                 }
                 // The lesson steps that explain this page (#831).
                 section { class: "bk-explain", aria_labelledby: "bk-explain-title",
                     h3 { id: "bk-explain-title", class: "bk-explain-title", {tx::EXPLAINED} }
                     if explained.is_empty() {
-                        p { class: "muted small", {tx::NOT_EXPLAINED} }
+                        p { class: "muted small", {not_explained} }
                     } else {
                         explain::ExplanationList { key: "{book}#{page}", entries: explained, held }
                     }
@@ -256,8 +264,8 @@ pub fn BookSheet() -> Element {
                                 }
                             }
                         }
-                        if weak_questions > 0 {
-                            p { class: "muted small", {crate::i18n::weak::questions(weak_questions)} }
+                        if let Some(line) = &weak_line {
+                            p { class: "muted small", "{line}" }
                         }
                         if !weak_ids.is_empty() {
                             button {
@@ -304,7 +312,7 @@ pub fn BookSheet() -> Element {
                                 screen.set(Screen::Study);
                             }
                         },
-                        "{tx::STUDY} ({n})"
+                        "{study} ({n})"
                     }
                 }
                 if let Some(id) = lecture_id {
@@ -593,6 +601,11 @@ mod render_tests {
             render(Some((1, Scope::Slides("res.L02".into()), Some("Wheeze".into()), false, Some(hook))));
         assert!(page.contains(tx::SLIDE_TITLE) && page.contains(tx::HOOK), "{page}");
         assert!(page.contains("<th>A</th><td>Alcohol</td>"), "the mnemonic's letters: {page}");
+        assert!(!page.contains("الصفحة دي"), "slide sheets never call a slide a page: {page}");
+        assert!(page.contains(crate::i18n::notes::PAGE_NONE_SLIDE), "{page}");
+        let empty = render(Some((99_999, Scope::Slides("res.L02".into()), None, false, None)));
+        assert!(empty.contains(tx::NOTHING_YET_SLIDE) && empty.contains(tx::NOT_EXPLAINED_SLIDE));
+        assert!(!empty.contains("الصفحة دي"), "{empty}");
         // An empty hook is left out.
         let blank = Hook { text: "  ".into(), parts: vec![] };
         let page =

@@ -952,6 +952,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-23. Slide citations use slide-specific copy, leaving a tutor set asks for confirmation, and Today restores a saved session only on its study day. Older checkpoints without a saved date retain the existing compatibility path.
+
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 

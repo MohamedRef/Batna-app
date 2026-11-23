@@ -181,12 +181,14 @@ pub fn PageNotes(book: String, page: u32) -> Element {
     };
     let own = Anchor::page(book.clone(), page);
     let has_page_note = notes.iter().any(|n| n.anchor == own);
+    let (page_none, add_label) =
+        if book.contains('.') { (tx::PAGE_NONE_SLIDE, tx::ADD_SLIDE) } else { (tx::PAGE_NONE, tx::ADD_PAGE) };
     rsx! {
         style { {CSS.text()} }
         section { class: "nt-page", aria_labelledby: "nt-page-title",
             h3 { id: "nt-page-title", class: "nt-page-title", {tx::on_page_title(&cite(&book, page))} }
             if notes.is_empty() {
-                p { class: "muted small", {tx::PAGE_NONE} }
+                p { class: "muted small", {page_none} }
             }
             ul { class: "nt-list",
                 for n in notes {
@@ -197,7 +199,7 @@ pub fn PageNotes(book: String, page: u32) -> Element {
                 button {
                     class: "btn btn-tonal nt-add",
                     onclick: move |_| edit(own.clone(), Some(page)),
-                    {tx::ADD_PAGE}
+                    {add_label}
                 }
             }
         }

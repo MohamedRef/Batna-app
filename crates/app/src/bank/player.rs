@@ -47,6 +47,9 @@ pub fn Player() -> Element {
     let progress = 100 * (if timed { answered } else { at + usize::from(checked) }) / n.max(1);
     // A timed paper with blanks or flags asks once before it goes in.
     let mut confirming = use_signal(|| false);
+    // A tutor set under way asks once before dropping the rest (#1439).
+    let mut leaving = use_signal(|| false);
+    let tutor_under_way = !timed && (answered > 0 || at > 0 || selected.is_some());
     let submit = move |_| {
         if answered < n || flagged > 0 {
             let mut confirming = confirming;
@@ -70,7 +73,9 @@ pub fn Player() -> Element {
                             "data-back": "true",
                             "aria-label": tx::LEAVE,
                             title: if timed { tx::LEAVE_TIMED_HINT } else { tx::LEAVE },
-                            onclick: move |_| leave(),
+                            onclick: move |_| {
+                                if tutor_under_way { leaving.set(true) } else { leave() }
+                            },
                             span { aria_hidden: "true", "✕" }
                         }
                         div {
@@ -200,6 +205,13 @@ pub fn Player() -> Element {
                     onclose: move |_| confirming.set(false),
                 }
             }
+            if !timed && leaving() {
+                ConfirmLeaveTutor {
+                    answered,
+                    left: n.saturating_sub(answered),
+                    onclose: move |_| leaving.set(false),
+                }
+            }
         }
     }
 }
@@ -271,6 +283,40 @@ fn ConfirmSubmit(
                     }
                 }
             }
+    }
+}
+
+#[component]
+fn ConfirmLeaveTutor(answered: usize, left: usize, onclose: EventHandler<()>) -> Element {
+    let body = if answered > 0 { tx::leave_tutor_body(left) } else { tx::LEAVE_TUTOR_UNANSWERED.to_string() };
+    rsx! {
+        div { class: "sheet-backdrop", onclick: move |_| onclose.call(()) }
+        div {
+            class: "sheet bank-confirm",
+            role: "alertdialog",
+            "aria-modal": "true",
+            "aria-labelledby": "bank-leave-title",
+            h2 { id: "bank-leave-title", {tx::LEAVE_TUTOR_TITLE} }
+            p { "{body}" }
+            div { class: "start-row",
+                button {
+                    class: "btn btn-primary",
+                    autofocus: true,
+                    "data-back": "true",
+                    "aria-keyshortcuts": "Escape",
+                    onclick: move |_| onclose.call(()),
+                    {tx::LEAVE_TUTOR_STAY}
+                }
+                button {
+                    class: "btn btn-secondary",
+                    onclick: move |_| {
+                        onclose.call(());
+                        leave();
+                    },
+                    {tx::LEAVE}
+                }
+            }
+        }
     }
 }
 

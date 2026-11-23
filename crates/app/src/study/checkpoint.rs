@@ -7,7 +7,7 @@ use batna_core::session::{Session, SessionCheckpoint};
 use dioxus::prelude::*;
 use web_time::Instant;
 
-use super::{PHASE, Phase, SESSION, STARTED, StudyStoreHandle};
+use super::{PHASE, Phase, SESSION, STARTED, STARTED_DAY, StudyStoreHandle, study_today};
 
 const KEY: &str = "study.session.v1";
 
@@ -23,13 +23,23 @@ pub(crate) fn use_restore() {
             *SESSION.write() = saved;
             *PHASE.write() = Phase::Running;
             *STARTED.write() = Instant::now();
+            *STARTED_DAY.write() = Some(study_today());
         }
     });
 }
 
 fn load(backend: &StudyStoreHandle) -> Option<Session> {
+    load_at(backend, super::now_ms())
+}
+
+fn load_at(backend: &StudyStoreHandle, now_ms: i64) -> Option<Session> {
     let db = crate::store::shared();
     let checkpoint = db.local_setting::<SessionCheckpoint>(KEY)?;
+    let zone = crate::store::zone();
+    if checkpoint.saved_ms().is_some_and(|ms| zone.study_day(ms) != zone.study_day(now_ms)) {
+        clear();
+        return None;
+    }
     // Old checkpoints stay recoverable after the revision-trigger migration:
     // validate their *original* full-log marker once, then save v2 on the
     // next transition. Never weaken validation to a count-only comparison.
@@ -51,10 +61,16 @@ fn load(backend: &StudyStoreHandle) -> Option<Session> {
 /// commit and its matching Session::grade_logged change: if a crash lands in
 /// that gap, the previous marker will fail closed on the next launch.
 pub(super) fn save_running(session: &Session) {
+    let now_ms = super::now_ms();
+    *STARTED_DAY.write() = Some(crate::store::zone().study_day(now_ms).0);
+    save_running_at(session, now_ms);
+}
+
+fn save_running_at(session: &Session, now_ms: i64) {
     let db = crate::store::shared();
     let result = db
         .study_review_marker()
-        .and_then(|marker| db.put_local_setting(KEY, &SessionCheckpoint::new(session, marker)));
+        .and_then(|marker| db.put_local_setting(KEY, &SessionCheckpoint::at(session, marker, now_ms)));
     if let Err(error) = result {
         crate::diag::report!("saving Study checkpoint: {error}");
     }
@@ -95,7 +111,7 @@ mod tests {
         let card = super::super::flow::first("card");
         let cloze = super::super::flow::first("cloze");
         let mut session = Session::new(vec![planned(&card.id), planned(&cloze.id)]);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         let backend = memory_backend();
         assert_eq!(load(&backend).unwrap().progress(), (0, 2));
 
@@ -112,7 +128,7 @@ mod tests {
             })
             .unwrap();
         session.grade_logged(Grade::Again, Some(logged.id.clone()), |_| false);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
 
         // Simulate a fresh loader reading SQLite rather than any global SESSION.
         let mut restored = load(&backend).expect("committed review and snapshot agree");
@@ -134,7 +150,7 @@ mod tests {
 
         let backend = memory_backend();
         assert!(load(&backend).is_some(), "v1 checkpoint should validate against the original log");
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         let modern = db.local_setting::<SessionCheckpoint>(KEY).unwrap();
         assert!(!modern.uses_legacy_review_marker(), "next checkpoint writes v2 revision");
         assert!(load(&backend).is_some(), "v2 checkpoint also recovers");
@@ -142,11 +158,25 @@ mod tests {
     }
 
     #[test]
+    fn a_checkpoint_from_an_earlier_study_day_is_cleared_instead_of_reopened() {
+        let db = crate::store::use_thread_store();
+        let card = super::super::flow::first("card");
+        let session = Session::new(vec![planned(&card.id)]);
+        let day_one = 20_000 * 86_400_000 + 12 * 3_600_000;
+        let two_days_later = day_one + 2 * 86_400_000;
+        save_running_at(&session, day_one);
+        let backend = memory_backend();
+        assert!(load_at(&backend, day_one + 3_600_000).is_some(), "same study day resumes");
+        assert!(load_at(&backend, two_days_later).is_none(), "later study day drops old session");
+        assert!(db.local_setting::<SessionCheckpoint>(KEY).is_none());
+    }
+
+    #[test]
     fn crash_after_review_commit_before_snapshot_fails_closed() {
         let db = crate::store::use_thread_store();
         let card = super::super::flow::first("card");
         let session = Session::new(vec![planned(&card.id)]);
-        save_running(&session);
+        save_running_at(&session, super::super::now_ms());
         db.append_review(ReviewEvent {
             confidence: None,
             reason: None,

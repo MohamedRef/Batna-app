@@ -80,6 +80,11 @@ pub fn Today() -> Element {
                     ResumeStudy { index, total }
                 }
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0, minutes }
+                if let Some(t) = &target {
+                    crate::plan::LessonAgenda { plan: t.plan.clone() }
+                } else {
+                    button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
+                }
                 crate::catchup::CatchUpCard { due: o.due, due_minutes: o.due_minutes }
                 // Each count opens what it counts.
                 div { class: "stat-tiles",

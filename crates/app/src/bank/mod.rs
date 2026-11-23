@@ -204,12 +204,16 @@ pub fn lookup(id: &str) -> Option<(&'static Lecture, Item)> {
 /// (`courses::focus`) as Mohamed should see them: his ✎ edits applied, his
 /// ✗ items left out.
 pub fn study_lectures() -> Vec<Lecture> {
+    study_lectures_where(crate::courses::focus::shows)
+}
+
+pub(crate) fn study_lectures_where(keep: impl Fn(&str) -> bool) -> Vec<Lecture> {
     let store = try_consume_context::<StudyStoreHandle>();
     let store = store.as_ref().map(|s| s.0.borrow());
     Library::get()
         .lectures
         .values()
-        .filter(|l| crate::courses::focus::shows(&l.lecture))
+        .filter(|l| keep(&l.lecture))
         .map(|l| Lecture {
             items: l
                 .items
@@ -306,7 +310,7 @@ pub fn paper_open() -> bool {
 }
 
 /// Search must leave a running, paused, or restored paper available in the bank.
-pub(crate) fn keep_paper_for_search() -> bool {
+pub(crate) fn keep_open_paper() -> bool {
     restore_open();
     paper_open() || matches!(*PHASE.peek(), Phase::Running(_))
 }

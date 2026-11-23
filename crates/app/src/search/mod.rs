@@ -96,7 +96,7 @@ pub fn open_item(mut ui: Ui, id: &str) {
     if matches!(it.body, Body::Mcq { .. }) {
         ui.screen.set(crate::Screen::Bank);
         crate::lecture::close_all();
-        if crate::bank::keep_paper_for_search() {
+        if crate::bank::keep_open_paper() {
             return;
         }
     }

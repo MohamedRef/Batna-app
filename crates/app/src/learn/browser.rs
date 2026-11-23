@@ -119,6 +119,7 @@ fn export_learn(dir: &std::path::Path) {
         }
     }
     sort_states(&dir, &mut manifest);
+    wider_sort_with_notes(&dir);
     case_states(&dir, &mut manifest);
     assert_eq!(kinds.len(), 13, "every lesson step kind has a fixture: {kinds:?}");
     // Mixed Arabic and English (2026-11-01): "label: value" bullets, "الـ"
@@ -260,6 +261,31 @@ fn sort_states(dir: &std::path::Path, manifest: &mut Vec<serde_json::Value>) {
             "question": answer.is_none(),
         }));
     }
+}
+
+/// The liver exercise whose feedback and lecturer notes used to stack.
+fn wider_sort_with_notes(dir: &std::path::Path) {
+    let (_, lesson) = Library::get().lesson("hb.L01.lesson2").expect("portal hypertension");
+    let (at, step) = lesson
+        .steps
+        .iter()
+        .enumerate()
+        .find(|(_, step)| matches!(step.body, StepBody::Sort { .. }) && !step.lecturer.is_empty())
+        .expect("sort with lecturer notes");
+    let StepBody::Sort { cards, .. } = &step.body else { unreachable!() };
+    let put = cards.iter().map(|card| Some(card.bin)).collect();
+    let mut dom = VirtualDom::new_with_props(
+        root,
+        Case {
+            lesson: lesson.id.clone(),
+            at,
+            view: View::Steps,
+            draft: Some((Draft::Sort { put, checked: true }, Some(true))),
+            abbr: false,
+        },
+    );
+    dom.rebuild_in_place();
+    write_page(dir, "lesson-sort-with-notes.html", &dom);
 }
 
 /// A mini case after part 1 (checked wrong, part 2 open with its scenario)

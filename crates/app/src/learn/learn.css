@@ -1085,7 +1085,7 @@ button.ls-soon .coll-title { color: var(--muted); }
 .ls-aside-label .ls-source-legend { margin-inline-start: .7em; }
 
 .ls-stage-main { display: contents; }
-@container lesson-room (min-width: 49rem) {
+@container lesson-room (min-width: 44rem) {
   .ls-player:has(> .ls-stage:not([hidden]) > .ls-lecturer) {
     max-inline-size: 88rem;
   }
@@ -1106,3 +1106,5 @@ button.ls-soon .coll-title { color: var(--muted); }
   }
   .ls-stage:has(> .ls-lecturer) > :is(.ls-retry, .ls-src) { grid-column: 1 / -1; }
 }
+.ls-stage :is(.ls-sort, .ls-q, .ls-chiplet, .ls-bin-cards) { min-inline-size: 0; }
+.ls-stage :is(.ls-chiplet, .ls-bin-name) { overflow-wrap: anywhere; }

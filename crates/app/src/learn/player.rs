@@ -417,21 +417,23 @@ fn Stage(
     let has_abbr = use_hook(|| !crate::abbrsheet::entries(&texts, Some(&course)).is_empty());
     rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Article, class: "ls-stage", tabindex: "-1", hidden: !current, "data-kind": step.body.kind(), "data-n": k + 1, "data-course": "{course}",
-            if try_done {
-                div { class: "ls-try-done",
-                    p { class: "ls-kicker", {tx::TRY} }
-                    p { {tx::TRY_DONE} }
+            div { class: "ls-stage-main",
+                if try_done {
+                    div { class: "ls-try-done",
+                        p { class: "ls-kicker", {tx::TRY} }
+                        p { {tx::TRY_DONE} }
+                    }
+                } else if before.is_some() && !fresh() {
+                    AnsweredBefore { body: step.body.clone() }
+                } else {
+                    for r in std::iter::once(round()) {
+                        StepView { key: "{r}", body: step.body.clone(), seed: seed.clone(), on_answer }
+                    }
                 }
-            } else if before.is_some() && !fresh() {
-                AnsweredBefore { body: step.body.clone() }
-            } else {
-                for r in std::iter::once(round()) {
-                    StepView { key: "{r}", body: step.body.clone(), seed: seed.clone(), on_answer }
+                // A تحشيشة this topic already has, from this lesson or another.
+                if !try_done && !step.remind.is_empty() {
+                    super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
                 }
-            }
-            // A تحشيشة this topic already has, from this lesson or another.
-            if !try_done && !step.remind.is_empty() {
-                super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
             }
             // What a lecturer adds (Dr. Allam): held like the book quote
             // until a question, reveal or hidden table is answered, so it

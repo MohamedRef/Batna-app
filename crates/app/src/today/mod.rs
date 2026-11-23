@@ -385,6 +385,7 @@ fn PlanHero(t: DailyTarget, due: usize, due_minutes: u32) -> Element {
     };
     let mut ui = use_context::<Ui>();
     rsx! {
+        crate::plan::TodayLessons { plan: t.plan.clone() }
         div { class: "plan-line",
             button {
                 class: "tap tap-plain ring-tap",

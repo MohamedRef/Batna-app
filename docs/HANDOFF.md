@@ -53,6 +53,8 @@ git · 9 Testing · 10 Feature notes · 11 Current state and open work ·
   (his standing rule, 2026-10-30).
 - New releases only when he says «طلّع ألفا» (§ 6).
 
+The update settings and offer sheet show the package transfer in bytes and percent. Update settings also show the installed and offered builds together.
+
 ## 2. Architecture
 
 Rust stable (edition 2024, `rust-version` 1.90), one Cargo workspace,
@@ -953,6 +955,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-23: Today leads with the assigned lesson names grouped by course, with a button to open the first unfinished lesson.
 
 - 2026-11-23. Summarized repeated outside-book labels and added scoped, full-text hints for inline citations and lesson references. Wide exercises and notes use more of the reading surface. Browser CI retries Chromium's system dependencies on another Ubuntu mirror if package downloads fail.
 - 2026-11-23. Slide citations use slide-specific copy, leaving a tutor set asks for confirmation, and Today restores a saved session only on its study day. Older checkpoints without a saved date retain the existing compatibility path.

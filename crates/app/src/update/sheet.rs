@@ -23,7 +23,7 @@ use dioxus::prelude::*;
 
 use super::changelog::{self, between, civil, day_of, label, tally};
 use super::stage::{ActLabel, Stage, releases_url, stage};
-use super::view::{StageExtras, UPDATE_CSS, megabytes, use_update_status};
+use super::view::{DownloadProgress, StageExtras, UPDATE_CSS, megabytes, use_update_status};
 use super::{Phase, Status};
 use crate::i18n::update as tx;
 
@@ -471,7 +471,7 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
                             }
                         }
                         if let Some((done, total)) = progress {
-                            progress { max: "{total}", value: "{done}" }
+                            DownloadProgress { done, total }
                             p { class: "us-mb num-ltr", "{megabytes(done)} / {megabytes(total)}" }
                         }
                     }

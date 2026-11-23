@@ -27,6 +27,7 @@ pub fn out_dir_in(root: &std::path::Path, screen: &str) -> PathBuf {
         crate::MAIN_CSS.text().to_string(),
         crate::SHAPE_CSS.text().to_string(),
         crate::PARTS_CSS.text().to_string(),
+        study_ui::LESSON_LAYOUT_CSS.to_string(),
         crate::APPEARANCE_CSS.text().to_string(),
         crate::sheet::CSS.text().to_string(),
         crate::LIQUID_GLASS_CSS.text().to_string(),

@@ -1086,25 +1086,18 @@ button.ls-soon .coll-title { color: var(--muted); }
 
 .ls-stage-main { display: contents; }
 @container lesson-room (min-width: 44rem) {
-  .ls-player:has(> .ls-stage:not([hidden]) > .ls-lecturer) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden])[data-study-split="columns"]) {
     max-inline-size: 88rem;
   }
-  .ls-stage:not([hidden]):has(> .ls-lecturer) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: start;
-    column-gap: clamp(1rem, 2vw, 2rem);
-  }
-  .ls-stage:has(> .ls-lecturer) > .ls-stage-main {
+  .ls-player:not([data-read-width="narrow"]) .ls-stage[data-study-split="columns"] > .ls-stage-main {
     display: grid;
     gap: var(--sp-3);
     min-inline-size: 0;
   }
-  .ls-stage:has(> .ls-lecturer) > .ls-lecturer {
+  .ls-player:not([data-read-width="narrow"]) .ls-stage[data-study-split="columns"] > .ls-lecturer {
     display: flex;
     min-inline-size: 0;
   }
-  .ls-stage:has(> .ls-lecturer) > :is(.ls-retry, .ls-src) { grid-column: 1 / -1; }
 }
 .ls-stage :is(.ls-sort, .ls-q, .ls-chiplet, .ls-bin-cards) { min-inline-size: 0; }
 .ls-stage :is(.ls-chiplet, .ls-bin-name) { overflow-wrap: anywhere; }

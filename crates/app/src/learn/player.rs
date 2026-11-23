@@ -415,8 +415,10 @@ fn Stage(
     let texts = use_hook(|| step.shown_text());
     let course = batna_core::program::course_of(&seed).to_string();
     let has_abbr = use_hook(|| !crate::abbrsheet::entries(&texts, Some(&course)).is_empty());
+    let show_lecturer = lecturer_shown(&step, quote_held);
     rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Article, class: "ls-stage", tabindex: "-1", hidden: !current, "data-kind": step.body.kind(), "data-n": k + 1, "data-course": "{course}",
+            "data-study-split": if show_lecturer { "columns" } else { "stack" },
             div { class: "ls-stage-main",
                 if try_done {
                     div { class: "ls-try-done",
@@ -448,6 +450,7 @@ fn Stage(
             if can_retry && !try_done {
                 button {
                     class: "icon-button ls-retry",
+                    "data-study-split-part": "full",
                     aria_label: tx::RETRY,
                     title: tx::RETRY,
                     onclick: move |_| {
@@ -460,7 +463,7 @@ fn Stage(
             }
             // The page chip, with the step's abbreviations, a weak-fact mark
             // and his note beside it.
-            footer { class: "ls-src",
+            footer { class: "ls-src", "data-study-split-part": "full",
                 if has_abbr {
                     crate::abbrsheet::AbbrChip { texts: texts.clone(), course: Some(course.clone()) }
                 }

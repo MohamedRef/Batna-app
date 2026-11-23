@@ -141,11 +141,17 @@ fn due_elsewhere(store: &StudyStoreHandle) -> usize {
 
 static SESSION: GlobalSignal<Session> = Signal::global(Session::default);
 static PHASE: GlobalSignal<Phase> = Signal::global(|| Phase::Setup);
-/// An unfinished, in-memory Study session that can be resumed on Today.
-/// Read the globals reactively so a completed/ended session stops advertising
-/// Continue. This is not cold-process recovery; no new Start is queued.
+pub(super) static STARTED_DAY: GlobalSignal<Option<i32>> = Signal::global(|| None);
+
+pub(super) fn study_today() -> i32 {
+    crate::store::zone().study_day(now_ms()).0
+}
+
+/// An unfinished, in-memory Study session from today that can be resumed on
+/// Today. Read the globals reactively so a completed, ended or yesterday's
+/// session stops advertising Continue.
 pub fn running_progress() -> Option<(usize, usize)> {
-    if *PHASE.read() != Phase::Running {
+    if *PHASE.read() != Phase::Running || STARTED_DAY.read().is_some_and(|d| d != study_today()) {
         return None;
     }
     let session = SESSION.read();
@@ -312,7 +318,8 @@ pub fn Study() -> Element {
                 return;
             }
             if let Some(req) = START.write().take() {
-                let live = *phase.peek() == Phase::Running && !session.peek().is_done();
+                let same_day = STARTED_DAY.peek().is_none_or(|d| d == study_today());
+                let live = *phase.peek() == Phase::Running && !session.peek().is_done() && same_day;
                 if live {
                     pending.set(Some(req));
                 } else {

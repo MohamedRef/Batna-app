@@ -17,7 +17,9 @@ pub const TOO_LONG: &str = "الملاحظة طويلة، خليها 2000 حرف
 pub const FAILED: &str = "ما عرفتش أحفظ الملاحظة، وكلامك لسه هنا:";
 pub const ON_LESSON: &str = "درس";
 pub const PAGE_NONE: &str = "مفيش ملاحظات على الصفحة دي لسه.";
+pub const PAGE_NONE_SLIDE: &str = "مفيش ملاحظات على السلايد دي لسه.";
 pub const ADD_PAGE: &str = "اكتب ملاحظة على الصفحة دي";
+pub const ADD_SLIDE: &str = "اكتب ملاحظة على السلايد دي";
 pub const LIST_TITLE: &str = "ملاحظاتك";
 pub const LIST_EMPTY: &str =
     "لسه مكتبتش ملاحظات. اضغط «＋ ملاحظة» تحت أي كارت أو سؤال أو خطوة في درس، أو من صفحة الكتاب.";

@@ -955,6 +955,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-11-23. Summarized repeated outside-book labels and added scoped, full-text hints for inline citations and lesson references. Wide exercises and notes use more of the reading surface. Browser CI retries Chromium's system dependencies on another Ubuntu mirror if package downloads fail.
+- 2026-11-23. Slide citations use slide-specific copy, leaving a tutor set asks for confirmation, and Today restores a saved session only on its study day. Older checkpoints without a saved date retain the existing compatibility path.
 
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.

@@ -47,10 +47,10 @@ fn slice(spans: &[Span], range: Range<usize>) -> Vec<Span> {
 
 impl Source {
     fn excerpt(&self, lo: u32, hi: u32, preceding: &[Span]) -> String {
-        if self.held.is_some_and(|held| held()) {
-            return tx::QUOTE_HELD.into();
-        }
         let lib = Library::get();
+        if self.held.is_some_and(|held| held()) {
+            return if lib.program.slides(&self.id) { tx::QUOTE_HELD_SLIDE } else { tx::QUOTE_HELD }.into();
+        }
         let scope = crate::pagesheet::scope(lib, &self.id);
         let mut quotes = BTreeSet::new();
         for (id, lecture) in &lib.lectures {

@@ -15,6 +15,7 @@ use batna_protocol::Hlc;
 use batna_protocol::sync::{Op, OpKind, SeqOp, SyncKind, TABLES, table_kind};
 use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::{Map, Value};
+use study_storage::read_meta as meta_get;
 
 use super::export::cell;
 use super::import::{Target, key_and_hlc, merge_row};
@@ -192,10 +193,6 @@ fn key_column(conn: &Connection, table: &str) -> rusqlite::Result<Option<String>
     let mut stmt = conn.prepare("SELECT name FROM pragma_table_info(?1) WHERE pk > 0")?;
     let keys: Vec<String> = stmt.query_map([table], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
     Ok((keys.len() == 1).then(|| keys[0].clone()))
-}
-
-fn meta_get(conn: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
-    conn.query_row("SELECT value FROM meta WHERE key = ?1", [key], |r| r.get(0)).optional()
 }
 
 fn meta_set(conn: &Connection, key: &str, value: &str) -> rusqlite::Result<()> {

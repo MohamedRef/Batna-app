@@ -60,6 +60,12 @@ The update settings and offer sheet show the package transfer in bytes and perce
 Rust stable (edition 2024, `rust-version` 1.90), one Cargo workspace,
 Dioxus 0.7 (HTML/CSS UI in a WebView), SQLite, plus minimal Kotlin for Android.
 
+Batna pins study-libs rev `d60b723` for UI primitives, wide lesson layout,
+Anki collection encoding, review history, sync retry, updater verification,
+document chooser state, sheet snapping, read-only metadata and wire fixtures.
+Batna owns its version rules, signed feed types, retry ceiling, Android picker,
+floating info sheets, lesson content and Anki templates and media.
+
 | Crate | Package | What |
 |---|---|---|
 | `crates/core` | `batna-core` | Pure logic: content schema types, FSRS (`srs`), review store traits + HLC (`review`), session composer, exam/MCQ shuffling, calculators (`calc`: all in `REGISTRY`; README's count is checked by a test, `calc::normals`, `calc::guide`), lab ranges (`labs`), glossary finder, update feed checks, content pack format (`pack`). No UI, no IO; builds for wasm32. |
@@ -909,7 +915,7 @@ further; don't change FSRS or Undo speculatively.
   `apt-mirrors.txt`) to the chosen mirror and time-boxes each try (on
   2026-11-11 both ubuntu.com names failed DNS and jobs hung for an hour).
 
-## 11. Current state (2026-11-22)
+## 11. Current state (2026-11-23)
 
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
 
@@ -955,6 +961,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-23. Adopt the reviewed study-libs infrastructure and protect the preceding beta wire shape in a regression test.
 
 - **Shared UI primitives.** Cards, card actions and settings navigation rows use the pinned study-libs components. Feature classes and theme values come from the app.
 

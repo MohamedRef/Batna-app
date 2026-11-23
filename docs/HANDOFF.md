@@ -471,6 +471,9 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Lessons
 
+- Opening a lesson or changing step focuses its active card. Short cards centre between the sticky controls and tall cards open at the heading.
+- The book page sheet expands referenced lesson steps in place as read-only previews, preserving the active attempt and answer lock.
+
 - **Video links** (2026-11-21): a lesson's optional `videos:` list
   (`batna_core::lesson::Video`: YouTube id, start second, label, who) shows
   inside a collapsed «مقاطع الشرح» list with the clip count in the player header (`learn/player.rs` `VideoLink`, class
@@ -954,6 +957,7 @@ Mohamed can paste this into any new chat or account to continue:
 Newest first. One line per PR (or batch) that changes behaviour, process or
 state; details live in the PR and in § 10.
 
+- 2026-11-23: opening or moving through a lesson brings its card into focus. Book-page explanations now expand inside the sheet.
 - 2026-11-23: the lesson header folds its timestamped clips into one labeled disclosure.
 - 2026-11-22: released `v2026.11.22` on alpha for Mac and Android, including readable keyboard numbers on the highlighted review rating (#1445).
 - 2026-11-22: review rating keyboard numbers use the selected button’s foreground colour and outline.

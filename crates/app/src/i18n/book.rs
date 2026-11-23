@@ -13,3 +13,4 @@ pub const SLIDE_HINT: &str = "افتح سلايد المحاضرة";
 /// Above the lesson steps that explain the open page (#831).
 pub const EXPLAINED: &str = "الشرح في الدروس";
 pub const NOT_EXPLAINED: &str = "مفيش شرح للصفحة دي في الدروس لسه.";
+pub const EXPLANATION_HELD: &str = "الشرح هيظهر بعد ما تجاوب.";

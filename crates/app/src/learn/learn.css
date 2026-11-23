@@ -181,6 +181,7 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
   max-inline-size: 48rem;
   margin-inline: auto;
   inline-size: 100%;
+  padding-block-end: var(--ls-scroll-room, 0px);
   /* Fills the screen so the footer sits at the bottom on every step. */
   flex: 1 0 auto;
   display: flex;
@@ -266,6 +267,7 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
   min-block-size: 14rem;
   animation: ls-in 240ms var(--ease);
 }
+.ls-player > .ls-stage:not([hidden]) { margin-block-start: var(--ls-entry-space, 0px); }
 .ls-stage[hidden] { display: none; }
 /* A lecturer's notes under the step (Dr. Allam), one aside each. */
 .ls-lecturer { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -285,8 +287,8 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
    - Measure: about 60-70 characters a line. Lines of ~55-75 characters
      gave the best comprehension on screen (Dyson & Haselgrove 2001;
      Bringhurst's 66); the old 1600px pane gave over 120.
-   - One fixation point: the column is centred and its top sits at the same
-     height on every step, so the eye returns to the same spot instead of
+   - One fixation point: the column is centred and opening a step centres a short card
+     and aligns a long card below the toolbar, so the eye returns to the same spot instead of
      hunting (Arabic readers scan a mirrored F: line starts and the top get
      the most attention, NN/g eyetracking).
    - Controls close to the content (Fitts's law): Back/Next follow the card
@@ -301,13 +303,6 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
     gap: var(--sp-3);
   }
   .ls-player > .ls-bar { order: -2; gap: var(--sp-3); padding-block: var(--sp-3); }
-  /* The fixed gap that puts the column's top in the upper third. */
-  .ls-player::before {
-    content: "";
-    order: -1;
-    flex: none;
-    block-size: clamp(0px, 5dvh, 3.5rem);
-  }
   .ls-player > .ls-context { padding-inline: var(--sp-1); }
   .ls-player > .ls-nav {
     margin-block-start: 0;

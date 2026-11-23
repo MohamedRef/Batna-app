@@ -161,7 +161,6 @@ async function wideLessonNotes(page, fixtures) {
   for (const width of [390, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(pathToFileURL(path.join(fixtures, 'learn', 'lesson-sort-with-notes.html')).href);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
     const layout = await page.evaluate(() => {
       const pane = document.querySelector('main.content');
       const stage = pane.querySelector('.ls-stage:not([hidden])');
@@ -177,7 +176,6 @@ async function wideLessonNotes(page, fixtures) {
     assert.equal(layout.alongside, width > 390, `lesson columns at ${width}px`);
     assert(layout.overflow <= 1, `lesson overflows at ${width}px: ${layout.overflow}px`);
   }
-  await page.emulateMedia({ reducedMotion: null });
 }
 
 async function figureChecks(page, fixtures) {

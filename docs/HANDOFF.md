@@ -956,6 +956,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-23: The update settings and offer sheet use the shared study-libs download-progress view. Update state, labels and theme stay with the app.
+
 - 2026-11-23: Lesson scheduling uses the same pinned study-libs crate as the other apps. This app supplies eligible lessons, days and time budgets.
 
 - 2026-11-23: Today leads with the assigned lesson names grouped by course, with a button to open the first unfinished lesson.

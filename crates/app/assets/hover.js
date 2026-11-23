@@ -104,7 +104,7 @@
     if (el && el.dataset.peek) {
       if (state.shownFor === el) return;
       state.shownFor = el;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), el.hasAttribute("data-inline-hint") || el.classList.contains("page"));
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), el.classList.contains("inline-ref") || el.classList.contains("page"));
       return;
     }
     const hit = wordAt(x, y);
@@ -145,7 +145,7 @@
       if (previous === el) return hide();
       state.shownFor = el;
       pinned = true;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), Boolean(inline));
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), Boolean(inline) || el.classList.contains("inline-ref"));
       return;
     }
     const hit = wordAt(e.clientX, e.clientY);

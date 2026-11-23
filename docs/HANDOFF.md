@@ -909,6 +909,8 @@ further; don't change FSRS or Undo speculatively.
 
 ## 11. Current state (2026-11-22)
 
+Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
+
 Refresh this table (and its date) in any PR that changes one of its rows.
 Releases are not in git: `gh release list -R MohamedRef/Batna-app` (or the
 repo's Releases page) is the truth for the Releases row; content numbers
@@ -952,6 +954,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-23. Summarized repeated outside-book labels and added scoped, full-text hints for inline citations and lesson references. Wide exercises and notes use more of the reading surface. Browser CI retries Chromium's system dependencies on another Ubuntu mirror if package downloads fail.
 - 2026-11-23. Slide citations use slide-specific copy, leaving a tutor set asks for confirmation, and Today restores a saved session only on its study day. Older checkpoints without a saved date retain the existing compatibility path.
 
 Newest first. One line per PR (or batch) that changes behaviour, process or

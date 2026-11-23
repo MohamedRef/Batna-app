@@ -7,28 +7,38 @@ use dioxus::prelude::*;
 
 /// Paragraphs, bullet lists and numbered lists.
 #[component]
-pub fn Rich(text: String, #[props(default)] class: Option<&'static str>) -> Element {
+pub fn Rich(
+    text: String,
+    #[props(default)] class: Option<&'static str>,
+    #[props(default)] legend_in_header: bool,
+) -> Element {
+    let marked = text.contains(crate::i18n::learn::OUTSIDE_BOOK_MARKER);
+    let text = text.replace(crate::i18n::learn::OUTSIDE_BOOK_MARKER, "◇");
     let mut blocks = blocks(&text);
     one_chip_per_test(&mut blocks);
+    let source = try_consume_context::<super::inline_ref::Source>();
     rsx! {
         div { class: class.unwrap_or("ls-rich"),
+            if marked && !legend_in_header {
+                small { class: "ls-source-legend", {crate::i18n::learn::OUTSIDE_BOOK_LEGEND} }
+            }
             for (i , b) in blocks.into_iter().enumerate() {
                 match b {
                     Block::Para(s) => {
                         let d = dir(&s);
-                        rsx! { p { key: "{i}", dir: d, {runs(s)} } }
+                        rsx! { p { key: "{i}", dir: d, {super::inline_ref::line(s, source.as_ref(), true)} } }
                     }
                     Block::Bullets(items) => rsx! {
                         ul { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {runs(s)} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref(), true)} }
                             }
                         }
                     },
                     Block::Numbered(items) => rsx! {
                         ol { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {runs(s)} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref(), true)} }
                             }
                         }
                     },
@@ -67,7 +77,8 @@ fn one_chip_per_test(blocks: &mut [Block]) {
 /// One line, no paragraphs (option labels, recap lines, titles).
 #[component]
 pub fn Line(text: String) -> Element {
-    runs(spans(&text))
+    let source = try_consume_context::<super::inline_ref::Source>();
+    super::inline_ref::line(spans(&text), source.as_ref(), false)
 }
 
 /// A line with no Arabic letter at all (an English paragraph or bullet) runs
@@ -77,7 +88,7 @@ fn dir(spans: &[Span]) -> Option<&'static str> {
     (!arabic && spans.iter().any(|s| s.latin)).then_some("ltr")
 }
 
-fn runs(spans: Vec<Span>) -> Element {
+pub(super) fn runs(spans: Vec<Span>) -> Element {
     if dir(&spans).is_some() {
         // All English: one isolate, its own full stop included, so a bullet
         // keeps the list's side but reads "… RNA." and never ".Genome …".

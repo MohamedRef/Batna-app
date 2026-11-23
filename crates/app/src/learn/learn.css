@@ -1060,3 +1060,26 @@ button.ls-soon .coll-title { color: var(--muted); }
 .ls-remind-parts b { display: inline-block; min-inline-size: 2rem; color: var(--accent); }
 .ls-remind-text p { margin: 0; white-space: pre-line; }
 .ls-remind-from { align-self: flex-start; font-size: var(--fs-sm); }
+
+/* Use extra room where it shortens the exercise or lets two independent notes
+   sit together. A learner who selected a narrow measure keeps that choice. */
+.content:has(.ls-player) { container: lesson-room / inline-size; }
+@container lesson-room (min-width: 52rem) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-lecturer, .ls-bins, .ls-options, .ls-table-scroll)) {
+    max-inline-size: 80rem;
+  }
+  .ls-player:not([data-read-width="narrow"]) .ls-lecturer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    align-items: start;
+  }
+  .ls-player:not([data-read-width="narrow"]) .ls-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    align-items: start;
+  }
+  .ls-stage > .ls-rich { max-inline-size: 72ch; inline-size: 100%; margin-inline: auto; }
+}
+
+.ls-source-legend { color: var(--muted); font-weight: 500; font-size: var(--fs-sm); }
+.ls-aside-label .ls-source-legend { margin-inline-start: .7em; }

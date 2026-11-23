@@ -88,15 +88,16 @@ pub fn Reminders(remind: Vec<String>, here: String) -> Element {
                         Rich { text: s.text.clone(), class: "ls-remind-text ls-rich" }
                     }
                     if let Some((id, title)) = s.from.filter(|(id, _)| *id != here) {
-                        button {
-                            class: "st-link ls-remind-from",
-                            title: tx::REMIND_FROM_HINT,
-                            onclick: move |_| super::open(ui, &id),
-                            // One span: a flex button would lay each text run out
-                            // as its own narrow column (2026-11-21 screenshot).
-                            span { class: "st-link-text",
-                                "📖 {tx::REMIND_FROM}:\u{a0}"
-                                Line { text: title }
+                        if let Some((_, lesson)) = Library::get().lesson(&id) {
+                            details { class: "ls-remind-reference",
+                                summary { class: "st-link ls-remind-from", "data-peek": lesson.hook.clone(),
+                                    span { class: "st-link-text",
+                                        "📖 {tx::REMIND_FROM}:\u{a0}"
+                                        Line { text: title }
+                                    }
+                                }
+                                Rich { text: lesson.hook.clone() }
+                                button { class: "st-link", onclick: move |_| super::open(ui, &id), {tx::REMIND_FROM_HINT} }
                             }
                         }
                     }

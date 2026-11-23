@@ -9,6 +9,7 @@
 #[cfg(test)]
 mod browser;
 mod highlight;
+pub(crate) mod inline_ref;
 mod item_picture;
 pub use item_picture::ItemPicture;
 mod player;

@@ -263,10 +263,13 @@ fn Hero(
     // The card's one job: start the session, or with nothing due, the next lesson.
     let next = crate::learn::next_lesson(&[]).map(|l| l.id.clone());
     let cta_next = next.clone();
+    let card_click = target.is_none().then(|| {
+        EventHandler::new(move |_: MouseEvent| open_recommended(ui, ready, next.as_deref(), minutes))
+    });
     rsx! {
         crate::ui::Card {
-            class: "hero card-action td-hero",
-            onclick: move |_| open_recommended(ui, ready, next.as_deref(), minutes),
+            class: if target.is_some() { "hero td-hero" } else { "hero card-action td-hero" },
+            onclick: card_click,
             div { class: "hero-meta",
                 span { {if target.is_some() { tx::HERO_KICKER_PLAN } else if due > 0 { tx::HERO_KICKER } else { tx::HERO_KICKER_NEW }} }
                 match target.clone() {

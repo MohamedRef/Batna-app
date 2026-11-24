@@ -373,10 +373,36 @@ fn the_plan_hero_buttons_open_the_plan_and_the_bank() {
     home(&t);
     t.click(&format!("aria-label=\"{}\"", tx::PLAN_HINT));
     assert_eq!(screen(&t), Screen::Stats, "so does the ring");
-    // The card itself starts today's session.
+    // Only the dedicated review action starts today's card session.
     home(&t);
     t.click("class=\"btn btn-lg btn-on-hero td-go\"");
     assert_eq!(screen(&t), Screen::Study);
+}
+
+#[test]
+fn todays_lesson_disclosure_and_lesson_row_do_not_start_card_review() {
+    use crate::tap_dom::TestDom;
+    crate::store::use_memory_store();
+    let mut t = TestDom::of(|| {
+        use_hook(|| {
+            *crate::plan::SETTINGS.write() = PlanSettings { daily_minutes: 180, ..PlanSettings::default() }
+        });
+        shell(rsx! {
+            Spy {}
+            Hero { target: Some(target(Focus::Learn)), due: 2, new_today: 0, unseen: 30, due_minutes: 7,
+                due_tomorrow: 9, nothing: false, minutes: 15 }
+        })
+    });
+    t.click(crate::i18n::lesson_cards::MORE);
+    assert_eq!(screen(&t), Screen::Today);
+    assert!(t.with(|| crate::study::START.peek().is_none()));
+
+    t.click("class=\"study-lesson-open\"");
+    assert_eq!(screen(&t), Screen::Learn);
+    assert!(
+        t.with(|| crate::learn::OPEN.peek().as_deref().is_some_and(|id| Library::get().lesson(id).is_some()))
+    );
+    assert!(t.with(|| crate::study::START.peek().is_none()));
 }
 
 #[test]

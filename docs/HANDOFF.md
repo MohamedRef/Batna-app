@@ -965,6 +965,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-24. Release can select the standard macOS 26 Apple Silicon runner when the macOS 15 image has no available capacity.
 - 2026-11-24. Today opens assigned lessons in the player and starts card review from its dedicated button. The shared lesson disclosure expands in place.
 - 2026-11-24. Shared lesson cards use compact mobile rows with local scrolling, stronger subject headings, and localized minute badges.
 - 2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component presents compact mobile rows, theme-aware scrolling and subject headings, localized minute badges, and optional quizzes.

@@ -28,6 +28,11 @@ on:
         type: choice
         options: [alpha, beta, stable]
         default: alpha
+      mac_runner:
+        description: "Hosted Apple Silicon image for the Mac package"
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
       notes_en:
         description: "Short notes (English, optional: what's new comes from changes/)"
         required: false
@@ -197,7 +202,7 @@ jobs:
   mac:
     name: Release Batna.app
     needs: prepare
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac_runner }}
     timeout-minutes: 75
     env:
       BATNA_BUILD: ${{ needs.prepare.outputs.build }}

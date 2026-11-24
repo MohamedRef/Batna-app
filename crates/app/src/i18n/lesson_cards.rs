@@ -1,0 +1,18 @@
+use super::count::{LESSON, MINUTE, count};
+
+pub const MORE: &str = "باقي الدروس";
+pub const DONE: &str = "خلصته";
+pub const PART: &str = "جزء من الدرس";
+pub const TODAY: &str = "دروس النهارده";
+pub const PLAN: &str = "كل الخطة";
+pub fn remaining(lessons: u32, minutes: u32) -> String {
+    if lessons == 0 {
+        return "خلّصت الدروس".to_owned();
+    }
+    format!("باقي {} · {}", count(lessons, &LESSON), count(minutes, &MINUTE))
+}
+
+pub fn reference(slides: bool, start: u32, end: u32) -> String {
+    let unit = if slides { "سلايد" } else { "ص" };
+    if start == end { format!("{unit} {start}") } else { format!("{unit} {start}–{end}") }
+}

@@ -918,7 +918,7 @@ further; don't change FSRS or Undo speculatively.
 
 ## 11. Current state (2026-11-24)
 
-Today names the lessons due from active courses. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
+Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
 
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
 
@@ -964,6 +964,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component also presents lesson durations and optional quizzes.
 
 - 2026-11-24. The required Linux-hosted CI now checks the app without the desktop WebView feature, using the same SSR approach as Steps. Desktop compilation and bundling stay in the Mac workflow, and Android keeps its separate check. Browser regression retains its test dependencies.
 

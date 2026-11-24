@@ -81,7 +81,10 @@ pub fn Today() -> Element {
                 }
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0, minutes }
                 if let Some(t) = &target {
-                    crate::plan::LessonAgenda { plan: t.plan.clone(), today_view: true }
+                    details { class: "card td-lesson-settings",
+                        summary { "وقت المذاكرة واختبارات الدروس" }
+                        crate::plan::LessonAgenda { plan: t.plan.clone(), today_view: true }
+                    }
                 } else {
                     button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
                 }

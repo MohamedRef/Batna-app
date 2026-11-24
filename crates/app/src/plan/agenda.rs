@@ -4,7 +4,7 @@ use batna_core::assignments::{Agenda, DayBudget, LessonWork, agenda, unfinished_
 use batna_core::lesson::Lesson;
 use batna_core::plan::{Focus, Plan};
 use dioxus::prelude::*;
-use study_ui::{AgendaLessonRow, AgendaOverview, LessonAgendaCard};
+use study_ui::{AgendaLessonRow, AgendaOverview, AgendaSelect, LessonAgendaCard};
 
 fn catalog(today: batna_core::plan::Day) -> Vec<LessonEntry> {
     let lib = Library::get();
@@ -111,28 +111,26 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] overview_in_hero: bool)
                 }
             } },
             controls: rsx! {
-                label { "يوم الخطة"
-                    select { aria_label: "يوم الخطة", value: "{day_index}",
-                        onchange: move |e| if let Ok(i) = e.value().parse() { selected.set(i); notice.set(None); },
-                        for (i, d) in plan.days.iter().enumerate() {
-                            option { value: "{i}", selected: day_index == i,
-                                if i == 0 { "النهارده · " }
-                                "{d.day.iso()} · {super::focus_label(d.focus)}"
-                            }
+                AgendaSelect { label: "يوم الخطة", value: day_index, on_select: move |i| {
+                    selected.set(i);
+                    notice.set(None);
+                },
+                    for (i, d) in plan.days.iter().enumerate() {
+                        option { value: "{i}", selected: day_index == i,
+                            if i == 0 { "النهارده · " }
+                            "{d.day.iso()} · {super::focus_label(d.focus)}"
                         }
                     }
                 }
-                label { "وقت المذاكرة اليومي"
-                    select { aria_label: "وقت المذاكرة في اليوم", value: "{daily}",
-                        onchange: move |e| if let Ok(m) = e.value().parse::<u32>() {
-                            let mut settings = super::SETTINGS.write();
-                            settings.daily_minutes = m.clamp(5, 720);
-                            super::save(&settings);
-                        },
-                        for m in [5,10,15,20,30,45,60,90,120,180,240,360,480,720] {
-                            option { value: "{m}", selected: daily == m,
-                                {crate::i18n::count::count(m, &crate::i18n::count::MINUTE)}
-                            }
+                AgendaSelect { label: "وقت المذاكرة اليومي", aria_label: "وقت المذاكرة في اليوم",
+                    value: daily as usize, on_select: move |m: usize| {
+                        let mut settings = super::SETTINGS.write();
+                        settings.daily_minutes = m.clamp(5, 720) as u32;
+                        super::save(&settings);
+                    },
+                    for m in [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720] {
+                        option { value: "{m}", selected: daily == m,
+                            {crate::i18n::count::count(m, &crate::i18n::count::MINUTE)}
                         }
                     }
                 }

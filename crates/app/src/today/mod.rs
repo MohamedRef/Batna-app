@@ -400,16 +400,7 @@ fn PlanHero(t: DailyTarget, due: usize, due_minutes: u32) -> Element {
                     e.stop_propagation();
                     crate::stats::open(ui, crate::stats::Tab::Plan)
                 },
-                div {
-                    class: "ring",
-                    role: "progressbar",
-                    aria_label: tx::RING_LABEL,
-                    aria_valuemin: "0",
-                    aria_valuemax: "100",
-                    aria_valuenow: "{pct}",
-                    style: "--p: {pct}%",
-                    span { class: "ring-hole", bdi { "{pct}%" } }
-                }
+                study_ui::StudyProgress { done: pct, total: 100, label: tx::RING_LABEL, ring: true }
             }
             div { class: "plan-text",
                 match day.focus {
@@ -536,7 +527,6 @@ fn Tile(
 #[component]
 fn Progress(lecture: LectureProgress) -> Element {
     let ui = use_context::<Ui>();
-    let pct = lecture.seen * 100 / lecture.total.max(1);
     let number = crate::content::lecture_no(&lecture.id);
     let course = Library::get().course_short(&lecture.id).to_string();
     rsx! {
@@ -547,14 +537,7 @@ fn Progress(lecture: LectureProgress) -> Element {
                 span { class: "num", "{number}" }
                 span { class: "tap-row-main",
                     bdi { class: "lecture-title", dir: "ltr", "{lecture.title}" }
-                    span {
-                        class: "progress",
-                        role: "progressbar",
-                        aria_valuemin: "0",
-                        aria_valuemax: "{lecture.total}",
-                        aria_valuenow: "{lecture.seen}",
-                        span { class: "progress-fill", style: "inline-size: {pct}%" }
-                    }
+                    study_ui::StudyProgress { done: lecture.seen, total: lecture.total }
                     span { class: "muted small", "{course} · {lecture.seen} {tx::OF} {lecture.total} {tx::STARTED}" }
                 }
                 if lecture.due > 0 {

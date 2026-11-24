@@ -555,7 +555,7 @@ async function run() {
     await group('wide lesson notes', () => wideLessonNotes(page, fixtures));
     await group('marks on a picture', () => marksChecks(page, fixtures, output));
     await group('compact touch controls', () => mobileControlChecks(page, fixtures));
-    await group('keyboard focus', () => keyboardFocusChecks(browser));
+    await group('keyboard focus', () => keyboardFocusChecks(browser, fixtures));
     await group('own highlights', () => highlightChecks(browser, fixtures));
     await group('browser page errors', async () => assert.deepEqual(errors, [], 'browser page errors'));
     if (failed.length) {

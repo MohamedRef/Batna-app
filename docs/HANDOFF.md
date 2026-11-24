@@ -962,6 +962,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-24. Use shared Worker SQL and the pinned Dioxus installer. Assessment and Anki use common seeded option ordering, and the lesson player uses shared focus behavior. Settings use the shared navigation surface.
+
 - 2026-11-24. Update the lockfile to `cookie` 0.18.3 and `url` 2.5.9 for RUSTSEC-2026-0594 and RUSTSEC-2026-0592.
 
 - 2026-11-23. Adopt the reviewed study-libs infrastructure and protect the preceding beta wire shape in a regression test.

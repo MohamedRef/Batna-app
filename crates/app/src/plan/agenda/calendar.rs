@@ -8,7 +8,7 @@ use dioxus::prelude::*;
 /// log and an explicit deadline cell that never carries new lessons.
 #[component]
 pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Element {
-    use batna_core::plan::Day;
+    use batna_core::plan::{Day, Focus};
     use std::collections::BTreeMap;
     use study_ui::{CalendarDay, StudyCalendar, calendar_months};
 

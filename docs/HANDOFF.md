@@ -459,7 +459,7 @@ quote none of his words.
 - Harnesses: FakeCloud sync harness + workerd e2e; click-through DOM tests
   (`testdom.rs`, `test_dom.rs`, `tap_dom.rs`, `testing.rs`; merging them is
   open work); Playwright browser checks in `crates/app/tests/*.cjs`.
-- Android Back: `system-back.js` keeps one history trap; `BackKey.kt` routes
+- Android Back: the shared `study-shell` controller keeps one history trap; `BackKey.kt` routes
   the Back key through the page («every Back = one step; exit only from
   Today»). Tests must use `history.system()`, not `history.back()`.
 - Android crash reports start from Settings › Your data › diagnostics

@@ -63,6 +63,7 @@ Dioxus 0.7 (HTML/CSS UI in a WebView), SQLite, plus minimal Kotlin for Android.
 Batna pins study-libs rev `d60b723` for UI primitives, wide lesson layout,
 Anki collection encoding, review history, sync retry, updater verification,
 document chooser state, sheet snapping, read-only metadata and wire fixtures.
+The shared calendar and named lesson allocator are pinned at `dd49f10`.
 Batna owns its version rules, signed feed types, retry ceiling, Android picker,
 floating info sheets, lesson content and Anki templates and media.
 
@@ -915,7 +916,9 @@ further; don't change FSRS or Undo speculatively.
   `apt-mirrors.txt`) to the chosen mirror and time-boxes each try (on
   2026-11-11 both ubuntu.com names failed DNS and jobs hung for an hour).
 
-## 11. Current state (2026-11-23)
+## 11. Current state (2026-11-24)
+
+Today names the lessons due from active courses. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
 
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
 
@@ -961,6 +964,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-24. Show named daily assignments on Today and add the shared study calendar to Progress. Unfinished lessons return to the next day's allocation. Past dates show recorded progress.
 
 - 2026-11-24. Today shows the unfinished lesson count, estimated time and next lesson. The day and budget controls sit with the detailed assignment list.
 

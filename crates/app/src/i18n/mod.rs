@@ -9,6 +9,7 @@ pub mod app;
 pub mod bank;
 pub mod book;
 pub mod calc;
+pub mod calendar;
 pub mod case;
 pub mod catchup;
 pub mod changelog;

@@ -260,13 +260,16 @@ fn Hero(
     let ui = use_context::<Ui>();
     let review = use_review();
     let ready = due + new_today > 0;
-    // The card's one job: start the session, or with nothing due, the next lesson.
+    // With a plan, only the buttons navigate. Without a plan, the whole card is a shortcut.
     let next = crate::learn::next_lesson(&[]).map(|l| l.id.clone());
     let cta_next = next.clone();
+    let card_click = target.is_none().then(|| {
+        EventHandler::new(move |_: MouseEvent| open_recommended(ui, ready, next.as_deref(), minutes))
+    });
     rsx! {
         crate::ui::Card {
-            class: "hero card-action td-hero",
-            onclick: move |_| open_recommended(ui, ready, next.as_deref(), minutes),
+            class: if target.is_some() { "hero td-hero" } else { "hero card-action td-hero" },
+            onclick: card_click,
             div { class: "hero-meta",
                 span { {if target.is_some() { tx::HERO_KICKER_PLAN } else if due > 0 { tx::HERO_KICKER } else { tx::HERO_KICKER_NEW }} }
                 match target.clone() {
@@ -634,7 +637,8 @@ mod hierarchy_tests {
     fn visible_hero_button_has_its_own_non_bubbling_click_handler() {
         let source = include_str!("mod.rs");
         let hero = source.split("fn Hero(").nth(1).unwrap().split("fn unseen_ids(").next().unwrap();
-        assert!(hero.contains("onclick: move |_| open_recommended("));
+        assert!(hero.contains("target.is_none().then("));
+        assert!(hero.contains("onclick: card_click"));
         assert!(hero.contains("r#type: \"button\""));
         assert!(hero.contains("e.stop_propagation();\n                    open_recommended("));
     }

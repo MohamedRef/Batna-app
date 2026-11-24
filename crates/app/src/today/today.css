@@ -216,7 +216,13 @@ table.plan th { color: var(--muted); font-weight: 600; }
 
 .td-lesson-plan { margin-block: .75rem; }
 .td-lesson-plan h3 { font-size: 1rem; margin: 0 0 .35rem; }
-.td-lesson-plan ul { margin: 0; padding-inline-start: 1rem; }
-.td-course-plan > li { margin-block-end: .4rem; }
-.td-lesson-plan .btn-link { color: inherit; text-align: start; font-weight: 600; }
-.td-lesson-plan .btn-secondary { margin-block-start: .35rem; }
+.td-lesson-plan .td-next-lesson {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-inline-size: 100%;
+  min-block-size: var(--target);
+  text-align: start;
+}
+.td-next-lesson bdi { font-weight: 700; overflow-wrap: anywhere; }

@@ -962,7 +962,13 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-24. Today shows the unfinished lesson count, estimated time and next lesson. The day and budget controls sit with the detailed assignment list.
+
 - 2026-11-24. Use shared SQLite snapshot encoding and Mac bundle staging. Keep schema migrations, update policy and signing checks with the app.
+
+- 2026-11-24. Write Anki archives with the shared collection and media packager. Keep the app's deck hierarchy, note models, identities and content mapping.
+
+- 2026-11-24. Pin the common Dioxus renderer, use shared settings search, and compute FSRS review intervals with the shared rounding rule. Keep local study clocks and serialized ratings.
 
 - 2026-11-24. Use shared Worker SQL and the pinned Dioxus installer. Assessment and Anki use common seeded option ordering, and the lesson player uses shared focus behavior. Settings use the shared navigation surface.
 

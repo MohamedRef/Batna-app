@@ -4,6 +4,7 @@ use batna_core::assignments::{LessonWork, schedule};
 use batna_core::lesson::Lesson;
 use batna_core::plan::{DayPlan, Focus, Plan};
 use dioxus::prelude::*;
+use study_ui::AgendaOverview;
 
 fn available(day: &DayPlan, minutes: u32) -> u32 {
     if !matches!(day.focus, Focus::Learn) {
@@ -56,55 +57,26 @@ pub(crate) fn TodayLessons(plan: Plan) -> Element {
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let agenda = lesson_schedule(&plan, &lessons, daily);
     let Some(rows) = agenda.days.first().filter(|rows| !rows.is_empty()) else { return rsx! {} };
-    let next = rows.iter().find(|p| !lessons[p.lesson].3);
-    let total: u32 = rows.iter().map(|p| p.minutes).sum();
-    let mut courses: Vec<(&str, Vec<_>)> = Vec::new();
-    for row in rows {
-        let group = lessons[row.lesson].1;
-        match courses.iter_mut().find(|(name, _)| *name == group) {
-            Some((_, group_rows)) => group_rows.push(row),
-            None => courses.push((group, vec![row])),
-        }
-    }
+    let unfinished = rows.iter().filter(|row| !lessons[row.lesson].3);
+    let remaining = unfinished.clone().count();
+    let minutes: u32 = unfinished.clone().map(|row| row.minutes).sum();
+    let next = unfinished.clone().next().map(|row| lessons[row.lesson].0);
     rsx! {
         section { class: "td-lesson-plan",
-            h3 { "الدروس المطلوبة النهارده · {total} د" }
-            ul { class: "td-course-plan",
-                for (course, rows) in courses {
-                    li { key: "{course}",
-                        strong { "{course}" }
-                        ul {
-                            for row in rows {
-                                {
-                                    let (lesson, _, estimate, done) = lessons[row.lesson];
-                                    let id = lesson.id.as_str();
-                                    rsx! {
-                                        li { key: "{id}",
-                                            button { class: "btn-link", onclick: move |e: MouseEvent| {
-                                                e.stop_propagation();
-                                                crate::learn::open(ui, id);
-                                            }, "{lesson.title}" }
-                                            small { " · {row.minutes} د"
-                                                if row.minutes < estimate { " · جزء من الدرس" }
-                                                if done { " · خلصته ✓" }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+            h3 { "دروس النهارده" }
+            AgendaOverview {
+                lessons_label: "الدروس المتبقية",
+                lessons_value: remaining.to_string(),
+                time_label: "وقت الدروس المتبقي",
+                time_value: crate::i18n::count::count(minutes, &crate::i18n::count::MINUTE),
             }
-            if let Some(next) = next {
-                {
-                    let lesson = lessons[next.lesson].0;
-                    rsx! {
-                        button { class: "btn btn-secondary", onclick: move |e: MouseEvent| {
-                            e.stop_propagation();
-                            crate::learn::open(ui, &lesson.id);
-                        }, "ابدأ بأول درس" }
-                    }
+            if let Some(lesson) = next {
+                button { class: "btn-link td-next-lesson", onclick: move |event: MouseEvent| {
+                    event.stop_propagation();
+                    crate::learn::open(ui, &lesson.id);
+                },
+                    span { "الدرس الجاي" }
+                    bdi { "{lesson.title}" }
                 }
             }
         }
@@ -112,7 +84,7 @@ pub(crate) fn TodayLessons(plan: Plan) -> Element {
 }
 
 #[component]
-pub(crate) fn LessonAgenda(plan: Plan) -> Element {
+pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] overview_in_hero: bool) -> Element {
     let ui = use_context::<Ui>();
     let mut selected = use_signal(|| 0usize);
     let mut notice = use_signal(|| None::<String>);
@@ -128,14 +100,37 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let agenda = lesson_schedule(&plan, &lessons, daily);
     let rows = &agenda.days[day_index];
     let remaining = agenda.unassigned_minutes;
+    let unfinished = rows.iter().filter(|row| !lessons[row.lesson].3);
+    let lessons_left = unfinished.clone().count();
+    let minutes_left: u32 = unfinished.map(|row| row.minutes).sum();
     let planned: u32 = rows.iter().map(|p| p.minutes).sum();
     let focus = super::focus_label(day.focus);
     let date = day.day.iso();
     let reserve = if day.focus == Focus::Rest { 0 } else { daily.saturating_sub(planned) };
     rsx! {
         crate::ui::Card { class: "lesson-agenda",
-            div { class: "section-head", h2 { "واجب الدروس" }
-                label { "الوقت اليومي "
+            h2 { "واجب الدروس" }
+            if !overview_in_hero || day_index != 0 {
+                AgendaOverview {
+                    lessons_label: "الدروس المتبقية",
+                    lessons_value: lessons_left.to_string(),
+                    time_label: "وقت الدروس المتبقي",
+                    time_value: crate::i18n::count::count(minutes_left, &crate::i18n::count::MINUTE),
+                }
+            }
+            div { class: "study-agenda-controls",
+                label { "يوم الخطة"
+                    select { aria_label: "يوم الخطة", value: "{day_index}",
+                        onchange: move |e| if let Ok(i) = e.value().parse() { selected.set(i); notice.set(None); },
+                        for (i, d) in plan.days.iter().enumerate() {
+                            option { value: "{i}", selected: day_index == i,
+                                if i == 0 { "النهارده · " }
+                                "{d.day.iso()} · {super::focus_label(d.focus)}"
+                            }
+                        }
+                    }
+                }
+                label { "وقت المذاكرة اليومي"
                     select { aria_label: "وقت المذاكرة في اليوم", value: "{daily}",
                         onchange: move |e| if let Ok(m) = e.value().parse::<u32>() {
                             let mut settings = super::SETTINGS.write();
@@ -143,18 +138,9 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
                             super::save(&settings);
                         },
                         for m in [5,10,15,20,30,45,60,90,120,180,240,360,480,720] {
-                            option { value: "{m}", selected: daily == m, "{m} د" }
-                        }
-                    }
-                }
-            }
-            label { "اليوم "
-                select { aria_label: "يوم الخطة", value: "{day_index}",
-                    onchange: move |e| if let Ok(i) = e.value().parse() { selected.set(i); notice.set(None); },
-                    for (i,d) in plan.days.iter().enumerate() {
-                        option { value: "{i}", selected: day_index == i,
-                            if i == 0 { "النهارده · " }
-                            "{d.day.iso()} · {super::focus_label(d.focus)}"
+                            option { value: "{m}", selected: daily == m,
+                                {crate::i18n::count::count(m, &crate::i18n::count::MINUTE)}
+                            }
                         }
                     }
                 }

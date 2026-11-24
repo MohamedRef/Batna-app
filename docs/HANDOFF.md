@@ -965,7 +965,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component also presents lesson durations and optional quizzes.
+- 2026-11-24. Shared lesson cards use compact mobile rows with local scrolling, stronger subject headings, and localized minute badges.
+- 2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component presents compact mobile rows, theme-aware scrolling and subject headings, localized minute badges, and optional quizzes.
 
 - 2026-11-24. The required Linux-hosted CI now checks the app without the desktop WebView feature, using the same SSR approach as Steps. Desktop compilation and bundling stay in the Mac workflow, and Android keeps its separate check. Browser regression retains its test dependencies.
 

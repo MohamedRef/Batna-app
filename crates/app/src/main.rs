@@ -250,6 +250,7 @@ fn App() -> Element {
         style { {SHAPE_CSS.text()} }
         style { {PARTS_CSS.text()} }
         style { {study_ui::LESSON_LAYOUT_CSS} }
+        style { {study_ui::AGENDA_CSS} }
         style { {APPEARANCE_CSS.text()} }
         style { {sheet::CSS.text()} }
         style { {LIQUID_GLASS_CSS.text()} }

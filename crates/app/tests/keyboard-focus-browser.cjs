@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-async function keyboardFocusChecks(browser) {
+async function keyboardFocusChecks(browser, fixtures) {
   const page = await browser.newPage();
   const script = await fs.readFile(path.join(__dirname, '../src/shortcuts/focus.js'), 'utf8');
   const render = async html => {
@@ -86,7 +86,7 @@ async function keyboardFocusChecks(browser) {
     assert.equal(await page.evaluate(() => document.activeElement.dataset.n), '2',
       'keyboard lesson navigation should focus the active stage');
 
-    const entry = await fs.readFile(path.join(__dirname, '../src/learn/step-focus.js'), 'utf8');
+    const entry = await fs.readFile(path.join(fixtures, 'learn', 'step-focus.js'), 'utf8');
     for (const height of [520, 820]) {
       await page.setViewportSize({ width: height === 520 ? 384 : 1280, height });
       await render('<style>body{margin:0}.content{height:100vh;overflow:auto}.ls-player{display:flex;flex-direction:column;min-height:100%;gap:8px;padding-bottom:var(--ls-scroll-room,0px)}' +

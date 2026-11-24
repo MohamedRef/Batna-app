@@ -28,6 +28,7 @@ pub fn out_dir_in(root: &std::path::Path, screen: &str) -> PathBuf {
         crate::SHAPE_CSS.text().to_string(),
         crate::PARTS_CSS.text().to_string(),
         study_ui::LESSON_LAYOUT_CSS.to_string(),
+        study_ui::AGENDA_CSS.to_string(),
         crate::APPEARANCE_CSS.text().to_string(),
         crate::sheet::CSS.text().to_string(),
         crate::LIQUID_GLASS_CSS.text().to_string(),
@@ -38,6 +39,7 @@ pub fn out_dir_in(root: &std::path::Path, screen: &str) -> PathBuf {
     std::fs::write(dir.join("app.css"), app).unwrap();
     // Browser regression loads the same drag logic as the Mac WebView.
     std::fs::write(dir.join("desk-resize.js"), include_str!("desk/resize.js")).unwrap();
+    std::fs::write(dir.join("step-focus.js"), study_ui::MEDICAL_STEP_FOCUS_JS).unwrap();
     for theme in Theme::ALL {
         for size in [TextSize::Normal, TextSize::Larger] {
             let prefs = DevicePrefs { theme, text_size: size, ..DevicePrefs::default() };

@@ -965,6 +965,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-24. The required Linux-hosted CI now checks the app without the desktop WebView feature, using the same SSR approach as Steps. Desktop compilation and bundling stay in the Mac workflow, and Android keeps its separate check. Browser regression retains its test dependencies.
+
 - 2026-11-24. Show named daily assignments on Today and add the shared study calendar to Progress. Unfinished lessons return to the next day's allocation. Past dates show recorded progress.
 
 - 2026-11-24. Today shows the unfinished lesson count, estimated time and next lesson. The day and budget controls sit with the detailed assignment list.

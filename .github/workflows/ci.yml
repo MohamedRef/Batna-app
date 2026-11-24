@@ -41,8 +41,6 @@ jobs:
         run: scripts/check-tracked-files.sh
       - name: Big files (warns only, AGENTS.md § Small files)
         run: scripts/check-file-sizes.sh
-      - name: System libraries for the desktop WebView
-        run: scripts/ci-apt-install.sh libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev libsoup-3.0-dev
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -50,8 +48,14 @@ jobs:
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --all --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      # The app tests use Dioxus SSR without opening a desktop window.
+      # The Mac workflow checks the desktop feature and bundles Batna.app.
+      - run: cargo clippy --workspace --exclude batna-app --all-targets -- -D warnings
+      - run: cargo clippy -p batna-app --no-default-features --all-targets -- -D warnings
+      - name: Test the workspace and the headless app
+        run: |
+          cargo test --workspace --exclude batna-app
+          cargo test -p batna-app --no-default-features
       # Ignored performance diagnostics, printed to the job summary. Main
       # only: they gate nothing and the transition one adds about a minute,
       # and a pull request runs only the fast checks (Mohamed, 2026-11-04).
@@ -60,7 +64,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -o pipefail
-          cargo test -p batna-app study::flow::profile_study_card_transitions -- --ignored --nocapture 2>&1 | tee study-perf.log
+          cargo test -p batna-app --no-default-features study::flow::profile_study_card_transitions -- --ignored --nocapture 2>&1 | tee study-perf.log
           {
             echo "### Study transition baseline, hosted Linux runner only"
             echo '```'
@@ -71,7 +75,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -o pipefail
-          cargo test -p batna-app store::marker_perf::profile_study_checkpoint_marker -- --ignored --nocapture 2>&1 | tee marker-perf.log
+          cargo test -p batna-app --no-default-features store::marker_perf::profile_study_checkpoint_marker -- --ignored --nocapture 2>&1 | tee marker-perf.log
           {
             echo "### Study checkpoint marker cost, hosted Linux only"
             echo '~~~'
@@ -82,7 +86,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -o pipefail
-          cargo test -p batna-app store::backend::replay_perf::profile_review_replay -- --ignored --nocapture 2>&1 | tee replay-perf.log
+          cargo test -p batna-app --no-default-features store::backend::replay_perf::profile_review_replay -- --ignored --nocapture 2>&1 | tee replay-perf.log
           {
             echo "### Study FSRS replay baseline, hosted Linux only"
             echo '~~~'

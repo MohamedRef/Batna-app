@@ -52,10 +52,19 @@ jobs:
       # number of the preview built from the same commit, so Settings ›
       # عن باطنة says which build is open. Without it the web read
       # 2026.11.0 (the workspace's placeholder) and no build.
+      - name: Compute calendar version
+        id: calendar_version
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: preview
+          stamp: 'true'
       - name: Version and build number
+        env:
+          VERSION: ${{ steps.calendar_version.outputs.version }}
+          BUILD: ${{ steps.calendar_version.outputs.build }}
         run: |
-          read -r v build < <(scripts/version.sh preview)
-          scripts/version.sh apply "$v"
+          v="$VERSION"
+          build="$BUILD"
           echo "BATNA_BUILD=$build" >> "$GITHUB_ENV"
           echo "Batna web $v, build $build"
       - uses: dtolnay/rust-toolchain@stable

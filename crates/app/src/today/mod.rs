@@ -81,7 +81,7 @@ pub fn Today() -> Element {
                 }
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0, minutes }
                 if let Some(t) = &target {
-                    details { class: "card td-lesson-settings",
+                    crate::ui::Card { element: crate::ui::CardElement::Disclosure, class: "td-lesson-settings",
                         summary { "وقت المذاكرة واختبارات الدروس" }
                         crate::plan::LessonAgenda { plan: t.plan.clone(), today_view: true }
                     }

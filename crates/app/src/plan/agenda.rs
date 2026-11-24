@@ -1,18 +1,10 @@
 //! Named lesson assignments for Today and the exam planner.
 use crate::{Screen, Ui, content::Library};
-use batna_core::assignments::{LessonWork, schedule};
+use batna_core::assignments::{Agenda, DayBudget, LessonWork, agenda, unfinished_lesson_minutes};
 use batna_core::lesson::Lesson;
-use batna_core::plan::{DayPlan, Focus, Plan};
+use batna_core::plan::{Focus, Plan};
 use dioxus::prelude::*;
-use study_ui::AgendaOverview;
-
-fn available(day: &DayPlan, minutes: u32) -> u32 {
-    if !matches!(day.focus, Focus::Learn) {
-        return 0;
-    }
-    // The rest of a normal day is reserved for reviews and practice.
-    minutes * 2 / 3
-}
+use study_ui::{AgendaLessonRow, AgendaOverview, LessonAgendaCard};
 
 fn catalog(today: batna_core::plan::Day) -> Vec<LessonEntry> {
     let lib = Library::get();
@@ -26,10 +18,8 @@ fn catalog(today: batna_core::plan::Day) -> Vec<LessonEntry> {
             if mark.is_some_and(|m| zone.study_day(m.done_ms) < today) {
                 return None;
             }
-            let steps = lesson.steps.len().max(1);
-            let done = crate::learn::resume_step(&lesson.id).unwrap_or_default().min(steps - 1);
-            let minutes =
-                (u64::from(lesson.minutes.max(1)) * (steps - done) as u64).div_ceil(steps as u64) as u32;
+            let done = crate::learn::resume_step(&lesson.id).unwrap_or_default();
+            let minutes = unfinished_lesson_minutes(lesson.minutes, lesson.steps.len(), done);
             let course = lib.program.course_for(lecture);
             let group = course.map_or(lecture, |c| c.short.as_str());
             Some((lesson, group, minutes, mark.is_some()))
@@ -39,13 +29,21 @@ fn catalog(today: batna_core::plan::Day) -> Vec<LessonEntry> {
 
 type LessonEntry = (&'static Lesson, &'static str, u32, bool);
 
-fn lesson_schedule(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> batna_core::assignments::Schedule {
+fn lesson_agenda(plan: &Plan, lessons: &[LessonEntry], daily: u32, selected: usize) -> Option<Agenda> {
     let work: Vec<_> = lessons
         .iter()
         .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
         .collect();
-    let capacities: Vec<_> = plan.days.iter().map(|d| available(d, daily)).collect();
-    schedule(&work, &capacities)
+    let budgets: Vec<_> = plan
+        .days
+        .iter()
+        .map(|day| DayBudget {
+            minutes: daily,
+            new_lessons: day.focus == Focus::Learn,
+            practice: day.focus != Focus::Rest,
+        })
+        .collect();
+    agenda(&work, &budgets, selected, |index| lessons[index].3)
 }
 
 #[component]
@@ -55,12 +53,12 @@ pub(crate) fn TodayLessons(plan: Plan) -> Element {
     let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
     let lessons = catalog.read();
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
-    let agenda = lesson_schedule(&plan, &lessons, daily);
-    let Some(rows) = agenda.days.first().filter(|rows| !rows.is_empty()) else { return rsx! {} };
-    let unfinished = rows.iter().filter(|row| !lessons[row.lesson].3);
-    let remaining = unfinished.clone().count();
-    let minutes: u32 = unfinished.clone().map(|row| row.minutes).sum();
-    let next = unfinished.clone().next().map(|row| lessons[row.lesson].0);
+    let Some(agenda) = lesson_agenda(&plan, &lessons, daily, 0).filter(|day| !day.portions.is_empty()) else {
+        return rsx! {};
+    };
+    let remaining = agenda.lessons_left;
+    let minutes = agenda.minutes_left;
+    let next = agenda.next_lesson.map(|index| lessons[index].0);
     rsx! {
         section { class: "td-lesson-plan",
             h3 { "دروس النهارده" }
@@ -90,35 +88,29 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] overview_in_hero: bool)
     let mut notice = use_signal(|| None::<String>);
     let today = plan.days.first().map(|first| first.day);
     let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
-    if today.is_none() {
-        return rsx! {};
-    }
-    let day_index = selected().min(plan.days.len() - 1);
-    let day = &plan.days[day_index];
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let lessons = catalog.read();
-    let agenda = lesson_schedule(&plan, &lessons, daily);
-    let rows = &agenda.days[day_index];
+    let Some(agenda) = lesson_agenda(&plan, &lessons, daily, selected()) else { return rsx! {} };
+    let day_index = agenda.index;
+    let day = &plan.days[day_index];
+    let rows = &agenda.portions;
     let remaining = agenda.unassigned_minutes;
-    let unfinished = rows.iter().filter(|row| !lessons[row.lesson].3);
-    let lessons_left = unfinished.clone().count();
-    let minutes_left: u32 = unfinished.map(|row| row.minutes).sum();
-    let planned: u32 = rows.iter().map(|p| p.minutes).sum();
+    let lessons_left = agenda.lessons_left;
+    let minutes_left = agenda.minutes_left;
     let focus = super::focus_label(day.focus);
     let date = day.day.iso();
-    let reserve = if day.focus == Focus::Rest { 0 } else { daily.saturating_sub(planned) };
+    let reserve = agenda.practice_minutes;
     rsx! {
-        crate::ui::Card { class: "lesson-agenda",
-            h2 { "واجب الدروس" }
-            if !overview_in_hero || day_index != 0 {
+        LessonAgendaCard { class: "lesson-agenda", title: "واجب الدروس",
+            overview: rsx! { if !overview_in_hero || day_index != 0 {
                 AgendaOverview {
                     lessons_label: "الدروس المتبقية",
                     lessons_value: lessons_left.to_string(),
                     time_label: "وقت الدروس المتبقي",
                     time_value: crate::i18n::count::count(minutes_left, &crate::i18n::count::MINUTE),
                 }
-            }
-            div { class: "study-agenda-controls",
+            } },
+            controls: rsx! {
                 label { "يوم الخطة"
                     select { aria_label: "يوم الخطة", value: "{day_index}",
                         onchange: move |e| if let Ok(i) = e.value().parse() { selected.set(i); notice.set(None); },
@@ -144,26 +136,26 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] overview_in_hero: bool)
                         }
                     }
                 }
-            }
+            },
             if !rows.is_empty() {
-                ul { class: "tap-list", aria_label: "الدروس المطلوبة",
+                ul { class: "tap-list study-agenda-list", aria_label: "الدروس المطلوبة",
                     for p in rows {
                         {
                             let (lesson,group,estimate,done) = lessons[p.lesson];
                             let id = lesson.id.as_str();
                             let portion = p.minutes;
                             let slice = portion < estimate;
-                            rsx! { li { key: "{date}-{id}", class: "agenda-row",
-                                button { class: "btn-link", onclick: move |_| crate::learn::open(ui,id),
-                                    strong { "{lesson.title}" }
-                                }
+                            rsx! { AgendaLessonRow { key: "{date}-{id}", title: lesson.title.clone(),
+                                title_class: "btn-link", test_class: "btn btn-secondary", test_label: "اختبار الدرس",
+                                on_open: move |_| crate::learn::open(ui,id),
+                                detail: rsx! {
                                 span { class: "small muted", "{group} · {portion} د"
                                     if slice { " · جزء من الدرس" }
                                     if done { " · خلصته ✓" }
-                                }
-                                button { class: "btn btn-secondary", onclick: move |_| {
+                                } },
+                                on_test: move |_| {
                                     if !start_quiz(ui,lesson) { notice.set(Some(format!("مفيش أسئلة اختيار من متعدد مرتبطة بدرس «{}» لسه.",lesson.title))); }
-                                }, "اختبار الدرس" }
+                                },
                             }}
                         }
                     }

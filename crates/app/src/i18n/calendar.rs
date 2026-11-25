@@ -26,3 +26,17 @@ pub fn actual(done: usize, answers: u32) -> String {
 pub fn over_budget(minutes: u32) -> String {
     format!("الخطة محتاجة {minutes} دقيقة إضافية للدروس قبل أيام المراجعة.")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn calendar_labels_read_as_sentences() {
+        assert_eq!(cell("2027-01-20", "", 2, 1, 30), "2027-01-20 · 2 دروس مقررة · 1 دروس خلصت · 30 إجابات");
+        assert!(cell("2027-01-20", "مراجعة", 0, 0, 0).starts_with("2027-01-20 · مراجعة · "));
+        assert_eq!(practice(40, 12), "40 د للمراجعة وحل الأسئلة · 12 مراجعة متوقعة");
+        assert_eq!(actual(3, 25), "3 دروس خلصت · 25 إجابات متسجّلة");
+        assert!(over_budget(90).contains("90 دقيقة"));
+    }
+}

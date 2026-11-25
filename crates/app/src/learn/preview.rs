@@ -83,3 +83,46 @@ pub(crate) fn StepPreview(step: &'static Step, of: String) -> Element {
         for note in &step.lecturer { super::steps::Aside { tone: note.tone, text: note.text.clone() } }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Props, Clone, PartialEq)]
+    struct P {
+        steps: Vec<(&'static Step, String)>,
+    }
+
+    fn app(p: P) -> Element {
+        rsx! {
+            for (i, (step, of)) in p.steps.into_iter().enumerate() {
+                div { key: "{i}", class: "bk-step-preview", StepPreview { step, of } }
+            }
+        }
+    }
+
+    /// One cited step of every kind the book sheet can preview, drawn read-only.
+    #[test]
+    fn every_kind_of_step_previews_without_a_player() {
+        crate::store::use_memory_store();
+        let mut seen = std::collections::HashSet::new();
+        let mut steps = Vec::new();
+        for (_, lesson) in crate::content::Library::get().all_lessons() {
+            for step in &lesson.steps {
+                let kind = std::mem::discriminant(&step.body);
+                let image = matches!(&step.body, StepBody::Figure { image: Some(_), .. });
+                if seen.insert((kind, image)) {
+                    steps.push((step, lesson.id.clone()));
+                }
+            }
+        }
+        if steps.is_empty() {
+            return; // no lessons embedded
+        }
+        let count = steps.len();
+        let mut dom = VirtualDom::new_with_props(app, P { steps });
+        dom.rebuild_in_place();
+        let html = dioxus::ssr::render(&dom);
+        assert_eq!(html.matches("bk-step-preview").count(), count, "{html}");
+    }
+}

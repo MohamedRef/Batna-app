@@ -245,12 +245,16 @@ fn pressable(settings: PlanSettings, n: usize) -> crate::tap_dom::TestDom {
     crate::tap_dom::TestDom::new(VirtualDom::new_with_props(app, Case { settings, n }))
 }
 
+/// Tests that save plan settings to the shared test store take turns.
+static SAVING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn screen(t: &crate::tap_dom::TestDom) -> crate::Screen {
     t.with(|| *SEEN.get().unwrap().screen.peek())
 }
 
 #[test]
 fn the_setup_card_saves_a_plan_or_says_what_is_missing() {
+    let _saving = SAVING.lock().unwrap_or_else(|e| e.into_inner());
     let mut t = pressable(PlanSettings::default(), 3);
     t.click(tx::SAVE);
     assert!(t.html().contains(tx::PICK_DAY) && t.html().contains("role=\"alert\""), "{}", t.html());
@@ -322,4 +326,87 @@ fn the_plan_spreads_new_items_of_the_courses_he_takes_now_only() {
         hb.items.iter().filter(|i| i.status != batna_core::content::Status::Rejected).count() as u32
     );
     assert!(p.days.iter().flat_map(|d| &d.new_lectures).all(|l| l == "hb.L01"));
+}
+
+#[test]
+fn the_lesson_agenda_switches_days_saves_the_daily_time() {
+    let _saving = SAVING.lock().unwrap_or_else(|e| e.into_inner());
+    let mut t = pressable(exam_in(60), 3);
+    assert!(t.html().contains("واجب الدروس"), "{}", t.html());
+    let days = plan_for(&data(3), &exam_in(60)).days;
+    assert!(days.len() > 1, "a 60-day plan has more than one day");
+
+    // The plan-day picker opens and selects the second day.
+    t.click("يوم الخطة");
+    assert!(t.html().contains("study-agenda-option\""), "{}", t.html());
+    t.click_nth("study-agenda-option\"", 1);
+    assert!(!t.html().contains("study-agenda-option\""), "picking closes the list");
+    assert!(!t.html().contains("<strong><bdi>النهارده · "), "the picker now shows another day: {}", t.html());
+
+    // The daily-time picker saves the new minutes.
+    let before = t.with(|| SETTINGS.peek().daily_minutes);
+    t.click("وقت المذاكرة اليومي");
+    let options = t.html().matches("study-agenda-option\"").count();
+    assert!(options > 1, "{}", t.html());
+    t.click_nth("study-agenda-option\"", options - 1);
+    if t.with(|| SETTINGS.peek().daily_minutes) == before {
+        t.click("وقت المذاكرة اليومي");
+        t.click_nth("study-agenda-option\"", 0);
+    }
+    let after = t.with(|| SETTINGS.peek().daily_minutes);
+    assert_ne!(after, before, "a new daily time is saved");
+    assert!((5..=720).contains(&after));
+    t.with(|| save(&PlanSettings::default()));
+}
+
+#[test]
+fn a_lesson_quiz_starts_or_says_there_are_no_questions_yet() {
+    let mut t = pressable(exam_in(60), 3);
+    // Find a day with assigned lessons.
+    let days = plan_for(&data(3), &exam_in(60)).days.len();
+    let mut day = 0;
+    while !t.html().contains("study-lesson-test") && day + 1 < days.min(8) {
+        day += 1;
+        t.click("يوم الخطة");
+        t.click_nth("study-agenda-option\"", day);
+    }
+    if !t.html().contains("study-lesson-test") {
+        return; // no lesson content embedded
+    }
+    t.click("study-lesson-test");
+    let opened = screen(&t) == crate::Screen::Bank;
+    let told = t.html().contains("مفيش أسئلة اختيار من متعدد مرتبطة بدرس");
+    assert!(opened || told, "the quiz opens or says why not: {}", t.html());
+
+    t.with(|| SEEN.get().unwrap().screen.set(crate::Screen::Stats));
+    t.click("study-lesson-open");
+    assert_eq!(screen(&t), crate::Screen::Learn, "a lesson card opens the lesson");
+}
+
+#[test]
+fn today_lists_its_lessons_and_links_to_the_whole_plan() {
+    #[derive(Props, Clone, PartialEq)]
+    struct P {
+        plan: Plan,
+    }
+    fn app(p: P) -> Element {
+        rsx! {
+            crate::browser_fixture::Shell { screen: crate::Screen::Today, focus: false,
+                Spy {}
+                super::TodayLessons { plan: p.plan }
+            }
+        }
+    }
+    crate::store::use_memory_store();
+    let plan = plan_for(&data(3), &exam_in(60));
+    let mut t = crate::tap_dom::TestDom::new(VirtualDom::new_with_props(app, P { plan }));
+    if !t.html().contains("td-lesson-plan") {
+        return; // today has no new lessons with this content
+    }
+    let html = t.html();
+    assert!(html.contains(crate::i18n::lesson_cards::TODAY), "{html}");
+    t.click(crate::i18n::lesson_cards::PLAN);
+    assert_eq!(screen(&t), crate::Screen::Stats, "the whole plan lives in Progress");
+    t.click("study-lesson-open");
+    assert_eq!(screen(&t), crate::Screen::Learn);
 }

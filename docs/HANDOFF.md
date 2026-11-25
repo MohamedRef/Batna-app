@@ -965,6 +965,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-25. Tests for the lesson agenda (day and daily-time pickers, lesson quiz), Today's lessons, step previews and calendar labels bring scheduled line coverage back above the 94% floor (it had dropped to 93.97% after the shared agenda and calendar landed).
 - 2026-11-24. Release can select the standard macOS 26 Apple Silicon runner when the macOS 15 image has no available capacity.
 - 2026-11-24. Today opens assigned lessons in the player and starts card review from its dedicated button. The shared lesson disclosure expands in place.
 - 2026-11-24. Shared lesson cards use compact mobile rows with local scrolling, stronger subject headings, and localized minute badges.

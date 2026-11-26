@@ -967,6 +967,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-26: lesson `**terms**` drop to weight 500 (ten or more per step competed with the `==key==` pill), and the Lessons search and abbreviations chip share one row.
 - 2026-11-26: Batna's own colours: Paper, Night and True black move from petrol to liver maroon (rose on dark), wrong becomes burnt orange/amber, and the launcher icons are re-exported on the maroon ground (`just icons`).
 - 2026-11-26. The full-month study calendar groups scheduled lessons under linked curriculum headings. Both calendar and agenda route each heading to its course or unit and each lesson to its player.
 

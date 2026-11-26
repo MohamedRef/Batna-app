@@ -187,7 +187,7 @@ Every step may have `page:` and `quote:` (and `remind:` and `lecturer:` notes, s
 
 | kind | fields | what he sees |
 |---|---|---|
-| `explain` | `title?`, `text` | Prose. Blank line = new paragraph, `- ` = bullet, `**bold**` = a term (weight only), `==key==` = one of the step's 1–3 key terms (marker). |
+| `explain` | `title?`, `text` | Prose. Blank line = new paragraph, `- ` = bullet, `**bold**` = a term (medium weight 500 in full text colour, so the key pill stays the one stand-out), `==key==` = one of the step's 1–3 key terms (marker). |
 | `figure` | `title?`, `svg` or `image`, `caption`, `alt`, `marks?` (image only) | A drawing or a picture; tap to zoom. Marks are numbered spots on a picture ([Marks](#marks-on-a-picture)). |
 | `reveal` | `prompt`, `answer` | "فكّر الأول": think, then tap to see the answer. Use for every "why?". |
 | `mnemonic` | `word`, `parts: [{key, text}]`, `hook?` | Letter tiles that open one by one. The keys must spell the word. |

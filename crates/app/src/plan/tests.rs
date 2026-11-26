@@ -420,7 +420,7 @@ fn selected_date_opens_the_named_course_and_the_exact_lesson() {
             Spy {} LessonCalendar { data: snapshot }
         } }
     }
-    crate::store::use_memory_store();
+    crate::store::use_thread_store();
     let mut dom = crate::tap_dom::TestDom::new(VirtualDom::new(app));
     let html = dom.html();
     assert!(html.contains("study-calendar-subject-open"));

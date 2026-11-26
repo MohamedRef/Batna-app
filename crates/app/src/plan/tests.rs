@@ -410,3 +410,27 @@ fn today_lists_its_lessons_and_links_to_the_whole_plan() {
     t.click("study-lesson-open");
     assert_eq!(screen(&t), crate::Screen::Learn);
 }
+
+#[test]
+fn selected_date_opens_the_named_course_and_the_exact_lesson() {
+    fn app() -> Element {
+        use_hook(|| *SETTINGS.write() = exam_in(60));
+        let snapshot = use_hook(|| Rc::new(data(3)));
+        rsx! { crate::browser_fixture::Shell { screen: crate::Screen::Stats, focus: false,
+            Spy {} LessonCalendar { data: snapshot }
+        } }
+    }
+    crate::store::use_thread_store();
+    let mut dom = crate::tap_dom::TestDom::new(VirtualDom::new(app));
+    let html = dom.html();
+    assert!(html.contains("study-calendar-subject-open"));
+    dom.click("study-calendar-subject-open");
+    let course = dom.with(crate::courses::focus::current).expect("named course selected");
+    assert_eq!(screen(&dom), crate::Screen::Learn);
+    assert!(dom.with(|| crate::learn::OPEN.peek().is_none()));
+    dom.click("class=\"study-calendar-lesson\"");
+    let id = dom.with(|| crate::learn::OPEN.peek().clone()).expect("lesson player opened");
+    assert_eq!(batna_core::program::course_of(&id), course);
+    let (_, lesson) = crate::content::Library::get().all_lessons().find(|(_, l)| l.id == id).unwrap();
+    assert!(html.contains(&lesson.title));
+}

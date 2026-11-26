@@ -394,6 +394,7 @@ fn his_own_cards_are_a_deck_he_can_study() {
 
 #[test]
 fn a_course_in_view_narrows_setup_and_counts_due_elsewhere() {
+    crate::store::use_thread_store();
     let lectures = ready_lectures();
     let course = |id: &str| batna_core::program::course_of(id).to_string();
     let here = course(&lectures[0].lecture);

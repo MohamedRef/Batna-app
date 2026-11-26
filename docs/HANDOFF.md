@@ -475,6 +475,8 @@ quote none of his words.
 
 ## 10. Feature notes (what exists, where, and why)
 
+- 2026-11-26. The full-month study calendar groups scheduled lessons under linked curriculum headings. Both calendar and agenda route each heading to its course or unit and each lesson to its player.
+
 Durable notes on recent features, distilled from the PRs of 2026-11-07/08.
 Add a bullet here when a PR adds something a later agent must know.
 
@@ -965,7 +967,9 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-11-26: restored the full-month calendar at every viewport width. Lesson list design alternatives are awaiting review.
+- 2026-11-26. The full-month study calendar groups scheduled lessons under linked curriculum headings. Both calendar and agenda route each heading to its course or unit and each lesson to its player.
+
+- 2026-11-26: restored the full-month calendar at every viewport width. The approved grouped design is recorded below.
 
 - 2026-11-26: the README reads the beta feed, and open browser sessions check for new builds through study-shell.
 

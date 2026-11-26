@@ -9,7 +9,7 @@ only, never published to a store.
 
 | | |
 |---|---|
-| **Release** | **2026.11.2** (alpha, 2026-11-08): a signed, sideloaded APK plus a self-signed Mac app ([releases](https://github.com/MohamedRef/Batna-app/releases)). Versions follow the calendar (`YEAR.MONTH.N`); previews every 4 hours ([docs/RELEASE.md](docs/RELEASE.md)). |
+| **Release** | [![Current beta](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FMohamedRef%2FBatna-app%2Freleases%2Fdownload%2Fbatna-beta%2Fupdate.json&query=%24.version&label=beta)](https://github.com/MohamedRef/Batna-app/releases/tag/batna-beta) · [Android and Mac downloads](https://github.com/MohamedRef/Batna-app/releases/tag/batna-beta) · [Release guide](docs/RELEASE.md) |
 | **Web** | https://batna-web.hamorefaat85.workers.dev ([docs/WEB.md](docs/WEB.md)) |
 | **Sync** | Batna Cloud, a free Cloudflare Worker: Google or username + password sign-in ([docs/CLOUD.md](docs/CLOUD.md)) |
 | **Cost to run** | $0/month |

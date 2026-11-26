@@ -122,55 +122,57 @@ impl Palette {
     }
 }
 
-/// Paper: cool paper and petrol blue, the default light theme (the 2026-10
-/// redesign's "batna-light"). Muted is one step darker than the design's
-/// #5b7080 so it still reads on the raised surface.
+/// Paper: the default light theme. Batna's own colours (Mohamed approved,
+/// 2026-11-26): liver maroon for the brand on a faint green-grey paper,
+/// liver-tissue green for "right / ready" and bile gold for notes. Wrong is
+/// a burnt orange, so a mistake never reads as the brand colour.
 pub const PAPER: Palette = Palette {
     scheme: Scheme::Light,
-    bg: "#f3f6f9",
+    bg: "#f2f5f2",
     surface: "#ffffff",
-    surface_2: "#eaf0f5",
-    text: "#193348",
-    muted: "#5a6f7f",
-    line: "#dce5ec",
-    accent: "#245f7c",
+    surface_2: "#e7ede8",
+    text: "#2b201e",
+    muted: "#58625c",
+    line: "#d9e1db",
+    accent: "#7a2e2a",
     on_accent: "#ffffff",
-    accent_soft: "#d8eaf2",
-    accent_ink: "#27576b",
-    soft: "#e7f0f5",
-    good: "#277654",
-    good_soft: "#e8f4ec",
-    bad: "#ad493c",
-    bad_soft: "#fbece7",
-    gold: "#8a641d",
+    accent_soft: "#f6e4e0",
+    accent_ink: "#6a2622",
+    soft: "#ecf1ec",
+    good: "#2b6a43",
+    good_soft: "#e4f1e7",
+    bad: "#a8431c",
+    bad_soft: "#fbeadf",
+    gold: "#86601a",
     gold_soft: "#fbf1d9",
-    sheet: "#fcf4e0",
+    sheet: "#fcf2dc",
     mark: "#ffd43b",
     mark_ink: "#2b2000",
 };
 
-/// Night: the default dark theme ("batna-dark"): deep petrol with a light
-/// blue brand, so a primary button is light with dark text.
+/// Night: the default dark theme: a deep warm liver-brown with a light rose
+/// brand, so a primary button is light with dark text. Wrong is amber, far
+/// enough from the rose brand to tell apart at a glance.
 pub const NIGHT: Palette = Palette {
     scheme: Scheme::Dark,
-    bg: "#11202b",
-    surface: "#192d3b",
-    surface_2: "#213c4d",
-    text: "#eef4f8",
-    muted: "#adc3d2",
-    line: "#435e70",
-    accent: "#9bcde3",
-    on_accent: "#132d3b",
-    accent_soft: "#234656",
-    accent_ink: "#c0e0ee",
-    soft: "#20394a",
-    good: "#a0d7b3",
-    good_soft: "#1c3c31",
-    bad: "#f1b2a3",
-    bad_soft: "#4a2e30",
+    bg: "#1b1413",
+    surface: "#251c1a",
+    surface_2: "#30241f",
+    text: "#f4ece9",
+    muted: "#c7b6b0",
+    line: "#4f3d38",
+    accent: "#eba5ae",
+    on_accent: "#3a1310",
+    accent_soft: "#4a2723",
+    accent_ink: "#f8d0c9",
+    soft: "#2d211e",
+    good: "#a3d8b5",
+    good_soft: "#1f3a2c",
+    bad: "#f6bb7c",
+    bad_soft: "#472b1b",
     gold: "#e3c581",
-    gold_soft: "#3d3624",
-    sheet: "#2c4f64",
+    gold_soft: "#3d3324",
+    sheet: "#46312b",
     mark: "#ffd43b",
     mark_ink: "#2b2000",
 };
@@ -178,7 +180,7 @@ pub const NIGHT: Palette = Palette {
 /// True black, for OLED screens: the page and cards are `#000000`, so those
 /// pixels switch off. Cards are told apart by their `line` outline instead of
 /// a grey surface. Text is a soft off-white, which smears less than pure
-/// white when an OLED screen scrolls. The brand blue is Night's.
+/// white when an OLED screen scrolls. The rose brand is Night's.
 pub const BLACK: Palette = Palette {
     scheme: Scheme::Dark,
     bg: "#000000",
@@ -187,25 +189,25 @@ pub const BLACK: Palette = Palette {
     text: "#e6ebe7",
     muted: "#9fa9a3",
     line: "#353c38",
-    accent: "#9bcde3",
-    on_accent: "#0b1c25",
-    accent_soft: "#10252f",
-    accent_ink: "#c0e0ee",
-    soft: "#0c171d",
+    accent: "#eba5ae",
+    on_accent: "#2a0d0b",
+    accent_soft: "#2a1210",
+    accent_ink: "#f8d0c9",
+    soft: "#170c0b",
     good: "#7cc7a0",
     good_soft: "#10251b",
-    bad: "#ee8f80",
-    bad_soft: "#331a17",
+    bad: "#f2a46a",
+    bad_soft: "#2f1a0e",
     gold: "#e3c581",
     gold_soft: "#2a2416",
-    sheet: "#1c2a33",
+    sheet: "#2e1d1a",
     mark: "#ffd43b",
     mark_ink: "#2b2000",
 };
 
 /// Night shift: for studying late. Very dark and warm, with no colour where
 /// blue outweighs red, so the screen stays easy on the eyes before sleep.
-/// It keeps its amber accent: the petrol brand blue would break that rule.
+/// It keeps its amber accent: blue-leaning colours would break that rule.
 pub const NIGHT_SHIFT: Palette = Palette {
     scheme: Scheme::Dark,
     bg: "#110d0a",
@@ -548,7 +550,7 @@ mod tests {
         assert!(!PAPER.is_true_black() && PAPER.css().contains("--glass-white:#ffffff;"));
         let auto = Theme::SystemBlack.css();
         assert!(auto.contains("prefers-color-scheme: dark){:root{--bg:#000000;"), "{auto}");
-        assert!(auto.starts_with(":root{--bg:#f3f6f9;"));
+        assert!(auto.starts_with(":root{--bg:#f2f5f2;"));
     }
 
     #[test]
@@ -561,11 +563,11 @@ mod tests {
     }
 
     #[test]
-    fn the_default_pair_is_the_redesign_palette() {
-        // Paper and Night carry the 2026-10 design's batna-light/dark brand;
-        // True black shares Night's brand blue.
-        assert_eq!((PAPER.bg, PAPER.accent, PAPER.accent_soft), ("#f3f6f9", "#245f7c", "#d8eaf2"));
-        assert_eq!((NIGHT.bg, NIGHT.accent, NIGHT.on_accent), ("#11202b", "#9bcde3", "#132d3b"));
+    fn the_default_pair_is_the_liver_palette() {
+        // Paper and Night carry Batna's own liver brand (2026-11-26), so it
+        // never looks like Steps' petrol; True black shares Night's rose brand.
+        assert_eq!((PAPER.bg, PAPER.accent, PAPER.accent_soft), ("#f2f5f2", "#7a2e2a", "#f6e4e0"));
+        assert_eq!((NIGHT.bg, NIGHT.accent, NIGHT.on_accent), ("#1b1413", "#eba5ae", "#3a1310"));
         assert_eq!(BLACK.accent, NIGHT.accent);
         let css = PAPER.css();
         for token in ["--on-accent:", "--accent-ink:", "--soft:", "--gold:", "--gold-soft:"] {

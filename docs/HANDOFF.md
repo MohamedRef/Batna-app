@@ -63,7 +63,7 @@ Dioxus 0.7 (HTML/CSS UI in a WebView), SQLite, plus minimal Kotlin for Android.
 Batna pins study-libs rev `d60b723` for UI primitives, wide lesson layout,
 Anki collection encoding, review history, sync retry, updater verification,
 document chooser state, sheet snapping, read-only metadata and wire fixtures.
-The shared calendar and named lesson allocator are pinned at `dd49f10`.
+The shared study UI and lesson allocator provide the calendar. The study calendar shows total planned minutes in each date cell and opens a lesson from its full row. The month and selected day sit side by side when the calendar has enough space.
 Batna owns its version rules, signed feed types, retry ceiling, Android picker,
 floating info sheets, lesson content and Anki templates and media.
 
@@ -964,6 +964,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-26. Updated calendar navigation, workload labels and lesson rows.
 
 - 2026-11-25. Tests for the lesson agenda (day and daily-time pickers, lesson quiz), Today's lessons, step previews and calendar labels bring scheduled line coverage back above the 94% floor (it had dropped to 93.97% after the shared agenda and calendar landed).
 - 2026-11-24. Release can select the standard macOS 26 Apple Silicon runner when the macOS 15 image has no available capacity.

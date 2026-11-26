@@ -415,7 +415,7 @@ mod tests {
     fn css_carries_theme_and_size() {
         let p = DevicePrefs { theme: Theme::Paper, text_size: TextSize::Large, ..DevicePrefs::default() };
         let css = p.css();
-        assert!(css.contains("--bg:#f3f6f9") && css.ends_with("html{font-size:112%;}"), "{css}");
+        assert!(css.contains("--bg:#f2f5f2") && css.ends_with("html{font-size:112%;}"), "{css}");
     }
 
     #[test]

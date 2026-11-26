@@ -20,21 +20,21 @@ a hex value in a feature stylesheet.
 
 | Token | Role | Paper | Night |
 |---|---|---|---|
-| `--bg` | page | `#f3f6f9` | `#11202b` |
-| `--surface` | cards | `#ffffff` | `#192d3b` |
-| `--surface-2` | raised: grouped rows, the bar, chips | `#eaf0f5` | `#213c4d` |
-| `--text` | main text | `#193348` | `#eef4f8` |
-| `--muted` | helper text | `#5a6f7f` | `#adc3d2` |
-| `--line` | hairlines (`--line-soft` is fainter) | `#dce5ec` | `#435e70` |
-| `--accent` | brand: main action, links, current tab (design: primary) | `#245f7c` | `#9bcde3` |
-| `--on-accent` | text on a solid accent fill | `#ffffff` | `#132d3b` |
-| `--accent-soft` | accent container: selected, active pill, tonal (design: accent) | `#d8eaf2` | `#234656` |
-| `--accent-ink` | text on accent-soft when accent is too loud | `#27576b` | `#c0e0ee` |
-| `--soft` | quiet container: notes, flat cards | `#e7f0f5` | `#20394a` |
-| `--good`, `--good-soft` | right, done | `#277654` / `#e8f4ec` | `#a0d7b3` / `#1c3c31` |
-| `--bad`, `--bad-soft` | wrong, needs work | `#ad493c` / `#fbece7` | `#f1b2a3` / `#4a2e30` |
-| `--gold`, `--gold-soft` | supporting notes (guideline update, mnemonic), never a grade | `#8a641d` / `#fbf1d9` | `#e3c581` / `#3d3624` |
-| `--sheet` | the info sheet: its own raised tint, never a card colour | `#fcf4e0` | `#2c4f64` |
+| `--bg` | page | `#f2f5f2` | `#1b1413` |
+| `--surface` | cards | `#ffffff` | `#251c1a` |
+| `--surface-2` | raised: grouped rows, the bar, chips | `#e7ede8` | `#30241f` |
+| `--text` | main text | `#2b201e` | `#f4ece9` |
+| `--muted` | helper text | `#58625c` | `#c7b6b0` |
+| `--line` | hairlines (`--line-soft` is fainter) | `#d9e1db` | `#4f3d38` |
+| `--accent` | brand (liver maroon): main action, links, current tab (design: primary) | `#7a2e2a` | `#eba5ae` |
+| `--on-accent` | text on a solid accent fill | `#ffffff` | `#3a1310` |
+| `--accent-soft` | accent container: selected, active pill, tonal (design: accent) | `#f6e4e0` | `#4a2723` |
+| `--accent-ink` | text on accent-soft when accent is too loud | `#6a2622` | `#f8d0c9` |
+| `--soft` | quiet container: notes, flat cards | `#ecf1ec` | `#2d211e` |
+| `--good`, `--good-soft` | right, done (liver-tissue green) | `#2b6a43` / `#e4f1e7` | `#a3d8b5` / `#1f3a2c` |
+| `--bad`, `--bad-soft` | wrong, needs work (burnt orange / amber, never the brand) | `#a8431c` / `#fbeadf` | `#f6bb7c` / `#472b1b` |
+| `--gold`, `--gold-soft` | supporting notes (guideline update, mnemonic), never a grade (bile gold) | `#86601a` / `#fbf1d9` | `#e3c581` / `#3d3324` |
+| `--sheet` | the info sheet: its own raised tint, never a card colour | `#fcf2dc` | `#46312b` |
 
 Aliases in `parts.css` for code ported from the design reference:
 `--primary` = `--accent`, `--on-primary` = `--on-accent`, `--good-bg`,

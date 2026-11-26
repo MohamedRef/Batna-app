@@ -391,12 +391,12 @@ fn LessonList() -> Element {
                 p { class: "page-sub", span { class: "ls-nowrap", {tx::done_of(done, total)} } }
             }
         }
-        if total > 0 {
-            div { class: "ls-tools", crate::abbrdict::OpenButton {} }
-        }
         if total == 0 && focus::current().is_none() {
             p { class: "note", {tx::NONE_YET} }
         } else if total > 0 {
+            // Search and the abbreviations dictionary share one row, so the
+            // first lesson sits higher on a phone.
+            div { class: "ls-tools ls-find",
             label { class: "search ls-search",
                 {crate::icons::search()}
                 input {
@@ -415,6 +415,8 @@ fn LessonList() -> Element {
                         "×"
                     }
                 }
+            }
+            crate::abbrdict::OpenButton {}
             }
         }
         if !q.is_empty() {

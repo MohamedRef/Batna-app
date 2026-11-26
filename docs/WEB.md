@@ -30,7 +30,7 @@ its Dioxus screens (HTML/CSS, right-to-left) instead of their egui toolkit
 | Exports (backup, checks, Anki) | A file in Downloads / Save to | A browser download |
 | Restore | File picker / found files | File picker or paste |
 | Read aloud | System voice | The browser's voice (Web Speech) |
-| Updates | Over the air | Each deploy downloads in the background and is used from the next open. An open tab or home-screen app looks for one when it comes back into view (at most every 10 minutes) and then says «نسخة أحدث من باطنة وصلت» with a button that reloads once the last save has landed (`web/index.html`) |
+| Updates | Over the air | Each deploy downloads in the background and is used from the next open. An open tab or home-screen app looks for one when it comes back into view (at most every 5 minutes) and then says «نسخة أحدث من باطنة وصلت» with a button that reloads once the last save has landed (`web/index.html`) |
 | Sync (Batna Cloud) | Live, WebSocket with a Bearer header | Live, the browser's `fetch` and `WebSocket`; see Sync below |
 | Sign-in | Google, desktop client (code + PKCE) | Google by redirect, Web client (ID token); session in `localStorage` |
 | Reminders | System notifications | Not on the web; the phone or Mac rings |
@@ -52,7 +52,7 @@ Now:
 
 Simulated phone (4× slower CPU): the first visit downloads everything
 (~8 s on 30 Mbps); every open after that takes ~3.5 s, whatever the network.
-A new deploy shows on the open after the one that fetched it.
+A running tab offers to reopen after installing a new deploy.
 
 ## Sync
 
@@ -94,3 +94,5 @@ cargo install wasm-bindgen-cli@<version in Cargo.lock> --locked   # once
 just web          # dev build, http://localhost:8080
 just web-release  # what Cloudflare serves (wasm-opt runs if installed)
 ```
+
+The README badge reads the beta feed. The web build picks up new release tags after publication. Open tabs check for a new build every five minutes while visible and when returning to the app. The learner chooses when to reload.

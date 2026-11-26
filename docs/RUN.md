@@ -1,5 +1,7 @@
 # Run Batna
 
+[Current beta downloads for Android and Mac](https://github.com/MohamedRef/Batna-app/releases/tag/batna-beta). For a development build, follow the steps below.
+
 ## Mac (desktop)
 1. Install Rust (`curl https://sh.rustup.rs -sSf | sh`) and `just` (`brew install just`).
 2. Clone the repo: `git clone https://github.com/MohamedRef/Batna-app && cd Batna-app` (Batna's code is on `main`).

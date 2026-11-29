@@ -2,6 +2,7 @@
 //! `batna_core::plan` spreads what's left over the days before it.
 
 mod agenda;
+pub(crate) use agenda::today_lesson_progress;
 pub(crate) use agenda::{LessonAgenda, LessonCalendar, TodayLessons};
 
 use std::rc::Rc;

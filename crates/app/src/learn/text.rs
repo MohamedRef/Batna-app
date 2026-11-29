@@ -25,7 +25,7 @@ pub fn Rich(
             for (i , b) in blocks.into_iter().enumerate() {
                 match b {
                     Block::Para(s) => {
-                        let d = dir(&s);
+                        let d = dir(&s).unwrap_or("rtl");
                         rsx! { p { key: "{i}", dir: d, {super::inline_ref::line(s, source.as_ref(), true)} } }
                     }
                     Block::Bullets(items) => rsx! {

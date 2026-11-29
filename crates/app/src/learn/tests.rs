@@ -159,6 +159,14 @@ fn continue_back_and_close_walk_the_lesson_and_save_the_place() {
     // The header names the lesson's book pages beside the lecture (#830).
     let lecture_line = d.find(is("ls-context-lecture")).remove(0).text;
     assert!(lecture_line.contains(&l.pages[0].to_string()), "{lecture_line}");
+    let context = is("study-lesson-context");
+    assert_eq!(d.find(&context)[0].attr("aria-pressed"), Some("false"));
+    d.click(&context);
+    assert_eq!(d.find(&context)[0].attr("aria-pressed"), Some("true"));
+    assert!(d.find(&context)[0].text.contains(tx::READER_TODAY));
+    assert_eq!(count(&d), format!("1/{n}"));
+    d.click(&context);
+    assert!(d.find(&context)[0].text.contains(tx::READER_LECTURE));
     // Back is off on the first step; Continue moves on and is saved.
     assert!(d.find(|e| e.attr("data-nav") == Some("back")).first().unwrap().disabled());
     d.click(next);
@@ -1050,7 +1058,7 @@ fn reading_choices_restyle_the_lesson_and_close_before_the_lesson() {
 fn reading_css_scales_the_step_text_and_moves_the_reading_column() {
     let learn = include_str!("learn.css");
     for want in [
-        "font-size: calc(1.05rem * var(--ls-scale, 1)); line-height: calc(1.95 * var(--ls-space, 1));",
+        "font-size: calc(1.05rem * var(--ls-scale, 1)); line-height: calc(1.72 * var(--ls-space, 1));",
         "max-inline-size: var(--ls-one, 40rem);",
         "max-inline-size: var(--ls-one-xl, 44rem);",
     ] {

@@ -29,6 +29,7 @@ pub fn out_dir_in(root: &std::path::Path, screen: &str) -> PathBuf {
         crate::PARTS_CSS.text().to_string(),
         study_ui::LESSON_LAYOUT_CSS.to_string(),
         study_ui::AGENDA_CSS.to_string(),
+        study_ui::FOCUS_CSS.to_string(),
         crate::APPEARANCE_CSS.text().to_string(),
         crate::sheet::CSS.text().to_string(),
         crate::LIQUID_GLASS_CSS.text().to_string(),
@@ -67,10 +68,10 @@ pub fn Shell(screen: Screen, focus: bool, children: Element) -> Element {
     let browser_preview = std::env::var_os("APP_BROWSER_FIXTURES").is_some();
     rsx! {
         div { class: "app", lang: "ar", dir: "rtl", "data-appearance": "calm",
-            "data-desk-focus": "false",
+            "data-study-focus": "off",
             "data-focus": if focus { "true" } else { "false" },
             if browser_preview {
-                header { class: "topbar",
+                header { class: "topbar", "data-study-chrome": "true",
                 crate::brand::TopBrand {}
                 div { class: "topbar-actions",
                     crate::shortcuts::MobileSearchButton {}
@@ -82,7 +83,7 @@ pub fn Shell(screen: Screen, focus: bool, children: Element) -> Element {
                     }
                 }
             }
-            nav { class: "nav", aria_label: crate::i18n::nav::LABEL,
+            nav { class: "nav", "data-study-chrome": "true", aria_label: crate::i18n::nav::LABEL,
                 crate::brand::NavBrand {}
                 for tab in Screen::NAV {
                     crate::NavButton {

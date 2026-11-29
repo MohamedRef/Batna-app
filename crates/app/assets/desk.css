@@ -233,10 +233,19 @@ kbd {
 }
 
 
+/* ---------- Focus mode (desk::FocusToggle, study_ui::FOCUS_CSS) ---------- */
+/* On every width: with the sidebar, rail or top bar hidden (they carry
+   data-study-chrome), the task takes the whole grid. */
+.app[data-study-focus="on"]:has(.study-focus-toggle) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "content";
+}
+
 /* ---------- Desktop reading workspace (Mac pointer/keyboard) ---------- */
 /* The splitter is noninteractive on phones and touch-first tablets. The
    existing 840px two-column layout is their fallback. */
-.desk-resize, .desk-focus-toggle { display: none; }
+.desk-resize { display: none; }
 
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
   .desk-split {
@@ -279,41 +288,10 @@ kbd {
   .desk-resize:focus-visible { outline-offset: 2px; }
   .desk-resizing, .desk-resizing * { cursor: col-resize !important; user-select: none !important; }
 
-  /* Explicit, persistent focus is separate from the existing phone focus.
-     Only an actual lesson or active study card gets the larger canvas. */
-  .app[data-desk-focus="true"]:has(.ls-player),
-  .app[data-desk-focus="true"]:has(.st-item) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "content";
-  }
-  .app[data-desk-focus="true"]:has(.ls-player) > .nav,
-  .app[data-desk-focus="true"]:has(.st-item) > .nav { display: none; }
-  .app[data-desk-focus="true"]:has(.ls-player) > .content,
-  .app[data-desk-focus="true"]:has(.st-item) > .content {
+  /* Focus on a wide Mac window: a little more air around the task. */
+  .app[data-study-focus="on"]:has(.study-focus-toggle) > .content {
     padding-inline: clamp(var(--sp-6), 3.5vw, 4.5rem);
   }
-
-  .desk-focus-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    min-block-size: var(--target);
-    padding-inline: var(--sp-3);
-    gap: var(--sp-1);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .desk-focus-toggle[aria-pressed="true"] {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
-  }
-  .desk-focus-toggle:hover { border-color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-resize-grip { transition: none; }

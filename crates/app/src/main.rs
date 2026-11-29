@@ -273,6 +273,7 @@ fn App() -> Element {
         style { {PARTS_CSS.text()} }
         style { {study_ui::LESSON_LAYOUT_CSS} }
         style { {study_ui::AGENDA_CSS} }
+        style { {study_ui::FOCUS_CSS} }
         style { {APPEARANCE_CSS.text()} }
         style { {sheet::CSS.text()} }
         style { {LIQUID_GLASS_CSS.text()} }
@@ -286,8 +287,8 @@ fn App() -> Element {
             // and scroll position stay mounted (assets/liquid-glass.css).
             "data-appearance": ui.prefs.read().appearance.as_str(),
             "data-focus": if *ui.focus.read() { "true" } else { "false" },
-            "data-desk-focus": if ui.prefs.read().desk_focus { "true" } else { "false" },
-            header { class: "topbar",
+            "data-study-focus": if ui.prefs.read().desk_focus { "on" } else { "off" },
+            header { class: "topbar", "data-study-chrome": "true",
                 brand::TopBrand {}
                 // The phone needs a touch entry to the same offline palette
                 // that Cmd/Ctrl+K already opens for hardware keyboards.
@@ -302,7 +303,7 @@ fn App() -> Element {
                     }
                 }
             }
-            nav { class: "nav", aria_label: i18n::nav::LABEL,
+            nav { class: "nav", "data-study-chrome": "true", aria_label: i18n::nav::LABEL,
                 // From 600px the top bar goes and the name heads the rail or
                 // sidebar, so the screen gets the full height (nav.css).
                 brand::NavBrand {}

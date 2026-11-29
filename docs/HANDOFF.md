@@ -890,7 +890,12 @@ page sheet's study buttons) calls `returns::leave` first. Tests:
 - Resizable question/explanation panes (`desk::Panes`, keyboard-operable
   divider, reset, width saved per device) and **Focus Mode** for running Study
   and lessons, hiding the sidebar but keeping Back/End, progress and grades
-  (#741).
+  (#741). Since 2026-11-29 the focus button is the shared
+  `study_ui::FocusToggle` (study-libs #50) on every width and platform, in
+  lessons, running Study and question sets: it hides everything marked
+  `data-study-chrome` (sidebar, rail, top bar) and, on Android, the status and
+  navigation bars (`platform::system_bars::use_immersive`, `SystemBars.immersive`).
+  Saved per device as `desk_focus`; the app root carries `data-study-focus`.
 - Today is task-first: from 1200px the task column takes 3/5 (#742).
 - **⌘K / Ctrl+K palette** (#743, #744): offline, searches screens, lectures,
   lessons and calculators (Arabic-aware: the calculator search's `fold` for
@@ -1028,6 +1033,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 - 2026-11-29. Numbered lectures in the Lessons tree and added progress bars to the open course and lecture (study-libs #46).
 
+- 2026-11-29: the «تركيز» (focus) button moved to the shared library (study-libs #50) and now shows on phone, tablet, Mac and web in lessons, Study and question sets; on Android it also hides the system bars.
 - 2026-11-29. Restyled the Lessons tree with one accent rail and per-lesson progress nodes (study-libs #45).
 
 - 2026-11-29. Added the lecture and daily lesson progress switch and reorganized the blood-based score explanation.

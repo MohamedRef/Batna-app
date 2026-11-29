@@ -47,12 +47,8 @@ class ShareActivity : Activity() {
         finish()
     }
 
-    /** Same intent the launcher uses: resumes the existing task instead of restarting the app. */
-    private fun openBatna() {
-        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-        startActivity(launch)
-    }
+    /** Resumes the running Batna instead of starting a second copy of its screen (BatnaFront). */
+    private fun openBatna() = BatnaFront.bring(this)
 
     private companion object {
         const val TAG = "BatnaShare"

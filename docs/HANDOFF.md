@@ -919,6 +919,17 @@ further; don't change FSRS or Undo speculatively.
   `apt-mirrors.txt`) to the chosen mirror and time-boxes each try (on
   2026-11-11 both ubuntu.com names failed DNS and jobs hung for an hour).
 
+- Android helper activities (`SignInReturnActivity` behind «ارجع لباطنة»,
+  Share, the update-notice tap) bring the running Batna forward through
+  `android/.../BatnaFront.kt`: the task that already holds `MainActivity`
+  (which is `singleTop`) moves to the front, and the launcher intent is only
+  the fallback. After a manual install the installer's task does not match
+  the launcher intent, and a second `MainActivity` in one process crashes the
+  app (seen in Kabar v2026.11.25, 2026-11-29). `scripts/android-check-apk.sh`
+  guards `singleTop`. Settings › Your data diagnostics also show the last Java
+  crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
+  folder, `diag::keep_panics_in`).
+
 ## 11. Current state (2026-11-24)
 
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
@@ -968,6 +979,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-29: «ارجع لباطنة» after Google sign-in, Share and the update-notice tap no longer start a second Batna screen (it crashed Kabar after a manual install): `BatnaFront` + `singleTop`; diagnostics keep the last Java crash and Rust panic.
 - 2026-11-29: the update sheet still drew the pre-rebrand gold liver inline; it now embeds `assets/src/icon/full.svg` (a test checks the maroon ground). The 2026.11.34 APK already shipped the maroon launcher icon.
 - 2026-11-26: Release gained a "Dry run" option (off by default), matching Steps; the three apps share one release flow.
 - 2026-11-26: lesson `**terms**` drop to weight 500 (ten or more per step competed with the `==key==` pill), and the Lessons search and abbreviations chip share one row.

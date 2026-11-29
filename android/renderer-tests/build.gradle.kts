@@ -22,6 +22,7 @@ kotlin {
 tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>("compileTestKotlin") {
     source(file("../src/main/kotlin/app/batna/WebViewGuard.kt"))
     source(file("../src/main/kotlin/app/batna/BackKeys.kt"))
+    source(file("../src/main/kotlin/app/batna/BatnaFront.kt"))
 }
 
 tasks.test {

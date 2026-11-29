@@ -11,7 +11,7 @@
 // opens its own sheet.
 // A finger or pen on the card itself keeps it open while it scrolls a long
 // passage (the browser cancels the pointer when a scroll starts, and focus
-// may leave the chip). After the finger lifts it stays a few seconds more,
+// may leave the chip). After the finger lifts it stays two seconds more,
 // and a tap anywhere else closes it at once.
 // Adapted from kabar-app main: crates/app/assets/reader.js (pointer plumbing).
 (() => {
@@ -29,7 +29,7 @@
   // little after that finger lifts.
   let held = false;
   let lingerTimer = 0;
-  const LINGER_MS = 6000;
+  const LINGER_MS = 2000;
   const root = document.documentElement;
   const enabled = (type) =>
     (type === "pen" ? root.dataset.penHover : root.dataset.mouseHover) !== "off";

@@ -993,7 +993,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-11-29. A page-citation quote card stays open while a finger or pen touches or scrolls it, closes 6 s after the finger lifts or at once on a tap outside (`assets/hover.js`; node test in `tests/ui-runtime.test.mjs`).
+- 2026-11-29. A page-citation quote card stays open while a finger or pen touches or scrolls it, closes 2 s after the finger lifts or at once on a tap outside (`assets/hover.js`; node test in `tests/ui-runtime.test.mjs`).
 
 - 2026-11-29. Lecture numbers in the Lessons tree became round badges (study-libs #47).
 

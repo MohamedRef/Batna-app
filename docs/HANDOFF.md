@@ -495,7 +495,7 @@ Add a bullet here when a PR adds something a later agent must know.
   one accent rail, not stacked fills: courses are large rows over a hairline,
   the open lecture has an accent bar, and lessons hang on a line with a node
   coloured by the row's `data-state` (done green, current/next accent, new a ring).
-  Each lecture shows its book-order number, and the open course and lecture
+  Each lecture shows its book-order number in a small round badge, and the open course and lecture
   show a `CurriculumProgress` bar (done of total lessons and a percentage).
 - Opening a lesson or changing step focuses its active card. Short cards centre between the sticky controls and tall cards open at the heading.
 - The book page sheet expands referenced lesson steps in place as read-only previews, preserving the active attempt and answer lock.
@@ -992,6 +992,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-29. Lecture numbers in the Lessons tree became round badges (study-libs #47).
 
 - 2026-11-29. Numbered lectures in the Lessons tree and added progress bars to the open course and lecture (study-libs #46).
 

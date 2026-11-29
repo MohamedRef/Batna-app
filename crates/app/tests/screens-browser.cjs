@@ -49,7 +49,7 @@ function readingColumn() {
   const inner = (m.left + parseFloat(style.paddingLeft) + m.right - parseFloat(style.paddingRight)) / 2;
   const available = main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const activity = player.querySelector(':scope > .ls-stage:not([hidden]) :is(.ls-lecturer,.ls-bins,.ls-options,.ls-table-scroll)');
+  const activity = player.querySelector(':scope > .ls-stage:not([hidden]) :is(.ls-stage-aside,.ls-lecturer,.ls-bins,.ls-options,.ls-table-scroll)');
   const wideActivity = Boolean(activity) && player.dataset.readWidth !== 'narrow' && available >= 52 * rem;
   return { expectedWide: wideActivity ? Math.min(80 * rem, available) : null, stageWidth: stage.width, stageTop: stage.top, contextBottom: context.bottom,
     // A long step scrolls under Back/Next, which then stick to the bottom.

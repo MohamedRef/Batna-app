@@ -977,7 +977,7 @@ further; don't change FSRS or Undo speculatively.
 
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
 
-Wide lessons share horizontal space between choices, sorting bins or lecturer notes. Inline page and glossary hints preserve the active step.
+Wide lessons share horizontal space between choices, sorting bins or lecturer notes; a step's reminders (تحشيشة) and lecturer notes sit in a side column beside it (2026-11-29). Inline page and glossary hints preserve the active step.
 
 Refresh this table (and its date) in any PR that changes one of its rows.
 Releases are not in git: `gh release list -R MohamedRef/Batna-app` (or the
@@ -1022,6 +1022,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step's reminders (تحشيشة) join the lecturer notes in a side column beside the step instead of under it (`study_ui::lesson_split`, `data-study-split-part="aside"`, study-libs #51; `learn/player.rs` `Stage`: `.ls-stage-main`, `.ls-stage-aside`). Narrow panes and the narrow reading width keep one column.
 - 2026-11-29. «ارجع للي كنت فيه»: after a jump from a lesson step, a review card, a question, a case or a lecture page, a bar goes straight back to that spot (§ 10 Back to where I was; study-libs #49).
 
 - 2026-11-29. Copying selected text gives plain text everywhere (`study_shell::plain_copy_script`, study-libs #48): a `copy` handler writes only `text/plain`; the desktop WebView's right-click menu (with Copy) is back, shown only over a selection or a text field; Android no longer cancels `contextmenu`, so long-press selection works. Test: `node --test crates/app/tests/plain-copy.test.cjs` (runs the shared test).

@@ -1079,7 +1079,7 @@ button.ls-slot:hover { border-color: var(--accent); }
    sit together. A learner who selected a narrow measure keeps that choice. */
 .content:has(.ls-player) { container: lesson-room / inline-size; }
 @container lesson-room (min-width: 52rem) {
-  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-lecturer, .ls-bins, .ls-options, .ls-table-scroll)) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-stage-aside, .ls-lecturer, .ls-bins, .ls-options, .ls-table-scroll)) {
     max-inline-size: 80rem;
   }
   .ls-player:not([data-read-width="narrow"]) .ls-lecturer {
@@ -1098,7 +1098,7 @@ button.ls-slot:hover { border-color: var(--accent); }
 .ls-source-legend { color: var(--muted); font-weight: 500; font-size: var(--fs-sm); }
 .ls-aside-label .ls-source-legend { margin-inline-start: .7em; }
 
-.ls-stage-main { display: contents; }
+.ls-stage-main, .ls-stage-aside { display: contents; }
 @container lesson-room (min-width: 44rem) {
   .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden])[data-study-split="columns"]) {
     max-inline-size: 88rem;
@@ -1108,9 +1108,8 @@ button.ls-slot:hover { border-color: var(--accent); }
     gap: var(--sp-3);
     min-inline-size: 0;
   }
-  .ls-player:not([data-read-width="narrow"]) .ls-stage[data-study-split="columns"] > .ls-lecturer {
-    display: flex;
-    min-inline-size: 0;
+  .ls-player:not([data-read-width="narrow"]) .ls-stage[data-study-split="columns"] > .ls-stage-main {
+    align-content: start;
   }
 }
 .ls-stage :is(.ls-sort, .ls-q, .ls-chiplet, .ls-bin-cards) { min-inline-size: 0; }

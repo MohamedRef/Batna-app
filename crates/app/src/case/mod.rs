@@ -34,12 +34,14 @@ static START_TAB: GlobalSignal<Option<Tab>> =
 /// Open the Cases screen on its due items (#242): the cases tab, or the calc
 /// items tab when only calc items are due. Due items sit first in each list.
 pub fn open_due(mut ui: crate::Ui, calc_only: bool) {
+    crate::returns::leave(ui);
     *START_TAB.write() = Some(if calc_only { Tab::CalcItems } else { Tab::Cases });
     ui.screen.set(crate::Screen::Cases);
 }
 
 /// Open the Cases screen on its Calculators tab (More › الحاسبات).
 pub fn open_calculators(mut ui: crate::Ui) {
+    crate::returns::leave(ui);
     // Change the live tab as well as the destination screen. START_TAB alone
     // is only consumed on mount and did nothing when Cases was already open.
     *START_TAB.write() = None;
@@ -58,10 +60,38 @@ pub fn leave_calculators() {
 
 /// Open one case, or one calc item (`calc`), from a search result (#1350).
 pub fn open_item(mut ui: crate::Ui, id: &str, calc: bool) {
+    crate::returns::leave(ui);
     *START_TAB.write() = None;
     *TAB.write() = if calc { Tab::CalcItems } else { Tab::Cases };
     *OPEN.write() = Some(id.to_string());
     ui.screen.set(crate::Screen::Cases);
+}
+
+/// An open case or calc item, for "back to where I was" (`returns.rs`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Spot {
+    tab: Tab,
+    id: String,
+}
+
+/// The case or calc item open now, if any.
+pub fn spot() -> Option<Spot> {
+    let tab = *TAB.peek();
+    let id = OPEN.peek().clone()?;
+    (tab != Tab::Calculators).then_some(Spot { tab, id })
+}
+
+/// Opens it again where it was: a case keeps its run (`RUN`).
+pub fn reopen(mut ui: crate::Ui, spot: Spot) {
+    *START_TAB.write() = None;
+    *TAB.write() = spot.tab;
+    *OPEN.write() = Some(spot.id);
+    ui.screen.set(crate::Screen::Cases);
+}
+
+/// The open item's first line, to name the spot.
+pub fn spot_title(spot: &Spot) -> Option<String> {
+    find_item(&spot.id).map(|(_, item)| first_line(item))
 }
 
 /// Whether the Cases screen is showing its Calculators tab: the sidebar

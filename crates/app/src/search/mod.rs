@@ -92,6 +92,7 @@ const MARK_JS: &str = include_str!("mark.js");
 /// and orders as a study session of that one item; an MCQ as a tutor
 /// question; a case or a calc item on the Cases screen.
 pub fn open_item(mut ui: Ui, id: &str) {
+    crate::returns::leave(ui);
     let Some((lecture, it)) = item(id) else { return };
     if matches!(it.body, Body::Mcq { .. }) {
         ui.screen.set(crate::Screen::Bank);

@@ -40,6 +40,7 @@ pub mod recap;
 pub mod refs;
 pub mod remind;
 pub mod reset;
+pub mod returns;
 pub mod saving;
 pub mod search;
 pub mod settings;

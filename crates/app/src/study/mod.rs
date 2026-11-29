@@ -194,6 +194,12 @@ enum Phase {
     Summary,
 }
 
+/// A review session is running or its summary is on show: a spot to come
+/// back to after a jump (`returns.rs`).
+pub fn in_session() -> bool {
+    !matches!(*PHASE.peek(), Phase::Setup)
+}
+
 #[component]
 pub fn Study() -> Element {
     let store = use_store();

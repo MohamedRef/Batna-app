@@ -71,6 +71,11 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     let sigs = use_hook(|| lesson.steps.iter().map(|s| sig(&s.body)).collect::<Vec<_>>());
     let mut attempt = use_signal(|| start.clone());
     let mut at = use_signal(|| start.at);
+    // Where he is, for "back to where I was" after a jump (returns.rs).
+    use_effect({
+        let id = id.clone();
+        move || super::shown(&id, at(), n)
+    });
     use_effect(move || {
         if at() < n {
             document::eval(study_ui::MEDICAL_STEP_FOCUS_JS);

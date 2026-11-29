@@ -1098,3 +1098,77 @@ fn opening_at_a_step_shows_it_keeps_the_saved_place_and_back_reaches_earlier_ste
     assert_eq!(count(&d), format!("3/{n}"));
     assert!(d.read(|| AT.peek().is_none()), "the jump is used once");
 }
+
+/// Two lessons and a link from one to the other, under the shell's
+/// "back to where I was" bar (`returns.rs`).
+#[derive(Props, Clone, PartialEq)]
+struct Jump {
+    from: String,
+    at: usize,
+    to: String,
+}
+
+fn jump_root(j: Jump) -> Element {
+    let ui = use_context_provider(|| Ui {
+        screen: Signal::new(crate::Screen::Learn),
+        prefs: Signal::new(DevicePrefs::default()),
+        focus: Signal::new(false),
+    });
+    crate::store::use_provide_review();
+    use_hook(|| {
+        crate::courses::focus::set(None);
+        *FROM.write() = crate::Screen::Study;
+        *AT.write() = Some(j.at);
+        *OPEN.write() = Some(j.from.clone());
+    });
+    rsx! {
+        p { class: "t-screen", "{ui.screen:?}" }
+        crate::returns::ReturnBar {}
+        button { class: "t-jump", onclick: { let to = j.to.clone(); move |_| open_at(ui, &to, 0) }, "jump" }
+        button { class: "t-list", onclick: move |_| *OPEN.write() = None, "list" }
+        Learn {}
+    }
+}
+
+#[test]
+fn a_jump_to_another_lesson_offers_the_way_back_to_the_step_he_left() {
+    let (a, _) =
+        claim(|l, k, _| k == 0 && l.steps.len() > 3 && l.steps[..3].iter().all(|s| reading(&s.body)));
+    let (b, _) = claim(|l, k, _| k == 0 && l.steps.len() > 1);
+    let mut d = Dom::with_props(jump_root, Jump { from: a.id.clone(), at: 2, to: b.id.clone() });
+    let n = a.steps.len();
+    assert_eq!(count(&d), format!("3/{n}"));
+    assert!(!shows(&d, "study-return"), "nothing to go back to yet");
+
+    d.click(|e| e.has_class("t-jump"));
+    assert_eq!(d.read(|| OPEN.peek().clone()), Some(b.id.clone()));
+    let bar = d.find(|e| e.has_class("study-return")).remove(0);
+    assert!(bar.text.contains(crate::i18n::returns::BACK), "{}", bar.text);
+    assert!(norm(&bar.text).contains(&norm(&a.title)), "{}", bar.text);
+    assert!(bar.text.contains(&tx::step_of(3, n)), "{}", bar.text);
+
+    // Back lands on the very step he left, and the bar goes.
+    d.click(|e| e.has_class("study-return-go"));
+    assert_eq!(d.read(|| OPEN.peek().clone()), Some(a.id.clone()));
+    assert_eq!(count(&d), format!("3/{n}"));
+    assert!(!shows(&d, "study-return"));
+    assert!(screen_is(&d, "Learn"));
+
+    // Leaving the lesson he jumped to keeps the way back; × lets it go.
+    d.click(|e| e.has_class("t-jump"));
+    d.click(|e| e.has_class("t-list"));
+    assert!(shows(&d, "study-return"));
+    d.click(|e| e.has_class("study-return-close"));
+    assert!(!shows(&d, "study-return"));
+}
+
+#[test]
+fn a_jump_from_the_lessons_list_leaves_nothing_to_return_to() {
+    let (a, _) = claim(|l, k, _| k == 0 && l.steps.len() > 1);
+    let (b, _) = claim(|l, k, _| k == 0 && l.steps.len() > 1);
+    let mut d = Dom::with_props(jump_root, Jump { from: a.id.clone(), at: 0, to: b.id.clone() });
+    d.click(|e| e.has_class("t-list"));
+    d.click(|e| e.has_class("t-jump"));
+    assert_eq!(d.read(|| OPEN.peek().clone()), Some(b.id.clone()));
+    assert!(!shows(&d, "study-return"));
+}

@@ -54,6 +54,7 @@ mod prefs;
 mod recap;
 mod reminders;
 mod reset;
+mod returns;
 mod search;
 mod settings;
 mod sheet;
@@ -329,6 +330,8 @@ fn App() -> Element {
                 persistence::VolatileNotice {}
                 if !*settings.open.read() { persistence::SaveNotice {} }
                 update::view::UpdateBanner {}
+                // After a jump: one way back to the spot he left (returns.rs).
+                returns::ReturnBar {}
                 if current == Screen::Today {
                     update::view::ContentNote {}
                 }

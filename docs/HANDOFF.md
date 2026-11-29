@@ -801,6 +801,24 @@ Settings › بياناتك shows the last backup saved on this device (time and
 rows, device-only `local.backup.last`, written by every export and the
 reset's backup) and, when it is over two weeks old (or none was made) and he
 has answered something since, one quiet line suggesting a new one (#1353).
+### Back to where I was (2026-11-29)
+
+A jump across the curriculum («اشرحهولي», a book page's lesson step or
+lecture, a lecture chip, a search result, a case or the calculators) leaves
+a way back when it starts from a spot with progress in it: a lesson part-way
+(its step), a running review session or its summary, a question paper or its
+results, an open case or calc item, or a lecture page. The page the jump
+opens shows «ارجع للي كنت فيه» stuck to the top of the scroller, naming the
+spot (lesson title and «خطوة k من n»); it reopens that spot exactly, chained
+jumps go back one at a time, × lets them all go, and it hides by itself once
+he is back on the spot. A jump from a list screen (Today, the lessons list)
+leaves none. Order and bar are shared (`study_shell::ReturnTrail`,
+`study_ui::ReturnBar`, study-libs #49); `crates/app/src/returns.rs` says what
+a spot is and how to reopen it; every open function (`learn::open`,
+`lecture::open`, `case::open_*`, `bank::practise`, `search::open_item`, the
+page sheet's study buttons) calls `returns::leave` first. Tests:
+`learn::tests::a_jump_*`, `returns::tests`.
+
 ### Full-text search (#1350)
 
 - `batna_core::search`: one `Index` of every lesson step's shown text
@@ -998,6 +1016,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-29. «ارجع للي كنت فيه»: after a jump from a lesson step, a review card, a question, a case or a lecture page, a bar goes straight back to that spot (§ 10 Back to where I was; study-libs #49).
 
 - 2026-11-29. Copying selected text gives plain text everywhere (`study_shell::plain_copy_script`, study-libs #48): a `copy` handler writes only `text/plain`; the desktop WebView's right-click menu (with Copy) is back, shown only over a selection or a text field; Android no longer cancels `contextmenu`, so long-press selection works. Test: `node --test crates/app/tests/plain-copy.test.cjs` (runs the shared test).
 

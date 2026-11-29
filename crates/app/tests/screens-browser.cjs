@@ -483,12 +483,12 @@ async function run() {
                     const app = document.querySelector('.app');
                     const main = document.querySelector('main.content');
                     const nav = document.querySelector('nav.nav');
-                    const toggle = main.querySelector('.desk-focus-toggle');
+                    const toggle = main.querySelector('.study-focus-toggle');
                     const before = main.getBoundingClientRect().width;
-                    app.dataset.deskFocus = 'true';
+                    app.dataset.studyFocus = 'on';
                     const after = main.getBoundingClientRect().width;
                     const hidden = getComputedStyle(nav).display === 'none';
-                    app.dataset.deskFocus = 'false';
+                    app.dataset.studyFocus = 'off';
                     return { before, after, hidden,
                       toggleVisible: Boolean(toggle && toggle.getClientRects().length) };
                   });

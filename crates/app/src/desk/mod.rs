@@ -207,23 +207,22 @@ fn Toggle(label: &'static str, note: &'static str, on: bool, onchange: EventHand
     }
 }
 
-/// A deliberate one-click focus for Mac reading. Unlike phone focus, this
-/// keeps its choice on this device and only hides the sidebar while a study
-/// item or lesson player is actually present.
+/// Focus mode, on every platform and width (shared `study_ui::FocusToggle`):
+/// while a lesson, a study card or a question set is open, one press hides
+/// the sidebar, rail and top bar, and on Android the status and navigation
+/// bars too, so only the task is left. Kept per device; pressed again,
+/// everything comes back.
 #[component]
 pub fn FocusToggle() -> Element {
     let ui = use_context::<Ui>();
-    let focused = ui.prefs.read().desk_focus;
-    let label = if focused { tx::FOCUS_LEAVE } else { tx::FOCUS_ENTER };
+    let on = ui.prefs.read().desk_focus;
+    crate::platform::system_bars::use_immersive(on);
     rsx! {
-        button {
-            r#type: "button",
-            class: "desk-focus-toggle",
-            aria_pressed: if focused { "true" } else { "false" },
-            aria_label: label,
-            title: label,
-            onclick: move |_| ui.update_prefs(|p| p.desk_focus = !p.desk_focus),
-            "{label}"
+        study_ui::FocusToggle {
+            on,
+            enter: tx::FOCUS_ENTER,
+            leave: tx::FOCUS_LEAVE,
+            ontoggle: move |v: bool| ui.update_prefs(|p| p.desk_focus = v),
         }
     }
 }
@@ -250,6 +249,6 @@ mod resize_tests {
             assert!(script.contains(required), "desktop divider needs {required}");
         }
         let css = DESK_CSS.text();
-        assert!(css.contains(".desk-resize") && css.contains("data-desk-focus"));
+        assert!(css.contains(".desk-resize") && css.contains("data-study-focus"));
     }
 }

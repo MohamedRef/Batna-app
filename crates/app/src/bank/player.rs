@@ -87,6 +87,7 @@ pub fn Player() -> Element {
                             div { class: "progress-fill", style: "inline-size: {progress}%;" }
                         }
                         span { class: "run-count num-ltr", "aria-label": "{tx::QUESTION} {at + 1} {tx::OF} {n}", "{at + 1} / {n}" }
+                        crate::desk::FocusToggle {}
                     }
                     div { class: "run-sub",
                         span { class: "chip", "data-tone": "accent", {mode_name} }

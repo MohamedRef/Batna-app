@@ -196,13 +196,14 @@ fn case_pick() -> Pick {
 /// The mixed Arabic and English steps (lesson, step, abbreviations open).
 /// The last one is the ACLF step with its reminders (2026-11-08): two
 /// تحشيشات of this lesson and SHIBS from lesson 2, linked back.
-const MIXED: [(&str, usize, bool); 6] = [
+const MIXED: [(&str, usize, bool); 7] = [
     ("hb.L01.lesson2", 5, false),
     ("hb.L01.lesson2", 7, false),
     ("hb.L01.lesson2", 8, false),
     ("hb.L01.lesson2", 8, true),
     ("hb.L01.lesson8", 0, false),
     ("hb.L01.lesson8", 7, false),
+    ("hb.L01.lesson4", 6, false),
 ];
 
 /// The first lesson with each step kind, in book order.

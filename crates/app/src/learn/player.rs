@@ -38,6 +38,8 @@ fn save_pos(id: &str, pos: &Attempt) -> bool {
 /// Swiping between steps, with the page following the finger (swipe.js).
 const SWIPE_JS: &str = include_str!("swipe.js");
 
+mod context_progress;
+
 #[component]
 pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     let ui = use_context::<Ui>();
@@ -225,13 +227,14 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
                 }
             }
             // Name the lesson independently of the exercise step below.
-            header { class: "ls-context",
+            header { class: "ls-context study-lesson-heading",
                 h1 { class: "ls-context-title", Line { text: lesson.title.clone() } }
                 p { class: "ls-context-lecture muted small",
                     bdi { dir: "ltr", lang: "en", "{lecture_title}" }
                     " · "
                     super::BookPages { id: lesson.id.clone(), pages: lesson.pages }
                 }
+                context_progress::ContextProgress { lesson_id: lesson.id.clone() }
                 if !lesson.videos.is_empty() {
                     details { key: "{lesson.id}", class: "ls-videos",
                         summary { class: "ls-videos-toggle",

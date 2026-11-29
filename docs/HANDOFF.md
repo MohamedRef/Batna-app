@@ -483,6 +483,11 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Lessons
 
+- The reader header shows the lesson's position in its lecture. Its switch
+  displays completed versus assigned lessons from the same agenda as Today.
+  The exercise step meter stays independent. Mixed-direction explanation
+  paragraphs have explicit direction and keep the user's line-spacing setting.
+
 - The Lessons index uses the shared `study_ui` curriculum tree. A course opens
   its lectures in place and each lecture opens its own lessons. A lesson's
   printed page or slide range is beside its title. Lesson rows open the player
@@ -982,6 +987,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-29. Added the lecture and daily lesson progress switch and reorganized the blood-based score explanation.
 
 - 2026-11-29. Grouped the Lessons index by course and lecture with the shared curriculum tree.
 - 2026-11-29: «ارجع لباطنة» after Google sign-in, Share and the update-notice tap no longer start a second Batna screen (it crashed Kabar after a manual install): `BatnaFront` + `singleTop`; diagnostics keep the last Java crash and Rust panic.

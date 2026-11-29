@@ -158,19 +158,9 @@ fn github_icon() -> Element {
     )
 }
 
-/// Batna's mark (assets/src/icon/full.svg), as the sheet's app icon.
-fn app_mark() -> Element {
-    rsx! {
-        svg { view_box: "0 0 108 108", "aria-hidden": "true",
-            rect { width: "108", height: "108", fill: "#9a6a12" }
-            g { transform: "translate(54 56) scale(1.18) translate(-56 -57)",
-                path { d: "M31 47 C31 37 41 32 53 33 C63 34 72 35 79 38 C83 40 82 44 78 46 C70 50 62 55 54 60 C49 63 43 66 38 64 C33 62 31 56 31 47 Z", fill: "#f6efe0" }
-                path { d: "M53 34 C55 42 56 50 54 59", fill: "none", stroke: "#9a6a12", stroke_width: "1.5", stroke_linecap: "round", opacity: "0.5" }
-                path { d: "M45 64.5 C45 64.5 39 72 39 76 A6 6 0 0 0 51 76 C51 72 45 64.5 45 64.5 Z", fill: "#2f6b4f" }
-            }
-        }
-    }
-}
+/// Batna's launcher icon, as the sheet's app icon. Read straight from
+/// assets/src/icon/full.svg so the sheet can never keep an old icon again.
+const APP_ICON: &str = include_str!("../../../../assets/src/icon/full.svg");
 
 /// The summary's two chips: `#165 → #190` when the version is the same
 /// (preview and alpha builds), else `v0.1.0 (12) → v0.2.0 (30)`.
@@ -401,7 +391,7 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
         div { class: "us-backdrop", onclick: close }
         div { class: "us-sheet", role: "dialog", aria_modal: "true", aria_labelledby: "us-title",
             div { class: "us-head",
-                span { class: "us-logo", {app_mark()} }
+                span { class: "us-logo", dangerous_inner_html: APP_ICON }
                 div { class: "us-head-text",
                     h2 { id: "us-title", {crate::i18n::app::NAME},
                     span { class: "us-sr-only", " · {title}" }
@@ -639,7 +629,16 @@ fn StageCard(phase: Phase, stage: Stage) -> Element {
 
 #[cfg(test)]
 mod tests {
-    use super::{BuildChanges, SheetMode, earlier_divider};
+    use super::{APP_ICON, BuildChanges, SheetMode, earlier_divider};
+
+    /// The update sheet shows the same icon as the launcher, in the current
+    /// brand colour, not the pre-rebrand gold liver.
+    #[test]
+    fn sheet_icon_is_the_launcher_icon() {
+        assert!(APP_ICON.contains(crate::brand::LIVER));
+        assert!(APP_ICON.contains("#7a2e2a"), "brand ground changed: update this test and HANDOFF");
+        assert!(!APP_ICON.to_ascii_lowercase().contains("#9a6a12"));
+    }
 
     fn release(build: u64) -> BuildChanges {
         BuildChanges {

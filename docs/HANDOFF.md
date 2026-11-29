@@ -483,6 +483,10 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Lessons
 
+- The Lessons index uses the shared `study_ui` curriculum tree. A course opens
+  its lectures in place and each lecture opens its own lessons. A lesson's
+  printed page or slide range is beside its title. Lesson rows open the player
+  and the lecture page stays available as a separate action.
 - Opening a lesson or changing step focuses its active card. Short cards centre between the sticky controls and tall cards open at the heading.
 - The book page sheet expands referenced lesson steps in place as read-only previews, preserving the active attempt and answer lock.
 
@@ -508,7 +512,7 @@ Add a bullet here when a PR adds something a later agent must know.
   the card (sticky while a long step scrolls). Phones keep the bottom nav.
   `crates/app/src/learn/learn.css`; `screens-browser.cjs` asserts it at
   840/1280/1600px. Research basis: [LESSONS.md](LESSONS.md) § Reading layout.
-- **Book map on lesson rows** (#830): each Lessons-screen row has a third
+- **Book map on lesson search rows** (#830): each search result has a third
   line with the page range (`BookPages`, «سلايد» for slide courses) and the
   lecture's `topics` titles for the lesson's topics (`learn::section_titles`),
   one clipped line in list view, hidden in compact view; the player header
@@ -979,6 +983,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-29. Grouped the Lessons index by course and lecture with the shared curriculum tree.
 - 2026-11-29: «ارجع لباطنة» after Google sign-in, Share and the update-notice tap no longer start a second Batna screen (it crashed Kabar after a manual install): `BatnaFront` + `singleTop`; diagnostics keep the last Java crash and Rust panic.
 - 2026-11-29: the update sheet still drew the pre-rebrand gold liver inline; it now embeds `assets/src/icon/full.svg` (a test checks the maroon ground). The 2026.11.34 APK already shipped the maroon launcher icon.
 - 2026-11-26: Release gained a "Dry run" option (off by default), matching Steps; the three apps share one release flow.

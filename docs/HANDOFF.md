@@ -938,7 +938,7 @@ come from `batna-tools packs build --check` (its last line).
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
 | Study resume | Same-process resume, Today Continue and durable checkpoint merged (§ 10); process death not yet tested on a device |
 | Info sheet | Bottom sheet on phones; on tablet and Mac a floating card by the tapped chip, movable and resizable (§ 10 Info sheet) |
-| Brand | Liver maroon since 2026-11-26 (Mohamed approved the UI review): Paper/Night/True black and the launcher icon use the liver brand `#7a2e2a` (Night `#eba5ae`), liver-tissue green for right, bile gold for notes, burnt orange/amber for wrong, so Batna never looks like Steps' petrol. The redrawn liver mark (B0, 2026-11-08) sits beside the name in the top bar and sidebar (`brand.rs`) |
+| Brand | Liver maroon since 2026-11-26 (Mohamed approved the UI review): Paper/Night/True black and the launcher icon use the liver brand `#7a2e2a` (Night `#eba5ae`), liver-tissue green for right, bile gold for notes, burnt orange/amber for wrong, so Batna never looks like Steps' petrol. The redrawn liver mark (B0, 2026-11-08) sits beside the name in the top bar and sidebar (`brand.rs`); the update sheet shows `assets/src/icon/full.svg` itself, so it follows the launcher icon |
 | Critic / review rounds | Restarted at Mohamed's ask on 2026-11-13: strength reviews #820 (11-13) and #1356 (11-16), with rounds on 11-14 and 11-15 too. Each round files issues; owners fix and merge |
 | Open PRs / issues | On 2026-11-19: the #1385 round (tracker #1385) merged; left open there: two quote fixes that need `refs --write` where the book text is (hb.L17.lesson3 step 1, hem.L04.lesson3 step 7) |
 | Coverage | 95.05% when last measured (2026-11-04); floor 94 |
@@ -968,6 +968,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-29: the update sheet still drew the pre-rebrand gold liver inline; it now embeds `assets/src/icon/full.svg` (a test checks the maroon ground). The 2026.11.34 APK already shipped the maroon launcher icon.
 - 2026-11-26: Release gained a "Dry run" option (off by default), matching Steps; the three apps share one release flow.
 - 2026-11-26: lesson `**terms**` drop to weight 500 (ten or more per step competed with the `==key==` pill), and the Lessons search and abbreviations chip share one row.
 - 2026-11-26: Batna's own colours: Paper, Night and True black move from petrol to liver maroon (rose on dark), wrong becomes burnt orange/amber, and the launcher icons are re-exported on the maroon ground (`just icons`).

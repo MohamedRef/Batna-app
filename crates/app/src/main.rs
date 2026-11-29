@@ -168,7 +168,9 @@ fn main() {
                 Config::new()
                     .with_window(window)
                     .with_menu(settings::menu::initial())
-                    .with_disable_context_menu(true),
+                    // The system menu brings Copy; study-shell's plain-copy
+                    // script shows it only over a selection or a text field.
+                    .with_disable_context_menu(false),
             )
             .launch(App);
     }
@@ -179,7 +181,17 @@ fn main() {
             dioxus::launch(App);
         }
     });
-    #[cfg(not(any(all(feature = "desktop", not(target_os = "android")), target_arch = "wasm32")))]
+    // Android: a long press must be free to select text for the system's
+    // Copy, so the WebView's contextmenu is not cancelled.
+    #[cfg(all(target_os = "android", feature = "mobile"))]
+    dioxus::LaunchBuilder::mobile()
+        .with_cfg(dioxus::mobile::Config::new().with_disable_context_menu(false))
+        .launch(App);
+    #[cfg(not(any(
+        all(feature = "desktop", not(target_os = "android")),
+        all(target_os = "android", feature = "mobile"),
+        target_arch = "wasm32"
+    )))]
     dioxus::launch(App);
 }
 
@@ -204,6 +216,10 @@ fn App() -> Element {
     // Android: a renderer reclaimed in the background ends Batna quietly
     // instead of crashing it; earlier crashes show in the diagnostics.
     use_hook(platform::webview_guard::install);
+    // Selected text copies as plain text (Cmd/Ctrl+C, menus, long-press).
+    use_hook(|| {
+        document::eval(&study_shell::plain_copy_script());
+    });
     // Background time must not inflate the answer duration if Android
     // resumes an existing in-memory Study session.
     study::use_foreground_reset();

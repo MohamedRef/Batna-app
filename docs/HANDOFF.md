@@ -880,6 +880,12 @@ has answered something since, one quiet line suggesting a new one (#1353).
   `questions <lecture>` starts lecture-filtered practice. Max 12 results:
   title hits first, then up to 3 lessons and 2 cards whose text holds the
   words (§ 10 Full-text search) and a «كل النتايج» row to the Lessons screen.
+- **Copy** (2026-11-29, `study_shell::plain_copy_script`): ⌘C, Edit › Copy and the right-click
+  Copy put plain text on the clipboard (the WebView's rich HTML pasted as a
+  picture in some apps). Right-click shows the system menu only over a
+  selection or a text field (an empty spot would offer only Reload), so
+  `with_disable_context_menu(false)` is safe. Android launches with the same
+  setting so a long press can select text; the web keeps the browser's menu.
 
 ### Phone layout (S24 Ultra, ~384dp)
 
@@ -992,6 +998,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-29. Copying selected text gives plain text everywhere (`study_shell::plain_copy_script`, study-libs #48): a `copy` handler writes only `text/plain`; the desktop WebView's right-click menu (with Copy) is back, shown only over a selection or a text field; Android no longer cancels `contextmenu`, so long-press selection works. Test: `node --test crates/app/tests/plain-copy.test.cjs` (runs the shared test).
 
 - 2026-11-29. A page-citation quote card stays open while a finger or pen touches or scrolls it, closes 2 s after the finger lifts or at once on a tap outside (`assets/hover.js`; node test in `tests/ui-runtime.test.mjs`).
 

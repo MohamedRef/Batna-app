@@ -424,9 +424,12 @@ fn Stage(
     let course = batna_core::program::course_of(&seed).to_string();
     let has_abbr = use_hook(|| !crate::abbrsheet::entries(&texts, Some(&course)).is_empty());
     let show_lecturer = lecturer_shown(&step, quote_held);
+    let show_remind = !try_done && !step.remind.is_empty();
     rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Article, class: "ls-stage", tabindex: "-1", hidden: !current, "data-kind": step.body.kind(), "data-n": k + 1, "data-course": "{course}",
-            "data-study-split": if show_lecturer { "columns" } else { "stack" },
+            // Wide screens set the step's extras (reminders, lecturer notes)
+            // beside it instead of under it (study_ui::LESSON_LAYOUT_CSS).
+            "data-study-split": study_ui::lesson_split(show_lecturer || show_remind),
             div { class: "ls-stage-main",
                 if try_done {
                     div { class: "ls-try-done",
@@ -440,18 +443,22 @@ fn Stage(
                         StepView { key: "{r}", body: step.body.clone(), seed: seed.clone(), on_answer }
                     }
                 }
-                // A تحشيشة this topic already has, from this lesson or another.
-                if !try_done && !step.remind.is_empty() {
-                    super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
-                }
             }
-            // What a lecturer adds (Dr. Allam): held like the book quote
-            // until a question, reveal or hidden table is answered, so it
-            // never gives the answer away.
-            if lecturer_shown(&step, quote_held) {
-                div { class: "ls-lecturer",
-                    for (n , note) in step.lecturer.iter().enumerate() {
-                        super::steps::Aside { key: "{n}", tone: note.tone, text: note.text.clone() }
+            if show_remind || show_lecturer {
+                div { class: "ls-stage-aside", "data-study-split-part": "aside",
+                    // A تحشيشة this topic already has, from this lesson or another.
+                    if show_remind {
+                        super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
+                    }
+                    // What a lecturer adds (Dr. Allam): held like the book quote
+                    // until a question, reveal or hidden table is answered, so it
+                    // never gives the answer away.
+                    if show_lecturer {
+                        div { class: "ls-lecturer",
+                            for (n , note) in step.lecturer.iter().enumerate() {
+                                super::steps::Aside { key: "{n}", tone: note.tone, text: note.text.clone() }
+                            }
+                        }
                     }
                 }
             }

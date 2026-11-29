@@ -1316,3 +1316,10 @@ state; details live in the PR and in § 10.
 - 2026-11-05: sources and the whole project folder + memory notes backed up to the private repo `MohamedRef/Batna-sources` (§ 8).
 - 2026-11-05: handoff docs added (`AGENTS.md`, this file, course briefs, content scripts).
 - 2026-11-04: `1.0.0-alpha.2` released (#726); final critic round closed.
+
+### Release signing change, 2026-11-28
+
+The first build using the new Android certificate and update verification key requires a manual installation. Export the existing Android data before uninstalling. The macOS bundle uses a new per-app self-signed certificate with the same common name. Verify the new fingerprints before installing.
+
+- Android release certificate SHA-256: `b7b814c7acd478c62add5d2d5dfd640706da908304eb7645356c09b03a4fedd6`
+- macOS signing certificate SHA-256: `9a72432980e8bb3ce973adf5677b20f66d865121e922b021eece1a50465ddbf2`

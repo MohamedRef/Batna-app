@@ -227,6 +227,12 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 .ls-seg[data-state="done"] { background: var(--accent); }
 .ls-seg[data-state="now"] { background: var(--accent); opacity: 0.55; }
 .ls-count { flex: none; font-variant-numeric: tabular-nums; }
+/* The focus button joins the bar on phones too: on the narrowest screens
+   the bar tightens and drops the "3/12" count (the step meter shows it). */
+@media (max-width: 379.98px) {
+  .ls-bar:has(.study-focus-toggle) { gap: var(--sp-2); }
+  .ls-bar:has(.study-focus-toggle) .ls-count { display: none; }
+}
 /* Name the lesson and keep its English lecture label separate. */
 .ls-context { display: flex; flex-direction: column; gap: var(--sp-1); min-inline-size: 0; }
 .ls-context.study-lesson-heading { display: grid; }

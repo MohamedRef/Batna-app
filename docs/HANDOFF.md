@@ -491,7 +491,10 @@ Add a bullet here when a PR adds something a later agent must know.
 - The Lessons index uses the shared `study_ui` curriculum tree. A course opens
   its lectures in place and each lecture opens its own lessons. A lesson's
   printed page or slide range is beside its title. Lesson rows open the player
-  and the lecture page stays available as a separate action.
+  and the lecture page stays available as a separate action. Depth reads from
+  one accent rail, not stacked fills: courses are large rows over a hairline,
+  the open lecture has an accent bar, and lessons hang on a line with a node
+  coloured by the row's `data-state` (done green, current/next accent, new a ring).
 - Opening a lesson or changing step focuses its active card. Short cards centre between the sticky controls and tall cards open at the heading.
 - The book page sheet expands referenced lesson steps in place as read-only previews, preserving the active attempt and answer lock.
 
@@ -987,6 +990,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-11-29. Restyled the Lessons tree with one accent rail and per-lesson progress nodes (study-libs #45).
 
 - 2026-11-29. Added the lecture and daily lesson progress switch and reorganized the blood-based score explanation.
 

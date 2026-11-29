@@ -117,7 +117,6 @@ fn table_order_and_sort_feedback() {
         learn::no_match("ascites"),
         "مفيش درس فيه «ascites». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي."
     );
-    assert_eq!(learn::lecture_n("كبد", "3"), "كبد › المحاضرة 3");
     assert_eq!(learn::lessons_n(1), "درس واحد");
     assert_eq!(learn::lessons_n(2), "درسين");
     assert_eq!(learn::lessons_n(6), "6 دروس");

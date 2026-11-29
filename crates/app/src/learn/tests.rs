@@ -794,11 +794,11 @@ fn the_list_searches_lessons_and_clears_the_search() {
     let hits = d.find(|e| e.has_class("ls-item"));
     assert!(hits.iter().any(|h| norm(&h.text).contains(&norm(&l.title))), "{}", d.html());
     assert!(shows(&d, "ls-group"));
-    assert!(!shows(&d, "ls-others"), "the other lectures hide while searching");
+    assert!(!shows(&d, "study-curriculum"), "the tree hides while searching");
     // × clears it.
     d.click(is("ls-search-clear"));
     assert!(!shows(&d, "ls-group"));
-    assert!(shows(&d, "ls-others"));
+    assert!(shows(&d, "study-curriculum"));
     // Nothing found: says so, and with one course in view offers all.
     d.input(|e| e.tag == "input", "zzqx-no-lesson");
     assert!(d.html().contains(&tx::no_match("zzqx-no-lesson")));
@@ -858,7 +858,7 @@ fn rows_show_each_lessons_state_and_open_it() {
         .unwrap();
     leave_at(b, 2, crate::store::now_ms());
     let mut d = list();
-    d.read(|| *SHOWN.write() = Some(lec.to_string()));
+    d.read(|| *super::tree::BROWSE.write() = super::tree::Selection::Lecture(lec.into()));
     d.settle();
     let rows = d.find(|e| e.has_class("ls-item"));
     let row = |id: &Lesson| {
@@ -880,6 +880,7 @@ fn rows_show_each_lessons_state_and_open_it() {
     // The lecture card leads back into the lesson left part-way.
     let go = d.find(is("ls-lec-go")).remove(0);
     assert!(go.text.contains(tx::CONTINUE));
+    assert_eq!(go.attr("type"), Some("button"));
     assert!(d.html().contains(&tx::resume_at(3, b.steps.len())));
     d.click(is("ls-lec-go"));
     assert_eq!(d.read(|| OPEN.peek().clone()), Some(b.id.clone()));
@@ -894,7 +895,7 @@ fn a_lesson_left_in_another_lecture_gets_a_card_back_to_it() {
     leave_at(l, 1, crate::store::now_ms() + 60_000);
     let mut d = list();
     // Another lecture is picked: the card leads back.
-    d.read(|| *SHOWN.write() = Some(other.to_string()));
+    d.read(|| *super::tree::BROWSE.write() = super::tree::Selection::Lecture(other.into()));
     d.settle();
     let card = d.find(is("ls-resume")).remove(0);
     assert!(card.text.contains(tx::LEFT_OFF_KICKER));
@@ -904,23 +905,28 @@ fn a_lesson_left_in_another_lecture_gets_a_card_back_to_it() {
 }
 
 #[test]
-fn other_lectures_pick_a_lecture_or_open_its_page() {
-    let (lec, _) = claim_lecture();
+fn curriculum_nests_lessons_and_opens_the_selected_route() {
+    let (lec, lessons) = claim_lecture();
     let mut d = list();
     let title = Library::get().title(lec).to_string();
-    d.click(|e| e.has_class("ls-other") && !e.has_class("ls-soon") && norm(&e.text).contains(&norm(&title)));
-    assert_eq!(d.read(|| SHOWN.peek().clone()), Some(lec.to_string()));
-    assert!(d.find(is("ls-lec")).remove(0).text.contains(&title));
-    // The lecture page link on the card.
+    let course = Library::get().course_short(lec);
+    let lecture_button =
+        |e: &El| e.has_class("study-curriculum-heading") && norm(&e.text).contains(&norm(&title));
+    d.read(|| *super::tree::BROWSE.write() = super::tree::Selection::Closed);
+    d.settle();
+    assert!(d.find(lecture_button).is_empty());
+    d.click(|e| e.has_class("study-curriculum-heading") && e.text == course);
+    assert_eq!(d.find(lecture_button)[0].attr("aria-expanded"), Some("false"));
+    d.click(lecture_button);
+    assert_eq!(d.find(lecture_button)[0].attr("aria-expanded"), Some("true"));
+    assert!(d.find(is("ls-tree-item")).iter().any(|e| e.attr("data-lesson") == Some(lessons[0].id.as_str())));
+    d.click_in(|e| e.attr("data-lesson") == Some(lessons[0].id.as_str()), is("study-curriculum-lesson"));
+    assert_eq!(d.read(|| OPEN.peek().clone()), Some(lessons[0].id.clone()));
+    d.read(|| *OPEN.write() = None);
+    d.settle();
+    assert_eq!(d.find(lecture_button)[0].attr("aria-expanded"), Some("true"));
     d.click(is("ls-lec-page"));
     assert_eq!(d.read(|| crate::lecture::shown(crate::Screen::Learn)), Some(lec.to_string()));
-    // A lecture with no lessons yet opens its page.
-    let mut d = list();
-    if d.find(is("ls-soon")).is_empty() {
-        return;
-    }
-    d.click(is("ls-soon"));
-    assert!(d.read(|| crate::lecture::shown(crate::Screen::Learn)).is_some());
 }
 
 #[derive(Props, Clone, PartialEq)]

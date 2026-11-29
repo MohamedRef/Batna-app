@@ -18,4 +18,4 @@ pub const LIST_LABEL: &str = "القايمة";
 pub const SPLIT_HANDLE: &str = "تغيير عرض السؤال والشرح";
 pub const SPLIT_HELP: &str = "اسحب الفاصل، أو استخدم الأسهم. ضغطتين ترجع التقسيم الافتراضي.";
 pub const FOCUS_ENTER: &str = "تركيز";
-pub const FOCUS_LEAVE: &str = "إظهار القائمة";
+pub const FOCUS_LEAVE: &str = "اطلع من التركيز";

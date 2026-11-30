@@ -273,3 +273,42 @@ fn inputs_parse_from_yaml_shapes() {
     assert!(Inputs::new().num("x", f64::NAN).get_num("x").is_err());
     assert!(Inputs::new().num("x", 0.0).get_pos("x").is_err());
 }
+
+#[test]
+fn field_builders_set_kind_hint_and_normal_range() {
+    let n = num("na", "Sodium", "mEq/L", 100.0, 180.0, 1.0).hint("serum").normal(135.0, 145.0);
+    assert_eq!(n.kind, FieldKind::Number { unit: "mEq/L", min: 100.0, max: 180.0, step: 1.0 });
+    assert_eq!((n.hint, n.optional), ("serum", false));
+    assert_eq!(n.limits(), Some((100.0, 180.0)));
+    assert_eq!(n.normal.unwrap().place(130.0, None), Place::Low);
+    assert_eq!(n.normal.unwrap().place(140.0, None), Place::Normal);
+    assert_eq!(n.normal.unwrap().place(150.0, None), Place::High);
+
+    let up = num("lac", "Lactate", "mmol/L", 0.0, 30.0, 0.1).normal_up_to(2.0).normal.unwrap();
+    assert_eq!((up.low, up.high, up.below), (f64::NEG_INFINITY, 2.0, false));
+    assert_eq!(up.place(2.0, None), Place::Normal);
+
+    let under = num("tg", "Triglycerides", "mg/dL", 0.0, 5000.0, 1.0).normal_under(150.0).normal.unwrap();
+    assert!(under.below);
+    assert_eq!(under.place(150.0, None), Place::High);
+    assert_eq!(under.place(149.0, None), Place::Normal);
+
+    let from = num("sbp", "Systolic", "mmHg", 0.0, 300.0, 1.0).normal_from(90.0).normal.unwrap();
+    assert_eq!((from.low, from.high), (90.0, f64::INFINITY));
+    assert_eq!(from.place(80.0, None), Place::Low);
+
+    let hb = num("hb", "Haemoglobin", "g/dL", 2.0, 25.0, 0.1).normal_sex((13.5, 17.5), (12.0, 15.5));
+    let hb = hb.normal.unwrap();
+    assert_eq!(hb.bounds(Some(false)), (13.5, 17.5));
+    assert_eq!(hb.bounds(Some(true)), (12.0, 15.5));
+    assert_eq!(hb.bounds(None), (12.0, 17.5));
+    assert_eq!(hb.place(13.0, Some(true)), Place::Normal);
+    assert_eq!(hb.place(13.0, Some(false)), Place::Low);
+
+    let f = flag("ascites", "Ascites").optional();
+    assert_eq!((f.kind, f.optional, f.limits()), (FieldKind::Flag, true, None));
+    let c = choice("sex", "Sex", &[("male", "Male"), ("female", "Female")]).optional();
+    assert!(matches!(c.kind, FieldKind::Choice(o) if o.len() == 2));
+    assert_eq!(c.limits(), None);
+    assert!(c.optional);
+}

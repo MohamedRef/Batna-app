@@ -1023,6 +1023,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-30. Coverage on main had slipped to 93.99% (floor 94): a core test now runs the calculator field builders (`calc/spec.rs`) at runtime.
 - 2026-11-30. Today adopted the shared lesson and review start cards (study-libs #53).
 - 2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step's reminders (تحشيشة) join the lecturer notes in a side column beside the step instead of under it (`study_ui::lesson_split`, `data-study-split-part="aside"`, study-libs #51; `learn/player.rs` `Stage`: `.ls-stage-main`, `.ls-stage-aside`). Narrow panes and the narrow reading width keep one column.
 - 2026-11-29. «ارجع للي كنت فيه»: after a jump from a lesson step, a review card, a question, a case or a lecture page, a bar goes straight back to that spot (§ 10 Back to where I was; study-libs #49).

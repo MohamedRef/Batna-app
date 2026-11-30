@@ -390,10 +390,11 @@ fn today_lists_its_lessons_and_links_to_the_whole_plan() {
         plan: Plan,
     }
     fn app(p: P) -> Element {
+        let lessons = super::use_today_lesson_plan(Some(&p.plan));
         rsx! {
             crate::browser_fixture::Shell { screen: crate::Screen::Today, focus: false,
                 Spy {}
-                super::TodayLessons { plan: p.plan }
+                super::TodayLessons { summary: lessons.summary, items: lessons.items }
             }
         }
     }

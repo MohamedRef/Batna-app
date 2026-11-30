@@ -97,19 +97,37 @@ fn agenda_cards(agenda: &Agenda, lessons: &[LessonEntry]) -> Vec<LessonCardItem>
         .collect()
 }
 
-#[component]
-pub(crate) fn TodayLessons(plan: Plan) -> Element {
-    let ui = use_context::<Ui>();
-    let today = plan.days.first().map(|first| first.day);
+#[derive(Default)]
+pub(crate) struct TodayLessonPlan {
+    pub summary: String,
+    pub items: Vec<LessonCardItem>,
+    pub next: Option<(&'static str, &'static str)>,
+}
+
+pub(crate) fn use_today_lesson_plan(plan: Option<&Plan>) -> TodayLessonPlan {
+    let today = plan.and_then(|plan| plan.days.first()).map(|first| first.day);
     let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
+    let Some(plan) = plan else { return TodayLessonPlan::default() };
     let lessons = catalog.read();
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let Some(agenda) =
-        lesson_agendas(&plan, &lessons, daily).into_iter().next().filter(|day| !day.portions.is_empty())
+        lesson_agendas(plan, &lessons, daily).into_iter().next().filter(|day| !day.portions.is_empty())
     else {
-        return rsx! {};
+        return TodayLessonPlan::default();
     };
-    let summary = agenda_summary(&agenda);
+    TodayLessonPlan {
+        summary: agenda_summary(&agenda),
+        items: agenda_cards(&agenda, &lessons),
+        next: agenda.next_lesson.map(|i| (lessons[i].0.id.as_str(), lessons[i].0.title.as_str())),
+    }
+}
+
+#[component]
+pub(crate) fn TodayLessons(summary: String, items: Vec<LessonCardItem>) -> Element {
+    let ui = use_context::<Ui>();
+    if items.is_empty() {
+        return rsx! {};
+    }
     rsx! {
         section { class: "td-lesson-plan",
             div { class: "td-lesson-heading",
@@ -123,7 +141,7 @@ pub(crate) fn TodayLessons(plan: Plan) -> Element {
                 }, {tx::PLAN} }
             }
             CompactLessonCards {
-                items: agenda_cards(&agenda, &lessons),
+                items,
                 more_label: tx::MORE,
                 done_label: tx::DONE,
                 on_group: move |id: String| crate::courses::open_course_lessons(ui, &id),

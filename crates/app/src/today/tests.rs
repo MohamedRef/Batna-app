@@ -403,6 +403,19 @@ fn todays_lesson_disclosure_and_lesson_row_do_not_start_card_review() {
         t.with(|| crate::learn::OPEN.peek().as_deref().is_some_and(|id| Library::get().lesson(id).is_some()))
     );
     assert!(t.with(|| crate::study::START.peek().is_none()));
+
+    home(&t);
+    t.click("data-study-start=\"lesson\"");
+    assert_eq!(screen(&t), Screen::Learn);
+    let lesson = t.with(|| crate::learn::OPEN.peek().clone()).expect("the planned lesson opens");
+    let (_, lesson) = Library::get().lesson(&lesson).expect("the planned lesson exists");
+    assert!(t.html().contains(&format!("title=\"{}\"", lesson.title)));
+    assert!(t.with(|| crate::study::START.peek().is_none()));
+
+    home(&t);
+    t.click("data-study-start=\"review\"");
+    assert_eq!(screen(&t), Screen::Study);
+    assert_eq!(t.with(|| crate::study::START.peek().as_ref().map(|start| start.minutes)), Some(15));
 }
 
 #[test]

@@ -244,8 +244,7 @@ fn ResumeStudy(index: usize, total: usize) -> Element {
     }
 }
 
-/// The one recommended start: what today holds in a sentence and the
-/// button that starts it. With an exam plan, the plan's day leads.
+/// Today's lessons and reviews use separate starts when a lesson is assigned.
 #[component]
 fn Hero(
     target: Option<DailyTarget>,
@@ -260,6 +259,18 @@ fn Hero(
     let ui = use_context::<Ui>();
     let review = use_review();
     let ready = due + new_today > 0;
+    let lessons = crate::plan::use_today_lesson_plan(target.as_ref().map(|t| &t.plan));
+    let lesson_action = lessons.next.map(|(id, title)| study_ui::StudyStartAction {
+        label: tx::START_TODAY_LESSONS.into(),
+        detail: title.into(),
+        on_open: EventHandler::new(move |()| crate::learn::open(ui, id)),
+    });
+    let review_action = (ready && lesson_action.is_some()).then(|| study_ui::StudyStartAction {
+        label: tx::START_REVIEW_SESSION.into(),
+        detail: tx::review_start_detail(minutes),
+        on_open: EventHandler::new(move |()| open_recommended(ui, true, None, minutes)),
+    });
+    let has_lesson_start = lesson_action.is_some();
     // With a plan, only the buttons navigate. Without a plan, the whole card is a shortcut.
     let next = crate::learn::next_lesson(&[]).map(|l| l.id.clone());
     let cta_next = next.clone();
@@ -287,8 +298,11 @@ fn Hero(
                     None => rsx! {},
                 }
             }
+            if has_lesson_start {
+                study_ui::StudyStartActions { lesson: lesson_action, review: review_action }
+            }
             if let Some(t) = target.clone() {
-                // The plan's day says what today holds; the start follows it.
+                crate::plan::TodayLessons { summary: lessons.summary, items: lessons.items }
                 PlanHero { t, due, due_minutes }
             } else if ready {
                 h2 { {tx::headline(due, new_today)} }
@@ -309,20 +323,21 @@ fn Hero(
                     }
                 }
             }
-            // A direct keyboard action; prevent also firing the full-card click.
-            button {
-                class: "btn btn-lg btn-on-hero td-go",
-                r#type: "button",
-                onclick: move |e: MouseEvent| {
-                    e.stop_propagation();
-                    open_recommended(ui, ready, cta_next.as_deref(), minutes);
-                },
-                if ready {
-                    {tx::start_session(minutes)}
-                } else {
-                    {tx::OPEN_NEXT_LESSON}
+            if !has_lesson_start {
+                button {
+                    class: "btn btn-lg btn-on-hero td-go",
+                    r#type: "button",
+                    onclick: move |e: MouseEvent| {
+                        e.stop_propagation();
+                        open_recommended(ui, ready, cta_next.as_deref(), minutes);
+                    },
+                    if ready {
+                        {tx::start_session(minutes)}
+                    } else {
+                        {tx::OPEN_NEXT_LESSON}
+                    }
+                    {crate::icons::arrow_go()}
                 }
-                {crate::icons::arrow_go()}
             }
         }
     }
@@ -396,7 +411,6 @@ fn PlanHero(t: DailyTarget, due: usize, due_minutes: u32) -> Element {
     };
     let mut ui = use_context::<Ui>();
     rsx! {
-        crate::plan::TodayLessons { plan: t.plan.clone() }
         div { class: "plan-line",
             button {
                 class: "tap tap-plain ring-tap",
@@ -615,7 +629,7 @@ mod hierarchy_tests {
     #[test]
     fn daily_study_and_continuation_come_before_secondary_shortcuts() {
         let source = include_str!("mod.rs");
-        let today = source.split("/// The one recommended start").next().unwrap();
+        let today = source.split("fn Hero(").next().unwrap();
         let sections = [
             "Hero { target:",
             "div { class: \"stat-tiles\"",
@@ -640,7 +654,8 @@ mod hierarchy_tests {
         assert!(hero.contains("target.is_none().then("));
         assert!(hero.contains("onclick: card_click"));
         assert!(hero.contains("r#type: \"button\""));
-        assert!(hero.contains("e.stop_propagation();\n                    open_recommended("));
+        assert!(hero.contains("e.stop_propagation();"));
+        assert!(hero.contains("open_recommended(ui, ready, cta_next.as_deref(), minutes)"));
     }
 
     #[test]

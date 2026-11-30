@@ -3,7 +3,7 @@
 
 mod agenda;
 pub(crate) use agenda::today_lesson_progress;
-pub(crate) use agenda::{LessonAgenda, LessonCalendar, TodayLessons};
+pub(crate) use agenda::{LessonAgenda, LessonCalendar, TodayLessons, use_today_lesson_plan};
 
 use std::rc::Rc;
 

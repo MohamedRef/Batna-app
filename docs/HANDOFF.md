@@ -956,12 +956,17 @@ further; don't change FSRS or Undo speculatively.
   a build of that commit, not a version or a feed. Unzip twice, move Batna.app
   to Applications, `xattr -dr com.apple.quarantine /Applications/Batna.app`.
   Fails rather than ship unsigned if `BATNA_MAC_CERT_*` is missing.
-- Linux apt installs in CI and Coverage go through `scripts/ci-apt-install.sh`, and the
-  Settings/Screens browser runs call it with no packages before `playwright install --with-deps`:
-  it walks a mirror list (Azure, archive.ubuntu.com, kernel.org, MIT), skips
-  names that don't resolve, rewrites every file in `/etc/apt` (including
-  `apt-mirrors.txt`) to the chosen mirror and time-boxes each try (on
-  2026-11-11 both ubuntu.com names failed DNS and jobs hung for an hour).
+- Linux apt installs (Coverage, Lesson figures, Screens and Settings browser runs)
+  go through the shared study-libs action `.github/actions/apt-install`
+  (pinned by commit, like `dx`), with `packages:` or `chromium-deps:` (the
+  Playwright CLI, for `install-deps chromium`); with neither it only switches
+  apt to a working mirror before `playwright install --with-deps`. It walks a
+  mirror list (Azure, archive.ubuntu.com, kernel.org, MIT), skips names that
+  don't resolve, rewrites every Ubuntu source in `/etc/apt` (any
+  `*.archive.ubuntu.com`, `security.ubuntu.com`, and `apt-mirrors.txt`) to the
+  chosen mirror and time-boxes each try (2026-11-11 both ubuntu.com names
+  failed DNS; 2026-11-30 the runner's `us-east-1.ec2` mirror and
+  security.ubuntu.com refused connections). It replaced `scripts/ci-apt-install.sh`.
 
 - Android helper activities (`SignInReturnActivity` behind «ارجع لباطنة»,
   Share, the update-notice tap) bring the running Batna forward through
@@ -1023,6 +1028,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-11-30. Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; CI apt installs use the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.
 - 2026-11-30. Coverage on main had slipped to 93.99% (floor 94): a core test now runs the calculator field builders (`calc/spec.rs`) at runtime.
 - 2026-11-30. Today adopted the shared lesson and review start cards (study-libs #53).
 - 2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step's reminders (تحشيشة) join the lecturer notes in a side column beside the step instead of under it (`study_ui::lesson_split`, `data-study-split-part="aside"`, study-libs #51; `learn/player.rs` `Stage`: `.ls-stage-main`, `.ls-stage-aside`). Narrow panes and the narrow reading width keep one column.

@@ -391,7 +391,7 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
         div { class: "us-backdrop", onclick: close }
         div { class: "us-sheet", role: "dialog", aria_modal: "true", aria_labelledby: "us-title",
             div { class: "us-head",
-                span { class: "us-logo", dangerous_inner_html: APP_ICON }
+                span { class: "us-logo", aria_hidden: "true", dangerous_inner_html: APP_ICON }
                 div { class: "us-head-text",
                     h2 { id: "us-title", {crate::i18n::app::NAME},
                     span { class: "us-sr-only", " · {title}" }

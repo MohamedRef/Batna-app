@@ -3,6 +3,8 @@ use super::count::{LESSON, MINUTE, count};
 pub const MORE: &str = "باقي الدروس";
 pub const DONE: &str = "خلصته";
 pub const PART: &str = "جزء من الدرس";
+/// The short unit after a lesson card's minutes badge («40 د»).
+pub const MINUTE_UNIT: &str = "د";
 pub const TODAY: &str = "دروس النهارده";
 pub const PLAN: &str = "كل الخطة";
 pub fn remaining(lessons: u32, minutes: u32) -> String {

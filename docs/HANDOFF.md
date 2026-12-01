@@ -1000,6 +1000,8 @@ further; don't change FSRS or Undo speculatively.
 
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
 
+Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
+
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes; a step's reminders (تحشيشة) and lecturer notes sit in a side column beside it (2026-11-29). Inline page and glossary hints preserve the active step.
 
 Refresh this table (and its date) in any PR that changes one of its rows.
@@ -1045,6 +1047,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. Review-bot trial fixes (Gitar on replays of the last 40 PRs, SonarQube Cloud on an experiment branch): the page quote card's linger restarts on each scroll inside it (#1538), a lesson reopened by «ارجع للي كنت فيه» keeps its × destination (`returns::Spot::Lesson.from`, #1539), calendar labels use `i18n::count` (#1541), the minutes unit lives in i18n (#1542), the update sheet logo is `aria-hidden` (#1543), hb.L01 FIB-4 keeps `(مش في الكتاب)` (#1540).
 - 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).
 - 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.
 - 2026-11-30. Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; CI apt installs use the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.

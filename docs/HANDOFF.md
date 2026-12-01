@@ -832,7 +832,9 @@ the back or leaving the page pushes too (`study_sync::FOREGROUND_JS`: `false`
 «ابدأ مذاكرة الدروس» follows `study_lesson_scheduler::continue_lesson`: a
 lesson left part-way on any device reopens at its saved step (`lessonpos.<id>`);
 once it is finished, the day's own rotation picks the next lesson as before
-(Mohamed, 2026-12-01). With no plan, the hero's lesson shortcut does the same.
+(Mohamed, 2026-12-01). A lesson opened at a step only to look (`open_at`:
+a book page, «اشرحهولي») doesn't write the place on opening; moving on or
+answering there does. With no plan, the hero's lesson shortcut does the same.
 Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
 
 ### Full-text search (#1350)
@@ -1049,6 +1051,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).
 - 2026-12-01. the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.
 - 2026-12-01. The page quote card's scroll linger only extends a countdown a finger or pen release started (`lingering` in `hover.js`), so a mouse wheel over a hovered or pinned card never closes it (Gitar on #1546).
 - 2026-12-01. Review-bot trial fixes (Gitar on replays of the last 40 PRs, SonarQube Cloud on an experiment branch): the page quote card's linger restarts on each scroll inside it (#1538), a lesson reopened by «ارجع للي كنت فيه» keeps its × destination (`returns::Spot::Lesson.from`, #1539), calendar labels use `i18n::count` (#1541), the minutes unit lives in i18n (#1542), the update sheet logo is `aria-hidden` (#1543), hb.L01 FIB-4 keeps `(مش في الكتاب)` (#1540).

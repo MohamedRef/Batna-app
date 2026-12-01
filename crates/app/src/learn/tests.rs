@@ -1129,6 +1129,15 @@ fn jump_root(j: Jump) -> Element {
         crate::returns::ReturnBar {}
         button { class: "t-jump", onclick: { let to = j.to.clone(); move |_| open_at(ui, &to, 0) }, "jump" }
         button { class: "t-list", onclick: move |_| *OPEN.write() = None, "list" }
+        button {
+            class: "t-bank",
+            onclick: move |_| {
+                crate::returns::leave(ui);
+                let mut screen = ui.screen;
+                screen.set(crate::Screen::Bank);
+            },
+            "bank"
+        }
         Learn {}
     }
 }
@@ -1163,6 +1172,22 @@ fn a_jump_to_another_lesson_offers_the_way_back_to_the_step_he_left() {
     assert!(shows(&d, "study-return"));
     d.click(|e| e.has_class("study-return-close"));
     assert!(!shows(&d, "study-return"));
+}
+
+#[test]
+fn going_back_to_a_lesson_keeps_where_its_close_button_goes() {
+    // Gitar on #1485 (issue #1539): reopening the lesson from another screen
+    // used to make that screen the lesson's origin.
+    let (a, _) =
+        claim(|l, k, _| k == 0 && l.steps.len() > 3 && l.steps[..3].iter().all(|s| reading(&s.body)));
+    let (b, _) = claim(|l, k, _| k == 0 && l.steps.len() > 1);
+    let mut d = Dom::with_props(jump_root, Jump { from: a.id.clone(), at: 2, to: b.id.clone() });
+    d.click(|e| e.has_class("t-bank"));
+    assert!(screen_is(&d, "Bank"));
+    d.click(|e| e.has_class("study-return-go"));
+    assert_eq!(d.read(|| OPEN.peek().clone()), Some(a.id.clone()));
+    assert!(screen_is(&d, "Learn"));
+    assert_eq!(d.read(|| *FROM.peek()), crate::Screen::Study);
 }
 
 #[test]

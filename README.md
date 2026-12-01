@@ -79,3 +79,7 @@ CI, releases, rules, current state and open work.
 | [TESTING.md](docs/TESTING.md) | Test harnesses and browser checks |
 | [UI-MAINTENANCE.md](docs/UI-MAINTENANCE.md) | UI architecture and improvement priorities |
 | [ANKI.md](docs/ANKI.md) | The Anki export |
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). It does not cover the textbook material: quotes from the book in `content/` and book figure crops (`book: true`) stay with their copyright holders, used here for personal study. Fonts, sounds, datasets and other third-party files listed in [ATTRIBUTION.md](ATTRIBUTION.md) keep their own licences.

@@ -1049,6 +1049,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. The page quote card's scroll linger only extends a countdown a finger or pen release started (`lingering` in `hover.js`), so a mouse wheel over a hovered or pinned card never closes it (Gitar on #1546).
 - 2026-12-01. Review-bot trial fixes (Gitar on replays of the last 40 PRs, SonarQube Cloud on an experiment branch): the page quote card's linger restarts on each scroll inside it (#1538), a lesson reopened by «ارجع للي كنت فيه» keeps its × destination (`returns::Spot::Lesson.from`, #1539), calendar labels use `i18n::count` (#1541), the minutes unit lives in i18n (#1542), the update sheet logo is `aria-hidden` (#1543), hb.L01 FIB-4 keeps `(مش في الكتاب)` (#1540).
 - 2026-12-01. The code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).

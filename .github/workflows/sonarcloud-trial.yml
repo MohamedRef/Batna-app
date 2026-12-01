@@ -1,0 +1,100 @@
+# SonarQube Cloud trial: an experiment that lives only on this branch and never goes to main.
+# It runs on pushes to this branch and by hand, blocks nothing, and prints the findings into
+# the job log so they can be read without opening sonarcloud.io.
+name: SonarQube Cloud trial
+
+on:
+  push:
+    branches: [claude/project-thread-hg4b5l]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-trial-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KEY: MohamedRef_Batna-app
+
+jobs:
+  sonar:
+    name: SonarQube Cloud analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - name: Check the SonarQube Cloud token is set
+        id: token
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::warning::SONAR_TOKEN secret is not set yet; skipping the analysis."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.token.outputs.present == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.token.outputs.present == 'true'
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        if: steps.token.outputs.present == 'true'
+        with:
+          key: sonarcloud-trial-clippy
+      - name: Clippy report for SonarQube Cloud
+        if: steps.token.outputs.present == 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p build/sonar-empty-classes
+          # Same two runs as ci.yml. --cap-lints warn turns deny lints into warnings so every
+          # crate is reported; --keep-going keeps checking after a crate fails.
+          cargo clippy --workspace --exclude batna-app --all-targets --keep-going --message-format=json -- --cap-lints warn > build/clippy-report.json
+          cargo clippy -p batna-app --no-default-features --all-targets --keep-going --message-format=json -- --cap-lints warn >> build/clippy-report.json
+      - name: SonarQube Cloud scan
+        if: steps.token.outputs.present == 'true'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          # This branch is a copy of main, so the analysis is filed as main. Nothing is pushed to main.
+          args: -Dsonar.branch.name=main -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600
+        continue-on-error: true
+      - name: Measures
+        if: steps.token.outputs.present == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: curl -sSf -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/measures/component?component=$KEY&metricKeys=ncloc,bugs,vulnerabilities,code_smells,security_hotspots,duplicated_lines_density,reliability_rating,security_rating,sqale_rating,ncloc_language_distribution" | jq -c '.component.measures[] | {metric, value}'
+      - name: Issues
+        if: steps.token.outputs.present == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          mkdir -p sonar-findings
+          for p in 1 2 3 4 5 6 7 8; do
+            curl -sSf -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/issues/search?componentKeys=$KEY&resolved=false&ps=500&p=$p" > "sonar-findings/issues-$p.json"
+            jq -r '.issues[] | "ISSUE|" + (.impacts|map(.softwareQuality+":"+.severity)|join(",")) + "|" + .rule + "|" + (.component|sub("^[^:]*:";"")) + ":" + ((.line//0)|tostring) + "|" + (.message|gsub("\n";" "))' "sonar-findings/issues-$p.json"
+            [ "$(jq '.issues|length' "sonar-findings/issues-$p.json")" -lt 500 ] && break
+          done
+      - name: Security hotspots
+        if: steps.token.outputs.present == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          curl -sSf -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/hotspots/search?projectKey=$KEY&ps=500" > sonar-findings/hotspots.json
+          jq -r '.hotspots[] | "HOTSPOT|" + .vulnerabilityProbability + "|" + .securityCategory + "|" + .ruleKey + "|" + (.component|sub("^[^:]*:";"")) + ":" + ((.line//0)|tostring) + "|" + .message' sonar-findings/hotspots.json
+      - uses: actions/upload-artifact@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          name: sonar-findings
+          path: |
+            sonar-findings
+            build/clippy-report.json

@@ -579,3 +579,38 @@ fn a_fixed_wrong_mark_is_said_once_and_opens_in_a_session() {
     let start = t.with(|| crate::study::START.peek().clone()).expect("a session");
     assert_eq!(start.items, Some(vec![items[0].id.clone()]));
 }
+
+#[test]
+fn todays_lesson_button_reopens_the_lesson_left_part_way_on_any_device() {
+    use crate::tap_dom::TestDom;
+    crate::store::use_memory_store();
+    // Another device left this lesson at step 3; the rotation would pick another.
+    let (_, away) = Library::get().all_lessons().last().unwrap();
+    let place =
+        batna_core::assignments::LastPlace { lesson: away.id.clone(), step: 3, finished: false, at_ms: 1 };
+    crate::learn::last::set_for_test(Some(&place.encode()));
+    let mut t = TestDom::of(|| {
+        use_hook(|| {
+            *crate::plan::SETTINGS.write() = PlanSettings { daily_minutes: 180, ..PlanSettings::default() }
+        });
+        shell(rsx! {
+            Spy {}
+            Hero { target: Some(target(Focus::Learn)), due: 2, new_today: 0, unseen: 30, due_minutes: 7,
+                due_tomorrow: 9, nothing: false, minutes: 15 }
+        })
+    });
+    assert!(t.html().contains(&away.title), "the button names the lesson it reopens");
+    t.click("data-study-start=\"lesson\"");
+    assert_eq!(screen(&t), Screen::Learn);
+    assert_eq!(t.with(|| crate::learn::OPEN.peek().clone()).as_deref(), Some(away.id.as_str()));
+    // Finished there: the day's rotation picks the next lesson again.
+    let done = batna_core::assignments::LastPlace { finished: true, ..place };
+    crate::learn::last::set_for_test(Some(&done.encode()));
+    t.with(crate::learn::last::reload);
+    home(&t);
+    t.settle();
+    t.click("data-study-start=\"lesson\"");
+    let next = t.with(|| crate::learn::OPEN.peek().clone()).unwrap();
+    assert_ne!(next, away.id);
+    crate::learn::last::set_for_test(None);
+}

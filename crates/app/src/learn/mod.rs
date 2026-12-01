@@ -11,6 +11,7 @@ mod browser;
 mod highlight;
 pub(crate) mod inline_ref;
 mod item_picture;
+pub mod last;
 pub use item_picture::ItemPicture;
 mod player;
 mod practice;
@@ -192,6 +193,7 @@ fn finish(id: &str, m: Mark) -> bool {
 /// Re-reads the marks and the lesson view (after a sync or a restore).
 pub fn reload() {
     *MARKS_REV.write() += 1;
+    last::reload();
     let fresh = load_view();
     if *VIEW.peek() != fresh {
         *VIEW.write() = fresh;

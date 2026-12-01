@@ -272,7 +272,9 @@ fn Hero(
     });
     let has_lesson_start = lesson_action.is_some();
     // With a plan, only the buttons navigate. Without a plan, the whole card is a shortcut.
-    let next = crate::learn::next_lesson(&[]).map(|l| l.id.clone());
+    // The lesson he left part-way on any device, else the next one.
+    let next =
+        crate::learn::last::left_part_way().or_else(|| crate::learn::next_lesson(&[])).map(|l| l.id.clone());
     let cta_next = next.clone();
     let card_click = target.is_none().then(|| {
         EventHandler::new(move |_: MouseEvent| open_recommended(ui, ready, next.as_deref(), minutes))

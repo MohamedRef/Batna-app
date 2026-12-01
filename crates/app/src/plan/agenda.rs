@@ -1,7 +1,7 @@
 //! Named lesson assignments for Today and the exam planner.
 mod calendar;
 use crate::{Screen, Ui, content::Library};
-use batna_core::assignments::{Agenda, DayBudget, LessonWork, agendas};
+use batna_core::assignments::{Agenda, Continue, DayBudget, LessonWork, agendas, continue_lesson};
 use batna_core::lesson::Lesson;
 use batna_core::plan::{Focus, Plan};
 pub(crate) use calendar::LessonCalendar;
@@ -115,11 +115,17 @@ pub(crate) fn use_today_lesson_plan(plan: Option<&Plan>) -> TodayLessonPlan {
     else {
         return TodayLessonPlan::default();
     };
-    TodayLessonPlan {
-        summary: agenda_summary(&agenda),
-        items: agenda_cards(&agenda, &lessons),
-        next: agenda.next_lesson.map(|i| (lessons[i].0.id.as_str(), lessons[i].0.title.as_str())),
-    }
+    // The lesson he left part-way on any device comes first, at its step;
+    // after a finished one, the day's own rotation.
+    let last = crate::learn::last::get();
+    let next = match continue_lesson(Some(&agenda), last.as_ref(), crate::learn::last::unfinished) {
+        Some(Continue::Resume) => {
+            crate::learn::last::left_part_way().map(|l| (l.id.as_str(), l.title.as_str()))
+        }
+        Some(Continue::Start(i)) => Some((lessons[i].0.id.as_str(), lessons[i].0.title.as_str())),
+        None => None,
+    };
+    TodayLessonPlan { summary: agenda_summary(&agenda), items: agenda_cards(&agenda, &lessons), next }
 }
 
 #[component]

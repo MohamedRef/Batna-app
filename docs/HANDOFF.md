@@ -896,6 +896,8 @@ page sheet's study buttons) calls `returns::leave` first. Tests:
   lessons, running Study and question sets: it hides everything marked
   `data-study-chrome` (sidebar, rail, top bar) and, on Android, the status and
   navigation bars (`platform::system_bars::use_immersive`, `SystemBars.immersive`).
+  Since 2026-12-01 it is the icon alone on every width (study-libs #55); its
+  label is the accessible name and tooltip.
   Saved per device as `desk_focus`; the app root carries `data-study-focus`.
 - Today is task-first: from 1200px the task column takes 3/5 (#742).
 - **⌘K / Ctrl+K palette** (#743, #744): offline, searches screens, lectures,
@@ -1028,6 +1030,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.
 - 2026-11-30. Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; CI apt installs use the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.
 - 2026-11-30. Coverage on main had slipped to 93.99% (floor 94): a core test now runs the calculator field builders (`calc/spec.rs`) at runtime.
 - 2026-11-30. Today adopted the shared lesson and review start cards (study-libs #53).

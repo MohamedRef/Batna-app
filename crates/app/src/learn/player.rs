@@ -27,7 +27,10 @@ pub(super) fn pos_key(id: &str) -> String {
 /// says so and saves again on the next step, or on Retry).
 fn save_pos(id: &str, pos: &Attempt) -> bool {
     match crate::store::shared().put_place(&pos_key(id), pos) {
-        Ok(()) => true,
+        Ok(()) => {
+            super::last::put(id, pos.at, false);
+            true
+        }
         Err(e) => {
             crate::diag::report!("saving lesson position {id} failed: {e}");
             false
@@ -66,6 +69,16 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
         match super::take_at() {
             Some(k) if n > 0 => Attempt { at: k.min(n - 1), ..restored },
             _ => restored,
+        }
+    });
+    // He is here now, on whichever device: Today's lesson button on the
+    // others opens this lesson (`last.rs`).
+    use_hook({
+        let (id, first) = (id.clone(), start.at);
+        move || {
+            if first < n {
+                super::last::put(&id, first, false);
+            }
         }
     });
     let sigs = use_hook(|| lesson.steps.iter().map(|s| sig(&s.body)).collect::<Vec<_>>());
@@ -157,6 +170,7 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
                 }
                 unsaved.set(false);
                 finishing.set(false);
+                super::last::put(&id, n, true);
                 crate::sounds::play(crate::sounds::Cue::SessionEnd);
             } else {
                 let mut a = attempt.peek().clone();

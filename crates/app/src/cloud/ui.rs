@@ -10,6 +10,15 @@ use tokio::sync::mpsc::UnboundedSender;
 use super::{CloudStatus, Command, Event, LoginStatus, Problem, ReadKeyStatus, SyncState};
 use crate::i18n::cloud as tx;
 
+/// Bumped by [`push_now`].
+static PUSH: GlobalSignal<u64> = Signal::global(|| 0);
+
+/// Sends the outbox up now rather than on the next 2-second tick: where he
+/// is in a lesson reaches his other devices at once.
+pub fn push_now() {
+    *PUSH.write() += 1;
+}
+
 /// Batna Cloud state for the UI, shared through context.
 #[derive(Clone, Copy)]
 pub struct Cloud {
@@ -83,19 +92,18 @@ pub fn use_provide_cloud() {
     // Back in front (Android hands a backgrounded app no network), or the
     // network came back: reconnect now rather than wait out the backoff, a
     // sign-in Google approved meanwhile finishes, and the outbox goes up.
+    // Going to the back (or leaving the page): push the outbox at once,
+    // before the network goes, so the other devices see where he was.
     use_future(move || async move {
-        let mut eval = document::eval(
-            r#"
-            const send = () => { if (!document.hidden) dioxus.send(true); };
-            document.addEventListener("visibilitychange", send);
-            window.addEventListener("focus", send);
-            window.addEventListener("pageshow", send);
-            window.addEventListener("online", send);
-            await new Promise(() => {});
-            "#,
-        );
-        while eval.recv::<bool>().await.is_ok() {
-            cloud.send(Command::Resume);
+        let mut eval = document::eval(study_sync::FOREGROUND_JS);
+        while let Ok(front) = eval.recv::<bool>().await {
+            cloud.send(if front { Command::Resume } else { Command::Kick });
+        }
+    });
+    // A place in a lesson was saved (`push_now`): up it goes, not in 2 s.
+    use_effect(move || {
+        if PUSH() > 0 {
+            cloud.send(Command::Kick);
         }
     });
     // Every answer and verdict is in the outbox: push it now.

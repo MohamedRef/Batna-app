@@ -1094,8 +1094,11 @@ fn opening_at_a_step_shows_it_keeps_the_saved_place_and_back_reaches_earlier_ste
     );
     assert_eq!(count(&d), format!("4/{n}"));
     assert_eq!(saved(&l.id).unwrap().at, 1, "opening there saves nothing");
+    let step = || d.read(|| super::last::get().map(|p| p.step));
+    assert_eq!(step(), None, "a peek isn't his last place either");
     d.click(|e| e.attr("data-nav") == Some("back"));
     assert_eq!(count(&d), format!("3/{n}"));
+    assert_eq!(d.read(|| super::last::get().map(|p| p.step)), Some(2), "moving on from there is");
     assert!(d.read(|| AT.peek().is_none()), "the jump is used once");
 }
 

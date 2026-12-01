@@ -832,7 +832,9 @@ the back or leaving the page pushes too (`study_sync::FOREGROUND_JS`: `false`
 «ابدأ مذاكرة الدروس» follows `study_lesson_scheduler::continue_lesson`: a
 lesson left part-way on any device reopens at its saved step (`lessonpos.<id>`);
 once it is finished, the day's own rotation picks the next lesson as before
-(Mohamed, 2026-12-01). With no plan, the hero's lesson shortcut does the same.
+(Mohamed, 2026-12-01). A lesson opened at a step only to look (`open_at`:
+a book page, «اشرحهولي») doesn't write the place on opening; moving on or
+answering there does. With no plan, the hero's lesson shortcut does the same.
 Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
 
 ### Full-text search (#1350)
@@ -1047,6 +1049,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).
 - 2026-12-01. The code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).
 - 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.

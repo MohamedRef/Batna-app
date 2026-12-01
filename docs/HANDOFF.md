@@ -820,6 +820,21 @@ a spot is and how to reopen it; every open function (`learn::open`,
 page sheet's study buttons) calls `returns::leave` first. Tests:
 `learn::tests::a_jump_*`, `returns::tests`.
 
+### Last place across devices (2026-12-01)
+
+The lesson and step he is at, or the lesson he just finished, is one synced
+setting, `study.last` (`study_lesson_scheduler::LastPlace`, last writer
+wins; `learn/last.rs`). The player writes it when a lesson opens, on every
+step and saved answer, and when the lesson is finished; each write pushes the
+outbox at once (`cloud::push_now`) rather than on the 2-second tick. Going to
+the back or leaving the page pushes too (`study_sync::FOREGROUND_JS`: `false`
+→ Kick, `true` → Resume, which reconnects and pulls). Today's
+«ابدأ مذاكرة الدروس» follows `study_lesson_scheduler::continue_lesson`: a
+lesson left part-way on any device reopens at its saved step (`lessonpos.<id>`);
+once it is finished, the day's own rotation picks the next lesson as before
+(Mohamed, 2026-12-01). With no plan, the hero's lesson shortcut does the same.
+Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
+
 ### Full-text search (#1350)
 
 - `batna_core::search`: one `Index` of every lesson step's shown text
@@ -1000,7 +1015,7 @@ come from `batna-tools packs build --check` (its last line).
 | Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews every 4 h. The stable feed is not published (the app reads its 404 as "nothing here yet") |
 | Content | 9 courses, 141 lectures, 1,059 lessons in 141 lesson files, 15,557 items, 936 lesson pictures (18 MB, book figures and open-licence images; 2026-11-16). 2026-11-13 to 11-15: lesson depth passes, book figures placed in lessons at their pages (#983) and on cards/MCQs/cases (#1154). `res` L01–L20 written and checked against the enriched lecture copies. Approved by Mohamed: none yet (`content/approved.txt` holds no ids) 2026-11-19 review round (#1385): first-mention spell-outs fixed in every course (#1383), every question the 11-16 option rewrite changed read against its page (no key turned wrong), and the lesson text of hb, hem and res checked against the book; printed lesson copies keep the printed options (#1402). 2026-11-21: Dr. Allam's revision course (docs/ALLAM.md) gives 771 video links on 432 lessons and 412 lecturer notes on 263 lessons in eight courses (all but res), every note checked against the book by a separate agent |
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
-| Study resume | Same-process resume, Today Continue and durable checkpoint merged (§ 10); process death not yet tested on a device |
+| Study resume | Same-process resume, Today Continue and durable checkpoint merged (§ 10); process death not yet tested on a device. Lesson place syncs live and Today reopens it on any device (2026-12-01, § 10 Last place across devices) |
 | Info sheet | Bottom sheet on phones; on tablet and Mac a floating card by the tapped chip, movable and resizable (§ 10 Info sheet) |
 | Brand | Liver maroon since 2026-11-26 (Mohamed approved the UI review): Paper/Night/True black and the launcher icon use the liver brand `#7a2e2a` (Night `#eba5ae`), liver-tissue green for right, bile gold for notes, burnt orange/amber for wrong, so Batna never looks like Steps' petrol. The redrawn liver mark (B0, 2026-11-08) sits beside the name in the top bar and sidebar (`brand.rs`); the update sheet shows `assets/src/icon/full.svg` itself, so it follows the launcher icon |
 | Critic / review rounds | Restarted at Mohamed's ask on 2026-11-13: strength reviews #820 (11-13) and #1356 (11-16), with rounds on 11-14 and 11-15 too. Each round files issues; owners fix and merge |
@@ -1032,7 +1047,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-12-01. the code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
+- 2026-12-01. The code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
+- 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).
 - 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.
 - 2026-11-30. Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; CI apt installs use the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.
 - 2026-11-30. Coverage on main had slipped to 93.99% (floor 94): a core test now runs the calculator field builders (`calc/spec.rs`) at runtime.

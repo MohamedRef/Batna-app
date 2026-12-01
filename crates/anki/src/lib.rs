@@ -283,7 +283,7 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
             tags: tags.clone(),
             guid: guid_for(id),
         }],
-        Body::Mcq { stem, options: opts, answer, why } => {
+        Body::Mcq { stem, options: opts, answer, why, .. } => {
             let order = option_order(id, opts);
             let why: String = order
                 .iter()

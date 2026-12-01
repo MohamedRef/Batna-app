@@ -140,7 +140,7 @@ fn body_problems(body: &Body) -> Vec<String> {
                 }
             }
         },
-        Body::Mcq { stem, options, answer, why } => {
+        Body::Mcq { stem, options, answer, why, .. } => {
             if empty(stem) {
                 p.push("mcq stem is empty".into());
             }
@@ -188,6 +188,9 @@ fn body_problems(body: &Body) -> Vec<String> {
                 }
                 if empty(&s.why) {
                     p.push(format!("case step {} needs `why`", i + 1));
+                }
+                if !s.why_options.is_empty() && s.why_options.len() != s.options.len() {
+                    p.push(format!("case step {} needs one `why_options` line per option", i + 1));
                 }
             }
         }

@@ -1047,6 +1047,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.
 - 2026-12-01. The code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).
 - 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.

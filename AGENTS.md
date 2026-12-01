@@ -60,3 +60,9 @@ that changes none of these needs no HANDOFF edit.
 
 The goal: if every chat and project file were deleted, a new agent given only
 this repo (and the message in HANDOFF § Resume) continues from the same point.
+
+## Gitar review bot (Mohamed, 2026-12-01)
+
+The Gitar app (`gitar-bot[bot]`) reviews every pull request and adds a "Gitar" check. Its findings count as review findings: check each one against the code, then fix it in the same pull request or file an issue. Its check is not a required check and stays green even when it asks for changes.
+
+Gitar must not commit. Never tick its "Apply fix" boxes and never comment `gitar auto-apply:on` (or `gitar auto-merge:on`): a Gitar commit reruns CI and changes the head that auto-merge judges. A trial on replays of the last 40 merged PRs found 6 real bugs and 9 smaller notes (issues #1537–#1543).

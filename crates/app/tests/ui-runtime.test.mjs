@@ -337,6 +337,20 @@ test('a long touch scroll inside the book quote never closes it mid-scroll', () 
   assert.equal(h.visible(), false, 'closes a little after the scrolling stops');
 });
 
+test('a mouse wheel inside a pinned book quote never closes it', () => {
+  // Gitar on #1546: the scroll branch restarted the linger for any scroll,
+  // so a mouse wheel closed a pinned card two seconds after the last tick.
+  const h = hoverHarness();
+  h.fire('click', { target: h.chip });
+  assert.equal(h.visible(), true, 'a click pins the quote');
+  for (let i = 0; i < 4; i++) {
+    h.fire('scroll', { target: h.card });
+    h.advance(1000);
+  }
+  h.advance(10000);
+  assert.equal(h.visible(), true, 'wheel scrolling keeps the pinned card open');
+});
+
 test('a tap outside closes the book quote at once', () => {
   const h = hoverHarness();
   h.tapChip();

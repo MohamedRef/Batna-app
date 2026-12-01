@@ -998,6 +998,8 @@ further; don't change FSRS or Undo speculatively.
 
 ## 11. Current state (2026-11-24)
 
+The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
+
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
 
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes; a step's reminders (تحشيشة) and lecturer notes sit in a side column beside it (2026-11-29). Inline page and glossary hints preserve the active step.
@@ -1045,6 +1047,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-01. The code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place (`study.last`) syncs at once and on going to the back (§ 10 Last place across devices; study-libs #56).
 - 2026-12-01. The focus button shows only its icon on every width (study-libs #55, Mohamed); «تركيز» / «اطلع من التركيز» stay its accessible name and tooltip.
 - 2026-11-30. Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; CI apt installs use the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.

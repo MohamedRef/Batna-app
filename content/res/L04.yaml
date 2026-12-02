@@ -94,10 +94,20 @@ items:
     answer: 2
     why:
       - "Wrong: a trial needs enough knowledge of the causes to design an intervention; it would fit once the causes of stunting were known."
-      - "Wrong: a case-control study tests factors already suspected; here no factor is suspected yet."
+      - "Wrong: a case-control study tests whether factors already suspected are associated with the problem; it would fit once the survey had pointed to a suspect, for example poor maternal education."
       - "Correct. Slide 10's table matches the state of knowledge to the design: when a problem is known to exist but little is known about its characteristics or causes, exploratory or descriptive studies (such as a cross-sectional survey) come first, to describe who is affected and generate hypotheses."
-      - "Wrong: a cohort measures how far a suspected factor causes the problem, a later stage of knowledge."
-    objective: "When little is known about a problem beyond its existence, start with exploratory or descriptive studies."
+      - "Wrong: a cohort measures how far an established factor causes the problem, a later stage of knowledge; it would fit once a factor was known to be associated with stunting."
+    explanation:
+      - "Slide 10 matches the **state of knowledge** about a problem to the type of study, as a ladder:"
+      - table:
+          columns: ["State of knowledge (slide 10)", "Type of study"]
+          rows:
+            - ["**Problem known to exist, little known about its characteristics or causes**", "**Exploratory or descriptive: case studies, cross-sectional surveys**"]
+            - ["Certain factors suspected", "Analytical: cross-sectional comparative, case-control, cohort"]
+            - ["Factors associated; want to know how far one causes the problem", "Cohort"]
+            - ["Enough known about causes to design an intervention", "Experimental or quasi-experimental"]
+      - "The directorate knows only that stunting **exists**; it does not know **who is affected or why**. That is the first rung, so a descriptive survey comes first, to measure the size of the problem, describe who has it and generate hypotheses for later analytic studies."
+    objective: "When little is known about a problem beyond its existence, start with exploratory or descriptive studies such as a cross-sectional survey (slide 10)."
     src: { page: 10, quote: "Research questions and study types\n| State of knowledge of the problem | Type of research questions | Type of study |\n|---|---|---|\n| Knowing that a problem exists but knowing little about its characteristics or possible causes. | What is the nature/magnitude of the problem? Who is affected? How do the affected people behave? What do they know, believe, think about the problem and its causes? | Exploratory studies, or Descriptive studies: Descriptive case studies; Cross-sectional surveys |\n| Suspecting that certain factors contribute to the problem. | Are certain factors indeed associated with the problem? (e.g., Is lack of pre-school education related to low school performance? Is low fibre diet related to carcinoma of the large intestine?) | Analytical (comparative) studies: Cross-sectional comparative studies; Case-control studies; Cohort studies |\n| Having established that certain factors are associated with the problem: desiring to establish the extent to which a particular factor causes or contributes to the problem. | What is the cause of the problem? Will the removal of a particular factor prevent or reduce the problem? (e.g., stopping smoking, providing safe water) | Cohort studies; Experimental or quasi-experimental studies |\n| Having sufficient knowledge about cause(s) to develop and assess an intervention that would prevent, control or solve the problem. | What is the effect of a particular intervention/strategy? (e.g., treating with a particular drug; being exposed to a certain type of health education) Which of two alternate strategies gives better results? Which strategy is most cost-effective? | Experimental or quasi-experimental studies |" }
     status: unverified
   - id: res.L04.008
@@ -127,7 +137,9 @@ items:
       - "Wrong: a cohort gives incidence and natural history over time, not the current burden."
       - "Correct. The burden of a disease in a population is its prevalence, and slide 11 names the cross-sectional study as the design for estimating prevalence: exposure and disease are measured in a population sample at one point in time."
       - "Wrong: a case-control study starts from cases chosen by the researcher, so it cannot say how common the disease is."
-    objective: "Disease burden (prevalence) for planning resources is estimated by a cross-sectional study."
+    explanation:
+      - "The **burden** of a disease is how much of it exists in the population now, its **prevalence**. A **cross-sectional study** measures disease (and exposure) in a representative sample at **one point in time**, so it gives prevalence directly; this is its main use and why it serves health planning and resource allocation (slides 11, 49). A cohort gives incidence over time, a case-control study starts from chosen cases (so it cannot estimate how common the disease is), an ecological study works on group averages, and an RCT tests an intervention."
+    objective: "Disease burden (prevalence) for resource planning is estimated by a cross-sectional study."
     src: { page: 11, quote: "Ideal study designs according to purpose of study\n| Purpose | Observational design | Intervention design |\n|---|---|---|\n| To estimate prevalence | Cross sectional | |\n| To determine natural history | Cohort | |\n| To identify causes or risk factors or people at high risk | Cohort, case-control, or cross sectional | Randomised trial |\n| To prevent disease | | Randomised trial |\n| To alter course of disease | | Randomised trial |" }
     status: unverified
     tags: [book-question]
@@ -249,7 +261,9 @@ items:
       - "Correct. The unit of analysis is the country, not the person, and rates are compared across places. Slide 20 calls this a geographical ecological (correlational) study; here it shows a positive correlation."
       - "Wrong: a cross-sectional survey measures exposure and outcome in each individual."
       - "Wrong: a case series describes individual patients with a disease, with no comparison of rates."
-    objective: "Comparing group-level rates of exposure and disease across places is a geographical ecological (correlational) study."
+    explanation:
+      - "In an **ecological** study the unit of analysis is a **group** (a country, a governorate), not a person: both exposure and disease are group averages or rates (slide 25). Ecological studies come in two forms: **geographical** (many places compared at one time) and **time-trend** (one place followed over time). Slide 20 shows this exact example: 30 countries, fat calorie intake against breast cancer incidence, a **positive correlation**, labelled a **geographical study**. Comparing places, not years, is the clue."
+    objective: "Comparing group-level rates of exposure and disease across places is a geographical ecological (correlational) study (slide 20)."
     src: { page: 20, quote: "Correlation between fat intake and breast cancer by country:\n  Countries with high fat calories intake are associated with higher incidence of breast cancer\n  +ve correlation\n  Geographical study" }
     status: unverified
   - id: res.L04.021
@@ -316,7 +330,9 @@ items:
       - "Correct. The data are rates for whole governorates, but the conclusion is about each person's risk. Slide 25 calls this the ecological fallacy: an association between groups need not hold for the individuals in them."
       - "Wrong: refusal or survival bias belongs to surveys of individuals, where those who take part differ from those who do not."
       - "Wrong: publication bias is about which results get published, not about how one study is interpreted."
-    objective: "Drawing conclusions about individuals from group-level (ecological) data is the ecological fallacy."
+    explanation:
+      - "The **ecological fallacy** is a logic error: **drawing conclusions about individuals from data on the group** (slide 25). Ecological data assume every member of a population shares the same exposure and risk, which is rarely true; the people who got brain tumours may not be the ones living near the towers, and the group link may be distorted by **confounders** that ecological data cannot control (for example, urban governorates have both more towers and better diagnosis). The data are governorate rates; the conclusion is about each person: that jump is the fallacy."
+    objective: "Drawing conclusions about individuals from group-level (ecological) data is the ecological fallacy (slide 25)."
     src: { page: 25, quote: "The weakness of ecological approach is that exposure and disease are measured at the population (group) level.\nEcological fallacy (Definition) is a logic error in the interpretation of statistical data. Drawing conclusions about specific individuals based on the analysis of aggregate data on the larger group.\nThere is assumption that all members of a given population share the same exposure and same risk of disease. Hence caution must be exercised in drawing causal inferences/conclusions for the individual based on the results of an ecological study.\nThe term \"ecological fallacy\" is applied to such conclusions, since the true relation between exposure and disease is distorted by the inability to control for the confounding variables." }
     status: unverified
   - id: res.L04.027
@@ -363,7 +379,9 @@ items:
       - "Wrong: -1 to 0 leaves out positive (direct) correlations."
       - "Correct. Slide 29 gives the correlation coefficient r a range from -1 (perfect negative) through 0 (no linear correlation) to +1 (perfect positive)."
       - "Wrong: r can never exceed 1 in size."
-    objective: "The correlation coefficient r lies between -1 and +1."
+    explanation:
+      - "The **correlation coefficient (r)** measures the strength of the association between two variables, and its value **ranges between -1 and +1** (slide 29): +1 is a perfect positive (direct) correlation, such as smoking and lung cancer; -1 a perfect negative (inverse) one, such as exercise and the risk of heart disease; 0 no relationship, such as skin colour and intelligence. The slide adds that even a perfect r of +1 or -1 does not prove causation."
+    objective: "The correlation coefficient r lies between -1 and +1; the sign gives direction and the size gives strength (slide 29)."
     src: { page: 29, quote: "Correlation Coefficient: The correlation coefficient (r) measures the strength of the association between two variables (Pearson correlation). The value of r ranges between +1 and -1.\n  +1 = A positive or direct correlation, eg, smoking and lung cancer\n  -1 = A negative or inverse correlation, eg, exercise and the risk of heart disease\n  0 = A zero correlation (no relationship), eg, color of the skin and intelligence\nNOTE: Even with a perfect correlation (r) of +1 or -1, a causal relationship may not necessarily exist between the two variables." }
     status: unverified
     tags: [book-question, high-yield]
@@ -378,7 +396,9 @@ items:
       - "Wrong: -0.95 is strong, but its size (0.95) is less than 1."
       - "Wrong: +0.90 is strong, but weaker than 0.95 and 1.00."
       - "Correct. Strength is the size of r regardless of its sign (slide 29); -1.00 is a perfect negative correlation, the strongest possible."
-    objective: "The strength of a correlation is the absolute value of r; the sign gives only its direction."
+    explanation:
+      - "The strength of a correlation is the **absolute value of r**, its distance from 0; the **sign** only tells the **direction** (slide 29). Rank the options by size: |-1.00| = 1.00 > |-0.95| = 0.95 > |+0.90| = 0.90 > |+0.10| = 0.10. So **-1.00**, a perfect inverse correlation, is the strongest possible association: every rise in exposure is matched by an exact fall in the outcome."
+    objective: "The strength of a correlation is the absolute value of r (-1.00 is the strongest); the sign gives only the direction."
     src: { page: 29, quote: "Correlation Coefficient: The correlation coefficient (r) measures the strength of the association between two variables (Pearson correlation). The value of r ranges between +1 and -1.\n  +1 = A positive or direct correlation, eg, smoking and lung cancer\n  -1 = A negative or inverse correlation, eg, exercise and the risk of heart disease\n  0 = A zero correlation (no relationship), eg, color of the skin and intelligence\nNOTE: Even with a perfect correlation (r) of +1 or -1, a causal relationship may not necessarily exist between the two variables." }
     status: unverified
     tags: [book-question]
@@ -458,7 +478,17 @@ items:
       - "Wrong: case reports have no comparison group and cannot establish cause and effect."
       - "Wrong: guidelines rest on stronger evidence higher up the hierarchy, such as systematic reviews and trials."
       - "Correct. Slide 40 says the main merit of a case report is detecting novelties: new diseases, unknown manifestations of a known disease or rare side effects, which then raise hypotheses."
-    objective: "Case reports are most useful for detecting novelties, such as unknown manifestations of a known disease."
+    explanation:
+      - "Slide 40 lists the merits and limits of a case report:"
+      - table:
+          columns: ["Merits", "Limitations"]
+          rows:
+            - ["**Detecting novelties** (new disease, unusual manifestation, rare side effect)", "Cannot be generalized"]
+            - ["Generating hypotheses", "**Cannot establish cause and effect**"]
+            - ["Unexplained outcome of treatment", "Difficult to replicate"]
+            - ["Very detailed information; educational value", "Publication bias; retrospective"]
+      - "A case report describes one or a few patients with no comparison group, so its strength is spotting the **unexpected**: an unknown manifestation of a known disease. Causation and guidelines need stronger designs."
+    objective: "Case reports are most useful for detecting novelties, such as unknown manifestations of a known disease (slide 40)."
     src: { page: 40, quote: "Merits and limitations of case report\n| Merits | Limitations |\n|---|---|\n| Detecting novelties (emerging/new disease) | Lack of ability to generalize |\n| Generating hypotheses | No possibility to establish cause-effect relationship |\n| Unexplained outcome of treatment | Difficult to replicate |\n| High applicability: allows detailed investigation into situations which would be unethical or impractical to perform using another study design | Publication bias: tendency of investigators (to submit) or reviewers or editors (to accept) manuscripts for publication based on the direction or strengths of study findings |\n| Provide very detailed information | Retrospective design |\n| Educational value (present a scenario to help clinician to improve clinical skills). | distraction of reader when focusing on the unusual. |" }
     status: unverified
     tags: [book-question]
@@ -485,7 +515,9 @@ items:
       - "Wrong: statement B is true, but A and C are true as well."
       - "Wrong: B is also true, since a case series can be prospective or retrospective."
       - "Correct. Slide 38 describes a case series as a descriptive, observational report on a group of patients with a similar disease, which identifies their shared or differing characteristics; it can be prospective or retrospective and usually involves a small number of people."
-    objective: "A case series is a descriptive observational report on a small group with the same condition, collected prospectively or retrospectively."
+    explanation:
+      - "Slide 38 describes a **case series** in several bullets, and each statement in the stem quotes one: it reports on a **group of patients with a defined disease** (often treated in a similar manner, without a control group) (C); it is a **descriptive observational** study useful for identifying **similar or differing characteristics** between selected cases (A); and it **can be prospective or retrospective** and usually involves **a small number** of individuals (B). All three are true, and the series then generates hypotheses for stronger designs such as case-control studies."
+    objective: "A case series is a descriptive observational report on a small group with the same condition, collected prospectively or retrospectively, with no control group (slide 38)."
     src: { page: 38, quote: "A case series (or clinical study):\n  Case series studies are commonly used to report on a group of patients with a defined disease who have been treated in a similar manner (without a control group).\n  A type of descriptive observational study useful for identifying similar or differing characteristics between selected cases.\n  Can be prospective or retrospective and usually involves only a small number of individuals.\n  Can include either non-consecutive (includes some, but not all, of the eligible patients) or consecutive individuals (include all cases) with the same condition or disease.\n  The information gained from a case series can be used to generate clinical hypotheses which can be tested by stronger study designs such as case control study." }
     status: unverified
     tags: [book-question]
@@ -544,7 +576,9 @@ items:
       - "Wrong: 94% is a proportion (a rate), so the conclusion is based on one; that is not the flaw."
       - "Wrong: there is no cohort here; it is a treated case series."
       - "Correct. This is a case series of treated patients with no control group (slide 38). Most sore throats settle within a few days anyway, so only a comparison group shows what the medicine added."
-    objective: "A case series without a comparison group cannot show that a treatment works."
+    explanation:
+      - "The advertisement describes a **case series**: patients with one condition, treated the same way, **without a control group** (slide 38). Without a comparison group there is no way to know what would have happened anyway. Sore throats are mostly viral and **self-limiting**, so most would be symptom-free in 4 days without any drug. The claim needs a comparison (ideally a randomized one with placebo): if 94% recover on the drug and 90% on placebo, the drug adds little. A case series can generate the hypothesis, not prove it."
+    objective: "A case series without a comparison group cannot show that a treatment works, especially for a self-limiting illness."
     src: { page: 38, quote: "A case series (or clinical study):\n  Case series studies are commonly used to report on a group of patients with a defined disease who have been treated in a similar manner (without a control group).\n  A type of descriptive observational study useful for identifying similar or differing characteristics between selected cases.\n  Can be prospective or retrospective and usually involves only a small number of individuals.\n  Can include either non-consecutive (includes some, but not all, of the eligible patients) or consecutive individuals (include all cases) with the same condition or disease.\n  The information gained from a case series can be used to generate clinical hypotheses which can be tested by stronger study designs such as case control study." }
     status: unverified
     tags: [book-question]
@@ -627,6 +661,15 @@ items:
       - "Wrong: 75% is a/(a+c) = 60/80, the share of the sick who were exposed, not prevalence among the exposed."
       - "Wrong: 10% is c/(c+d) = 20/200, prevalence among the unexposed, not the overall prevalence."
       - "Wrong: 60 and 40 are raw counts (or wrong denominators) read as percentages."
+    explanation:
+      - "Set the data in a 2×2 table (slide 48):"
+      - table:
+          columns: ["", "Diarrhoea", "No diarrhoea", "Total"]
+          rows:
+            - ["Exposed (no safe water)", "a = 60", "b = 140", "200"]
+            - ["Unexposed", "c = 20", "d = 180", "200"]
+            - ["Total", "80", "320", "400"]
+      - "**Worked:** prevalence in the exposed = a/(a+b) = 60/200 = **30%**. Overall prevalence = (a+c)/N = 80/400 = **20%**. For comparison, prevalence in the unexposed = c/(c+d) = 20/200 = 10%, so the exposed have three times the prevalence. Always divide by the group you are asking about."
     objective: "In a cross-sectional 2×2 table, prevalence in the exposed is a/(a+b) and overall prevalence is (a+c)/N."
     src: { page: 48, quote: "Cross-Sectional Studies: Determining an Association\n  Compare the prevalence of disease in persons with the exposure, [a/(a+b)], with the prevalence of disease in persons without the exposure, [c/(c+d)]\n  Compare the prevalence of exposure in persons with the disease, [a/(a+c)], with the prevalence of exposure in persons without the disease, [b/(b+d)]\n| | Disease | No Disease | |\n|---|---|---|---|\n| Exposed | a | b | a+b |\n| Not Exposed | c | d | c+d |\n| | a+c | b+d | |\nTest of significance: Chi-squared test" }
     status: unverified
@@ -661,7 +704,9 @@ items:
       - "Correct. Slide 49 explains that a cross-sectional study measures exposure and outcome once, at the same time, so it cannot show which came first. Without temporality, a cause cannot be established."
       - "Wrong: cross-sectional surveys are usually large, not small."
       - "Wrong: it is the reverse; cross-sectional studies measure prevalence, not incidence."
-    objective: "Cross-sectional studies cannot establish causation because exposure and outcome are measured at the same time (no temporality)."
+    explanation:
+      - "A cross-sectional study is a **one-time measurement of exposure and outcome** (slide 49). Because both are measured at the same moment, it cannot show **which came first**, so it is difficult to derive causal relationships. For example, finding that depressed people exercise less cannot tell whether inactivity led to depression or depression led to inactivity. Cause must precede effect (temporality, slide 52), and only designs that follow people over time (cohort, trial) show it."
+    objective: "Cross-sectional studies cannot establish causation because exposure and outcome are measured at the same time, so temporality is unknown (slide 49)."
     src: { page: 49, quote: "Advantages and disadvantages of cross-sectional studies\n| Advantages | Disadvantages |\n|---|---|\n| Often use routinely collected readily available data | Usually cannot test the epidemiologic hypotheses |\n| Less expensive and time consuming as compared to analytic studies | Lacks external comparison group |\n| Assess prevalence of outcomes or exposures and pattern of disease occurrence | Since this is a one time measurement of exposure and outcome, it is difficult to derive causal relationships from cross-sectional analysis. |\n| Useful in the formulation of research hypotheses suggestive of risk factors | Not useful for rare events |\n| | May be subjected to selection bias due to refusal, death (survival bias) |" }
     status: unverified
   - id: res.L04.056
@@ -675,7 +720,9 @@ items:
       - "Correct. Slide 52 says the temporal relationship is the essential criterion: the cause must come before the effect. Without it, no other criterion can prove causation."
       - "Wrong: duration of the relationship is not one of the key criteria."
       - "Wrong: a strong association supports causation but can still be produced by confounding."
-    objective: "Temporality (cause before effect) is the one essential criterion for a causal association."
+    explanation:
+      - "Of the criteria for a causal association, the **temporal relationship** (the cause must come **before** the effect) is the only one that is **essential** (slide 52). Strength, consistency, dose-response and the others make causation more likely, but each can be absent in a true cause or present in a false one (a strong association can come from confounding). If the exposure followed the outcome, it cannot be the cause, whatever the other criteria show."
+    objective: "Temporality (cause before effect) is the one essential criterion for a causal association (slide 52)."
     src: { page: 52, quote: "In establishing exposure-outcome 'causal association', what is the most essential criterion?\n  A. Consistency of relationship\n  B. Temporal relationship\n  C. Duration of relationship\n  D. Strength of relationship" }
     status: unverified
     tags: [book-question, high-yield]
@@ -736,7 +783,18 @@ items:
       - "Wrong: clinical experimental research means clinical trials and drug phases I to IV."
       - "Correct. On slide 3 cohort, case-control, cross-sectional and ecological studies form the observational branch of primary epidemiological research; the experimental branch holds intervention, field and group studies."
       - "Wrong: secondary research is the meta-analysis and review of earlier studies."
-    objective: "Cohort, case-control, cross-sectional and ecological studies are primary, epidemiological, observational research."
+    explanation:
+      - "Slide 3 classifies medical research into primary and secondary:"
+      - table:
+          columns: ["Branch", "Includes"]
+          rows:
+            - ["Primary: basic (applied) research", "Laboratory work: animals, cells, genetics, biochemistry"]
+            - ["Primary: clinical (experimental)", "Clinical trials, drug phases I-IV"]
+            - ["Primary: epidemiological, experimental", "Intervention, field and group studies"]
+            - ["**Primary: epidemiological, observational**", "**Cohort, case-control, cross-sectional, ecological**"]
+            - ["Secondary", "Reviews and meta-analyses"]
+      - "These four designs collect new data on people (primary) and watch exposures as they happen, without assigning them (observational)."
+    objective: "Cohort, case-control, cross-sectional and ecological studies are primary, epidemiological, observational research (slide 3)."
     src: { page: 3, quote: "Different study types in medical research\nMedical research:\n  Primary research:\n    Basic research: Theoretical (method development: physics, chemistry, biology, bioinformatics, biometrics, psychology; analytical measurement procedure; imaging procedure; biometric procedure; test development, assessment procedure); Applied (animal study, cell study, genetic engineering/gene sequencing, biochemistry, material development, genetic studies)\n    Clinical research: Experimental (clinical study; phase I, II, III and IV study); Observational (therapy study without intervention, prognostic study, diagnostic study, observational study with drugs, secondary data analysis, case series, single case report)\n    Epidemiological research: Experimental (intervention study, field study, group study); Observational (cohort study: prospective, historical; case control study; cross-sectional study; ecological study; monitoring, surveillance; description with registry data)\n  Secondary research: Meta-analysis; Review (systematic, simple (narrative))\nClassification of different study types" }
     status: unverified
   - id: res.L04.061
@@ -772,7 +830,9 @@ items:
       - "Correct. The doctors, not the investigators, chose who got drug X; the investigators only watched exposure and outcome 'in nature'. The lecturer stressed that this makes it observational (here analytic, since there is a comparison group)."
       - "Wrong: nobody was randomly allocated to drug X, so it is not an RCT."
       - "Wrong: the researchers collected their own data on patients, so it is primary research."
-    objective: "A study is experimental only if the investigator assigns the exposure; watching what doctors chose is observational."
+    explanation:
+      - "Slide 13 splits designs by one question: **who assigns the exposure?** In **experimental** studies the investigator assigns the treatment, ideally by random allocation (RCTs, community and laboratory trials). In **observational** studies investigators study people and exposures **\"in nature\"**. Here the patients' own doctors chose drug X; the investigators only recorded who got it and what happened. So it is observational, and because it has a **comparison group** (patients not on the drug) it is **analytic** rather than descriptive (slide 13). A drug in the title does not make a study a trial."
+    objective: "A study is experimental only if the investigator assigns the exposure; observing what doctors chose is observational (analytic if there is a comparison group) (slide 13)."
     src: { page: 13, quote: "Overview of Epidemiologic Study Designs:\n  EXPERIMENTAL: Random allocation of study subjects; Investigator assigns treatment or exposure:\n    Randomized Control Trials\n    Community Trials\n    Laboratory Trials\n  OBSERVATIONAL: Investigators study people and exposures \"in nature\". Comparison Group?\n    NO, DESCRIPTIVE: Correlational; Case Series; Case Reports; Cross-Sectional\n    YES, ANALYTIC: Case-Control; Cohort" }
     status: unverified
     tags: [lecturer, revision, high-yield]
@@ -791,7 +851,9 @@ items:
       - "Correct. Strength is the size of r whatever its sign (slide 29): 0.80 is closer to 1 than 0.50. The minus sign means an inverse correlation, as the revision stresses."
       - "Wrong: an r near zero means no linear correlation; -0.80 is far from zero."
       - "Wrong: both coefficients lie on the same -1 to +1 scale, so their sizes compare directly."
-    objective: "Compare correlations by the absolute value of r; the sign shows only direction."
+    explanation:
+      - "Correlations are compared by **absolute value** (slide 29). |-0.80| = 0.80 is closer to 1 than |+0.50| = 0.50, so the first association is stronger. The minus sign means an **inverse** relationship: as one variable rises, the other falls (like exercise and heart disease risk). Both coefficients sit on the same -1 to +1 scale, so they can always be compared."
+    objective: "Compare correlations by the absolute value of r (|-0.80| > |+0.50|); the sign shows only the direction (slide 29)."
     src: { page: 29, quote: "Correlation Coefficient: The correlation coefficient (r) measures the strength of the association between two variables (Pearson correlation). The value of r ranges between +1 and -1.\n  +1 = A positive or direct correlation, eg, smoking and lung cancer\n  -1 = A negative or inverse correlation, eg, exercise and the risk of heart disease\n  0 = A zero correlation (no relationship), eg, color of the skin and intelligence\nNOTE: Even with a perfect correlation (r) of +1 or -1, a causal relationship may not necessarily exist between the two variables." }
     status: unverified
     tags: [lecturer, revision]
@@ -828,7 +890,16 @@ items:
       - "Wrong: 80/200 is the prevalence of exposure in the whole sample."
       - "Wrong: 100/200 is the prevalence of disease in the whole sample, (a+c)/N."
       - "Wrong: 40/120 is c/(c+d), the prevalence of disease among the unexposed."
-    objective: "Prevalence of exposure among the diseased is a/(a+c): divide by the diseased column, not the exposed row."
+    explanation:
+      - "Build the 2×2 table (slide 48):"
+      - table:
+          columns: ["", "Disease", "No disease", "Total"]
+          rows:
+            - ["Exposed", "a = 60", "b = 20", "80"]
+            - ["Unexposed", "c = 40", "d = 80", "120"]
+            - ["Total", "100", "100", "200"]
+      - "Slide 48 compares prevalences two ways: **disease** among exposed vs unexposed (a/(a+b) vs c/(c+d), along the rows), or **exposure** among diseased vs non-diseased (a/(a+c) vs b/(b+d), down the columns). The question asks for exposure among the diseased, so read **down the disease column**: a/(a+c) = 60/100 = **60%** (compared with b/(b+d) = 20/100 = 20% among those without the disease)."
+    objective: "Prevalence of exposure among the diseased is a/(a+c): divide by the disease column total, not the exposed row."
     src: { page: 48, quote: "Cross-Sectional Studies: Determining an Association\n  Compare the prevalence of disease in persons with the exposure, [a/(a+b)], with the prevalence of disease in persons without the exposure, [c/(c+d)]\n  Compare the prevalence of exposure in persons with the disease, [a/(a+c)], with the prevalence of exposure in persons without the disease, [b/(b+d)]\n| | Disease | No Disease | |\n|---|---|---|---|\n| Exposed | a | b | a+b |\n| Not Exposed | c | d | c+d |\n| | a+c | b+d | |\nTest of significance: Chi-squared test" }
     status: unverified
     tags: [revision, numbers]

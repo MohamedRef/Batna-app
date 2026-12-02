@@ -1137,11 +1137,13 @@ items:
       - Calibration drift of the electrodes inside the blood gas machine
     answer: 1
     why:
-      - "Analytic errors inside the machine happen, but they are not the step the lecture singles out. They would be the answer only if the sample were perfect and the analyser itself were faulty (p1)."
-      - "Correct. The lecture says ABGs are particularly vulnerable to preanalytic errors: a non-arterial sample, air bubbles, the wrong amount of anticoagulant and delayed analysis. Most bad ABG results start before the syringe reaches the machine (p1)."
-      - "Transcription errors after the result is printed are possible in any test, but the lecture does not name them as the main ABG problem."
-      - "Electrode drift is an analytic error inside the machine; it is not the step the lecture calls most vulnerable."
-    objective: "Most unreliable ABG results come from preanalytic errors (non-arterial sample, air bubbles, anticoagulant amount, delayed analysis), not from the analyser."
+      - "Analytic errors inside the analyser do occur, but the lecture does not name them as the main weakness of the ABG. They would be the answer only if a perfectly drawn, promptly run sample still gave impossible values from a faulty machine."
+      - "Correct. The lecture says ABG measurements are **particularly vulnerable to preanalytic errors**, the steps of collecting and handling the specimen. Its list of the most common problems is all preanalytic: a non-arterial sample, air bubbles, too little or too much anticoagulant, and delayed analysis (p1)."
+      - "Transcription errors after the result is printed can happen with any test, but they are not specific to blood gases and the lecture does not list them. They would be the answer only if the analyser printout and the chart disagreed."
+      - "Electrode calibration drift is an analytic error inside the machine, the step after the sample is handed over. It would be suspected if quality-control samples were failing, not as the usual reason for a bad ABG."
+    explanation:
+      - "The book divides an ABG into three steps that can go wrong: **collecting, handling and analysing** the specimen, and says the gas is **particularly vulnerable to preanalytic errors** (p1). Its four common problems are a **non-arterial sample**, **air bubbles**, **inadequate or excessive anticoagulant** and **delayed analysis**; the sample must also be mixed with the anticoagulant gently in two directions so red cells do not stack. So when a gas does not fit the patient, suspect the syringe before the machine."
+    objective: "Most unreliable ABG results come from preanalytic errors (non-arterial sample, air bubbles, wrong anticoagulant amount, delayed analysis), not from the analyser."
     src: { page: 1, quote: "Clinically important errors may occur at any of the above steps, but ABG measurements are particularly vulnerable to preanalytic errors." }
     status: unverified
   - id: neph.L01.124
@@ -1155,11 +1157,21 @@ items:
       - Venous blood normally has a pCO2 30 mmHg higher than arterial
     answer: 1
     why:
-      - "An air bubble equilibrates the sample with room air and LOWERS its pCO2, so it cannot explain a venous pCO2 30 mmHg above arterial. It would explain a falsely low pCO2."
-      - "Correct. In low cardiac output, blood moves slowly through tissue and picks up more CO2, so venous pCO2 rises far above arterial; ventilation keeps arterial pCO2 normal. The book notes this large arteriovenous difference in shock on a ventilator (p2)."
-      - "Too much liquid heparin dilutes the sample and lowers pCO2 and HCO3 in the arterial syringe; it does not create a large venous-arterial gap."
-      - "Normally venous pCO2 is only a few mmHg above arterial (about 48 vs 40 on the book's normal values), not 30 mmHg higher."
-    objective: "In low cardiac output (shock), tissue CO2 accumulates, so venous pCO2 rises well above arterial pCO2 even when ventilation keeps arterial pCO2 normal."
+      - "An air bubble lets the sample equilibrate with room air, whose pCO2 is near zero, so it LOWERS the measured pCO2. It would be the answer for a falsely low pCO2 in a poorly drawn sample, not for a venous pCO2 30 mmHg above arterial."
+      - "Correct. In **low cardiac output** blood crawls through the tissues, so each millilitre picks up more CO2 and central venous pCO2 climbs, while the ventilator keeps clearing CO2 from the lungs and holds arterial pCO2 at 40. The book describes exactly this large arteriovenous difference in a ventilated patient with low cardiac output (p2)."
+      - "Excess liquid heparin dilutes the sample and lowers its pCO2 and HCO3, a preanalytic error. It would explain an implausibly low arterial pCO2, not a huge gap between two samples of a man in shock."
+      - "In health the venous pCO2 is only about 8 mmHg above arterial (48 vs 40 in the book's table). A 30 mmHg gap is pathological; a normal gap would be the answer only for a stable patient with values a few mmHg apart."
+    explanation:
+      - "In health arterial and venous gases differ little, so either can be used (p2):"
+      - table:
+          columns: ["Value", "Arterial", "Venous"]
+          rows:
+            - ["[H+] (nmol/L)", "40", "44"]
+            - ["pH", "7.40", "7.36"]
+            - ["pCO2 (mmHg)", "40", "48"]
+            - ["HCO3 (mEq/L)", "24", "26"]
+      - "In **low cardiac output on mechanical ventilation** the gap widens: the lungs (here the ventilator) keep arterial pCO2 normal, but slow tissue flow adds far more CO2 to each unit of venous blood. That is why the book says that in low-output states the **arterial gas assesses pulmonary gas exchange** and the **central venous gas assesses pH and tissue oxygenation** (p2)."
+    objective: "In low cardiac output (shock) on a ventilator, tissue CO2 accumulates, so central venous pCO2 rises far above a normal arterial pCO2; the venous gas then reflects tissue pH and oxygenation."
     src: { page: 2, quote: "In such a patient, the arterial pCO2 remains normal, but central venous pCO2 may be extremely elevated, as more CO2 is added to the perfusing tissue." }
     status: unverified
   - id: neph.L01.125
@@ -1173,11 +1185,21 @@ items:
       - Metabolic acidosis
     answer: 1
     why:
-      - "In a primary metabolic alkalosis pH and HCO3 move in the same direction (both up). Here HCO3 is normal, so the high pH is not explained by HCO3."
-      - "Correct. ROME: Respiratory = Opposite, Metabolic = Equal. pH is high (7.52) and PaCO2 is low (28): they move in opposite directions, so the primary disorder is respiratory alkalosis; HCO3 23 has not yet compensated (p3)."
-      - "Respiratory acidosis needs a LOW pH with a HIGH PaCO2; here pH is high."
-      - "Metabolic acidosis needs a LOW pH with a low HCO3; here pH is high and HCO3 is normal."
-    objective: "Use ROME: if pH and PaCO2 move in opposite directions the primary disorder is respiratory; if pH and HCO3 move in the same direction it is metabolic."
+      - "A primary metabolic alkalosis needs pH and HCO3 to rise together (Metabolic = Equal). Here HCO3 is normal (23), so it cannot explain the high pH; it would be the answer with pH 7.52 and HCO3 around 35."
+      - "Correct. **ROME**: Respiratory = Opposite. pH is **up** (7.52) and PaCO2 is **down** (28), opposite directions, so the primary process is respiratory alkalosis (p3). HCO3 23 is still near normal, as expected early before renal compensation."
+      - "Respiratory acidosis is also an 'opposite' pattern but the other way round: pH down with PaCO2 up. It would be the answer with pH 7.28 and PaCO2 60, not a high pH."
+      - "Metabolic acidosis needs pH and HCO3 both low (Metabolic = Equal). Here pH is high and HCO3 is normal; it would fit pH 7.25 with HCO3 12."
+    explanation:
+      - "ROME (p3) tells you which value moved first by the **direction** of pH against each component:"
+      - table:
+          columns: ["Pattern", "pH vs component", "Disorder"]
+          rows:
+            - ["Respiratory = Opposite", "pH ↑, PaCO2 ↓", "Respiratory alkalosis"]
+            - ["Respiratory = Opposite", "pH ↓, PaCO2 ↑", "Respiratory acidosis"]
+            - ["Metabolic = Equal", "pH ↑, HCO3 ↑", "Metabolic alkalosis"]
+            - ["Metabolic = Equal", "pH ↓, HCO3 ↓", "Metabolic acidosis"]
+      - "Here pH 7.52 is up and PaCO2 28 is **down**: opposite, so respiratory alkalosis. The normal HCO3 rules out a metabolic cause of the high pH."
+    objective: "Use ROME: pH and PaCO2 moving in opposite directions means a primary respiratory disorder; pH and HCO3 moving in the same direction means a primary metabolic disorder."
     src: { page: 3, quote: "Respiratory Opposite – pH ↑ PaCO2 ↓ Alkalosis" }
     status: unverified
   - id: neph.L01.126
@@ -1191,11 +1213,23 @@ items:
       - "The Henderson equation cannot be used without logarithms, so validity cannot be checked"
     answer: 1
     why:
-      - "Wrong: [H+] = 24 × pCO2/HCO3 = 24 × 60/24 = 60 nmol/L, while pH 7.40 means [H+] 40 nmol/L. The numbers do not agree, so the report cannot be internally valid."
-      - "Correct. The Henderson equation [H+] = 24 × pCO2/HCO3 gives 24 × 60/24 = 60 nmol/L, which corresponds to a pH of about 7.20, not 7.40. When calculated [H+] and the reported pH disagree, the gas is not internally valid and should be repeated (p4)."
-      - "40 nmol/L would be the result only with pCO2 40 and HCO3 24. With pCO2 60 the calculated [H+] is 60 nmol/L."
-      - "The point of the Henderson (not Henderson-Hasselbalch) form is that it needs no logarithms, so it is exactly the bedside tool for checking validity."
-    objective: "Check ABG validity with Henderson's equation [H+] = 24 × pCO2/HCO3 (nmol/L): 40 nmol/L ≈ pH 7.40, and each 10 nmol/L more ≈ 0.10 lower pH."
+      - "The numbers do not agree: 24 × 60/24 = 60 nmol/L of [H+], while pH 7.40 means 40 nmol/L. It would be the answer only if the calculated [H+] matched the reported pH, e.g. pCO2 40 with HCO3 24."
+      - "Correct. **Henderson**: [H+] = 24 × pCO2/HCO3 = 24 × 60/24 = **60 nmol/L**, which the book's table equates with **pH 7.20**, not 7.40. When the calculated [H+] and the reported pH disagree, the gas is not internally valid and should be repeated (p4)."
+      - "40 nmol/L would be right only with pCO2 40 and HCO3 24. Putting the reported pCO2 of 60 into the equation gives 60 nmol/L, so the reported pH is the inconsistent value."
+      - "The Henderson form exists precisely because it needs **no logarithms**; the book contrasts it with the cumbersome Henderson–Hasselbalch equation. It would be true only of the logarithmic form."
+    explanation:
+      - "The **Henderson equation** [H+] (nmol/L) = 24 × pCO2 / HCO3 gives the hydrogen ion concentration without logarithms, and the book uses it to **check the validity** of a lab pH (p4). Compare the result with the book's anchor values:"
+      - table:
+          columns: ["pH", "[H+] (nmol/L)"]
+          rows:
+            - ["7.50", "30"]
+            - ["7.40", "40"]
+            - ["7.30", "50"]
+            - ["7.20", "60"]
+            - ["7.10", "80"]
+            - ["7.00", "100"]
+      - "Quick rule from the same page: last two digits of pH ≈ 80 − [H+]. Here 80 − 60 = 20, so pH should be about 7.20; a reported 7.40 means one of the three values is wrong."
+    objective: "Check an ABG with Henderson's equation [H+] = 24 × pCO2/HCO3: if the calculated [H+] does not match the reported pH (40 nmol/L ≈ 7.40, 60 ≈ 7.20), the gas is not internally valid."
     src: { page: 4, quote: "The same information can be obtained by using the Henderson equation, which relates [H+] to pH. This equation, which calculates [H+], is expressed as:\nH+ (nmol/L) = 24 × pCO2 / [HCO3−]\nThis [H+] of 40 corresponds to the pH of 7.40. The Henderson equation is thus used clinically to check the validity of pH obtained from the clinical laboratory." }
     status: unverified
   - id: neph.L01.127
@@ -1209,11 +1243,13 @@ items:
       - Sodium plus potassium
     answer: 1
     why:
-      - "Correcting sodium for glucose without correcting chloride and bicarbonate the same way inflates the anion gap; the lecture warns against it. It would only matter if you were estimating free-water deficit, not the AG."
-      - "Correct. The anion gap is calculated with the measured sodium only. Hyperglycaemia dilutes Na, Cl and HCO3 together, so the gap stays valid with measured values; using a corrected Na would overestimate the AG (p8)."
-      - "Albumin is used to correct the anion gap itself (2.5 per g/dL below 4), not the sodium."
-      - "Potassium is left out of the routine AG because its concentration is small and changes little; adding it is not what the lecture recommends."
-    objective: "Calculate the anion gap with the MEASURED sodium, never the glucose-corrected sodium."
+      - "Hyperglycaemia dilutes Cl and HCO3 as well as Na, but there is no correction factor for Cl or HCO3. Using the glucose-corrected Na alone inflates the AG and falsely suggests a high-AG acidosis. The corrected Na is useful for judging water balance, not for the AG."
+      - "Correct. Glucose pulls water out of cells and dilutes **Na, Cl and HCO3 together**, so the gap between them stays valid when all three are **measured** values. Correcting only Na (falls 1.6 per 100 mg/dL glucose) would overestimate the AG, so the book insists on the **measured Na** (p8)."
+      - "Albumin corrects the anion gap itself (2.5 mEq/L per g/dL below 4), not the sodium. It would be used after calculating the gap in a hypoalbuminaemic patient."
+      - "Potassium is left out of the routine AG formula Na − (Cl + HCO3) because its concentration is small. Adding it gives a different reference range and is not the book's method."
+    explanation:
+      - "Hyperglycaemia shifts water out of cells and **dilutes all the serum electrolytes**. Sodium falls about **1.6 mEq/L per 100 mg/dL** of glucose, but the book notes that **no such factor exists for Cl or HCO3** (p8). If you correct only the Na, the cations rise while the anions stay diluted, so the AG is **overestimated** and you may wrongly diagnose a high-AG acidosis. Hence: **only measured Na** is used for the AG. Here AG = 135 − (100 + 10) = 25."
+    objective: "Calculate the anion gap with the measured sodium, never the glucose-corrected sodium, because Cl and HCO3 cannot be corrected the same way."
     src: { page: 8, quote: "It is, thus, emphasized that only measured Na+ should be used to calculate the serum AG." }
     status: unverified
   - id: neph.L01.128
@@ -1227,11 +1263,23 @@ items:
       - Release of Cl- in exchange for HCO3- by a resin
     answer: 1
     why:
-      - "AG = 138 − (114 + 14) = 10, which is normal, so no unmeasured anion has accumulated. Unmeasured anions would be the answer in DKA or lactic acidosis with a high AG."
-      - "Correct. The AG is normal (10) and chloride is high (114): a hyperchloraemic, normal-AG acidosis. Diarrhoea loses HCO3-rich stool, and the kidney keeps Cl to hold electroneutrality, which is the book's GI-loss mechanism (p9)."
-      - "Reduced NH3 excretion is the mechanism of normal-AG acidosis in CKD (and type 4 RTA); nothing here suggests kidney disease."
-      - "Chloride released in exchange for HCO3 by an anion-exchange resin describes cholestyramine; he has had no drug, only diarrhoea."
-    objective: "Diarrhoea causes a normal anion gap (hyperchloraemic) metabolic acidosis by loss of HCO3 in stool."
+      - "AG = 138 − (114 + 14) = 10, which is normal, so no unmeasured anion has accumulated. Accumulated anions would be the answer in DKA or lactic acidosis, where the AG is above 16."
+      - "Correct. The **AG is normal (10)** and **chloride is high (114)**: a hyperchloraemic, normal-AG acidosis. Diarrhoeal stool is rich in HCO3, so the loss lowers serum HCO3 and chloride rises in its place to keep electroneutrality; the book lists diarrhoea's mechanism as **loss of HCO3 in stool** (p9)."
+      - "Decreased NH3 excretion is the book's mechanism for normal-AG acidosis in CKD stages 4–5 (and type 4 RTA joins low NH3 production). It would be the answer in advanced kidney disease, not in a young man with gastroenteritis."
+      - "Release of Cl in exchange for HCO3 is the book's mechanism for cholestyramine, an anion-exchange resin. It would be the answer if he were taking cholestyramine; his cause is diarrhoea."
+    explanation:
+      - "First compute the gap: 138 − (114 + 14) = **10**, normal. A normal-AG acidosis is a **hyperchloraemic** acidosis: HCO3 is lost (gut or kidney) or not regenerated, and Cl replaces it (p8–9). The book's table pairs each cause with a mechanism:"
+      - table:
+          columns: ["Cause", "Mechanism"]
+          rows:
+            - ["Diarrhoea, ureterosigmoidostomy", "Loss of HCO3 in stool"]
+            - ["Carbonic anhydrase inhibitors, proximal RTA", "Loss of HCO3 in urine"]
+            - ["CKD stages 4–5", "Decreased NH3 excretion"]
+            - ["Distal RTA (type I / type IV)", "Decreased acid secretion (type IV also low NH3)"]
+            - ["Normal saline", "Dilutional, increased Cl"]
+            - ["Cholestyramine", "Cl released in exchange for HCO3"]
+      - "Watery diarrhoea with a normal gap and high chloride fits the first row."
+    objective: "Diarrhoea causes a normal anion gap (hyperchloraemic) metabolic acidosis through loss of HCO3 in stool."
     src: { page: 9, quote: "Table 4.5: Most common causes of normal AG metabolic acidosis\n| Cause | Mechanism |\n| Diarrhea | Loss of HCO3− in stool |\n| Ureterosigmoidostomy, ileal conduit | Loss of HCO3− in stool |\n| Carbonic anhydrase inhibitors | Loss of HCO3− in urine |\n| Recovery phase of ketoacidosis | Less HCO3− synthesis from decreased availability of ketones |\n| Chronic kidney diseases (stages 4–5) | Decrease in NH3 excretion |\n| Proximal renal tubular acidosis (type II) | Loss of HCO3− in urine |\n| Distal renal tubular acidosis (type I) | Decreased renal acid secretion |\n| Distal renal tubular acidosis (type IV) | Decreased acid secretion and low NH3 production |\n| Dilutional acidosis | Increased Cl− due to normal saline administration |\n| Cholestyramine | Release of Cl− in exchange for HCO3− |" }
     status: unverified
   - id: neph.L01.129
@@ -1245,11 +1293,13 @@ items:
       - The AG should be corrected using the serum glucose, not albumin
     answer: 1
     why:
-      - "Albumin is the main unmeasured anion, so a low albumin lowers the AG; ignoring it misses acidosis."
-      - "Correct. The AG falls 2.5 mEq/L for each 1 g/dL of albumin below 4. Albumin 2.0 is 2 g/dL low, so add 5: 12 + 5 = 17, above the book's high cut-off of 16. With lactate 6 this is a lactic acidosis hidden by hypoalbuminaemia (p9)."
-      - "An AG of 12 looks normal only before albumin correction; hypoalbuminaemia can mask a high AG, so lactic acidosis is not excluded."
-      - "Glucose affects measured sodium, not the anion gap correction; the AG is corrected for albumin."
-    objective: "Correct the anion gap for albumin: add 2.5 mEq/L for every 1 g/dL that albumin is below 4 g/dL; hypoalbuminaemia can hide a high-AG acidosis."
+      - "Albumin is the main unmeasured anion, so a low albumin lowers the AG. Ignoring it here would miss a lactic acidosis; this statement would hold only if albumin were normal."
+      - "Correct. The AG falls **2.5 mEq/L for each 1 g/dL** of albumin below 4. Albumin 2.0 is 2 g/dL low, so add 5: 12 + 5 = **17**, above the normal 12 ± 4. With **lactate 6** this is a lactic acidosis that hypoalbuminaemia has hidden (p7, p9)."
+      - "An AG of 12 looks normal only before albumin correction. It would rule out a high-AG acidosis only in a patient with a normal albumin."
+      - "Glucose matters for the sodium (and the book says to use measured Na for the AG); the AG itself is corrected for albumin. Glucose correction would be relevant to serum osmolality or water balance, not here."
+    explanation:
+      - "**Albumin is the major unmeasured anion** and the main contributor to the AG. A fall in albumin from 4.0 to 2.0 g/dL lowers the AG by **5 mEq/L** (2.5 per g/dL) (p9), so a cirrhotic with a 'normal' gap can still be carrying excess acid. Corrected AG = 12 + 2.5 × (4 − 2) = **17**, above the upper normal of 16 (12 ± 4, p7). His lactate of 6 explains the hidden anion: a lactic acidosis, common in liver failure because the liver clears lactate."
+    objective: "Correct the anion gap for albumin (add 2.5 mEq/L for every 1 g/dL below 4); hypoalbuminaemia can hide a high-AG acidosis such as lactic acidosis."
     src: { page: 9, quote: "Albumin is the major contributor for unmeasured anions and thus AG. A decrease in albumin from 4.0 to 2.0 g/dL reduces AG by 5.0 mEq/dL (for each gram decrease in albumin from normal value, the AG decreases by 2.5)." }
     status: unverified
   - id: neph.L01.130
@@ -1263,11 +1313,21 @@ items:
       - Ethylene glycol
     answer: 1
     why:
-      - "Diarrhoea causes a normal-AG (hyperchloraemic) acidosis with low HCO3; here HCO3 is normal and the AG is low."
-      - "Correct. A low AG (here 4) comes from fewer unmeasured anions or more unmeasured cations. IgG paraprotein is cationic and lowers the gap; bone pain and anaemia point to myeloma (p10)."
-      - "DKA RAISES the anion gap with ketoacids and a low HCO3; it would fit a high AG, not a low one."
-      - "Ethylene glycol RAISES the anion gap (glycolic and oxalic acid) with an osmolal gap; it would fit a high AG acidosis."
-    objective: "A low anion gap points to hypoalbuminaemia or an increase in unmeasured cations such as IgG myeloma paraprotein."
+      - "Diarrhoea causes a normal-AG acidosis with a low HCO3. Here HCO3 is normal (26) and the gap is low (4); diarrhoea would fit a normal gap with high chloride and low HCO3."
+      - "Correct. A **low AG** (here 4) means fewer unmeasured anions or **more unmeasured cations**. The book lists **IgG myeloma** as a cause of low AG by an increase in cations: the IgG paraprotein is cationic. **Bone pain and anaemia** in a 62-year-old point to myeloma (p10)."
+      - "DKA RAISES the gap with acetoacetate and β-hydroxybutyrate and lowers HCO3. It would be the answer for a high AG with hyperglycaemia and ketones."
+      - "Ethylene glycol RAISES the gap (glycolate, oxalate) and adds an osmolal gap and AKI. It would be the answer for a high AG after antifreeze ingestion."
+    explanation:
+      - "AG = 138 − (108 + 26) = **4**, below the normal 12 ± 4. The book says a low AG means **fewer unmeasured anions, more unmeasured cations**, or a spurious lab value (p8, p10):"
+      - table:
+          columns: ["Cause of low AG", "Mechanism"]
+          rows:
+            - ["Hypoalbuminaemia", "Fewer anions"]
+            - ["IgG myeloma; hypercalcaemia, hypermagnesaemia, lithium toxicity", "More cations"]
+            - ["Bromide or salicylate overdose", "Measured as chloride"]
+            - ["Hypertriglyceridaemia", "Laboratory interference"]
+      - "**Bone pain and anaemia** in an older adult make **IgG myeloma** the fit: the cationic paraprotein narrows the gap (and myeloma can raise calcium, another cation)."
+    objective: "A low anion gap means fewer unmeasured anions (hypoalbuminaemia) or more unmeasured cations, classically IgG myeloma."
     src: { page: 10, quote: "Most common causes of low AG metabolic acidosis\n| Cause | Mechanism |\n| Hypoalbuminemia | Decreased number of anions |\n| IgG myeloma | Increased number of cations |\n| Bromide intoxication | Bromide measured as chloride |\n| Salicylate overdose | Salicylate measured as chloride |\n| Hypercalcemia | Increased number of cations |\n| Hypermagnesemia | Increased number of cations |\n| Lithium toxicity | Increased number of cations |\n| Hypertriglyceridemia | Different laboratory analysis |" }
     status: unverified
   - id: neph.L01.131
@@ -1281,11 +1341,21 @@ items:
       - High AG metabolic acidosis with metabolic alkalosis
     answer: 2
     why:
-      - "A delta ratio below 0.4 means a normal-AG acidosis; here the AG is clearly high (30) and the ratio is 1.8."
-      - "A ratio of 0.4–0.8 means HCO3 fell more than the AG rose (a normal-AG acidosis added); 1.8 is above that band."
-      - "Correct. Delta ratio = (AG − 12)/(24 − HCO3) = 18/10 = 1.8, which lies in the book's 0.8–2.0 band: a pure high anion gap metabolic acidosis. Lactic acidosis in sepsis typically sits around 1.6 (p12)."
-      - "A coexisting metabolic alkalosis needs a ratio above 2.0, where HCO3 is higher than the AG rise predicts."
-    objective: "Delta ratio 0.8–2.0 means a pure high anion gap metabolic acidosis; above 2 adds a metabolic alkalosis; 0.4–0.8 adds a normal-AG acidosis."
+      - "A delta ratio below 0.4 means a normal-AG acidosis. Here the AG is 30, clearly high, and the ratio is 1.8; normal-AG acidosis would fit a gap around 12 with high chloride."
+      - "A ratio of 0.4–0.8 means HCO3 fell more than the AG rose, i.e. a normal-AG acidosis is added. It would be the answer if, for example, HCO3 were 4 with the same gap; 1.8 is above that band."
+      - "Correct. Delta ratio = (AG − 12)/(24 − HCO3) = 18/10 = **1.8**, inside the book's **0.8–2.0 band**: a **pure high-AG metabolic acidosis** (p12). In sepsis this is a lactic acidosis, and the book gives the average ratio of lactic acidosis as about **1.6**."
+      - "A coexisting metabolic alkalosis needs a ratio above 2.0, where HCO3 is higher than the AG rise predicts (e.g. vomiting). It would be the answer if HCO3 were 20 with the same gap."
+    explanation:
+      - "The **delta ratio** compares the rise in the gap with the fall in bicarbonate: (AG − 12)/(24 − HCO3) (p12). In a pure high-AG acidosis each unmeasured anion replaces about one HCO3, so the ratio is near 1–2:"
+      - table:
+          columns: ["Delta ratio", "Assessment"]
+          rows:
+            - ["< 0.4", "Normal-AG metabolic acidosis"]
+            - ["0.4–0.8", "Mixed normal-AG + high-AG acidosis"]
+            - ["0.8–2.0", "Pure high-AG metabolic acidosis"]
+            - ["> 2.0", "High-AG acidosis + metabolic alkalosis (or pre-existing compensated respiratory acidosis)"]
+      - "Here 18/10 = **1.8**, so the septic patient has a single high-AG (lactic) acidosis and no hidden second metabolic disorder."
+    objective: "A delta ratio of 0.8–2.0 means a pure high anion gap metabolic acidosis; below 0.8 adds a normal-AG acidosis, above 2 adds a metabolic alkalosis."
     src: { page: 12, quote: "Used to assess elevated anion gap metabolic acidosis and to evaluate whether a mixed acid base disorder is present\n1. Anion gap = Na+ - [Cl- + HCO3-]\n2. Delta ratio = Δ Anion gap / Δ HCO3-\n  Δ Anion gap = measured anion gap - Normal anion gap\n  Δ HCO3- = Normal [HCO3-] - Measured [HCO3-]\n  Normal anion gap = 12\n  Normal [HCO3-] = 24\n3. Delta ratio = (Measured anion gap - 12) / (24 - Measured [HCO3-])\n| Delta ratio | Assessment |\n| < 0.4 | Normal anion gap metabolic acidosis |\n| 0.4 - 0.8 | Mixed normal anion gap metabolic acidosis + high anion gap metabolic acidosis |\n| 0.8 - 2.0 | Pure high anion gap metabolic acidosis |\n| > 2.0 | Mixed high anion gap metabolic acidosis + metabolic alkalosis (or pre-existing compensated respiratory acidosis) |" }
     status: unverified
   - id: neph.L01.132
@@ -1299,11 +1369,13 @@ items:
       - "Pure normal AG metabolic acidosis, with no second disorder"
     answer: 2
     why:
-      - "A pure high-AG acidosis needs a ratio of 0.8–2.0; here (35 − 12)/(24 − 20) = 23/4 ≈ 5.8, far above 2."
-      - "A mixed high-AG plus normal-AG acidosis gives a ratio of 0.4–0.8, with HCO3 lower than the AG rise predicts; here HCO3 is much higher."
-      - "Correct. The AG rose by 23 but HCO3 fell by only 4, so the ratio is about 5.8 (> 2.0). HCO3 is higher than the acidosis alone allows, so a metabolic alkalosis coexists, here from 3 days of vomiting (p11–12)."
-      - "The anion gap is 35, clearly high, so this cannot be a normal-AG acidosis."
-    objective: "A delta ratio above 2 means the HCO3 is too high for the rise in anion gap: a metabolic alkalosis (e.g. vomiting) coexists with the high-AG acidosis."
+      - "A pure high-AG acidosis gives a ratio of 0.8–2.0. Here (35 − 12)/(24 − 20) = 23/4 ≈ 5.8, far above 2; a pure picture would need HCO3 near 5–10 for this gap."
+      - "A mixed high-AG plus normal-AG acidosis gives a ratio of 0.4–0.8, with HCO3 LOWER than the AG rise predicts (e.g. DKA plus diarrhoea). Here HCO3 is much higher than predicted."
+      - "Correct. The AG rose by **23** but HCO3 fell by only **4**, so the ratio is about **5.8 (> 2.0)**: HCO3 is inappropriately high for the acid load, so a **metabolic alkalosis coexists** (p11–12). **Three days of vomiting** removed HCO3-consuming gastric acid; the low chloride (85) is its fingerprint."
+      - "The AG is 35, so a normal-AG acidosis alone is impossible. That answer needs a gap near 12 with high chloride."
+    explanation:
+      - "In a pure high-AG acidosis HCO3 falls roughly as much as the gap rises. Expected HCO3 here ≈ 24 − 23 = 1; the measured HCO3 is **20**, far higher. The book says that when HCO3 is **inappropriately high relative to the increase in AG**, the ratio exceeds 2 and a **metabolic alkalosis** is present alongside the acidosis (p11–12). Clinical clue: the diabetic's ketoacidosis made the gap, and **vomiting** (with a very low Cl of 85) added the alkalosis that pulled HCO3 back up. A near-normal HCO3 can therefore hide a serious acidosis; always calculate the gap."
+    objective: "A delta ratio above 2 means HCO3 is too high for the rise in anion gap: a metabolic alkalosis (e.g. vomiting) coexists with the high-AG acidosis."
     src: { page: 11, quote: "In a mixed high AG metabolic acidosis and metabolic alkalosis, the HCO3− level is inappropriately high relative to the increase in AG. As a result, the ∆AG/∆HCO3−ratio is >2." }
     status: unverified
   - id: neph.L01.133
@@ -1317,11 +1389,21 @@ items:
       - "It cannot be calculated when two disorders coexist"
     answer: 0
     why:
-      - "Correct. (20 − 12)/(24 − 8) = 8/16 = 0.5, inside the book's 0.4–0.8 band. HCO3 fell more than the AG rose, so a normal-AG acidosis (from diarrhoea) is added to the high-AG ketoacidosis (p11–12)."
-      - "A ratio of about 1 (0.8–2.0) would mean a pure high-AG acidosis; here the fall in HCO3 (16) is twice the rise in AG (8)."
-      - "A ratio above 2 needs HCO3 higher than predicted, as with vomiting; here HCO3 is lower than predicted."
-      - "The delta ratio exists exactly to separate coexisting disorders; it needs only the AG and HCO3, both given."
-    objective: "A delta ratio of 0.4–0.8 means a mixed high-AG and normal-AG metabolic acidosis (e.g. DKA with diarrhoea)."
+      - "Correct. (20 − 12)/(24 − 8) = 8/16 = **0.5**, inside the book's **0.4–0.8** band. HCO3 fell twice as much as the gap rose, so a **normal-AG acidosis** from **diarrhoea** (HCO3 lost in stool) is added to the high-AG ketoacidosis (p11–12)."
+      - "A ratio of about 1 (0.8–2.0) means a pure high-AG acidosis. It would be the answer with DKA alone, e.g. AG 20 and HCO3 16; here the HCO3 fall (16) is double the gap rise (8)."
+      - "A ratio above 2 means HCO3 is higher than predicted, as when vomiting adds an alkalosis. Here HCO3 is lower than predicted, the opposite direction."
+      - "The delta ratio exists precisely to detect coexisting metabolic disorders, and it needs only the AG and HCO3, both given. It is unusable only when the gap is not raised."
+    explanation:
+      - "Diarrhoea adds a second, **chloride-rich (normal-AG)** acidosis: HCO3 drops further but no unmeasured anion is added, so the gap does not rise with it. The ratio therefore falls **below 0.8** (p11–12):"
+      - table:
+          columns: ["Delta ratio", "Meaning"]
+          rows:
+            - ["< 0.4", "Normal-AG acidosis"]
+            - ["0.4–0.8", "Mixed high-AG + normal-AG acidosis"]
+            - ["0.8–2.0", "Pure high-AG acidosis"]
+            - ["> 2.0", "High-AG acidosis + metabolic alkalosis"]
+      - "The book phrases it as **ΔHCO3 greater than ΔAG** (ratio under 1), indicating a mixed high and normal AG metabolic acidosis."
+    objective: "A delta ratio of 0.4–0.8 means a mixed high-AG and normal-AG metabolic acidosis (e.g. DKA with diarrhoea), because HCO3 falls more than the gap rises."
     src: { page: 11, quote: "In other words, the ∆HCO3− is greater than ∆AG, and the ∆AG/∆HCO3− ratio is <1 (above 0 but below 1), indicating a mixed high and normal AG metabolic acidosis." }
     status: unverified
   - id: neph.L01.134
@@ -1335,10 +1417,19 @@ items:
       - Complicating metabolic alkalosis
     answer: 1
     why:
-      - "Appropriate compensation would put PaCO2 inside 24–28 (26 ± 2); 34 is above that range."
-      - "Correct. Winter's formula predicts PaCO2 = 1.5 × 12 + 8 = 26 ± 2. The measured 34 is higher: the lungs have failed to lower PaCO2 as expected, which the book calls a complicating respiratory acidosis (p13)."
-      - "A complicating respiratory alkalosis would show a PaCO2 BELOW 24, an excessive fall."
-      - "PaCO2 judges the respiratory side of the picture; a metabolic alkalosis would be judged from HCO3 and the delta ratio, not from Winter's formula."
+      - "Appropriate compensation would put PaCO2 inside 24–28 (26 ± 2). A measured 34 is outside that range; 26 would be the answer for an uncomplicated metabolic acidosis."
+      - "Correct. **Winter's formula**: expected PaCO2 = 1.5 × 12 + 8 = 26 ± 2. The measured **34 is higher**: the lungs have not lowered PaCO2 as far as they should, and the book calls this failure a **complicating respiratory acidosis** (p13)."
+      - "A complicating respiratory alkalosis is an excessive fall in PaCO2, below 24 here, as in sepsis or salicylate poisoning. The measured value is above the range, not below it."
+      - "Winter's formula judges only the respiratory response to the acidosis. A second metabolic process is detected from HCO3 and the delta ratio, so a high PaCO2 cannot point to it."
+    explanation:
+      - "In metabolic acidosis the lungs compensate by hyperventilating. The book's rule (p13): expected PaCO2 = **1.5 × HCO3 + 8 (± 2)**. Then compare:"
+      - table:
+          columns: ["Measured PaCO2 vs expected", "Meaning"]
+          rows:
+            - ["Within ± 2", "Appropriate compensation"]
+            - ["Higher (failure to fall)", "Complicating respiratory acidosis"]
+            - ["Lower (excessive fall)", "Complicating respiratory alkalosis"]
+      - "Here 34 > 28, so a second, respiratory acidosis is present: a patient who cannot ventilate enough (fatigue, sedation, lung disease) is **not keeping up** with the acid load, a warning sign."
     objective: "In metabolic acidosis, a PaCO2 above Winter's prediction (1.5 × HCO3 + 8 ± 2) means a complicating respiratory acidosis; below it, a respiratory alkalosis."
     src: { page: 13, quote: "| Condition | Expected Compensation |\n| Metabolic acidosis | Acute: PCO2 = (1.5) [HCO3] + 8 |\n| | Chronic: PCO2 = [HCO3] + 15 |\n| | Failure of the PCO2 to decrease to expected value = complicating respiratory acidosis; excessive decrease of the PCO2 = complicating respiratory alkalosis |\n| | Quick check: PCO2 = value should approximate last two digits of pH |\n| Metabolic alkalosis | For each ↑ 1 meq/L in [HCO3], PCO2 ↑ 0.7 mm Hg |\n| Respiratory acidosis | Acute: 1 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Chronic: 3.5 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Failure of the [HCO3] to increase to the expected value = complicating metabolic acidosis; excessive increase in [HCO3] = complicating metabolic alkalosis |\n| Respiratory alkalosis | Acute: ↓ 2 meq/L [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Chronic: 4-5 meq/L ↓ [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Failure of the [HCO3] to decrease to the expected value = complicating metabolic alkalosis; excessive decrease in [HCO3] = complicating metabolic acidosis |" }
     status: unverified
@@ -1353,11 +1444,19 @@ items:
       - "40 mEq/L"
     answer: 1
     why:
-      - "26 is the ACUTE response (1 mEq/L per 10 mmHg: 24 + 2); a stable COPD patient has had days for renal compensation."
-      - "Correct. Chronic respiratory acidosis raises HCO3 3.5 mEq/L per 10 mmHg rise in PaCO2 (p13 table): 60 is 20 above 40, so 24 + 2 × 3.5 = 31. Note: the p14 summary rounds the factor to 4 (24 + 8 = 32); both values are accepted."
-      - "HCO3 RISES in respiratory acidosis as the kidney retains it; a value below 24 would mean an added metabolic acidosis."
-      - "40 is far above any expected renal response; it would mean an added metabolic alkalosis (e.g. diuretics)."
-    objective: "Chronic respiratory acidosis: HCO3 rises 3.5 mEq/L (p13; p14 rounds to 4) for each 10 mmHg rise in PaCO2; the acute rise is only 1 per 10."
+      - "26 is the ACUTE response (1 mEq/L per 10 mmHg: 24 + 2). A stable COPD patient has had days for the kidney to retain more HCO3, so the acute figure underestimates it."
+      - "Correct. In **chronic** respiratory acidosis HCO3 rises **3.5 mEq/L per 10 mmHg** rise in PaCO2 (p13 table). PaCO2 60 is 20 above 40, so 24 + 2 × 3.5 = **31**. The p14 summary rounds the factor to 4 (24 + 8 = 32); either way the answer is about 31–32."
+      - "HCO3 rises, not falls, in respiratory acidosis because the kidney retains it. A value of 20 would mean an added metabolic acidosis (failure to increase)."
+      - "40 is far above the expected renal response. The book calls an excessive increase in HCO3 a complicating metabolic alkalosis, e.g. from diuretics or steroids."
+    explanation:
+      - "Respiratory acidosis is compensated by the kidney, which takes **days**, so acute and chronic responses differ (p13):"
+      - table:
+          columns: ["Respiratory acidosis", "HCO3 rise per 10 mmHg rise in PaCO2", "At PaCO2 60"]
+          rows:
+            - ["Acute (cell buffering only)", "1 mEq/L", "≈ 26"]
+            - ["Chronic (renal retention)", "3.5 mEq/L (p14: 4)", "≈ 31 (32)"]
+      - "A **stable** COPD patient with chronic CO2 retention should sit near 31. A lower HCO3 points to a complicating metabolic acidosis; a higher one to a complicating metabolic alkalosis."
+    objective: "Chronic respiratory acidosis raises HCO3 by about 3.5 mEq/L (p14 rounds to 4) for each 10 mmHg rise in PaCO2; the acute rise is only 1 per 10."
     src: { page: 13, quote: "| Condition | Expected Compensation |\n| Metabolic acidosis | Acute: PCO2 = (1.5) [HCO3] + 8 |\n| | Chronic: PCO2 = [HCO3] + 15 |\n| | Failure of the PCO2 to decrease to expected value = complicating respiratory acidosis; excessive decrease of the PCO2 = complicating respiratory alkalosis |\n| | Quick check: PCO2 = value should approximate last two digits of pH |\n| Metabolic alkalosis | For each ↑ 1 meq/L in [HCO3], PCO2 ↑ 0.7 mm Hg |\n| Respiratory acidosis | Acute: 1 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Chronic: 3.5 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Failure of the [HCO3] to increase to the expected value = complicating metabolic acidosis; excessive increase in [HCO3] = complicating metabolic alkalosis |\n| Respiratory alkalosis | Acute: ↓ 2 meq/L [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Chronic: 4-5 meq/L ↓ [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Failure of the [HCO3] to decrease to the expected value = complicating metabolic alkalosis; excessive decrease in [HCO3] = complicating metabolic acidosis |" }
     status: unverified
   - id: neph.L01.136
@@ -1371,10 +1470,18 @@ items:
       - "28 mEq/L"
     answer: 1
     why:
-      - "Even an acute respiratory alkalosis lowers HCO3 a little (cell buffering), so 24 is too high."
-      - "Correct. Acute respiratory alkalosis lowers HCO3 by 2 mEq/L for each 10 mmHg fall in PaCO2: a 20 mmHg fall gives 24 − 4 = 20 (p13)."
-      - "14 is the chronic response (about 5 per 10 mmHg: 24 − 10); a panic attack is minutes old."
-      - "HCO3 falls, not rises, in respiratory alkalosis; 28 would mean an added metabolic alkalosis."
+      - "Even acute respiratory alkalosis lowers HCO3 a little through cell buffering, 2 mEq/L per 10 mmHg. An unchanged 24 would mean a complicating metabolic alkalosis."
+      - "Correct. **Acute** respiratory alkalosis lowers HCO3 by **2 mEq/L for each 10 mmHg** fall in PaCO2. A fall of 20 mmHg gives 24 − 4 = **20** (p13). A panic attack is minutes old, so only the acute rule applies."
+      - "14 is the CHRONIC response (about 5 per 10 mmHg: 24 − 10), after days of renal HCO3 loss, e.g. at high altitude or in pregnancy. A panic attack has not lasted long enough."
+      - "HCO3 falls in respiratory alkalosis; 28 would mean an added metabolic alkalosis (e.g. vomiting)."
+    explanation:
+      - "Respiratory alkalosis is buffered at once by cells (small HCO3 fall) and later by the kidney, which excretes HCO3 over days (p13):"
+      - table:
+          columns: ["Respiratory alkalosis", "HCO3 fall per 10 mmHg fall in PaCO2", "At PaCO2 20"]
+          rows:
+            - ["Acute", "2 mEq/L", "≈ 20"]
+            - ["Chronic", "4–5 mEq/L", "≈ 14–16"]
+      - "Clue: **panic attack** = minutes, so the **acute** row applies."
     objective: "Acute respiratory alkalosis lowers HCO3 by 2 mEq/L per 10 mmHg fall in PaCO2; the chronic fall is 4–5 per 10."
     src: { page: 13, quote: "| Condition | Expected Compensation |\n| Metabolic acidosis | Acute: PCO2 = (1.5) [HCO3] + 8 |\n| | Chronic: PCO2 = [HCO3] + 15 |\n| | Failure of the PCO2 to decrease to expected value = complicating respiratory acidosis; excessive decrease of the PCO2 = complicating respiratory alkalosis |\n| | Quick check: PCO2 = value should approximate last two digits of pH |\n| Metabolic alkalosis | For each ↑ 1 meq/L in [HCO3], PCO2 ↑ 0.7 mm Hg |\n| Respiratory acidosis | Acute: 1 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Chronic: 3.5 meq/L ↑ [HCO3] for each 10 mm Hg ↑ in PCO2 |\n| | Failure of the [HCO3] to increase to the expected value = complicating metabolic acidosis; excessive increase in [HCO3] = complicating metabolic alkalosis |\n| Respiratory alkalosis | Acute: ↓ 2 meq/L [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Chronic: 4-5 meq/L ↓ [HCO3] for each 10 mm Hg ↓ in PCO2 |\n| | Failure of the [HCO3] to decrease to the expected value = complicating metabolic alkalosis; excessive decrease in [HCO3] = complicating metabolic acidosis |" }
     status: unverified
@@ -1389,11 +1496,13 @@ items:
       - "About 30 mmHg"
     answer: 1
     why:
-      - "A PaCO2 of 40 would mean no compensation at all; in metabolic alkalosis the lungs hypoventilate and PaCO2 rises."
-      - "Correct. The book's rule for metabolic alkalosis is expected PaCO2 = 0.7 × HCO3 + 20 (± 5): 0.7 × 40 + 20 = 48 mmHg (p14)."
-      - "68 mmHg is well above the formula's 43–53 range; it would mean an added respiratory acidosis."
-      - "A PaCO2 of 30 is low; it would mean a superimposed respiratory alkalosis rather than compensation."
-    objective: "In metabolic alkalosis, expected PaCO2 = 0.7 × HCO3 + 20 (± 5)."
+      - "PaCO2 of 40 would mean no respiratory compensation at all. In metabolic alkalosis the lungs hypoventilate, so PaCO2 should rise; 40 here would suggest a complicating respiratory alkalosis."
+      - "Correct. The book's rule for metabolic alkalosis is **expected PaCO2 = 0.7 × HCO3 + 20 (± 5)**: 0.7 × 40 + 20 = **48 mmHg** (range 43–53) (p14)."
+      - "68 mmHg is well above the 43–53 range. Hypoventilation to compensate is limited by hypoxia, so a PaCO2 this high means an added respiratory acidosis."
+      - "A PaCO2 of 30 is below normal, so the lungs are blowing off CO2 rather than retaining it. It would be the answer for a superimposed respiratory alkalosis (e.g. pain, sepsis)."
+    explanation:
+      - "In metabolic alkalosis the high pH suppresses the respiratory drive and the patient **hypoventilates**, so PaCO2 rises to bring pH back toward normal. The book gives **0.7 × HCO3 + 20 (± 5)** (p14); its p13 table says the same thing as **0.7 mmHg rise in PaCO2 for each 1 mEq/L rise in HCO3**. Here 0.7 × 40 + 20 = 48. A measured value outside 43–53 means a second, respiratory disorder."
+    objective: "In metabolic alkalosis, expected PaCO2 = 0.7 × HCO3 + 20 (± 5); a value outside that range means an added respiratory disorder."
     src: { page: 14, quote: "Compensation rules for\n| Disorder | Expected | Calculation |\n| Metabolic acidosis | PCO2 | 1.5 X [HCO3] + 8 (+/- 2) |\n| Metabolic alkalosis | PCO2 | 0.7 X [HCO3] + 20 (+/- 5) |\n| Respiratory acidosis, Acute | HCO3 | 24 + (pCO2 – 40)/10 X 1 |\n| Respiratory acidosis, Chronic | HCO3 | 24 + (pCO2 – 40)/10 X 4 |\n| Respiratory alkalosis, Acute | HCO3 | 24 - (40 - pCO2)/10 X 2 |\n| Respiratory alkalosis, Chronic | HCO3 | 24 – (40 – pCO2)/10 X 5 |" }
     status: unverified
   - id: neph.L01.138
@@ -1407,11 +1516,21 @@ items:
       - Liddle syndrome
     answer: 1
     why:
-      - "Gitelman syndrome wastes chloride in the urine (urine Cl > 10–20 mEq) and is not linked to dental erosions."
-      - "Correct. On the book's algorithm a urine Cl below 10–20 mEq puts metabolic alkalosis in the chloride-responsive branch, where vomiting is the common cause. Dental erosions from gastric acid point to hidden vomiting (p17)."
-      - "Primary aldosteronism is hypertensive with a high urine Cl and low renin; her BP is normal and urine Cl is low."
-      - "Liddle syndrome is also hypertensive with a high urine Cl and low renin, so it sits on the other branch."
-    objective: "Metabolic alkalosis with urine Cl < 10–20 mEq is chloride-responsive; vomiting (including hidden vomiting) and past diuretics are the common causes."
+      - "Gitelman syndrome wastes chloride in the urine, so urine Cl is above 10–20 mEq, and it causes no dental erosions. It would be the answer with high urine Cl and K, low urine calcium and low magnesium."
+      - "Correct. On the book's algorithm a **urine Cl below 10–20 mEq** puts metabolic alkalosis in the **chloride-responsive** branch, where **vomiting** is a common cause. **Dental erosions** from gastric acid point to hidden (self-induced) vomiting in a young woman with normal BP (p17)."
+      - "Primary aldosteronism is hypertensive, with a high urine Cl and low renin. It would be the answer in a hypertensive patient with hypokalaemia and suppressed renin; her BP is normal and urine Cl low."
+      - "Liddle syndrome is also hypertensive with a high urine Cl and low renin (and low aldosterone). It would fit a young hypertensive with hypokalaemia, not this low-chloride picture."
+    explanation:
+      - "The book's metabolic alkalosis algorithm starts with **urine Cl** (p17):"
+      - table:
+          columns: ["Branch", "Causes in the book"]
+          rows:
+            - ["Urine Cl < 10–20 mEq (chloride-responsive)", "Vomiting, chloruretic diuretics (past), exogenous alkali; villous adenoma, cystic fibrosis (rare); post-hypercapnia"]
+            - ["Urine Cl > 10–20, urine K < 20", "Laxative abuse, severe K depletion"]
+            - ["Urine Cl > 10–20, urine K > 20, low/normal BP", "Bartter (high urine Ca), Gitelman (low urine Ca)"]
+            - ["Urine Cl > 10–20, urine K > 20, high BP", "Low renin: 1° aldosteronism, licorice, Liddle; high renin: renovascular, malignant HTN, Cushing"]
+      - "Vomiting loses HCl; the volume-depleted kidney then holds on to chloride, so urine Cl is low. **Dental erosions** are the clue that the vomiting is being hidden."
+    objective: "Metabolic alkalosis with urine Cl below 10–20 mEq is chloride-responsive; vomiting (including hidden vomiting, suggested by dental erosions) is a common cause."
     src: { page: 17, quote: "Urine Cl−\n  <10-20 mEq\n    Vomiting (common)\n    Chloruretic diuretics (common)\n    Villous adenoma (rare)\n    Cystic fibrosis (rare)\n    Exogenous alkali ingestion (common)\n    Posthypercapnia\n  >10-20 mEq\n    Urine K+\n      <20 mEq\n        Laxative abuse\n        Severe K depletion\n      >20 mEq\n        Check BP\n          Low\n            Bartier syndrome\n            Gitelman syndrome\n            Urine Ca+\n              Low (Gitleman syndrome)\n              High (Bartter syndrome)\n          High\n            Plasma renin\n              Low\n                1° aldosteronism\n                Licorice ingestion\n                Liddle syndrome\n              High\n                Renovascular HTN\n                Malignant HTN\n                Cushing syndrome" }
     status: unverified
   - id: neph.L01.139
@@ -1425,10 +1544,18 @@ items:
       - Laxative abuse
     answer: 1
     why:
-      - "Bartter syndrome has the same picture but a HIGH urine calcium (loop-like defect); the low urine calcium here rules it out."
-      - "Correct. High urine Cl and K with normal-low BP puts this in the Bartter/Gitelman branch, and the book separates them by urine calcium: low in Gitelman (thiazide-like defect), high in Bartter. Hypomagnesaemia also fits Gitelman (p17)."
-      - "Primary aldosteronism is hypertensive with low renin; BP here is normal-low."
-      - "Laxative abuse gives a urine K below 20 mEq (the kidney conserves K); here urine K is high."
+      - "Bartter syndrome shares this branch (high urine Cl and K, low or normal BP) but has a HIGH urine calcium, because the defect is in the loop of Henle. It would be the answer with hypercalciuria."
+      - "Correct. **High urine Cl and K with normal-low BP** leads to the Bartter/Gitelman branch, and the book splits them by **urine calcium**: **low in Gitelman**, high in Bartter (p17). Gitelman mimics a thiazide (distal convoluted tubule), which lowers urine calcium; hypomagnesaemia fits it too."
+      - "Primary aldosteronism is hypertensive with low renin. It would sit on the high-BP branch; BP here is normal-low."
+      - "Laxative abuse gives a urine K below 20 mEq because the kidney conserves potassium lost from the gut. Here urine K is high, so the kidney itself is wasting it."
+    explanation:
+      - "Following the book's algorithm (p17): urine Cl > 10–20 → urine K > 20 → **BP low or normal** → Bartter or Gitelman, then **urine calcium** decides."
+      - table:
+          columns: ["", "Bartter", "Gitelman"]
+          rows:
+            - ["Drug it mimics (background)", "Loop diuretic (thick ascending limb)", "Thiazide (distal convoluted tubule)"]
+            - ["Urine calcium (book)", "High", "Low"]
+      - "Low urine calcium plus **hypomagnesaemia** fits **Gitelman**, just as a thiazide lowers urinary calcium and wastes magnesium."
     objective: "In hypokalaemic metabolic alkalosis with normal BP and high urine Cl and K, low urine calcium means Gitelman and high urine calcium means Bartter."
     src: { page: 17, quote: "Urine Cl−\n  <10-20 mEq\n    Vomiting (common)\n    Chloruretic diuretics (common)\n    Villous adenoma (rare)\n    Cystic fibrosis (rare)\n    Exogenous alkali ingestion (common)\n    Posthypercapnia\n  >10-20 mEq\n    Urine K+\n      <20 mEq\n        Laxative abuse\n        Severe K depletion\n      >20 mEq\n        Check BP\n          Low\n            Bartier syndrome\n            Gitelman syndrome\n            Urine Ca+\n              Low (Gitleman syndrome)\n              High (Bartter syndrome)\n          High\n            Plasma renin\n              Low\n                1° aldosteronism\n                Licorice ingestion\n                Liddle syndrome\n              High\n                Renovascular HTN\n                Malignant HTN\n                Cushing syndrome" }
     status: unverified
@@ -1443,11 +1570,19 @@ items:
       - Renovascular hypertension
     answer: 3
     why:
-      - "Primary aldosteronism IS on the low-renin list: autonomous aldosterone suppresses renin."
-      - "Licorice (glycyrrhizin) IS on the low-renin list: it lets cortisol act on mineralocorticoid receptors, so renin is suppressed."
-      - "Liddle syndrome IS on the low-renin list: a constitutively active ENaC expands volume and suppresses renin."
-      - "Correct. On the book's algorithm, hypertensive alkalosis with a high renin is renovascular HTN, malignant HTN or Cushing syndrome; renovascular disease drives renin up, so it is NOT on the low-renin list (p17)."
-    objective: "Hypertensive metabolic alkalosis with LOW renin = primary aldosteronism, licorice, Liddle; with HIGH renin = renovascular HTN, malignant HTN, Cushing."
+      - "Primary aldosteronism IS on the low-renin list: autonomous aldosterone expands volume and suppresses renin. It would be NOT on the list only if renin were high."
+      - "Licorice IS on the low-renin list: glycyrrhizin blocks the enzyme that inactivates cortisol in the kidney, so cortisol stimulates mineralocorticoid receptors and renin is suppressed."
+      - "Liddle syndrome IS on the low-renin list: an overactive collecting-duct sodium channel (ENaC) expands volume and suppresses renin (and aldosterone)."
+      - "Correct. On the book's algorithm, hypertensive alkalosis splits by **renin**: low renin = **primary aldosteronism, licorice, Liddle**; high renin = **renovascular HTN, malignant HTN, Cushing** (p17). Renal artery stenosis drives renin UP, so it is the one NOT on the low-renin list."
+    explanation:
+      - "On the hypertensive branch of the metabolic alkalosis algorithm (urine Cl and K high, BP high) the next step is **plasma renin** (p17):"
+      - table:
+          columns: ["Plasma renin", "Causes", "Why"]
+          rows:
+            - ["Low", "Primary aldosteronism, licorice, Liddle", "Mineralocorticoid effect or ENaC activity is autonomous, volume expands, renin is suppressed"]
+            - ["High", "Renovascular HTN, malignant HTN, Cushing", "The kidney senses low perfusion (or is ischaemic) and drives the renin–aldosterone axis"]
+      - "The question asks for the exception: **renovascular hypertension** belongs to the **high-renin** row."
+    objective: "Hypertensive metabolic alkalosis with low renin = primary aldosteronism, licorice, Liddle; with high renin = renovascular HTN, malignant HTN, Cushing."
     src: { page: 17, quote: "Urine Cl−\n  <10-20 mEq\n    Vomiting (common)\n    Chloruretic diuretics (common)\n    Villous adenoma (rare)\n    Cystic fibrosis (rare)\n    Exogenous alkali ingestion (common)\n    Posthypercapnia\n  >10-20 mEq\n    Urine K+\n      <20 mEq\n        Laxative abuse\n        Severe K depletion\n      >20 mEq\n        Check BP\n          Low\n            Bartier syndrome\n            Gitelman syndrome\n            Urine Ca+\n              Low (Gitleman syndrome)\n              High (Bartter syndrome)\n          High\n            Plasma renin\n              Low\n                1° aldosteronism\n                Licorice ingestion\n                Liddle syndrome\n              High\n                Renovascular HTN\n                Malignant HTN\n                Cushing syndrome" }
     status: unverified
   - id: neph.L01.141
@@ -1461,11 +1596,21 @@ items:
       - COPD
     answer: 1
     why:
-      - "Obesity-hypoventilation syndrome causes CHRONIC respiratory acidosis from alveolar hypoventilation, not acute muscle failure."
-      - "Correct. The book groups myasthenia crisis with Guillain-Barré syndrome and botulism as acute respiratory acidosis from failure of the respiratory muscles (p18)."
-      - "Kyphoscoliosis is a chronic chest-wall (ventilatory) defect and causes chronic respiratory acidosis."
-      - "COPD is the most common cause of CHRONIC respiratory acidosis; an acute exacerbation is airway, not muscle, failure."
-    objective: "Acute respiratory acidosis from respiratory-muscle failure: myasthenia crisis, Guillain-Barré syndrome, botulism."
+      - "Obesity-hypoventilation syndrome causes CHRONIC respiratory acidosis from long-standing alveolar hypoventilation. It would be the answer for a stable obese patient with a high HCO3, not acute muscle failure."
+      - "Correct. The book's table of **acute** respiratory acidosis has a group 'failure of motor function of respiratory muscles and chest wall', which lists **myasthenia crisis**, Guillain–Barré syndrome, botulism, tetanus and others (p18). The weak muscles cannot move enough air, so CO2 rises within hours."
+      - "Kyphoscoliosis is a fixed chest-wall deformity that causes CHRONIC respiratory acidosis with a compensated HCO3. It would be the answer for a chronic cause of chest-wall hypoventilation."
+      - "COPD is a cause of CHRONIC respiratory acidosis, and an acute exacerbation is an airway problem, not respiratory-muscle failure. It would be the answer for chronic CO2 retention."
+    explanation:
+      - "The book groups the causes of **acute respiratory acidosis** by where ventilation fails (p18):"
+      - table:
+          columns: ["Group", "Examples"]
+          rows:
+            - ["Depressed respiratory centre", "Anaesthetics, sedatives, opiates; cerebral trauma or infarct; cardiac arrest"]
+            - ["Respiratory muscle / chest wall failure", "Myasthenia crisis, Guillain–Barré, botulism, tetanus, status epilepticus, succinylcholine, hypokalaemic periodic paralysis, severe hypophosphataemia"]
+            - ["Airway obstruction", "Aspiration, laryngospasm, severe bronchospasm"]
+            - ["Ventilatory defects", "Flail chest, pneumothorax, ARDS, acute pulmonary oedema, severe asthma or pneumonia"]
+      - "**Myasthenia crisis** is the muscle-failure example; the others in the options are chronic causes."
+    objective: "Acute respiratory acidosis from respiratory-muscle failure includes myasthenia crisis, Guillain–Barré syndrome and botulism."
     src: { page: 18, quote: "Table 32.2: Causes of acute respiratory acidosis\nDepression of medullary respiratory center:\n  Drugs: anesthetics, sedatives, opiates\n  Cerebral trauma or infarct\n  Central sleep apnea\n  Cardiac arrest\nFailure of motor functions of respiratory muscles and chest wall:\n  Drugs: succinylcholine, curare, aminoglycosides\n  High cervical cordotomy\n  Myasthenia crisis\n  Guillain–Barrè syndrome\n  Status epilepticus\n  Tetanus\n  Acute botulism poisoning\n  Familial hypokalemic periodic paralysis\n  Severe hypophosphatemia\nAirway obstruction:\n  Aspiration\n  Laryngospasm\n  Severe bronchospasm\n  Obstructive sleep apnea\nVentilatory defects:\n  Flail chest\n  Pneumothorax\n  Hydrothorax\n  Adult respiratory distress syndrome\n  Acute pulmonary embolism\n  Acute pulmonary edema\n  Severe asthma\n  Severe pneumonia\n  Mechanical ventilation: increased production of CO2 due to high carbohydrate feedings and fixed minute ventilation" }
     status: unverified
   - id: neph.L01.142
@@ -1479,10 +1624,19 @@ items:
       - Flail chest
     answer: 1
     why:
-      - "Myxoedema depresses ventilation and causes respiratory acidosis, the opposite disorder."
-      - "Correct. Liver failure is one of the book's causes of respiratory alkalosis by direct stimulation of the medullary respiratory centre, with sepsis, pregnancy (progesterone) and salicylates (p19)."
-      - "Opiates DEPRESS the respiratory centre, causing acute respiratory acidosis."
-      - "Flail chest impairs the chest wall and causes acute respiratory acidosis."
+      - "Myxoedema depresses ventilation and causes respiratory acidosis, the opposite disorder. It would be the answer for a hypothyroid patient with CO2 retention."
+      - "Correct. The book lists **liver failure** under 'direct stimulation of the medullary respiratory centre' as a cause of respiratory alkalosis, alongside gram-negative sepsis, pregnancy, fever, pain and drugs such as salicylates and progesterone (p19)."
+      - "Opiates DEPRESS the medullary centre and cause acute respiratory acidosis. Morphine would be the answer for a cause of hypoventilation."
+      - "Flail chest is a ventilatory defect of the chest wall and causes acute respiratory acidosis. It would be the answer in a trauma patient with CO2 retention."
+    explanation:
+      - "The book divides respiratory alkalosis into three mechanisms (p19):"
+      - table:
+          columns: ["Mechanism", "Examples"]
+          rows:
+            - ["Direct stimulation of the medullary centre", "Anxiety, stroke, CNS infection or tumour, gram-negative sepsis, liver failure, pregnancy, fever, thyrotoxicosis, pain, salicylates, progesterone"]
+            - ["Hypoxaemic stimulation", "Pneumonia, asthma, pulmonary oedema or embolism, interstitial lung disease, high altitude, severe anaemia"]
+            - ["Mechanical ventilation", "High minute ventilation"]
+      - "**Liver failure** stimulates the centre directly (background: toxins such as ammonia and raised progesterone and oestrogen), so it causes hyperventilation without hypoxia."
     objective: "Direct stimulation of the medullary respiratory centre (liver failure, sepsis, pregnancy, salicylates) causes respiratory alkalosis."
     src: { page: 19, quote: "Table 33.2: Causes of respiratory alkalosis\nDirect stimulation of medullary respiratory center:\n  Voluntary or psychogenic hyperventilation\n  Stroke\n  CNS infection, tumor, or trauma\n  Gram-negative sepsis\n  Liver failure\n  Pregnancy\n  Hypermetabolic state (fever, thyrotoxicosis)\n  Drugs (salicylates, progesterone, nicotine, xanthine derivatives, catecholamines, antipsychotic drug quetiapine)\n  Pain\nHypoxemic stimulation of medullary respiratory center:\n  Pulmonary diseases (pneumonia, asthma, pulmonary edema, pulmonary embolus, interstitial lung disease, high altitude, hypotension, severe anemia)\nMechanical ventilation:\n  High minute ventilation" }
     status: unverified
@@ -1497,11 +1651,21 @@ items:
       - Ethanol
     answer: 2
     why:
-      - "Methanol gives an osmolal gap WITH a high AG acidosis (formic acid) and visual disturbance or blindness."
-      - "Ethylene glycol gives an osmolal gap WITH a high AG acidosis, AKI and calcium oxalate crystals."
-      - "Correct. In the book's toxic alcohol table isopropanol is the only one with an osmolal gap but NO high AG acidosis, because its metabolite is acetone, a ketone, not an acid. Acetone gives the fruity breath; GI irritation and coma are its clinical clues (p22)."
-      - "Ethanol is listed with a high AG acidosis (ketoacids and lactate) and an osmolal gap."
-    objective: "Toxic alcohol with an osmolal gap but a NORMAL anion gap and fruity (acetone) breath is isopropanol."
+      - "Methanol gives an osmolal gap WITH a high-AG acidosis (formic acid), and its clue is visual disturbance or blindness. It would be the answer for a drinker of windshield fluid with blurred vision and a low HCO3."
+      - "Ethylene glycol gives an osmolal gap WITH a high-AG acidosis (glycolic and oxalic acid), AKI and calcium oxalate crystals. It would be the answer after antifreeze with renal failure."
+      - "Correct. In the book's toxic alcohol table **isopropanol** is the only one with an **osmolal gap but no high-AG acidosis**, because it is metabolised to **acetone**, a ketone, not an acid. Its clinical clues are **GI irritation, fruity breath** (acetone) and coma (p22)."
+      - "Ethanol is listed with a high-AG acidosis (ketoacids, lactate) as well as an osmolal gap, and its clue is confusion. It would be the answer for a drunk patient with alcoholic ketoacidosis."
+    explanation:
+      - "Every toxic alcohol raises the **osmolal gap** (the unmetabolised alcohol is osmotically active), but only those turned into **acids** raise the anion gap (p22):"
+      - table:
+          columns: ["Alcohol", "Toxic metabolite", "High-AG acidosis", "Clue"]
+          rows:
+            - ["Ethanol", "Acetoacetic, β-hydroxybutyric acid", "Present", "Confusion"]
+            - ["Methanol", "Formic acid", "Present", "Visual disturbance, blindness"]
+            - ["Isopropanol", "Acetone", "**Absent**", "GI irritation, fruity breath, coma"]
+            - ["Ethylene glycol", "Glycolic, oxalic acid", "Present", "AKI, heart failure, oxalate crystals"]
+      - "Osmolal gap + **normal AG and normal HCO3** + **fruity breath** = isopropanol (rubbing alcohol, hand sanitiser); treatment is supportive."
+    objective: "A toxic alcohol with an osmolal gap but a normal anion gap and fruity (acetone) breath is isopropanol, because acetone is a ketone, not an acid."
     src: { page: 22, quote: "| | Ethanol | Methanol | Isoropanol | Ethylene Glycol |\n| Common sources | Beer, Wine, hand sanitizers | Windshield washer fluid, cheap alcohols | Hand sanitizers; Rubbing alcolohol | Antifreeze |\n| Toxic metabolites | Acetoacetic acid; Bhydroxy butyric acid | Formic acid | Acetone | Glycolic acid; Oxalic acid |\n| Osmolal gap | Present (lactate) | Present | Present | Present |\n| High anion gap metabolic acidosis | Present | Present | Absent | Present |\n| Clinical clues | Confusion | Visual disturbance; Blindness | GI irritation; Fruity breath odour; Coma | AKI , heart failure; Calcium oxalate crystals in urine |\n| Treatment | Supportive; Low mortality | Fomepizole; Or ethanol; ± Dialysis | Supportive | Fomepizole; Or ethanol; ± Dialysis |" }
     status: unverified
   - id: neph.L01.144
@@ -1515,11 +1679,13 @@ items:
       - N-acetylcysteine infusion
     answer: 1
     why:
-      - "Supportive care alone is the book's treatment for ethanol and isopropanol, not ethylene glycol."
-      - "Correct. Antifreeze is ethylene glycol: high AG acidosis, osmolal gap, AKI and calcium oxalate (envelope) crystals. The book treats it with fomepizole or ethanol (to block alcohol dehydrogenase) ± dialysis (p22)."
-      - "Urinary alkalinization is the book's treatment for salicylate toxicity, not toxic alcohols."
-      - "N-acetylcysteine treats paracetamol poisoning; it has no role in ethylene glycol."
-    objective: "Ethylene glycol (antifreeze): high AG acidosis, osmolal gap, AKI, oxalate crystals; treat with fomepizole or ethanol ± dialysis."
+      - "Supportive care alone is the book's treatment for ethanol and isopropanol, whose metabolites are not lethal acids. It would be the answer for rubbing-alcohol ingestion, not antifreeze."
+      - "Correct. **Antifreeze** is ethylene glycol: high-AG acidosis, osmolal gap, AKI and **calcium oxalate (envelope) crystals**. The book treats it with **fomepizole or ethanol ± dialysis** (p22): both block alcohol dehydrogenase so no toxic glycolate and oxalate are made, and dialysis removes the alcohol and its acids."
+      - "Urinary alkalinisation (with haemodialysis) is the book's treatment for salicylate toxicity. It would be the answer for an aspirin overdose with tinnitus and a mixed respiratory alkalosis and metabolic acidosis."
+      - "N-acetylcysteine treats paracetamol poisoning by restoring glutathione. It would be the answer after a paracetamol overdose, not ethylene glycol."
+    explanation:
+      - "Ethylene glycol itself is relatively harmless; the damage comes from its metabolites. **Alcohol dehydrogenase** turns it into **glycolic acid** (high AG) and **oxalic acid**, which precipitates with calcium as **oxalate crystals** in the tubules (AKI) (p22). So treatment blocks the enzyme: **fomepizole** (or **ethanol**, a competing substrate), **± dialysis** to clear the parent alcohol and acids. The book gives the same regimen for methanol; ethanol and isopropanol need only supportive care."
+    objective: "Ethylene glycol (antifreeze) gives a high-AG acidosis, an osmolal gap, AKI and oxalate crystals; treat with fomepizole or ethanol ± dialysis."
     src: { page: 22, quote: "| | Ethanol | Methanol | Isoropanol | Ethylene Glycol |\n| Common sources | Beer, Wine, hand sanitizers | Windshield washer fluid, cheap alcohols | Hand sanitizers; Rubbing alcolohol | Antifreeze |\n| Toxic metabolites | Acetoacetic acid; Bhydroxy butyric acid | Formic acid | Acetone | Glycolic acid; Oxalic acid |\n| Osmolal gap | Present (lactate) | Present | Present | Present |\n| High anion gap metabolic acidosis | Present | Present | Absent | Present |\n| Clinical clues | Confusion | Visual disturbance; Blindness | GI irritation; Fruity breath odour; Coma | AKI , heart failure; Calcium oxalate crystals in urine |\n| Treatment | Supportive; Low mortality | Fomepizole; Or ethanol; ± Dialysis | Supportive | Fomepizole; Or ethanol; ± Dialysis |" }
     status: unverified
   - id: neph.L01.145
@@ -1533,11 +1699,13 @@ items:
       - Compensated metabolic acidosis with an appropriate respiratory response
     answer: 1
     why:
-      - "Lactic and ketoacids come LATER in salicylate poisoning and give acidaemia; at 2 hours the pH is alkalaemic."
-      - "Correct. The book says salicylate toxicity starts with respiratory alkalosis from direct stimulation of the medullary respiratory centre; metabolic acidosis from lactic and ketoacids develops afterwards (p22). High pH with low PaCO2 matches the early phase."
-      - "A metabolic alkalosis would raise HCO3 with a compensatory rise in PaCO2; here PaCO2 is low."
-      - "Compensation never overshoots to an alkalaemic pH, so pH 7.50 cannot be a compensated acidosis."
-    objective: "Salicylate poisoning first causes respiratory alkalosis (central stimulation), then a high AG metabolic acidosis (lactate, ketoacids)."
+      - "Lactic and ketoacids accumulate LATER in salicylate poisoning and push pH down. At 2 hours the pH is alkalaemic (7.50), so the acidosis has not yet dominated."
+      - "Correct. The book says salicylate toxicity **initially** causes **respiratory alkalosis** by direct stimulation of the medullary respiratory centre and hyperventilation; a high-AG metabolic acidosis from lactate and ketoacids comes later (p22). **High pH with low PaCO2** two hours after ingestion is that first phase."
+      - "A metabolic alkalosis would raise HCO3 with a compensatory RISE in PaCO2. Here PaCO2 is low, so the primary change is respiratory; vomiting-induced alkalosis would show a high HCO3 and normal-high PaCO2."
+      - "Compensation never overshoots: a compensated acidosis still has a pH at or below 7.40. An alkalaemic pH of 7.50 must come from a primary alkalosis."
+    explanation:
+      - "Salicylate poisoning moves through two phases (p22). First, salicylate **directly stimulates the medullary respiratory centre**, the patient hyperventilates and develops a **respiratory alkalosis** (tachypnoea, tinnitus, high pH, low PaCO2). Later, salicylate uncouples oxidative phosphorylation (background), lactate and ketoacids accumulate and a **high-AG metabolic acidosis** appears, often mixed with the alkalosis. The book's treatment is **urinary alkalinisation and haemodialysis**."
+    objective: "Salicylate poisoning first causes respiratory alkalosis (central stimulation), then a high anion gap metabolic acidosis (lactate, ketoacids)."
     src: { page: 22, quote: "Initially respiratory alkalosis due to stimulation of medullary respiratory center by salicylate and hyperventilation." }
     status: unverified
   - id: neph.L01.146
@@ -1551,10 +1719,12 @@ items:
       - "About 320; no gap"
     answer: 0
     why:
-      - "Correct. Calculated osmolality = 2 × 140 + 90/18 + 14/2.8 = 280 + 5 + 5 = 290 mOsm/kg. Gap = 320 − 290 = 30, above the book's 10 mOsm cut-off, so an osmolal gap is present (p20)."
-      - "The calculated value is 290, not 300, and a gap of 20 would still be present because any value over 10 counts."
-      - "The calculated value is 290, not 280, and a gap of 40 would be present, not absent."
-      - "320 is the MEASURED value; the calculated value from Na, glucose and BUN is 290."
+      - "Correct. Calculated osmolality = **2 × Na + glucose/18 + BUN/2.8** = 280 + 5 + 5 = **290** mOsm/kg. The gap = measured − calculated = 320 − 290 = **30**, above the book's **10 mOsm** cut-off, so an osmolal gap is present (p20)."
+      - "The calculated value is 290, not 300, and in any case a gap of 20 would be PRESENT, since any value over 10 counts. This option misreads both the sum and the cut-off."
+      - "The calculated value is 290, not 280 (that forgets glucose and BUN), and a gap of 40 would still be present, not absent."
+      - "320 is the MEASURED value. The calculated value comes from Na, glucose and BUN, and comparing the two is the whole point of the gap."
+    explanation:
+      - "The **osmolal gap** is measured minus calculated osmolality; a value **above 10 mOsm** means an osmotically active substance the formula does not count, such as a toxic alcohol, mannitol or acetone (p20). Calculation with mg/dL units: 2 × [Na] (sodium and its anions) + glucose/18 + BUN/2.8. Here: 2 × 140 = 280; 90/18 = 5; 14/2.8 = 5; total **290**; gap 320 − 290 = **30**."
     objective: "Calculated osmolality = 2 × Na + glucose/18 + BUN/2.8 (mg/dL); a measured-minus-calculated gap above 10 mOsm is an osmolal gap."
     src: { page: 20, quote: "Calculated Serum Osmolality = (2 x [Na]) + [glucose, in mg/dL]/18 + [blood urea nitrogen in mg/dL]/2.8" }
     status: unverified
@@ -1569,11 +1739,23 @@ items:
       - Proximal renal tubular acidosis
     answer: 2
     why:
-      - "Acetazolamide causes a normal-AG acidosis by urinary HCO3 loss (carbonic anhydrase inhibition)."
-      - "Ureterosigmoidostomy causes a normal-AG acidosis: urine in the colon exchanges Cl for HCO3, which is lost in stool."
-      - "Correct. Methanol is metabolised to formic acid, an unmeasured anion that raises the AG: the M of MUDPILES (p8)."
-      - "Proximal RTA causes a normal-AG acidosis by failure to reabsorb filtered HCO3."
-    objective: "Methanol (formic acid) causes a high anion gap acidosis; acetazolamide, proximal RTA and ureterosigmoidostomy cause normal-AG acidosis."
+      - "Acetazolamide inhibits carbonic anhydrase and wastes HCO3 in the urine, causing a NORMAL-AG acidosis. It would be the answer to a question on drug-induced normal-AG acidosis."
+      - "Ureterosigmoidostomy causes a NORMAL-AG acidosis: urine in the colon is exchanged for HCO3, which is lost in the stool. It would fit a hyperchloraemic acidosis after urinary diversion."
+      - "Correct. **Methanol** is metabolised to **formate (formic acid)**, an unmeasured anion that raises the AG; it is in the book's table of high-AG causes with ethylene glycol, aspirin and others (p8)."
+      - "Proximal (type II) RTA causes a NORMAL-AG acidosis by failing to reabsorb filtered HCO3. It would be the answer for a hyperchloraemic acidosis with urinary HCO3 loss."
+    explanation:
+      - "The question is whether the acid adds a **new unmeasured anion** (high AG) or the body simply **loses HCO3** and keeps Cl (normal AG). The book's high-AG list pairs each cause with its anion (p8):"
+      - table:
+          columns: ["High-AG cause", "Unmeasured anion"]
+          rows:
+            - ["Uraemia", "Sulfate, phosphate, urate"]
+            - ["Ketoacidosis", "Acetoacetate, β-hydroxybutyrate"]
+            - ["Lactic acidosis", "L-lactate (D-lactate after small bowel resection)"]
+            - ["Methanol", "Formate"]
+            - ["Ethylene glycol", "Glycolate, oxalate"]
+            - ["Aspirin", "Salicylate, lactate, ketoacids"]
+      - "Acetazolamide, ureterosigmoidostomy and proximal RTA all lose HCO3 without adding an anion, so they are normal-AG causes."
+    objective: "Methanol (formate) causes a high anion gap acidosis; acetazolamide, proximal RTA and ureterosigmoidostomy cause a normal-AG acidosis by losing HCO3."
     src: { page: 8, quote: "Table 4.4: Most common causes of high AG metabolic acidosis\n| Cause | Unmeasured anions causing high AG |\n| Uremic acidosis (renal failure) | Sulfate, phosphate, urate |\n| Ketoacidosis (diabetes, starvation, alcohol) | Acetoacetate, β-hydroxybutyrate |\n| Lactic acidosis | L-lactate |\n| Small bowl resection | D-lactate |\n| Intoxicants | |\n| Methanol | Formate |\n| Ethylene glycol | Glycolate, oxalate |\n| Aspirin | Salicylate, L-lactate, ketoacids |\n| Acetaminophen (Tylenol) | Pyroglutamate |\n| Paraldehyde | Acetaldehyde or acetic acid |\n| Toluene | Hippurate, benzoate |" }
     status: unverified
   - id: neph.L01.148
@@ -1587,11 +1769,21 @@ items:
       - Respiratory alkalosis
     answer: 2
     why:
-      - "Metabolic acidosis is compensated by the lungs (hyperventilation lowers PaCO2), not by more HCO3 reabsorption."
-      - "Metabolic alkalosis is compensated by hypoventilation, raising PaCO2."
-      - "Correct. In respiratory acidosis the high PaCO2 is compensated by the kidney, which increases HCO3 reabsorption and acid excretion, so HCO3 rises over days (p13)."
-      - "In respiratory alkalosis the kidney DEcreases HCO3 reabsorption, so HCO3 falls."
-    objective: "Respiratory disorders are compensated by the kidney: more HCO3 reabsorption in respiratory acidosis, less in respiratory alkalosis."
+      - "Metabolic acidosis is compensated by the lungs: hyperventilation lowers pCO2. More HCO3 reabsorption would be its compensation only if the primary problem were respiratory."
+      - "Metabolic alkalosis is compensated by hypoventilation, which raises pCO2. Its secondary change is respiratory, not renal."
+      - "Correct. In **respiratory acidosis** the primary change is a rise in pCO2, and the kidney compensates by **increasing HCO3 reabsorption** (and acid excretion), so HCO3 rises over days (p13 table)."
+      - "In respiratory alkalosis the kidney does the opposite: it DECREASES HCO3 reabsorption, so HCO3 falls. This would be the answer if the question asked for decreased reabsorption."
+    explanation:
+      - "Each primary disorder is compensated by the **other** system: metabolic problems by the lungs, respiratory problems by the kidney (p13):"
+      - table:
+          columns: ["Disorder", "Primary change", "Secondary change", "Mechanism"]
+          rows:
+            - ["Metabolic acidosis", "↓ HCO3", "↓ pCO2", "Hyperventilation"]
+            - ["Metabolic alkalosis", "↑ HCO3", "↑ pCO2", "Hypoventilation"]
+            - ["Respiratory acidosis", "↑ pCO2", "↑ HCO3", "↑ HCO3 reabsorption"]
+            - ["Respiratory alkalosis", "↓ pCO2", "↓ HCO3", "↓ HCO3 reabsorption"]
+      - "The compensating change always moves in the **same direction** as the primary change, limiting the pH shift."
+    objective: "Respiratory disorders are compensated by the kidney: more HCO3 reabsorption in respiratory acidosis, less in respiratory alkalosis; metabolic disorders are compensated by ventilation."
     src: { page: 13, quote: "Table 4.1: Primary acid–base disturbances and their secondary response\n| Acid–base disorder | pH | Primary change | Secondary change | Mechanism of secondary change |\n| Metabolic acidosis | <7.40 | ↓ HCO3− | ↓ pCO2 | Hyperventilation |\n| Metabolic alkalosis | >7.40 | ↑ HCO3− | ↑ pCO2 | Hypoventilation |\n| Respiratory acidosis | <7.40 | ↑ pCO2 | ↑ HCO3− | ↑ HCO3− reabsorption |\n| Respiratory alkalosis | >7.40 | ↓ pCO2 | ↓ HCO3− | ↓ HCO3− reabsorption |" }
     status: unverified
   # ---------- cases ----------

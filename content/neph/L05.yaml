@@ -151,11 +151,20 @@ items:
       - Not AKI, because urine output is normal
     answer: 1
     why:
-      - "Stage 1 is 1.5–1.9 times baseline or a rise of 0.3 mg/dL or more; it would be right if creatinine had reached about 1.5–1.9."
-      - "Correct. A rise to 2.4 times baseline within 7 days is KDIGO stage 2 (2.0–2.9 times); one criterion, creatinine or urine output, is enough (p100)."
-      - "Stage 3 needs 3 times baseline, creatinine 4.0 mg/dL or more, RRT, or anuria for 12 hours or more."
-      - "Normal urine output does not exclude AKI; the creatinine criterion alone defines it."
-    objective: "KDIGO AKI stage 2 is creatinine 2.0–2.9 times baseline; either the creatinine or the urine output criterion suffices."
+      - "Stage 1 is 1.5–1.9 times baseline or a rise of 0.3 mg/dL or more. It would be right if creatinine had reached about 1.5–1.9 mg/dL."
+      - "Correct. Creatinine went from **1.0 to 2.4**, i.e. **2.4 times baseline** within 7 days, which is **KDIGO stage 2 (2.0–2.9 ×)** (p100). Only one criterion is needed, so his normal urine output does not lower the stage."
+      - "Stage 3 needs 3 times baseline (here 3.0), a creatinine of 4.0 mg/dL or more, starting RRT, or anuria for 12 hours or more."
+      - "Normal urine output does not exclude AKI: meeting either the creatinine or the urine criterion is enough. Non-oliguric AKI is common after surgery and with nephrotoxins."
+    explanation:
+      - "KDIGO diagnoses AKI by a creatinine rise of **≥ 0.3 mg/dL in 48 h**, a **50% rise within 7 days**, or **urine < 0.5 mL/kg/h for 6 h** (p100), then stages it:"
+      - table:
+          columns: ["KDIGO stage", "Serum creatinine", "Urine output"]
+          rows:
+            - ["1", "1.5–1.9 × baseline, or rise ≥ 0.3 mg/dL", "< 0.5 mL/kg/h for 6–12 h"]
+            - ["2", "2.0–2.9 × baseline", "< 0.5 mL/kg/h for ≥ 12 h"]
+            - ["3", "≥ 3 × baseline, or ≥ 4.0 mg/dL, or RRT started", "< 0.3 mL/kg/h for ≥ 24 h, or anuria ≥ 12 h"]
+      - "Use the criterion that gives the **higher** stage. Here 2.4 × baseline = stage 2."
+    objective: "KDIGO AKI stage 2 is a creatinine 2.0–2.9 times baseline; either the creatinine or the urine output criterion is enough, and the worse one sets the stage."
     src: { page: 100, quote: "TABLE 28-1: RIFLE, AKIN, and KDIGO Classification Schemes for Acute Kidney Injurya" }
     status: unverified
   - id: neph.L05.014
@@ -169,11 +178,20 @@ items:
       - Not AKI yet
     answer: 2
     why:
-      - "Stage 1 fits his creatinine rise alone (0.4 mg/dL), but the urine criterion is worse and the higher stage counts."
-      - "Stage 2 needs urine below 0.5 mL/kg/h for 12 hours or more, or 2–2.9 times baseline creatinine."
-      - "Correct. Anuria for 12 hours or more is KDIGO stage 3, whatever the creatinine; the worse criterion sets the stage (p100)."
-      - "AKI is present by both criteria: a rise of 0.3 mg/dL or more within 48 hours and anuria."
-    objective: "Anuria for 12 hours or more is KDIGO AKI stage 3; stage by whichever criterion is worse."
+      - "His creatinine rise (0.4 mg/dL) alone would be stage 1, but the urine criterion is far worse, and KDIGO stages by the worse criterion."
+      - "Stage 2 needs urine below 0.5 mL/kg/h for 12 hours or more, or creatinine 2.0–2.9 times baseline. Complete anuria for 14 hours exceeds it."
+      - "Correct. **Anuria for 12 hours or more** is **KDIGO stage 3**, whatever the creatinine (p100). Creatinine lags behind a sudden fall in GFR by a day or more, so the urine output shows the severity first."
+      - "AKI is present by both criteria: a creatinine rise of 0.3 mg/dL or more and a urine output far below 0.5 mL/kg/h for over 6 hours."
+    explanation:
+      - "Creatinine needs time to accumulate after GFR falls, so early in AKI the **urine output** can show a worse stage than the creatinine (p100):"
+      - table:
+          columns: ["KDIGO stage", "Serum creatinine", "Urine output"]
+          rows:
+            - ["1", "1.5–1.9 × baseline, or rise ≥ 0.3 mg/dL", "< 0.5 mL/kg/h for 6–12 h"]
+            - ["2", "2.0–2.9 × baseline", "< 0.5 mL/kg/h for ≥ 12 h"]
+            - ["3", "≥ 3 × baseline, or ≥ 4.0 mg/dL, or RRT started", "< 0.3 mL/kg/h for ≥ 24 h, or anuria ≥ 12 h"]
+      - "Creatinine 0.9 → 1.3 is stage 1, but **14 hours of anuria** is stage 3; the worse criterion wins."
+    objective: "Anuria for 12 hours or more is KDIGO AKI stage 3; stage by whichever criterion, creatinine or urine output, is worse."
     src: { page: 100, quote: "TABLE 28-1: RIFLE, AKIN, and KDIGO Classification Schemes for Acute Kidney Injurya" }
     status: unverified
   - id: neph.L05.015
@@ -244,11 +262,13 @@ items:
       - Nephrotoxin-induced tubular AKI
     answer: 1
     why:
-      - "Spontaneous AKI (sepsis, nephrotoxins) carries worse outcomes; it fits an unexplained creatinine rise."
-      - "Correct. The book separates induced AKI, a creatinine rise from a beneficial drug or decongestion (SGLT2i, RAASi, diuresis), with better outcomes, from spontaneous AKI with worse outcomes (p101)."
-      - "Hepatorenal physiology needs cirrhosis with portal hypertension."
-      - "Tubular toxic AKI fits aminoglycosides or contrast, not a haemodynamic dip with decongestion."
-    objective: "A creatinine rise from SGLT2i, RAASi or decongestion is induced AKI with better outcomes than spontaneous AKI."
+      - "Spontaneous AKI (from sepsis, nephrotoxins, hypotension) carries worse outcomes in the book's figure. It would fit an unexplained creatinine rise in a sick patient."
+      - "Correct. The book says acute creatinine rises are **context-dependent**: a rise caused by a beneficial treatment, such as **SGLT2i**, **RAAS inhibitors** or **decongestion in heart failure**, is 'induced AKI' with **good outcomes**, unlike spontaneous AKI (p101). He lost 3 kg of oedema while starting an SGLT2i, so the small rise reflects a fall in glomerular pressure, not injury."
+      - "Hepatorenal-type physiology needs cirrhosis with portal hypertension and splanchnic vasodilatation. Nothing in the stem suggests liver disease."
+      - "Nephrotoxic tubular AKI follows aminoglycosides, contrast or cisplatin and damages tubular cells. A haemodynamic dip during decongestion is not tubular injury."
+    explanation:
+      - "KDIGO criteria count any 0.3 mg/dL rise as AKI, but the book stresses that the **meaning depends on the cause** (p101). A rise from **SGLT2i, RAASi, intensive BP control or decongestion in heart failure** reflects lower intraglomerular pressure from a drug that protects the kidney and heart long-term; these patients do well, and the drug is usually continued. A **spontaneous** rise from sepsis, hypotension or toxins reflects injury and predicts worse outcomes. The book also lists over-reliance on small creatinine changes as a limitation of the KDIGO definition."
+    objective: "A small creatinine rise from an SGLT2i, RAAS inhibitor or decongestion is 'induced' AKI with good outcomes, unlike spontaneous AKI from injury."
     src: { page: 101, quote: "Acute elevations of serum creatinine: Implications are context-dependent" }
     status: unverified
   # ---------- p102-103: AKD, epidemiology, types ----------
@@ -325,11 +345,13 @@ items:
       - AKD
     answer: 1
     why:
-      - "Uraemia is azotaemia with symptoms and signs (nausea, tremor, encephalopathy, pericarditis); it fits a symptomatic patient."
-      - "Correct. Azotaemia is a raised BUN and creatinine without clinical features; uraemia is the symptomatic syndrome (p103)."
-      - "Renal angina is a risk-stratification concept for predicting AKI in critically ill patients."
-      - "AKD describes kidney dysfunction lasting 7–90 days after an insult."
-    objective: "Azotaemia is a raised BUN and creatinine without symptoms; uraemia is the symptomatic syndrome."
+      - "Uraemia is the symptomatic syndrome: mental status changes, loss of appetite, tremor, and in severe cases pericarditis. It would be the answer if he were confused, anorexic or tremulous."
+      - "Correct. The book defines **azotaemia** as the **accumulation of nitrogenous waste** (raised BUN and creatinine) and **uraemia** as **symptomatic** AKI (mental status changes, loss of appetite, tremors) (p103). He is **alert, eating and without tremor**, so he has azotaemia only."
+      - "Renal angina is a risk index used to predict which critically ill patients will develop AKI. It does not describe an established creatinine of 4.5."
+      - "AKD (acute kidney disease) describes kidney dysfunction persisting 7–90 days after an insult. It is a time category, not the label for an asymptomatic raised creatinine."
+    explanation:
+      - "Two words that are often confused (p103): **azotaemia** is a lab finding, the build-up of nitrogenous waste (BUN, creatinine); **uraemia** is the clinical syndrome that the waste causes, with **mental status changes, loss of appetite and tremor**. The same creatinine can be either; the patient's **symptoms** decide. Uraemic symptoms are also one of the AEIOU indications for dialysis (p115)."
+    objective: "Azotaemia is a raised BUN and creatinine without symptoms; uraemia is the symptomatic syndrome (confusion, anorexia, tremor)."
     src: { page: 103, quote: "Azotemia vs uremia\nAzotemia:\n- Accumulation of nitrogenous waste\nUremia:\n- Symptomatic AKI (eg MS changes, loss of appetite, tremors)" }
     status: unverified
   # ---------- p103-106: etiology ----------
@@ -476,11 +498,13 @@ items:
       - Postrenal
     answer: 3
     why:
-      - "Prerenal AKI follows volume loss or low perfusion, which he does not have."
-      - "ATN follows prolonged ischaemia or toxins; anticholinergics do not cause it."
-      - "Interstitial nephritis follows drugs such as penicillins, PPIs and NSAIDs with rash or eosinophiluria."
-      - "Correct. An anticholinergic drug in an elderly man (likely prostatic enlargement) causes urinary retention, a postrenal cause, shown by suprapubic fullness (p106). A bladder scan or catheter confirms and treats it."
-    objective: "Anticholinergic drugs in older men can cause urinary retention and postrenal AKI."
+      - "Prerenal AKI follows volume loss or low perfusion (bleeding, diarrhoea, heart failure). He has no such history, and suprapubic fullness points below the kidneys."
+      - "ATN follows prolonged ischaemia or tubular toxins. Anticholinergics are not tubular toxins, and a full bladder is not a feature."
+      - "Allergic interstitial nephritis follows drugs such as penicillins, PPIs or NSAIDs, often with rash, fever or eosinophiluria. It would not cause a palpable bladder."
+      - "Correct. **Anticholinergic drugs** reduce detrusor contraction, and in an **elderly man** (likely prostatic enlargement) they precipitate **urinary retention**, a **postrenal** cause in the book's list (p106). **Suprapubic fullness** is the clue; a bladder scan or catheter confirms and treats it."
+    explanation:
+      - "Postrenal AKI needs obstruction of **both** kidneys' outflow, most often at the **bladder neck** (p106). In older men the classic trigger is a drug that weakens the bladder (**anticholinergics**, e.g. for vertigo or overactive bladder) on top of **prostatic enlargement**. The bladder fills, back-pressure lowers GFR, and creatinine rises within days. Relief of obstruction usually restores function and is often followed by a diuresis that may need fluid replacement (p114)."
+    objective: "Anticholinergic drugs in older men can cause urinary retention and postrenal AKI; suprapubic fullness is the clue and a catheter is the treatment."
     src: { page: 106, quote: "Anticholinergic drug" }
     status: unverified
   - id: neph.L05.043
@@ -501,11 +525,19 @@ items:
       - Burns
     answer: 2
     why:
-      - "Haemorrhage causes prerenal AKI by true volume loss."
-      - "Diarrhoea causes prerenal AKI by GI fluid loss."
-      - "Correct. NSAIDs block prostaglandin-mediated afferent vasodilation and impair renal autoregulation, causing prerenal AKI without volume loss; ACE inhibitors and ARBs act on the efferent side (p104)."
-      - "Burns cause prerenal AKI through skin fluid loss."
-    objective: "NSAIDs (afferent) and ACEi/ARBs (efferent) cause prerenal AKI by impairing autoregulation, not by volume loss."
+      - "Haemorrhage causes prerenal AKI by true loss of circulating volume. It would be the answer for a volume-depletion cause."
+      - "Diarrhoea causes prerenal AKI through GI fluid loss, a volume cause."
+      - "Correct. **NSAIDs** block the **prostaglandins that dilate the afferent arteriole**, so the kidney cannot keep its filtration pressure when perfusion falls. They cause prerenal AKI by **impairing renal autoregulation**, not by removing volume (p104); ACE inhibitors and ARBs do the same from the efferent side."
+      - "Burns cause prerenal AKI through massive fluid loss from the skin, a volume cause."
+    explanation:
+      - "Glomerular pressure is held steady by two arterioles: the **afferent** dilates (prostaglandins) and the **efferent** constricts (angiotensin II) when perfusion falls (background). The book's classification of prerenal AKI (p104) separates **volume loss** (haemorrhage, GI losses, burns) from **impaired autoregulation**:"
+      - table:
+          columns: ["Drug", "Arteriole affected", "Effect"]
+          rows:
+            - ["**NSAIDs**", "**Afferent**", "Lose prostaglandin vasodilatation → less inflow"]
+            - ["ACEi / ARB", "Efferent", "Lose angiotensin II constriction → less outflow resistance"]
+      - "Either drug turns a mild fall in perfusion into AKI, especially when combined with a diuretic."
+    objective: "NSAIDs (afferent) and ACEi/ARBs (efferent) cause prerenal AKI by impairing renal autoregulation, not by volume loss."
     src: { page: 104, quote: "Classification of AKI (ARF)" }
     status: unverified
   # ---------- p106-107: complications and oliguria ----------
@@ -609,11 +641,13 @@ items:
       - Rhabdomyolysis
     answer: 1
     why:
-      - "Contrast nephropathy peaks within 2–5 days and has no skin signs; it fits an early creatinine rise after contrast."
-      - "Correct. Livedo reticularis with a delayed creatinine rise weeks after arterial catheterisation points to atheroembolic disease; eosinophilia and low complement may also occur (p108)."
-      - "Systemic vasculitis gives purpura and active sediment, without a catheter trigger."
-      - "Rhabdomyolysis gives dark urine and very high CK, not livedo."
-    objective: "Livedo reticularis with delayed AKI after arterial catheterisation suggests atheroembolic disease."
+      - "Contrast nephropathy causes a creatinine rise within 2–5 days of contrast and has no skin signs (background). It would fit an early rise after the angiogram, not a lacy rash weeks later."
+      - "Correct. The book links **livedo reticularis and other signs of emboli to the legs** to **atheroembolic** AKI (p108). Catheter manipulation in an atherosclerotic aorta showers cholesterol crystals into small arteries of the kidneys and skin; the injury builds up over **weeks**, so a delayed rise after angiography in a smoker fits."
+      - "Systemic vasculitis can cause purpura and AKI, but with an active sediment (RBC casts) and features such as pulmonary haemorrhage or sinusitis, and without a catheter trigger."
+      - "Rhabdomyolysis gives dark urine, a very high CK and signs of limb ischaemia or crush, not livedo after angiography."
+    explanation:
+      - "The book lists the **examination clues** to intrinsic AKI (p108): vasculitis (pulmonary haemorrhage, sinusitis), **atheroembolic disease (livedo reticularis, emboli to the legs)**, rhabdomyolysis (limb ischaemia), and TMA (diarrhoea before HUS; fever and neurology in TTP). Atheroemboli follow **arterial catheterisation, vascular surgery or anticoagulation** in patients with atherosclerosis; eosinophiluria is another clue in the sediment (p109). The **delay of weeks** and the **lacy purple rash** separate it from contrast nephropathy."
+    objective: "Livedo reticularis with a delayed creatinine rise weeks after arterial catheterisation suggests atheroembolic AKI."
     src: { page: 108, quote: "Livedo reticularis and other signs of emboli to the legs" }
     status: unverified
   - id: neph.L05.054
@@ -678,11 +712,25 @@ items:
       - Acute glomerulonephritis
     answer: 1
     why:
-      - "Prerenal azotaemia shows urine sodium below 20, FENa below 1% and osmolality above 500 with hyaline casts."
-      - "Correct. Urine sodium above 40, FENa above 2%, osmolality below 350 and epithelial cell casts are the ATN column of the p109 table: the tubules can no longer conserve sodium or concentrate urine."
-      - "Obstruction shows hydronephrosis on ultrasound; indices are variable."
-      - "Glomerulonephritis shows RBC casts and proteinuria, often with low FENa."
-    objective: "ATN: urine sodium above 40, FENa above 2%, osmolality below 350, epithelial cell casts."
+      - "Prerenal azotaemia shows urine sodium below 20, FENa below 1%, osmolality above 500 and a bland sediment with hyaline casts. Her indices are the opposite."
+      - "Correct. **Urine Na 55 (> 40)**, **FENa 3% (> 2%)**, **osmolality 300 (< 350)** and **epithelial cell casts** are the ATN column of the book's table (p109). Three days of septic hypotension killed tubular cells, so the tubules can no longer reabsorb sodium or concentrate urine, and the dead cells form casts."
+      - "Obstruction is diagnosed by hydronephrosis on ultrasound; its indices vary with timing. Nothing points to obstruction here."
+      - "Glomerulonephritis shows RBC casts and proteinuria, and the tubules often still conserve sodium (low FENa). Her sediment shows epithelial casts."
+    explanation:
+      - "In **prerenal** AKI the tubules are healthy and **avidly hold sodium and water**; in **ATN** they are damaged and **cannot** (p109):"
+      - table:
+          columns: ["Index", "Prerenal", "ATN"]
+          rows:
+            - ["Sediment", "Normal / hyaline casts", "Epithelial cell casts"]
+            - ["Specific gravity", "> 1.020", "< 1.020"]
+            - ["Urine Na (mmol/L)", "< 20", "> 40"]
+            - ["FENa", "< 1%", "> 2%"]
+            - ["FEurea", "< 35%", "> 50%"]
+            - ["Urine osmolality", "> 500", "< 350"]
+            - ["Urine/plasma creatinine", "> 40", "< 10"]
+            - ["Plasma BUN/creatinine", "> 20", "< 15"]
+      - "Every value in the stem falls in the ATN column."
+    objective: "ATN shows urine sodium above 40, FENa above 2%, osmolality below 350 and epithelial cell casts, because damaged tubules cannot conserve sodium or concentrate urine."
     src: { page: 109, quote: "Distinguishing Prerenal azotemia and ATN\n| Parameter | Prerenal AKI | Acute Tubular Necrosis |\n| Urinary sediment | Normal/Hyaline casts | Epithelial cell casts |\n| Urine specific gravity | >1.020 | <1.020 |\n| Urine sodium (mmol/L) | <20 | >40 |\n| FENa | <1% | >2% |\n| FEurea | <35% | >50% |\n| Urine osmolality (mOsmol/kg H2O) | >500 | <350 |\n| Urine-Plasma creatinine ratio | >40 | <10 |\n| Plasma BUN-creatinine ratio | >20 | <15 |" }
     status: unverified
     tags: [high-yield]
@@ -697,11 +745,25 @@ items:
       - Plasma BUN/creatinine ratio 10
     answer: 1
     why:
-      - "A specific gravity of 1.010 is below 1.020, the ATN side."
-      - "Correct. A urine/plasma creatinine ratio above 40 means the tubules concentrate well, the prerenal column; ATN gives below 10 (p109)."
-      - "FEurea above 50% fits ATN; prerenal is below 35%."
-      - "A plasma BUN/creatinine ratio below 15 fits ATN; prerenal is above 20."
-    objective: "Prerenal indices: SG above 1.020, U/P creatinine above 40, FEurea below 35%, BUN/creatinine above 20."
+      - "A specific gravity of 1.010 is below 1.020, the ATN side: the urine is not concentrated. Prerenal would be above 1.020."
+      - "Correct. A **urine/plasma creatinine ratio of 50 (> 40)** means the tubules have reabsorbed most of the filtered water and concentrated the creatinine: the **prerenal** column; ATN gives below 10 (p109)."
+      - "FEurea above 50% fits ATN; prerenal is below 35%. FEurea is useful in patients on diuretics, where FENa is unreliable (background)."
+      - "A plasma BUN/creatinine ratio below 15 fits ATN; prerenal is above 20, because urea is reabsorbed with water when flow is slow."
+    explanation:
+      - "Each prerenal index shows tubules that **concentrate urine and conserve sodium** (p109):"
+      - table:
+          columns: ["Index", "Prerenal", "ATN"]
+          rows:
+            - ["Sediment", "Normal / hyaline casts", "Epithelial cell casts"]
+            - ["Specific gravity", "> 1.020", "< 1.020"]
+            - ["Urine Na (mmol/L)", "< 20", "> 40"]
+            - ["FENa", "< 1%", "> 2%"]
+            - ["FEurea", "< 35%", "> 50%"]
+            - ["Urine osmolality", "> 500", "< 350"]
+            - ["Urine/plasma creatinine", "> 40", "< 10"]
+            - ["Plasma BUN/creatinine", "> 20", "< 15"]
+      - "Only the **U/P creatinine of 50** sits in the prerenal column; the other three options are ATN values."
+    objective: "Prerenal indices: specific gravity above 1.020, urine/plasma creatinine above 40, FEurea below 35% and BUN/creatinine above 20."
     src: { page: 109, quote: "Distinguishing Prerenal azotemia and ATN\n| Parameter | Prerenal AKI | Acute Tubular Necrosis |\n| Urinary sediment | Normal/Hyaline casts | Epithelial cell casts |\n| Urine specific gravity | >1.020 | <1.020 |\n| Urine sodium (mmol/L) | <20 | >40 |\n| FENa | <1% | >2% |\n| FEurea | <35% | >50% |\n| Urine osmolality (mOsmol/kg H2O) | >500 | <350 |\n| Urine-Plasma creatinine ratio | >40 | <10 |\n| Plasma BUN-creatinine ratio | >20 | <15 |" }
     status: unverified
   - id: neph.L05.061
@@ -738,11 +800,23 @@ items:
       - Eosinophiluria
     answer: 2
     why:
-      - "RBC casts mean glomerulonephritis."
-      - "Pigmented casts mean myoglobin or haemoglobin (rhabdomyolysis, haemolysis)."
-      - "Correct. Acyclovir precipitates in tubules and gives crystalluria, like methotrexate, sulfonamides and indinavir (p109)."
-      - "Eosinophiluria points to allergic interstitial nephritis or atheroemboli."
-    objective: "Acyclovir causes crystal-induced AKI with crystalluria."
+      - "RBC casts mean glomerular bleeding: glomerulonephritis, vasculitis, malignant hypertension or TMA. Acyclovir does not cause them."
+      - "Pigmented casts mean myoglobin or haemoglobin (rhabdomyolysis, haemolysis). They would fit dark urine after a crush injury or seizure."
+      - "Correct. The book lists **acyclovir** among the drugs that cause **crystalluria**, with indinavir, sulfadiazine and amoxicillin (p109). High-dose IV acyclovir is poorly soluble in urine and precipitates in the tubules, obstructing them; hydration and dose adjustment prevent it."
+      - "Eosinophiluria points to allergic interstitial nephritis or atheroembolic disease. It would fit AKI with rash and fever after a penicillin."
+    explanation:
+      - "The urine sediment narrows the cause of AKI (p109):"
+      - table:
+          columns: ["Sediment", "Points to (book list)"]
+          rows:
+            - ["Bland: few cells, hyaline casts", "Prerenal, postrenal, arterial occlusion, HUS/TTP, scleroderma crisis"]
+            - ["RBCs, RBC casts", "GN, vasculitis, malignant hypertension, TMA"]
+            - ["WBC casts", "Interstitial nephritis, GN, pyelonephritis, rejection"]
+            - ["Tubular cells, RTE casts, pigmented casts", "ATN, tubulointerstitial nephritis, myoglobinuria, haemoglobinuria"]
+            - ["Eosinophiluria", "Allergic interstitial nephritis, atheroembolic disease"]
+            - ["Crystalluria", "Uric acid nephropathy, oxalate (ethylene glycol), acyclovir, indinavir, sulfadiazine, amoxicillin"]
+      - "IV **acyclovir** in herpes encephalitis is a classic crystal nephropathy."
+    objective: "High-dose IV acyclovir causes crystal-induced AKI, seen as crystalluria on urine microscopy."
     src: { page: 109, quote: "Urinary sediment in AKI\n  Normal or few RBC or WBC or hyaline casts\n    Prerenal; Postrenal; Arterial thrombosis or embolism; Preglomerular vasculitis; HUS or TTP; Scleroderma crisis\n  Abnormal\n    RBCs, RBC casts\n      GN; Vasculitis; Malignant hypertension; Thrombotic microangiopathy\n    WBCs casts\n      Interstitial nephritis; GN; Pyelonephritis; Allograft rejection; Malignant infiltration of the kidney\n    Renal tubular epithelial (RTE) cells, RTE casts, Pigmented casts\n      ATN; Tubulointerstitial nephritis; Acute cellular allograft rejection; Myoglobinuria; Hemoglobinuria\n    Granular casts\n      ATN; GN; Vasculitis; Tubulo-interstitial nephritis\n    Eosinophiluria\n      Allergic interstitial nephritis; Atheroembolic disease\n    Crystalluria\n      Acute uric acid nephropathy; Calcium oxalate (ethylene glycol intoxication); Drugs or toxins (acyclovir, indinavir, sulfadiazine, amoxicillin)" }
     status: unverified
   - id: neph.L05.064
@@ -756,11 +830,23 @@ items:
       - Hyaline casts only
     answer: 0
     why:
-      - "Correct. A strongly positive blood dipstick with few RBCs means myoglobin; after a seizure, rhabdomyolysis gives pigmented casts (p109)."
-      - "RBC casts would come with many RBCs and glomerulonephritis."
-      - "Eosinophiluria fits allergic interstitial nephritis."
-      - "Hyaline casts alone are a bland prerenal sediment."
-    objective: "Dipstick blood with few RBCs means myoglobin or haemoglobin; the sediment shows pigmented casts."
+      - "Correct. The dipstick reacts to the **haem** in myoglobin as well as in red cells, so **strongly positive blood with few RBCs** means **myoglobin** (or haemoglobin). After a seizure and a long lie, muscle breakdown (**rhabdomyolysis**) releases myoglobin, which forms **pigmented casts** (p109)."
+      - "RBC casts come with many red cells and a glomerular disease. Here few RBCs are seen."
+      - "Eosinophiluria points to allergic interstitial nephritis or atheroemboli. Nothing in the stem suggests either."
+      - "Hyaline casts alone are the bland sediment of prerenal AKI. They would not explain dark urine with a positive blood dipstick."
+    explanation:
+      - "The clue is the **mismatch**: dipstick strongly positive for blood, microscope shows few RBCs. That means a **free haem pigment**, myoglobin (rhabdomyolysis) or haemoglobin (haemolysis). The book's sediment list puts **pigmented casts** with **myoglobinuria and haemoglobinuria** (p109):"
+      - table:
+          columns: ["Sediment", "Points to (book list)"]
+          rows:
+            - ["Bland: few cells, hyaline casts", "Prerenal, postrenal, arterial occlusion, HUS/TTP, scleroderma crisis"]
+            - ["RBCs, RBC casts", "GN, vasculitis, malignant hypertension, TMA"]
+            - ["WBC casts", "Interstitial nephritis, GN, pyelonephritis, rejection"]
+            - ["Tubular cells, RTE casts, pigmented casts", "ATN, tubulointerstitial nephritis, myoglobinuria, haemoglobinuria"]
+            - ["Eosinophiluria", "Allergic interstitial nephritis, atheroembolic disease"]
+            - ["Crystalluria", "Uric acid nephropathy, oxalate (ethylene glycol), acyclovir, indinavir, sulfadiazine, amoxicillin"]
+      - "Treatment of rhabdomyolysis: aggressive fluids (up to 10 L/day), alkaline fluids, diuretics only once filled, dialysis if needed, and attention to calcium and phosphate (p114)."
+    objective: "A dipstick strongly positive for blood with few RBCs means myoglobin or haemoglobin; rhabdomyolysis gives pigmented casts."
     src: { page: 109, quote: "Urinary sediment in AKI\n  Normal or few RBC or WBC or hyaline casts\n    Prerenal; Postrenal; Arterial thrombosis or embolism; Preglomerular vasculitis; HUS or TTP; Scleroderma crisis\n  Abnormal\n    RBCs, RBC casts\n      GN; Vasculitis; Malignant hypertension; Thrombotic microangiopathy\n    WBCs casts\n      Interstitial nephritis; GN; Pyelonephritis; Allograft rejection; Malignant infiltration of the kidney\n    Renal tubular epithelial (RTE) cells, RTE casts, Pigmented casts\n      ATN; Tubulointerstitial nephritis; Acute cellular allograft rejection; Myoglobinuria; Hemoglobinuria\n    Granular casts\n      ATN; GN; Vasculitis; Tubulo-interstitial nephritis\n    Eosinophiluria\n      Allergic interstitial nephritis; Atheroembolic disease\n    Crystalluria\n      Acute uric acid nephropathy; Calcium oxalate (ethylene glycol intoxication); Drugs or toxins (acyclovir, indinavir, sulfadiazine, amoxicillin)" }
     status: unverified
   # ---------- p110: imaging ----------
@@ -850,11 +936,21 @@ items:
       - Gentamicin by inhalation
     answer: 2
     why:
-      - "Multiple daily aminoglycoside dosing is more nephrotoxic than once daily."
-      - "Once-daily dosing is the KDIGO choice only when an aminoglycoside must be used; here a safer drug exists."
-      - "Correct. KDIGO suggests not using aminoglycosides for infection unless no suitable less nephrotoxic option exists; a cephalosporin is available (p111)."
-      - "Inhaled or topical aminoglycosides are suggested only where suitable, not for gram-negative sepsis."
-    objective: "KDIGO: avoid aminoglycosides when a less nephrotoxic drug works; if used, give once daily."
+      - "Multiple daily aminoglycoside dosing is more nephrotoxic than a single daily dose; KDIGO prefers once daily when one must be used. Here one need not be used at all."
+      - "Once-daily dosing is KDIGO's advice only when an aminoglycoside is truly needed. Here a less nephrotoxic drug covers the organism."
+      - "Correct. KDIGO **suggests not using aminoglycosides unless no suitable, less nephrotoxic alternative exists**, and the book says to **avoid them in high-risk patients: over 65, diabetes, septic shock** (p111). He has all three, and the organism is sensitive to a cephalosporin."
+      - "Topical or local aminoglycosides (aerosols, beads) are suggested over IV only when feasible for local infection. They cannot treat gram-negative septic shock."
+    explanation:
+      - "Aminoglycosides accumulate in proximal tubular cells and cause ATN (p59, p111). The book's KDIGO advice (p111):"
+      - table:
+          columns: ["Rule", "Detail"]
+          rows:
+            - ["Avoid unless no alternative", "Use only if no suitable, less nephrotoxic drug"]
+            - ["**Avoid in high risk**", "**Age > 65, diabetes, septic shock**"]
+            - ["If used", "Single daily dose, not multiple doses"]
+            - ["Prefer local routes", "Aerosols or beads when feasible"]
+      - "A **72-year-old diabetic in septic shock** with a **sensitive organism** should get the cephalosporin."
+    objective: "KDIGO: avoid aminoglycosides when a less nephrotoxic drug works, especially over 65, in diabetes or septic shock; if used, give once daily."
     src: { page: 111, quote: "Avoid in high risk patients age more than 65 years, DM, cases of septic shock" }
     status: unverified
   # ---------- p111-112: general treatment, fluids, pressors ----------
@@ -925,10 +1021,12 @@ items:
       - No recommendation is made for or against it (ungraded)
     answer: 1
     why:
-      - "Low-dose dopamine is not suggested for oliguric AKI."
-      - "Correct. KDIGO recommends against low-dose dopamine to prevent or treat AKI (1A) (p112)."
-      - "There is no recommendation for it after cardiac surgery."
-      - "KDIGO does make a graded recommendation against it."
+      - "KDIGO makes no suggestion in favour of low-dose dopamine for oliguric AKI; it recommends against it for any purpose."
+      - "Correct. **KDIGO recommends not using low-dose dopamine to prevent or treat AKI (1A)** (p112). Low-dose dopamine raises urine output transiently but trials showed no benefit on kidney function, dialysis or survival, and it can cause arrhythmias (background)."
+      - "There is no recommendation for dopamine after cardiac surgery; the 1A recommendation is against it in every setting."
+      - "KDIGO does make a graded recommendation, and it is a strong one (1A) against."
+    explanation:
+      - "'Renal-dose' dopamine was once given to 'open up' the kidney. The book quotes KDIGO: **do not use low-dose dopamine to prevent or treat AKI (1A)** (p112). The book also notes that dopamine has not improved outcomes in AKI (L03, p79). Fenoldopam, a pure dopamine-1 agonist, has no conclusive evidence either (p114)."
     objective: "KDIGO recommends against low-dose dopamine for preventing or treating AKI (1A)."
     src: { page: 112, quote: "KDIGO recommends not using low-dose dopamine to prevent or treat AKI. (1A)" }
     status: unverified
@@ -1018,11 +1116,21 @@ items:
       - Passed; urine output is a reliable perfusion marker
     answer: 1
     why:
-      - "Under 200 ml in 2 hours is a failed test, not a pass."
-      - "Correct. In a resuscitated patient, under 200 ml in 2 hours after furosemide 1.0–1.5 mg/kg means a failed stress test: intrinsic renal failure, where more fluid or pressors are unlikely to help (p113)."
-      - "1.5 mg/kg is the right dose for patients already on loop diuretics."
-      - "The test assesses tubular integrity, not perfusion."
-    objective: "A failed furosemide stress test (under 200 ml in 2 h) means intrinsic AKI; more fluid or pressors will not help."
+      - "Under 200 ml in 2 hours is a FAILED test. More fluid would be right only after a pass, which shows prerenal oliguria."
+      - "Correct. In an **adequately resuscitated**, oliguric patient, the stress test is **1 mg/kg IV if furosemide-naive, 1.5 mg/kg if already on loop diuretics**. **Under 200 ml in 2 hours** is a **failed** test: **intrinsic renal failure**, where **more fluid, vasopressors or inotropes are unlikely to improve urine output** (p113). His 120 ml fails it."
+      - "1.5 mg/kg is the correct dose for a patient who already takes furosemide; 1 mg/kg is for furosemide-naive patients."
+      - "The test measures tubular integrity, not perfusion, and 120 ml is a failure, not a pass."
+    explanation:
+      - "The book's algorithm uses the **furosemide stress test** to stop futile resuscitation (p113):"
+      - table:
+          columns: ["Step", "Detail"]
+          rows:
+            - ["Candidate", "Adequately resuscitated, persistent oliguria, doubtful that fluid or pressors would help"]
+            - ["Dose", "1 mg/kg IV (furosemide-naive); **1.5 mg/kg IV (already on furosemide)**"]
+            - ["> 200 ml in 2 h: passed", "Prerenal oliguria: replace urine output, further haemodynamic optimisation"]
+            - ["**< 200 ml in 2 h: failed**", "**Intrinsic renal failure: more fluid, pressors or inotropes unlikely to help**"]
+      - "Furosemide works only if tubules can secrete it and respond to it, so a poor response means tubular injury. Avoid pushing fluid into a patient whose kidneys cannot excrete it."
+    objective: "A failed furosemide stress test (under 200 ml in 2 hours) in a resuscitated patient means intrinsic AKI; more fluid or pressors will not help."
     src: { page: 113, quote: "Indicated only for management of fluid balance, hyperkalemia and hypercalcemia Use of furosemide stress test to guide resuscitation" }
     status: unverified
   # ---------- p114: fenoldopam, rhabdo, GN, postrenal ----------
@@ -1081,11 +1189,13 @@ items:
       - Plasmapheresis
     answer: 1
     why:
-      - "ACE inhibitors are not avoided here; they are the treatment."
-      - "Correct. Scleroderma renal crisis is treated with ACE inhibitors, even with rising creatinine (p114)."
-      - "High-dose steroids can precipitate scleroderma renal crisis."
-      - "Plasmapheresis is for TTP or anti-GBM disease."
-    objective: "Scleroderma renal crisis is treated with ACE inhibitors; steroids can trigger it."
+      - "ACE inhibitors are not avoided in scleroderma renal crisis despite the rising creatinine; they are the specific treatment."
+      - "Correct. The book states that **AKI due to scleroderma (scleroderma renal crisis) should be treated with ACE inhibitors** (p114). The crisis is driven by renin release from narrowed renal arterioles, so blocking angiotensin II lowers BP and protects the kidney even while creatinine is rising."
+      - "High-dose steroids are a known trigger of scleroderma renal crisis (background), not a treatment for it."
+      - "Plasmapheresis is used for TTP and some forms of glomerulonephritis or vasculitis, not scleroderma renal crisis."
+    explanation:
+      - "Scleroderma renal crisis is a **renin-driven** malignant hypertension: intimal thickening of the interlobular arteries lowers renal perfusion, renin rises, and BP and creatinine climb together (background). The book's treatment line is simple: **ACE inhibitors** (p114). Unlike most AKI, where an ACEi is stopped, here it is the specific therapy and is continued even if dialysis becomes necessary. Clue: **diffuse systemic sclerosis + very high BP + rapidly rising creatinine**."
+    objective: "Scleroderma renal crisis is treated with ACE inhibitors, even while creatinine is rising."
     src: { page: 114, quote: "AKI due to scleroderma (scleroderma renal crisis) should be treated with ACE inhibitors" }
     status: unverified
   - id: neph.L05.094
@@ -1133,11 +1243,18 @@ items:
       - Kidney transplant workup
     answer: 1
     why:
-      - "Intermittent haemodialysis is for haemodynamically stable patients."
-      - "Correct. CRRT is favoured in haemodynamically unstable patients, such as those on vasopressors (p115)."
-      - "K 7.1 despite treatment is an indication; dialysis is not delayed."
-      - "Transplant work-up is for ESKD, not AKI."
-    objective: "In unstable AKI patients on pressors, CRRT is the favoured dialysis mode."
+      - "Intermittent haemodialysis is the book's mode for haemodynamically stable patients. Rapid fluid and solute removal could worsen his shock."
+      - "Correct. **Potassium 7.1 despite treatment** is an indication for dialysis (E in AEIOU). He is on **norepinephrine**, so he is **haemodynamically unstable**, and the book's modes for unstable patients are **CRRT**, PD or SLED (p115). CRRT removes fluid and potassium slowly and continuously, which the circulation tolerates."
+      - "Refractory hyperkalaemia is an urgent indication; dialysis is not delayed until the shock resolves."
+      - "Transplant work-up is for end-stage kidney disease, not for AKI in septic shock."
+    explanation:
+      - "Dialysis indications in AKI follow **AEIOU** (p115): **A**cidosis, **E**lectrolytes (usually hyperkalaemia), **I**ntoxications (lithium, ethylene glycol), **O**verload, **U**raemia. The mode depends on haemodynamics:"
+      - table:
+          columns: ["Patient", "Mode (book)"]
+          rows:
+            - ["Haemodynamically stable", "Intermittent haemodialysis (IHD)"]
+            - ["**Haemodynamically unstable** (e.g. on vasopressors)", "**CRRT**, PD or SLED"]
+    objective: "Dialysis for AKI follows AEIOU; in haemodynamically unstable patients on vasopressors, CRRT is the favoured mode."
     src: { page: 115, quote: "Hemodynamically stable- IHD" }
     status: unverified
   - id: neph.L05.098
@@ -1287,11 +1404,20 @@ items:
       - IL-18
     answer: 2
     why:
-      - "Cystatin C is a filtration marker, not a tubular injury marker."
-      - "KIM-1 rises later, at 12–24 hours."
-      - "Correct. NGAL is called the troponin of the kidney; it rises within 2 hours of cardiopulmonary bypass AKI (p121)."
-      - "IL-18 rises around 4–6 hours."
-    objective: "NGAL, the troponin of the kidney, rises within 2 hours of bypass-associated AKI."
+      - "Cystatin C is a **filtration** marker: better than creatinine and detects AKI 24–48 hours earlier, but it does not mark tubular injury and is not the 'troponin of the kidney'."
+      - "KIM-1 is a transmembrane glycoprotein that the book uses as a marker of AKI severity and outcome. The book does not give it the 2-hour 'troponin' label."
+      - "Correct. **NGAL** (neutrophil gelatinase-associated lipocalin) is highly upregulated after kidney injury and is detectable in plasma and urine **within 2 hours of cardiopulmonary bypass-associated AKI**; the book calls it **equivalent to troponin in acute coronary syndrome** (p121)."
+      - "IL-18 is listed among the AKI biomarkers but is not the one the book compares with troponin."
+    explanation:
+      - "Creatinine rises only after GFR has fallen for a day or more, so the book reviews earlier biomarkers (p120–121):"
+      - table:
+          columns: ["Biomarker", "Book's point"]
+          rows:
+            - ["Cystatin C", "Filtration marker; detects AKI 24–48 h before creatinine"]
+            - ["**NGAL**", "**Detectable within 2 h of bypass-associated AKI; 'troponin of the kidney'**"]
+            - ["KIM-1", "Transmembrane glycoprotein; marker of AKI severity and outcome"]
+            - ["TIMP-2 × IGFBP7", "Cell-cycle arrest marker; positive test predicts moderate–severe AKI within 12 h"]
+    objective: "NGAL, the 'troponin of the kidney', is detectable within 2 hours of bypass-associated AKI."
     src: { page: 121, quote: "Considered equivalent to troponin in acute coronary syndrome" }
     status: unverified
   - id: neph.L05.113
@@ -1393,11 +1519,20 @@ items:
       - CKD after maladaptive repair
     answer: 1
     why:
-      - "Full recovery needs both normal baseline GFR and normal renal reserve."
-      - "Correct. A normal resting GFR with reduced renal functional reserve on protein loading is apparent full recovery (p124)."
-      - "Non-recovery means GFR stays below baseline."
-      - "CKD needs a reduced GFR or damage markers for over 3 months."
-    objective: "Normal resting GFR but reduced renal functional reserve after AKI is apparent full recovery."
+      - "Full recovery needs both a normal baseline GFR and a normal renal functional reserve. His reserve is blunted, so this label is too generous."
+      - "Correct. His **resting GFR is normal (95)**, but a **protein load raises it only to 110**: his **renal functional reserve** (the extra GFR healthy kidneys recruit after a protein load) is **reduced**. A normal resting GFR with lost reserve is **apparent full recovery** (p124): some nephrons were lost, and the rest are already working harder."
+      - "Non-recovery means GFR stays below baseline. His resting GFR has returned to normal."
+      - "CKD needs a reduced GFR or a damage marker for over 3 months. A normal GFR with reduced reserve alone does not meet the definition."
+    explanation:
+      - "Serum creatinine stays normal until about **half the functioning renal mass** is lost, because surviving nephrons hyperfilter (p124). The 'room' between resting GFR and the GFR reached after a **protein load** is the **renal functional reserve**; it is used up silently before creatinine rises."
+      - table:
+          columns: ["After AKI", "Resting GFR", "Renal functional reserve"]
+          rows:
+            - ["Full recovery", "Normal", "Normal"]
+            - ["**Apparent full recovery**", "**Normal**", "**Reduced**"]
+            - ["Non-recovery", "Below baseline", "—"]
+      - "A normal creatinine after AKI can therefore hide **subclinical** loss of nephrons, a reason to follow these patients."
+    objective: "After AKI, a normal resting GFR with a reduced renal functional reserve on protein loading is 'apparent full recovery', not true full recovery."
     src: { page: 124, quote: "Renal Functional Reserve\nGFR (ml/min/1.73 m²) vs Functioning Renal Mass (%)\nNormal creatinine domain (100-50%): Renal functional reserve; Insult\nElevated creatinine domain (50-0%): Insult\nSubclinical AKI" }
     status: unverified
   - id: neph.L05.123

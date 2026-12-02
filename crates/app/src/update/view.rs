@@ -721,6 +721,11 @@ pub fn use_content_switch(ui: Ui) {
                 }
                 let Some(u) = super::get() else { continue };
                 let waiting = status.peek().as_ref().is_some_and(|s| s.content_waiting);
+                // Nothing waits any more (a channel switch): a pack opened
+                // for it is a whole extra library in memory, so it goes.
+                if !waiting {
+                    ready = None;
+                }
                 // Reading, hashing and decoding a pack takes seconds on a
                 // phone: done on the UI thread it froze every button on the
                 // screen (Settings › Updates included) until it finished.

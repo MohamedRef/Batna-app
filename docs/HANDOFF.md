@@ -720,7 +720,7 @@ Add a bullet here when a PR adds something a later agent must know.
   الدروس والأسئلة الجديدة…» still showed. `use_content_switch` now opens it
   with `study_platform::off_thread` (`Updater::prepare_content`,
   `content::Library::prepare`) and only swaps it in at a calm moment
-  (`finish_content`, dropped if a newer pack came meanwhile); saving the
+  (`finish_content`, dropped if a newer pack came meanwhile, or as soon as nothing waits); saving the
   last good pack (`pack_settled`) runs on its own thread too. A channel
   pick shows at once (`Status::switching`) and stops a content download
   still running for the old channel at its next read (`content_epoch`,

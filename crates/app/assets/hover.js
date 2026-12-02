@@ -90,7 +90,7 @@
       img.className = "peek-img";
       img.alt = "";
       img.src = src;
-      img.onload = () => { if (!card.hidden) place(rect, full); };
+      img.onload = () => { if (!card.hidden && img.parentElement === card) place(rect, full); };
       card.appendChild(img);
     }
     const body = document.createElement("span");

@@ -39,12 +39,20 @@ items:
       - "Case series"
     answer: 2
     why:
-      - "Wrong: in experimental studies the investigator assigns the exposure, often by random allocation; here nothing is assigned."
-      - "Wrong: descriptive observational studies have no comparison group; this one does."
-      - "Correct. Observational studies watch exposures \"in nature\" without assigning them, and an observational study with a comparison group is analytic, such as case-control and cohort studies (slide 4)."
-      - "Wrong: a community trial is experimental; the investigator assigns the intervention to communities."
-      - "Wrong: a case series is descriptive, with no comparison group."
-    objective: "An observational study with a comparison group is an analytic observational study."
+    - "In experimental studies the investigator **assigns** the treatment or exposure, often by random allocation (randomised controlled, community and laboratory trials). Here nothing is assigned."
+    - "Descriptive observational studies (case reports, case series, correlational, cross-sectional) have **no comparison group**; this study has one."
+    - "Correct. People are studied **'in nature'** with nothing assigned, so the study is observational, and because it has a **comparison group** it is analytic, the branch that holds case-control and cohort studies (slide 4)."
+    - "A community trial is experimental: the investigator assigns the intervention to whole communities."
+    - "A case series is descriptive observational, with no comparison group; it would fit a report of 20 patients with a new syndrome."
+    explanation:
+    - "The slide sorts study designs with two questions (slide 4):"
+    - table:
+        columns: ["Question", "Answer", "Design family", "Examples"]
+        rows:
+        - ["Does the investigator assign the exposure?", "Yes", "Experimental", "Randomised controlled, community and laboratory trials"]
+        - ["No: is there a comparison group?", "No", "Descriptive observational", "Correlational, case series, case reports, cross-sectional"]
+        - ["No: is there a comparison group?", "**Yes**", "**Analytic observational**", "**Case-control, cohort**"]
+    objective: "An observational study (nothing assigned) with a comparison group is analytic: case-control or cohort."
     src: { page: 4, quote: "OBSERVATIONAL\nInvestigators study people and exposures \"in nature\"\nComparison Group?\nNO: DESCRIPTIVE\nCorrelational\nCase Series\nCase Reports\nCross-Sectional\nYES: ANALYTIC\nCase-Control\nCohort" }
     status: unverified
   - id: res.L17.004
@@ -78,11 +86,13 @@ items:
       - "Screening"
     answer: 1
     why:
-      - "Wrong: differences compare one dependent variable between two or more groups; here two variables are related within one group."
-      - "Correct. An association studies two variables in the same group, one dependent (lung cancer) and one independent (smoking). Testing whether smoking is related to lung cancer is an analysis of association (slide 5)."
-      - "Wrong: testing a relation is analysis, not description only."
-      - "Wrong: sampling is how subjects are chosen, not a type of analysis."
-      - "Wrong: screening finds disease early; it is not a type of analysis."
+    - "Differences compare **one** dependent variable between two or more groups, such as mean Hb in men and women. Here two variables are related within one group."
+    - "Correct. An association relates **two or more variables within the same group**, one dependent (lung cancer) and the others independent (smoking). Testing whether smoking is related to lung cancer in one group of patients is an analysis of association (slide 5)."
+    - "Testing whether two variables are related is analysis; descriptive statistics would only report, for example, the percentage of smokers."
+    - "Sampling is how subjects are chosen, not a type of statistical analysis."
+    - "Screening identifies apparently healthy people at risk of disease; it is not a type of analysis."
+    explanation:
+    - "The slide's two types of statistical analysis (slide 5): **differences**, where one variable (the dependent) is compared between groups, and **associations**, where two or more variables, one dependent, are studied together within one group. Two yes/no variables related in one group is the classic association, tested with the chi-square test (slide 23)."
     objective: "Two variables related within one group form an analysis of association; one variable compared across groups is a difference."
     src: { page: 5, quote: "Associations: Compare two or more variables, one of them must be dependent and the others are independents within the same group." }
     status: unverified
@@ -138,12 +148,14 @@ items:
       - "The P value the researcher hopes to get"
     answer: 4
     why:
-      - "Wrong: the type of dependent variable (qualitative or quantitative) is the first thing the test table looks at."
-      - "Wrong: whether a quantitative variable is normally distributed decides between parametric and non-parametric tests."
-      - "Wrong: comparing one, two or more than two groups changes the test."
-      - "Wrong: the number of variables changes the test."
-      - "Correct. The test is chosen from the type of variable, its distribution, the number of groups and the number of variables. The P value is the result of the test, never a reason to choose it (slide 7)."
-    objective: "The test is chosen by variable type, distribution, number of groups and variables, never by the hoped-for P value."
+    - "The type of the dependent variable (qualitative or quantitative) is the first thing the test table looks at: qualitative goes to chi-square, quantitative to a t-test or ANOVA."
+    - "Whether a quantitative variable is normally distributed decides whether a parametric test (t-test, ANOVA) can be used."
+    - "The number of groups (one, two, more than two) changes the test: one-sample t, Student's t, ANOVA."
+    - "The number of variables (one, two, more than two) also changes the test."
+    - "Correct. The test is chosen from the **type of dependent variable** and its distribution, the **number of variables** and the **number of groups**. The P value is the **result** of the test, never a reason to choose it; picking a test for the P value you hope for biases the study (slide 7)."
+    explanation:
+    - "The slide's three determinants of the test (slide 7): the type of dependent variable (and, if quantitative, whether it is normally distributed), the number of variables, and the number of groups. All three are known before the data are analysed, like α, which is also fixed in advance (slide 10)."
+    objective: "The test is chosen by variable type, distribution, number of groups and number of variables, never by the hoped-for P value."
     src: { page: 7, quote: "Determination of the statistical test depends on:\nType of the dependent variable, and the distribution of the quantitative one.\nNumber of variables (one, two and more than two)\nNumber of groups (one, two and more than two)" }
     status: unverified
   - id: res.L17.012
@@ -165,12 +177,20 @@ items:
       - "None of them"
     answer: 3
     why:
-      - "Wrong: ≠ states inequality, so it belongs to the alternative hypothesis (two-sided)."
-      - "Wrong: < states inequality, so it belongs to the alternative hypothesis (one-sided)."
-      - "Wrong: > states inequality, so it belongs to the alternative hypothesis (one-sided)."
-      - "Correct. The null hypothesis holds a statement of equality, so it contains =, ≤ or ≥; the alternative holds ≠, < or > (slide 8)."
-      - "Wrong: H0 always contains one of the equality signs, and ≤ is one of them."
-    objective: "H0 contains =, ≤ or ≥; HA contains ≠, < or >."
+    - "≠ states inequality, so it belongs to the alternative hypothesis (the two-sided form)."
+    - "< states inequality, so it belongs to the alternative hypothesis (a one-sided form)."
+    - "> states inequality, so it belongs to the alternative hypothesis (a one-sided form)."
+    - "Correct. The null hypothesis holds a statement of **equality**, so it contains =, ≤ or ≥; the alternative holds the complementary inequality, ≠, < or > (slide 8)."
+    - "H0 always contains one of the equality signs, and ≤ is one of them."
+    explanation:
+    - "H0 and Ha are **complementary**: if one is false the other is true (slide 8). Each pair splits the possibilities between them:"
+    - table:
+        columns: ["H0 (equality)", "Ha (inequality)", "Test"]
+        rows:
+        - ["=", "≠", "Two-sided"]
+        - ["**≤**", ">", "One-sided"]
+        - ["≥", "<", "One-sided"]
+    objective: "H0 contains =, ≤ or ≥; Ha contains the complementary ≠, > or <."
     src: { page: 8, quote: "Null hypothesis H0 contains a statement of equality such as ≥ , = or ≤.\nAlternative hypothesis Ha contains a statement of inequality such as < , ≠ or >" }
     status: unverified
   - id: res.L17.014
@@ -192,12 +212,14 @@ items:
       - Both drugs lower the mean blood pressure compared with no treatment at all
     answer: 1
     why:
-      - "Wrong: \"A larger than B\" is a one-sided alternative hypothesis."
-      - "Correct. The null hypothesis states no difference: the mean decrease with drug A equals that with drug B (X̄1 = X̄2) (slide 9)."
-      - "Wrong: \"different from\" is the two-sided alternative hypothesis, HA."
-      - "Wrong: \"B larger than A\" is also a one-sided alternative."
-      - "Wrong: it compares each drug with no treatment, not the two drugs with each other."
-    objective: "The null hypothesis states no difference between the groups."
+    - "'A larger than B' states a direction of difference, so it is a one-sided alternative hypothesis."
+    - "Correct. The null hypothesis states **no difference**: the mean decrease in blood pressure with drug A **equals** that with drug B (X̄1 = X̄2), the slide's own example (slide 9)."
+    - "'Different from' is the two-sided alternative hypothesis, Ha, in the slide's example."
+    - "'B larger than A' is also a one-sided alternative."
+    - "This compares each drug with no treatment, not the two drugs with each other, so it is not a hypothesis about this trial's question."
+    explanation:
+    - "H0 is always the statement of no difference or no association, the claim that any difference seen is due to chance; H1 is that there is a significant difference (slides 6 and 9). The test then asks whether the data are extreme enough to reject H0."
+    objective: "The null hypothesis states no difference between the groups (mean A = mean B)."
     src: { page: 9, quote: "Example:\nHo : There is no difference in the reduction of blood pressure achieved by drug A and B. the mean decrease of blood pressure achieved by drug A ( X1) is equal to the mean decrease in blood pressure achieved by drug B (X 2).\nHA: There is a difference in the reduction of blood pressure achieved by drug A and B. The mean decrease in blood pressure achieved by drug A is different from that of drug B." }
     status: unverified
   - id: res.L17.016
@@ -226,12 +248,14 @@ items:
       - "Only if the result is not significant"
     answer: 0
     why:
-      - "Correct. The slide says alpha is the researcher's decision before conducting the research. Fixing it first means the data cannot change the rule used to judge them (slide 10)."
-      - "Wrong: choosing α after seeing P lets the data set the rule."
-      - "Wrong: the test value is compared with a critical value that α has already fixed."
-      - "Wrong: by the discussion it is too late; the decision rule comes first."
-      - "Wrong: α is chosen in advance whatever the result."
-    objective: "The level of significance (α) is fixed before the research is done."
+    - "Correct. The slide says alpha, the level of significance that sets the rejection region, is **your decision before you conduct a research**. Fixing it first means the data cannot change the rule used to judge them (slide 10)."
+    - "Choosing α after seeing P lets the result set the rule, so any result could be made 'significant'."
+    - "The calculated test value is compared with a critical value that α has already fixed; α cannot come after it."
+    - "By the discussion the decision has been made; the rule must come first."
+    - "α is chosen in advance whatever the result; changing it only when the result is not significant is the bias the rule prevents."
+    explanation:
+    - "α marks the **rejection region** of the null distribution and so fixes the critical value (slides 10 and 15). In medicine α is usually 0.05 or smaller (slide 13). Because it defines what 'significant' means, it is set before any data are seen."
+    objective: "The level of significance (α) is fixed before the research is done, because it sets the critical value and the rejection region."
     src: { page: 10, quote: "Alpha : level of significance\nRejection region\nYour decision before you conduct a research" }
     status: unverified
   - id: res.L17.019
@@ -280,12 +304,20 @@ items:
       - "11"
     answer: 1
     why:
-      - "Wrong: 14 is n − 1 for the first group only."
-      - "Correct. For Student's t-test on two independent samples, df = n1 + n2 − 2 = 15 + 12 − 2 = 25 (slide 14)."
-      - "Wrong: 26 is n1 + n2 − 1, one too many."
-      - "Wrong: 27 is the total number of patients, not the df."
-      - "Wrong: 11 is n − 1 for the second group only."
-    objective: "Degrees of freedom for two independent samples = n1 + n2 − 2."
+    - "14 is n − 1 for the first group only (15 − 1)."
+    - "Correct. For Student's t-test on two independent samples, df = n1 + n2 − 2 = 15 + 12 − 2 = **25** (slide 14)."
+    - "26 is n1 + n2 − 1, subtracting only one; each group's mean costs one degree of freedom."
+    - "27 is the total number of patients, not the df."
+    - "11 is n − 1 for the second group only (12 − 1)."
+    explanation:
+    - "Degrees of freedom are the number of values free to vary once the estimates are fixed (slide 14). Each sample mean fixes one value, so two groups lose two (slide 14):"
+    - table:
+        columns: ["Test", "df"]
+        rows:
+        - ["One sample (t with population)", "n − 1"]
+        - ["**Two independent samples (Student's t)**", "**n1 + n2 − 2**"]
+        - ["Chi-square contingency table", "(c − 1)(r − 1)"]
+    objective: "Degrees of freedom for two independent samples = n1 + n2 − 2; here 15 + 12 − 2 = 25."
     src: { page: 14, quote: "D.f.= n1 + n2 – 2." }
     status: unverified
   - id: res.L17.024
@@ -307,12 +339,14 @@ items:
       - "2.060"
     answer: 1
     why:
-      - "Wrong: 1.711 is in the 10% column for df 24."
-      - "Correct. Row df 24, 5% column of the t table gives 2.064, the value used in the haemoglobin example (slide 16)."
-      - "Wrong: 2.492 is the 2% column."
-      - "Wrong: 2.797 is the 1% column."
-      - "Wrong: 2.060 is the row for df 25, not 24."
-    objective: "Read the critical t at the row for df and the column for α."
+    - "1.711 is in the 10% column for df 24, a less strict level."
+    - "Correct. Row df **24**, column **5%** of the t table gives **2.064**, the value used in the haemoglobin example (slides 16 and 33)."
+    - "2.492 is the 2% column for df 24."
+    - "2.797 is the 1% column for df 24."
+    - "2.060 is the row for df 25, not 24."
+    explanation:
+    - "Read the critical t at the crossing of the **row for df** and the **column for α** (slide 16). Along row 24 the values rise as α gets smaller (10% 1.711, 5% 2.064, 2% 2.492, 1% 2.797): a stricter level needs a larger test value to reject H0. Down the 5% column the values fall towards 1.960 as df grows."
+    objective: "Read the critical t at the row for df and the column for α; df 24 at 5% gives 2.064."
     src: { page: 16, quote: "| degrees of freedom | 20% | 10% | 5% | 2% | 1% | 0.1% |\n|---|---|---|---|---|---|---|\n| 1 | 3.078 | 6.314 | 12.706 | 31.821 | 63.657 | 636.619 |\n| 2 | 1.886 | 2.920 | 4.303 | 6.965 | 9.925 | 31.598 |\n| 3 | 1.638 | 2.353 | 3.182 | 4.541 | 5.841 | 12.941 |\n| 4 | 1.533 | 2.132 | 2.776 | 3.747 | 4.604 | 8.610 |\n| 5 | 1.476 | 2.015 | 2.571 | 3.365 | 4.032 | 6.859 |\n| 6 | 1.440 | 1.943 | 2.447 | 3.143 | 3.707 | 5.959 |\n| 7 | 1.415 | 1.895 | 2.365 | 2.998 | 3.499 | 5.405 |\n| 8 | 1.397 | 1.860 | 2.306 | 2.896 | 3.355 | 5.041 |\n| 9 | 1.383 | 1.833 | 2.262 | 2.821 | 3.250 | 4.781 |\n| 10 | 1.372 | 1.812 | 2.228 | 2.764 | 3.169 | 4.587 |\n| 11 | 1.363 | 1.796 | 2.201 | 2.718 | 3.106 | 4.437 |\n| 12 | 1.356 | 1.782 | 2.179 | 2.681 | 3.055 | 4.318 |\n| 13 | 1.350 | 1.771 | 2.160 | 2.650 | 3.012 | 4.221 |\n| 14 | 1.345 | 1.761 | 2.145 | 2.624 | 2.977 | 4.140 |\n| 15 | 1.341 | 1.753 | 2.131 | 2.602 | 2.947 | 4.073 |\n| 16 | 1.337 | 1.746 | 2.120 | 2.583 | 2.921 | 4.015 |\n| 17 | 1.333 | 1.740 | 2.110 | 2.567 | 2.898 | 3.965 |\n| 18 | 1.330 | 1.734 | 2.101 | 2.552 | 2.878 | 3.922 |\n| 19 | 1.328 | 1.729 | 2.093 | 2.539 | 2.861 | 3.883 |\n| 20 | 1.325 | 1.725 | 2.086 | 2.528 | 2.845 | 3.850 |\n| 21 | 1.323 | 1.721 | 2.080 | 2.518 | 2.831 | 3.819 |\n| 22 | 1.321 | 1.717 | 2.074 | 2.508 | 2.819 | 3.792 |\n| 23 | 1.319 | 1.714 | 2.069 | 2.500 | 2.807 | 3.767 |\n| 24 | 1.318 | 1.711 | 2.064 | 2.492 | 2.797 | 3.745 |" }
     status: unverified
   - id: res.L17.026
@@ -342,12 +376,14 @@ items:
       - "The power of the study (1 − β)"
     answer: 1
     why:
-      - "Wrong: the level of significance chosen before the study is α; P comes from the data."
-      - "Correct. The slide calls the P value the observed level of significance: the probability that the result is due to chance, calculated from the data (slide 17)."
-      - "Wrong: the critical value comes from the table."
-      - "Wrong: degrees of freedom count independent pieces of information."
-      - "Wrong: power is 1 − β, not P."
-    objective: "The P value is the observed level of significance; α is the level chosen in advance."
+    - "The level of significance chosen before the study is α; P comes from the data."
+    - "Correct. The slide calls the P value the **observed level of significance**, the probability of the chance: how likely a result this extreme would be if H0 were true, calculated from the data (slide 17)."
+    - "The critical value comes from the table, set by α and df."
+    - "Degrees of freedom count the independent pieces of information in the estimate."
+    - "Power is 1 − β, the chance of detecting a real difference, not P."
+    explanation:
+    - "α is the level set **before** the study; P is the level **observed** after it. Comparing them is equivalent to comparing the calculated value with the critical value: P ≤ α means significant. The slide prefers reporting the exact P rather than only 'significant' or 'not significant' (slide 17)."
+    objective: "The P value is the observed level of significance (probability of chance); α is the level chosen in advance."
     src: { page: 17, quote: "P-value is known as the observed level of significance (probability of the chance)." }
     status: unverified
   - id: res.L17.029
@@ -377,12 +413,14 @@ items:
       - "The result is significant at 10% only, so reject H0"
     answer: 1
     why:
-      - "Wrong: rejecting H0 needs a test value at least as large as the critical value, and 1.80 is below 2.06."
-      - "Correct. The calculated t (1.80) is smaller than the critical t (2.06), so H0 is accepted: there is no significant difference between the two groups (slide 19)."
-      - "Wrong: the sign of t does not decide significance; its size against the critical value does."
-      - "Wrong: α is fixed before the study; changing it afterwards is wrong."
-      - "Wrong: the test was planned at 5%, so the decision is made at that level."
-    objective: "If the calculated value is below the critical value, accept H0."
+    - "Rejecting H0 needs a test value **at least as large** as the critical value, and 1.80 is below 2.06."
+    - "Correct. The calculated t (**1.80**) is **smaller** than the critical t (**2.06**), so H0 is accepted: there is no significant difference between the two groups (slide 19)."
+    - "The sign of t only shows which group's mean is larger; its size against the critical value decides significance."
+    - "α is fixed before the study (slide 10); changing it after the result is not allowed."
+    - "The test was planned at 5%, so the decision is made at that level, whatever another level would give."
+    explanation:
+    - "The decision rule (slide 19): calculated value **≥ critical value → reject H0** (significant); calculated value **< critical value → accept H0** (no significant difference). The calculated t falls in the non-rejection region of the curve, so the difference may be due to chance (slide 15)."
+    objective: "If the calculated test value is below the critical value, accept H0: no significant difference."
     src: { page: 19, quote: "If the test value is ≥ to the critical value then a decision is made to reject the null hypothesis.\nIf the test value is < than the critical value, a decision is made to accept the null hypothesis and, concluding that there is no significant difference in the parameter of interest between the 2 groups." }
     status: unverified
   - id: res.L17.032
@@ -411,12 +449,23 @@ items:
       - "Regression analysis"
     answer: 0
     why:
-      - "Correct. Two independent groups with a quantitative outcome shown as means are compared with Student's t-test (slide 20)."
-      - "Wrong: correlation measures the relation between two quantitative variables, not a difference in means between groups."
-      - "Wrong: chi-square is for a qualitative dependent variable."
-      - "Wrong: ANOVA compares the means of more than two groups."
-      - "Wrong: regression predicts one variable from another."
-    objective: "Two independent group means are compared with Student's t-test."
+    - "Correct. Two **independent groups** (A and B) with a **quantitative** outcome presented as **means** are compared with Student's t-test (slides 12 and 20)."
+    - "Correlation measures how two quantitative variables vary together in one group, not a difference in means between two groups."
+    - "Chi-square is for a qualitative dependent variable, such as hypertension yes/no; cholesterol in mg/dL is quantitative."
+    - "ANOVA compares the means of more than two groups; it would fit four groups of patients."
+    - "Regression predicts one variable from another; it does not test a difference between groups."
+    explanation:
+    - "The slide's table for choosing a test of difference (slide 12):"
+    - table:
+        columns: ["Dependent variable and groups", "Test"]
+        rows:
+        - ["Qualitative", "Chi-square test"]
+        - ["Quantitative, normal: one group vs a known population mean", "t-test with population"]
+        - ["**Quantitative, normal: two independent samples**", "**Student's t-test**"]
+        - ["Quantitative, normal: two related samples (before and after)", "Paired t-test"]
+        - ["Quantitative, normal: more than two groups", "F-test (ANOVA)"]
+    - "Cholesterol (quantitative, given as means) in two separate groups of patients fits the third row."
+    objective: "Two independent group means of a quantitative variable are compared with Student's t-test."
     src: { page: 20, quote: "Serum cholesterol levels for two groups of patients (A and B) were recorded. The mean cholesterol level for a group A was 271 mg/Dl, and 184 mg/dl for group B. To determine whether or not these measurements were significantly different, the most appropriate statistical test would be:\nStudent's t- test\nCorrelation analysis\nChi-square test\nF-test (Analysis of variance = ANOVA)\nRegression analysis" }
     status: unverified
   - id: res.L17.034
@@ -431,12 +480,22 @@ items:
       - "Regression analysis"
     answer: 1
     why:
-      - "Wrong: Student's t is for two independent groups; here the same patients are measured twice."
-      - "Correct. Haemoglobin measured before and after drug X in the same patients gives two related samples, so the paired t-test is used (slide 21)."
-      - "Wrong: haemoglobin is quantitative; chi-square is for qualitative variables."
-      - "Wrong: correlation tests a relation, not a before-after difference."
-      - "Wrong: regression predicts; it does not compare before and after."
-    objective: "Before-and-after measurements in the same subjects use the paired t-test."
+    - "Student's t is for two **independent** groups; here the **same** patients are measured twice."
+    - "Correct. Haemoglobin measured **before and after** drug X in the **same patients** gives two related samples, so the paired t-test is used (slides 12 and 21)."
+    - "Haemoglobin is quantitative; chi-square is for qualitative variables."
+    - "Correlation tests whether two variables move together, not whether a value changed after treatment."
+    - "Regression predicts one variable from another; it does not compare before and after."
+    explanation:
+    - "In a before-and-after design each patient is his own control: the test works on each patient's **difference** (after − before), which removes the variation between patients."
+    - table:
+        columns: ["Dependent variable and groups", "Test"]
+        rows:
+        - ["Qualitative", "Chi-square test"]
+        - ["Quantitative: one group vs a known population mean", "t-test with population"]
+        - ["Quantitative: two independent samples", "Student's t-test"]
+        - ["**Quantitative: two related samples (before and after)**", "**Paired t-test**"]
+        - ["Quantitative: more than two groups", "F-test (ANOVA)"]
+    objective: "Before-and-after measurements in the same subjects (related samples) use the paired t-test."
     src: { page: 21, quote: "Haemoglobin levels of a group of anaemic patients were measured before and after one-month intake of a drug X. To determine whether or not the drug was effective in treating anaemia (whether these measurements were significantly different), the most appropriate statistical test would be:\nStudent's t test\nPaired t-test\nChi-square test\nCorrelation analysis\nRegression analysis" }
     status: unverified
   - id: res.L17.035
@@ -451,12 +510,22 @@ items:
       - "Regression analysis"
     answer: 3
     why:
-      - "Wrong: Student's t compares two groups only; it would be the answer for two colleges."
-      - "Wrong: the paired t-test is for two related samples, such as before and after."
-      - "Wrong: age is quantitative, not qualitative."
-      - "Correct. Comparing the means of more than two groups (four colleges) of normally distributed data uses the F-test, analysis of variance (ANOVA) (slide 22)."
-      - "Wrong: regression predicts one variable from another."
-    objective: "More than two group means are compared with ANOVA (F-test)."
+    - "Student's t compares two groups only; it would be the answer for two colleges."
+    - "The paired t-test is for two related samples, such as the same people before and after."
+    - "Age is quantitative, so chi-square, which needs a qualitative dependent variable, does not apply."
+    - "Correct. Comparing the means of **more than two groups** (**four** colleges) of normally distributed quantitative data uses the F-test, analysis of variance (ANOVA) (slides 12 and 22)."
+    - "Regression predicts one variable from another; it does not compare group means."
+    explanation:
+    - "Count the groups once the variable is quantitative and normal (slide 12):"
+    - table:
+        columns: ["Groups compared", "Test"]
+        rows:
+        - ["One group vs a known population mean", "t-test with population"]
+        - ["Two independent samples", "Student's t-test"]
+        - ["Two related samples", "Paired t-test"]
+        - ["**More than two groups**", "**F-test (ANOVA)**"]
+    - "ANOVA tests all four means at once, instead of running several separate t-tests."
+    objective: "More than two group means of a normally distributed variable are compared with ANOVA (F-test)."
     src: { page: 22, quote: "A researcher wants to know if there is a statistically significant difference in the mean ages between students at four colleges.\nThe researcher collects a random sample of students from each college and records their ages, which are normally distributed. What statistical test should the researcher use?\nStudent's t test\nPaired t-test\nChi-square test\nF-test (Analysis of variance = ANOVA)\nRegression analysis" }
     status: unverified
   - id: res.L17.036
@@ -471,12 +540,14 @@ items:
       - "t-test with population"
     answer: 2
     why:
-      - "Wrong: t-tests need a quantitative dependent variable summarized as a mean."
-      - "Wrong: the paired t needs a quantitative variable measured twice in the same subjects."
-      - "Correct. Smoking (yes/no) is a qualitative dependent variable compared between groups, so the chi-square test is used (slide 12)."
-      - "Wrong: ANOVA compares the means of more than two groups."
-      - "Wrong: a one-sample t needs a quantitative mean and a known population mean."
-    objective: "A qualitative outcome compared between groups uses the chi-square test."
+    - "t-tests need a quantitative dependent variable summarised as a mean; smoking yes/no is qualitative."
+    - "The paired t-test needs a quantitative variable measured twice in the same subjects."
+    - "Correct. Smoking (yes/no) is a **qualitative** dependent variable compared between groups (men and women), so the chi-square test is used (slides 12 and 23)."
+    - "ANOVA compares the means of more than two groups of a quantitative variable."
+    - "The t-test with population compares one sample's mean with a known population mean."
+    explanation:
+    - "The first branch of the slide's table is the type of dependent variable: if it is **qualitative**, the test is **chi-square**, whatever the number of groups (slide 12). The data become a 2 × 2 table (sex × smoker yes/no) and the test asks whether the proportion of smokers differs more than chance would allow, with df = (2 − 1)(2 − 1) = 1 (slides 14 and 23)."
+    objective: "A qualitative outcome (yes/no) compared between groups uses the chi-square test."
     src: { page: 12, quote: "| Dependent variable is qualitative | Chi-square test |" }
     status: unverified
   - id: res.L17.037
@@ -491,12 +562,22 @@ items:
       - ANOVA (for three or more group means)
     answer: 0
     why:
-      - "Correct. One sample's mean compared with a known population mean uses the t-test with population (one-sample t-test) (slide 12)."
-      - "Wrong: there is only one sample; the population mean is known, not sampled."
-      - "Wrong: nobody is measured twice."
-      - "Wrong: Hb% is quantitative."
-      - "Wrong: there are not more than two groups."
-    objective: "A sample mean compared with a known population mean uses the one-sample t-test."
+    - "Correct. **One sample's mean** (86%) is compared with a **known population mean** (89%), so the t-test with population (one-sample t-test) is used; this is the slide's pregnancy and Hb example (slides 12 and 30)."
+    - "There is only one sample; the population mean of 89% is known, not sampled as a second group."
+    - "Nobody is measured twice, so there are no related samples."
+    - "Hb% is quantitative, so chi-square does not apply."
+    - "There are not more than two groups, so ANOVA does not apply."
+    explanation:
+    - "The slide works the example through (slides 30–33): t = (x̄ − μ)/(s/√n) = (86 − 89)/(7/√25) = −3/1.4, a size of **2.14**. With df = n − 1 = 24 at 5%, the critical t is 2.064. Since 2.14 > 2.064, H0 is rejected: pregnancy has a significant effect on Hb level."
+    - table:
+        columns: ["Dependent variable and groups", "Test"]
+        rows:
+        - ["Qualitative", "Chi-square test"]
+        - ["**Quantitative: one group vs a known population mean**", "**t-test with population**"]
+        - ["Quantitative: two independent samples", "Student's t-test"]
+        - ["Quantitative: two related samples", "Paired t-test"]
+        - ["Quantitative: more than two groups", "F-test (ANOVA)"]
+    objective: "A sample mean compared with a known population mean uses the one-sample t-test (t with population), df = n − 1."
     src: { page: 12, quote: "| One group | t-test with population |" }
     status: unverified
   - id: res.L17.038
@@ -518,12 +599,14 @@ items:
       - "12"
     answer: 2
     why:
-      - "Wrong: 1 is the df of a 2 × 2 table."
-      - "Wrong: 5 adds (3 − 1) and (4 − 1); the df multiplies them."
-      - "Correct. For a chi-square contingency table, df = (c − 1)(r − 1) = (4 − 1)(3 − 1) = 6 (slide 27)."
-      - "Wrong: 7 is the number of rows plus columns."
-      - "Wrong: 12 is the number of cells."
-    objective: "Chi-square df = (columns − 1)(rows − 1)."
+    - "1 is the df of a 2 × 2 table, (2 − 1)(2 − 1)."
+    - "5 adds (3 − 1) and (4 − 1); the df multiplies them."
+    - "Correct. For a chi-square contingency table, df = (c − 1)(r − 1) = (4 − 1)(3 − 1) = 3 × 2 = **6** (slides 14 and 27)."
+    - "7 is the number of rows plus columns."
+    - "12 is the number of cells (3 × 4)."
+    explanation:
+    - "Once the row and column totals are fixed, only (r − 1) cells in each column and (c − 1) in each row can be filled freely; the last row and column are forced by the totals. So df = (c − 1)(r − 1) = 3 × 2 = **6** (slide 14)."
+    objective: "Chi-square df = (columns − 1)(rows − 1); a 3 × 4 table has 6."
     src: { page: 27, quote: "In a 3x4 contingency table, the degree of freedom equals:\n1\n5\n6\n7\n12" }
     status: unverified
   - id: res.L17.040
@@ -538,12 +621,14 @@ items:
       - Its degrees of freedom are always the sample size minus one
     answer: 0
     why:
-      - "Correct. The slide underlines that the chi-square test requires the expected value in each cell to be at least 5 (slide 28)."
-      - "Wrong: the rule is about expected counts, not observed ones."
-      - "Wrong: means are compared with t-tests or ANOVA."
-      - "Wrong: chi-square works on counts of qualitative variables; normality is not needed."
-      - "Wrong: its df are (c − 1)(r − 1)."
-    objective: "Chi-square requires an expected value of at least 5 in each cell."
+    - "Correct. The slide underlines that the chi-square test requires the **expected** value in each cell to be at least 5 (slide 28)."
+    - "The rule is about expected counts, worked from the row and column totals, not the observed counts."
+    - "Means are compared with t-tests or ANOVA; chi-square tests an association between qualitative variables."
+    - "Chi-square works on counts of qualitative variables; normality applies to the parametric tests of means."
+    - "Its df are (c − 1)(r − 1), which depends on the table's size, not on the sample size."
+    explanation:
+    - "Expected value = row total × column total ÷ grand total: in the slide's coffee table, 50 × 40 ÷ 95 = 21.05 for the top-left cell (slides 24 and 26). Chi-square compares each observed count with its expected count, and the test is reliable only when every **expected** count is at least 5 (slide 28)."
+    objective: "Chi-square requires an expected value (row total × column total ÷ n) of at least 5 in each cell."
     src: { page: 28, quote: "Which of the following is TRUE about Chi-square test?\nIt requires that the expected value in each cell be at least 5\nIt requires that the observed value in each cell be at least 5" }
     status: unverified
   - id: res.L17.041
@@ -595,12 +680,22 @@ items:
       - Recalculate with 2 degrees of freedom before drawing any conclusion at all
     answer: 0
     why:
-      - "Correct. The calculated X² (13.84) is larger than the critical value (3.84), so H0 is rejected and H1 accepted: excessive coffee is significantly associated with hypertension (slide 26)."
-      - "Wrong: H0 is accepted only when X² is below the critical value."
-      - "Wrong: a significance test shows an association beyond chance, not causation."
-      - "Wrong: X² has no upper limit; a large value is strong evidence against H0."
-      - "Wrong: a 2 × 2 table has (2 − 1)(2 − 1) = 1 df."
-    objective: "If calculated X² exceeds the critical value, reject H0: the association is significant."
+    - "Correct. The calculated X² (**13.84**) is larger than the critical value (**3.84**), so H0 is rejected and H1 accepted: excessive coffee is significantly associated with hypertension (slide 26)."
+    - "H0 is accepted only when the calculated X² is below the critical value; 13.84 is far above 3.84."
+    - "A significance test shows an association beyond chance, not causation; the slide concludes 'associated', not 'proven cause'."
+    - "X² has no upper limit; a large value is strong evidence against H0, not an invalid test."
+    - "A 2 × 2 table has (2 − 1)(2 − 1) = 1 df, which is what was used."
+    explanation:
+    - "Worked (slides 24–26): expected = row total × column total ÷ 95, e.g. 50 × 40 ÷ 95 = 21.05. X² = Σ(O − E)²/E = 3.80 + 4.21 + 2.76 + 3.07 = **13.84**, with df = (2 − 1)(2 − 1) = 1."
+    - table:
+        columns: ["Cell", "Observed", "Expected", "(O − E)²/E"]
+        rows:
+        - ["> 8 cups, hypertension", "30", "21.05", "3.80"]
+        - ["No coffee, hypertension", "10", "18.94", "4.21"]
+        - ["> 8 cups, normal BP", "20", "28.94", "2.76"]
+        - ["No coffee, normal BP", "35", "26.05", "3.07"]
+    - "13.84 > 3.84, so reject H0: the association is statistically significant (slide 19)."
+    objective: "If the calculated X² exceeds the critical value, reject H0: the association is significant (association, not proof of cause)."
     src: { page: 26, quote: "∵ Calculated X2 > critical value\n∴ reject Ho & accept H1" }
     status: unverified
   - id: res.L17.046
@@ -683,12 +778,14 @@ items:
       - The P value that the test gives at the end of the work
     answer: 0
     why:
-      - "Correct. The critical t from the table depends on the level of significance (usually 5%) and the degrees of freedom (n − 1) (slide 33)."
-      - "Wrong: the sample mean and SD go into the calculated t, not the critical one."
-      - "Wrong: the calculated t is compared with the critical value; it does not set it."
-      - "Wrong: the population mean is part of the calculated t."
-      - "Wrong: P is a result of the test, not a table entry."
-    objective: "The critical t depends on the level of significance and the degrees of freedom."
+    - "Correct. The critical t from the table depends on the **level of significance** (usually 5%) and the **degrees of freedom** (n − 1 for one sample) (slides 18 and 33)."
+    - "The sample mean and SD go into the calculated t, not the critical one."
+    - "The calculated t is compared with the critical value; it does not set it."
+    - "The population mean is part of the calculated t; the population size does not enter the table."
+    - "P is a result of the test, not a table entry."
+    explanation:
+    - "Keep the two t values apart: the **calculated** t comes from the data (x̄, μ, s, n), while the **critical** t comes from the table at the crossing of the α column and the df row (slides 16 and 33). In the Hb example, α 5% and df 24 give 2.064."
+    objective: "The critical t depends only on the level of significance and the degrees of freedom; the data give the calculated t."
     src: { page: 33, quote: "The value 2.14 is the calculated t and we compare it with the value of critical to obtained from t-Student table, which depends on:\n1. Level of significance and usually we choose 5% level.\n2. Degree of freedom (d.f) = n – 1." }
     status: unverified
   - id: res.L17.052
@@ -703,11 +800,13 @@ items:
       - "1.711: df = 24 at the 10% level"
     answer: 0
     why:
-      - "Correct. With n = 25, df = n − 1 = 24, and the 5% column gives a critical t of 2.064 (slide 33)."
-      - "Wrong: df is n − 1 = 24, not 25."
-      - "Wrong: 1.96 is the value at infinite df; with 25 people the t table is used."
-      - "Wrong: the example works at 5%, not 1%."
-      - "Wrong: the example works at 5%, not 10%."
-    objective: "One-sample t: df = n − 1; read the critical t at the chosen α."
+    - "Correct. With n = 25, df = n − 1 = **24**, and the **5%** column gives a critical t of **2.064** (slide 33)."
+    - "2.060 is the 5% value for df 25; the one-sample df is n − 1 = 24, not n."
+    - "1.960 is the value at infinite df (the normal value); with 25 people the t table row for 24 df is used."
+    - "2.797 is df 24 at the 1% level, but the example works at 5%."
+    - "1.711 is df 24 at the 10% level, but the example works at 5%."
+    explanation:
+    - "Worked (slides 32 and 33): calculated t = (86 − 89)/(7/√25) = −3/1.4, a size of **2.14**; critical t at 5% and df 24 = **2.064**. Since 2.14 > 2.064, H0 is rejected: pregnancy has a significant effect on Hb level."
+    objective: "One-sample t: df = n − 1; with n = 25 at 5%, the critical t is 2.064."
     src: { page: 33, quote: "Here to with level of significant 5% and d.f. = 24 is 2.064.\nSince 2.14 > to\n(2.064), so we accept H1, i.e.: pregnancy has a significant effect on Hb level." }
     status: unverified

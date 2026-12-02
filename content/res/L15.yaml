@@ -111,11 +111,18 @@ items:
   - N
   answer: 0
   why:
-  - "Correct. On the slide, Greek letters describe the population and Latin letters the sample: x̄ (x-bar) is the sample mean, μ the population mean (slide 6)."
-  - "Wrong: μ (mu) is the population mean; it would be the answer if the question asked about the whole population."
-  - "Wrong: σ is the population standard deviation; the sample SD is s."
-  - "Wrong: N is the number in the population; the sample size is n."
-  objective: "x̄ is the sample mean and μ the population mean; σ and s are the population and sample SDs."
+  - "Correct. The slide pairs each population symbol with a sample symbol: Greek letters for the **population**, Latin letters for the **sample**. The sample mean is **x̄** ('x-bar'), calculated as Σx/n (slides 6 and 101)."
+  - "μ (mu) is the population mean, Σx/N. It would be the answer if the question asked for the mean of the whole population."
+  - "σ (sigma) is the population standard deviation; the sample SD is s. It describes spread, not the centre."
+  - "N is the number of values in the population; the sample's count is n. It is a size, not a mean."
+  explanation:
+  - "The slide's two rows of symbols (slide 6):"
+  - table:
+      columns: ["", "Count", "Mean", "Standard deviation"]
+      rows:
+      - ["Population (Greek or capital)", "N", "μ", "σ"]
+      - ["Sample (Latin or small)", "n", "**x̄**", "s"]
+  objective: "Population values use Greek letters (μ, σ, N) and sample values Latin letters (x̄, s, n): x̄ is the sample mean."
   src:
     page: 6
     quote: |-
@@ -162,11 +169,13 @@ items:
   - Constant data
   answer: 0
   why:
-  - "Correct. Analytic (inferential) statistics uses a sample to draw conclusions about the population, such as whether a cause is related to a disease. The slide's own example is smoking and lung cancer (slide 8)."
-  - "Wrong: descriptive statistics only summarizes the sample (averages, percentages) without inference about the population."
-  - "Wrong: vital statistics is the government's ongoing collection of births, deaths, marriages and similar events."
-  - "Wrong: constant data are observations that do not vary between people, such as the number of eyes."
-  objective: "Analytic statistics draws inferences from a sample about relations in the population."
+  - "Correct. The researcher uses a **sample** to reach a conclusion about the **whole population** on whether smoking and lung cancer are related. Using sample data to make inferences about the population, such as a cause and a disease, is analytic statistics, and smoking and lung cancer is the slide's own example (slide 8)."
+  - "Descriptive statistics only summarises the sample (averages, percentages) without generalising. It would fit 'report the percentage of smokers in the sample'."
+  - "Vital statistics is the ongoing government collection of births, deaths, marriages, divorces and reportable diseases. It would fit the national death register."
+  - "Constant data are observations that do not vary between people, such as the number of eyes; that is a type of data, not a branch of statistics."
+  explanation:
+  - "The slides separate three branches by their aim: **descriptive** statistics summarises a sample (slide 7), **analytic** statistics infers from a sample to the population, typically a relation between a disease and its cause (slide 8), and **vital** statistics is the government's continuous record of births, deaths and similar events (slide 9). The deciding words here are 'relation' and 'whole population'."
+  objective: "Analytic (inferential) statistics uses a sample to draw conclusions about relations in the population, such as smoking and lung cancer."
   src:
     page: 8
     quote: |-
@@ -186,11 +195,13 @@ items:
   - Biostatistics inference
   answer: 0
   why:
-  - "Correct. Descriptive statistics summarizes the data of a sample, for example the average blood pressure or the percentage age and sex distribution; both are the slide's examples (slide 7)."
-  - "Wrong: analytic statistics infers relations in the population, such as between a cause and a disease; nothing is inferred here."
-  - "Wrong: vital statistics is government collection of births, deaths and similar events."
-  - "Wrong: summarizing a sample is not inference about a population."
-  objective: "Descriptive statistics summarizes a sample with measures like averages and percentages."
+  - "Correct. An **average blood pressure** and an **age and sex percentage distribution** are summary measures of the sample itself, the two examples the slide gives for descriptive statistics (slide 7)."
+  - "Analytic statistics infers a relation in the population, such as between a cause and a disease; nothing is being generalised or related here."
+  - "Vital statistics is the government's ongoing collection of births, deaths, marriages and similar events, not a study sample's summary."
+  - "Inference means generalising from the sample to the population, which is analytic statistics; summarising a sample is description."
+  explanation:
+  - "Descriptive statistics answers 'what does my sample look like?' with summary measures such as percentages and averages (slide 7). As soon as the question becomes 'is X related to Y in the population?', it is analytic statistics (slide 8)."
+  objective: "Descriptive statistics summarises a sample with measures such as averages and percentages, without inference to the population."
   src:
     page: 7
     quote: |-
@@ -327,11 +338,13 @@ items:
   - A continuous quantitative variable
   answer: 0
   why:
-  - "Correct. Constant data are observations that do not vary from one person to another; the number of fingers is the slide's own example (slide 14)."
-  - "Wrong: it is a count, but a variable must vary between people, and this one doesn't. A count that varies, like family size, would be discrete quantitative."
-  - "Wrong: ordinal variables are ordered categories such as mild, moderate and severe."
-  - "Wrong: continuous variables are measured and vary, such as weight."
-  objective: "Constant data do not vary between individuals; a variable must vary."
+  - "Correct. Constant data are observations that **do not vary from one person to another**; the number of eyes, fingers and ears are the slide's own examples. Healthy adults all have the same number of fingers, so it is constant (slide 14)."
+  - "It is a count, but a variable must vary between people and this does not. A count that varies, like family size or pulse, would be discrete quantitative."
+  - "Ordinal variables are ordered categories that differ between people, such as mild, moderate and severe."
+  - "Continuous variables are measured and vary, such as weight or haemoglobin; the number of fingers is neither measured nor variable."
+  explanation:
+  - "The slides first split data into **constants** (the same in everyone) and **variables** (differ between people), and only variables are then classed as quantitative or qualitative (slide 14). Being a whole number does not make something a discrete variable; it must also vary."
+  objective: "Constant data (number of eyes, fingers) do not vary between individuals; only observations that vary are classed as variables."
   src:
     page: 14
     quote: |-
@@ -386,11 +399,20 @@ items:
   - Nominal qualitative
   answer: 0
   why:
-  - "Correct. Discrete quantitative variables are counted (enumerated) and always whole numbers. Pulse is a count of beats, so the slide lists it as discrete (slide 16)."
-  - "Wrong: continuous variables are measured and can take fractions, such as weight or hemoglobin."
-  - "Wrong: pulse is a number, not an ordered category."
-  - "Wrong: pulse is a number, not a named category."
-  objective: "Counted variables such as pulse are discrete quantitative; measured ones are continuous."
+  - "Correct. Pulse is obtained by **counting** beats, and a count is always a whole number, so it is a discrete quantitative variable; the slide lists pulse first among its examples, with family size and numbers of births and abortions (slide 16)."
+  - "Continuous variables are obtained by measurement and can take fractions, such as weight, height or haemoglobin. It would be the answer for blood pressure or Hb."
+  - "Ordinal variables are ordered categories, such as mild, moderate and severe; pulse is a number."
+  - "Nominal variables are unordered named categories, such as blood group or sex; pulse is a number."
+  explanation:
+  - "The slides classify variables by how the value is obtained (slides 15–19):"
+  - table:
+      columns: ["Type", "How obtained", "Slide examples"]
+      rows:
+      - ["Quantitative continuous", "Measurement; integer or fraction", "Weight, height, Hb, age, income, urine volume"]
+      - ["**Quantitative discrete**", "**Enumeration (counting)**; always an integer", "**Pulse**, family size, live births, abortions"]
+      - ["Qualitative ordinal", "Categories that can be ordered", "Degree of success, mild/moderate/severe"]
+      - ["Qualitative nominal", "Categories with no order", "Sex, yes/no, marital status, blood group"]
+  objective: "Counted variables such as pulse and family size are discrete quantitative; measured ones such as weight and Hb are continuous."
   src:
     page: 16
     quote: |-
@@ -470,11 +492,13 @@ items:
   - Continuous quantitative
   answer: 0
   why:
-  - "Correct. Ordinal qualitative variables are categories that can be put in order. Mild, moderate and severe have a natural order; this is the slide's own example (slide 18)."
-  - "Wrong: nominal categories have no order, such as blood groups."
-  - "Wrong: discrete variables are counts, such as family size."
-  - "Wrong: continuous variables are measured, such as weight."
-  objective: "Ordered categories such as disease severity are ordinal qualitative data."
+  - "Correct. Mild, moderate and severe are **categories with a natural order**, so disease severity is an ordinal qualitative variable; 'degree of a disease' is the slide's own example (slide 18)."
+  - "Nominal categories cannot be put in order, such as blood groups or marital status. Severity grades can."
+  - "Discrete variables are counts, such as family size; a severity grade is a category, not a count."
+  - "Continuous variables are measured on a scale, such as weight; severity here is graded, not measured."
+  explanation:
+  - "Qualitative variables are categories; the question is only whether the categories can be **ranked**. Ranked categories (degree of success, degree of disease) are **ordinal**; unranked ones (sex, blood group) are nominal (slides 18 and 19)."
+  objective: "Ordered categories such as disease severity (mild, moderate, severe) are ordinal qualitative data."
   src:
     page: 18
     quote: |-
@@ -502,11 +526,13 @@ items:
   - Discrete quantitative
   answer: 0
   why:
-  - "Correct. Blood group is nominal because its categories have no order, and multichotomous because it has more than two categories (A, B, AB, O) (slide 19)."
-  - "Wrong: dichotomous means only two categories, like sex or yes/no."
-  - "Wrong: blood groups cannot be put in order."
-  - "Wrong: blood group is a category, not a count."
-  objective: "Blood group is nominal multichotomous: unordered and more than two categories."
+  - "Correct. Blood groups **cannot be put in order**, so the variable is nominal, and with **four** categories (A, B, AB, O) it is multichotomous. The slide names blood groups and marital status as its multichotomous examples (slide 19)."
+  - "Dichotomous means only two categories, like sex or yes/no; blood group has four."
+  - "Ordinal categories can be ranked, like grades; no blood group is 'more' than another."
+  - "Discrete variables are counts; blood group is a category."
+  explanation:
+  - "Nominal variables are split by how many categories they have (slide 19): **dichotomous** = two (sex, yes/no); **multichotomous** = more than two (marital status, blood groups A, B, AB, O)."
+  objective: "Blood group is nominal multichotomous: unordered and with more than two categories."
   src:
     page: 19
     quote: |-
@@ -534,11 +560,13 @@ items:
   - Discrete quantitative
   answer: 0
   why:
-  - "Correct. Yes/No has two categories with no order, so it is a nominal dichotomous variable (slide 19)."
-  - "Wrong: multichotomous needs more than two categories."
-  - "Wrong: yes and no have no order."
-  - "Wrong: it is a category, not a count."
-  objective: "A yes/no variable is nominal dichotomous."
+  - "Correct. Yes and No are **two categories** with **no order**, so the variable is nominal dichotomous; 'yes/no variables' are the slide's own example (slide 19)."
+  - "Multichotomous needs more than two categories, such as marital status or blood group."
+  - "Yes and No cannot be ranked, so it is not ordinal; ordinal would fit grades of severity."
+  - "It is a category, not a count; a count such as the number of diabetics in a clinic would be discrete."
+  explanation:
+  - "Any variable with only two unordered answers (sex, yes/no, present/absent) is **nominal dichotomous** (slide 19). The disease being serious or common does not change the variable type; only the form of the answer does."
+  objective: "A yes/no variable, such as presence of diabetes, is nominal dichotomous."
   src:
     page: 19
     quote: |-
@@ -565,10 +593,12 @@ items:
     - "Quantitative continuous, coded as numbers"
   answer: 0
   why:
-    - "Correct. The variable has two unordered categories, yes and no, so it is qualitative nominal dichotomous like the slide's 'yes / no variables'. Coding the answers as 0 and 1 only labels the categories; it does not make them numbers (slide 19; Biostatistics Revision)."
-    - "Wrong: a discrete variable counts something (for example the number of malaria cases); 0 and 1 here count nothing."
-    - "Wrong: ordinal categories have a natural order (mild, moderate, severe anaemia); 'yes' is not more than 'no', and the code numbers do not create an order."
-    - "Wrong: a continuous variable is measured on a scale (weight, albumin, blood pressure); a code of 0 or 1 is not a measurement."
+  - "Correct. The variable has two **unordered categories**, yes and no, so it is qualitative nominal dichotomous, like the slide's 'yes/no variables'. Coding the answers 0 and 1 only labels the categories for the data sheet; it does not make them quantities (slide 19)."
+  - "A discrete variable counts something, such as the number of malaria cases; the code 1 counts nothing, it just stands for 'yes'."
+  - "Ordinal categories have a natural order, such as mild, moderate, severe anaemia; 'yes' is not more than 'no', and the code numbers do not create an order."
+  - "A continuous variable is measured on a scale, such as weight or albumin; a code of 0 or 1 is not a measurement."
+  explanation:
+  - "Classify a variable by **what it records**, not by how it is typed into the computer. Ask whether you could meaningfully average or rank the values: a 'mean' of 0.4 here only means 40% said yes, so the variable is a category, nominal and with two values, dichotomous (slide 19)."
   objective: "A yes/no variable is qualitative nominal dichotomous even when it is coded 0 and 1."
   src: { page: 19, quote: "b- Nominal qualitative variables :\nCan not be put in order and is further subdivided into:\nDichotomous\nExamples\nSex\nYes / no variables\nMultichotomous\nExamples\nMarital status:\n(married, single, divorced, widow)\nBlood groups: A, B, AB, O" }
   status: unverified
@@ -617,11 +647,13 @@ items:
   - Socioeconomic class
   answer: 0
   why:
-  - "Correct. Body weight is measured, so it is a quantitative (continuous) variable; the other three are categories (slide 21)."
-  - "Wrong: sex is qualitative nominal (dichotomous)."
-  - "Wrong: place of birth is qualitative nominal."
-  - "Wrong: socioeconomic class is qualitative ordinal."
-  objective: "Measured variables such as weight are quantitative, not qualitative."
+  - "Correct. Body weight is obtained by **measurement** and can take fractions, so it is quantitative continuous; the slide lists weight first among its continuous examples (slides 15 and 21)."
+  - "Sex is qualitative nominal dichotomous (two unordered categories); it would be the answer only if the question asked for a quantitative variable."
+  - "Place of birth is qualitative nominal: named places with no order."
+  - "Socioeconomic class is qualitative ordinal: categories with an order (low, middle, high)."
+  explanation:
+  - "This is the slide's own exercise (slide 21). Qualitative variables are expressed as categories that cannot be measured or counted (slide 17); three options are categories, and only weight is a number obtained by measurement."
+  objective: "Measured variables such as body weight are quantitative; sex, place of birth and social class are qualitative."
   src:
     page: 21
     quote: |-
@@ -641,11 +673,13 @@ items:
   - Length of hospital stay
   answer: 0
   why:
-  - "Correct. Blood group is a category (qualitative nominal); the other three are numbers (slide 21)."
-  - "Wrong: blood pressure is measured, so it is continuous quantitative."
-  - "Wrong: Hb percent is measured, so it is continuous quantitative."
-  - "Wrong: length of hospital stay is a number of days, so it is quantitative."
-  objective: "Blood group is qualitative; blood pressure, Hb and length of stay are quantitative."
+  - "Correct. Blood group is a **category** (A, B, AB, O) that cannot be measured or counted, so it is qualitative nominal, not quantitative (slides 19 and 21)."
+  - "Blood pressure is measured and can take any value on a scale, so it is quantitative continuous."
+  - "Hb percent is measured, so it is quantitative continuous; haemoglobin is one of the slide's continuous examples."
+  - "Length of hospital stay is a number of days, so it is quantitative."
+  explanation:
+  - "This is the slide's second exercise (slide 21). Ask whether the value is a number you could add or average: blood pressure, Hb and days in hospital are; blood group is a label."
+  objective: "Blood group is qualitative nominal; blood pressure, Hb and length of stay are quantitative."
   src:
     page: 21
     quote: |-
@@ -665,11 +699,13 @@ items:
   - Volume of urine
   answer: 0
   why:
-  - "Correct. Number of children is counted and always a whole number, so it is discrete, not continuous. The other three are measured and can take fractions (slide 127)."
-  - "Wrong: weight is measured, so it is continuous."
-  - "Wrong: Hb level is measured, so it is continuous."
-  - "Wrong: volume of urine is measured, so it is continuous."
-  objective: "A count such as number of children is discrete; measured variables are continuous."
+  - "Correct. Number of children is obtained by **counting** and is always a whole number, so it is discrete, not continuous; the slide lists family size and live births as discrete. The other three are measured and can take fractions (slides 16 and 127)."
+  - "Weight is measured, so it is continuous; it is the first of the slide's continuous examples."
+  - "Hb level is measured, so it is continuous."
+  - "Volume of urine is measured, so it is continuous; it is on the slide's continuous list."
+  explanation:
+  - "Continuous variables come from **measurement** and can be fractions (weight, height, Hb, age, income, urine volume); discrete variables come from **enumeration** and are always integers (pulse, family size, number of births) (slides 15 and 16). You cannot have 2.5 children, so number of children is the exception."
+  objective: "A count such as number of children is discrete quantitative; measured variables such as weight, Hb and urine volume are continuous."
   src:
     page: 127
     quote: |-
@@ -803,11 +839,13 @@ items:
   - The sample size
   answer: 0
   why:
-  - "Correct. The slide marks the table's title with \"what, who, where and when\": it should tell the reader what is shown, in whom, in which place and at which time (slide 31)."
-  - "Wrong: the variable's name heads its own column inside the table."
-  - "Wrong: the source of the data is written under the table."
-  - "Wrong: the total number goes in the table's total row."
-  objective: "A table's title states what, who, where and when."
+  - "Correct. The slide marks a table's title with **what, who, where and when**: what is shown, in whom, in which place and at which time. The slide's example: 'Distribution of in-patients admitted to the Main University Hospital in Alexandria by sex in 2000' (slides 31 and 32)."
+  - "The variable's name heads its own column inside the table, not the title."
+  - "The source of the data is written under the table ('Source of data')."
+  - "The total number goes in the table's total row (n)."
+  explanation:
+  - "Each part of a table has its place (slide 31): the **title** above (what, who, where and when), the variable and its categories in the first column, the frequency (number or percent) in the second, the **total (n)** in the last row and the **source** under the table."
+  objective: "A table's title states what, who, where and when; the total goes in the last row and the source under the table."
   src:
     page: 31
     quote: |-
@@ -830,11 +868,13 @@ items:
   - Quantitative continuous
   answer: 0
   why:
-  - "Correct. Degrees of success (excellent, very good, good, fair) are categories with an order, so the variable is qualitative ordinal; the slide calls this a frequency table for qualitative data (slide 33)."
-  - "Wrong: nominal categories have no order, but grades do."
-  - "Wrong: the variable is the grade, not a count."
-  - "Wrong: the variable is the grade, not a measurement."
-  objective: "Grades are qualitative ordinal data."
+  - "Correct. Excellent, very good, good and fair are **categories with an order**, so the variable is qualitative ordinal; the slide calls this a simple frequency distribution table for qualitative data (slides 18 and 33)."
+  - "Nominal categories have no order, like blood groups; grades can be ranked."
+  - "The variable is the grade; the number of students is its frequency, not the variable."
+  - "The grade is a category, not a measurement; continuous data would be something like Hb%."
+  explanation:
+  - "Do not confuse the variable with its frequency: the numbers in the table (120, 200, 350, 180) count students, while the variable is the **degree of success**, which is an ordered category (slides 18 and 33)."
+  objective: "Grades of success are qualitative ordinal data; the numbers in a frequency table are frequencies, not the variable."
   src:
     page: 33
     quote: |-
@@ -860,10 +900,12 @@ items:
   - 35%
   answer: 0
   why:
-  - "Correct. Relative frequency = the category's count ÷ the total × 100: 6 ÷ 21 × 100 = 28.57%, as in the slide's table (slide 36)."
-  - "Wrong: 14.29% is Entamoeba histolytica (3 of 21)."
-  - "Wrong: 6 is the count, not the percent."
-  - "Wrong: 6 ÷ 21 is 28.57%, not 35%."
+  - "Correct. Relative frequency = the category's count ÷ the total × 100 = 6 ÷ 21 × 100 = **28.57%**, as in the slide's table (slide 36)."
+  - "14.29% is Entamoeba histolytica, 3 of 21."
+  - "6 is the count (absolute frequency), not the percentage."
+  - "6 ÷ 21 is 0.2857, which is 28.57%, not 35%."
+  explanation:
+  - "Worked: 6/21 = 0.2857 → × 100 = **28.57%**. Ascaris and Enterobius also have 6 each (28.57%), and Entamoeba 3/21 = 14.29%; together they add to 100% (slide 36)."
   objective: "Relative frequency = frequency ÷ total × 100."
   src:
     page: 36
@@ -921,11 +963,13 @@ items:
   - '15'
   answer: 0
   why:
-  - "Correct. The first interval starts at the smallest value if it is 0 or 5; otherwise at the round figure immediately below it. The smallest weight is 12, so the first interval starts at 10 (slide 42)."
-  - "Wrong: 12 is the smallest value itself; the rule rounds it down to a round figure."
-  - "Wrong: 0 is used only when the smallest observation is 0."
-  - "Wrong: 15 is above the smallest value, so 12 would be left out."
-  objective: "The first class interval starts at the round figure just below the smallest value (or at it if it is 0 or 5)."
+  - "Correct. The first interval starts at the smallest observation only if it is 0 or 5; otherwise at the **round figure immediately below** it. The smallest weight is 12, so the first interval starts at **10** (slides 40 and 42)."
+  - "12 is the smallest value itself; it is not 0 or 5, so it is rounded down to the round figure below."
+  - "0 would be used only if the smallest observation were 0; starting at 0 adds an empty first interval."
+  - "15 is above the smallest value, so the weight of 12 would fall outside the table."
+  explanation:
+  - "With the smallest value 12 and the largest 79 and a width of 10, the intervals run 10–, 20–, 30– … 70–80, seven intervals, within the permitted 4–12 (slides 41 and 42)."
+  objective: "The first class interval starts at the smallest value if it is 0 or 5, otherwise at the round figure just below it."
   src:
     page: 42
     quote: |-
@@ -1031,11 +1075,20 @@ items:
   - Qualitative variables
   answer: 0
   why:
-  - "Correct. In the form 10-14, 15-19 a value such as 14.5 has no interval, so it fits only whole numbers: the slide's method B, for discrete variables only (slide 44)."
-  - "Wrong: continuous data need forms such as 10-14.9 (method D) or \"10 to less than 15\"."
-  - "Wrong: the forms that suit both are the \"to less than\" form (A) and the open form \"10-\" (C)."
-  - "Wrong: class intervals are for quantitative data, not categories."
-  objective: "Intervals written 10-14, 15-19 suit only discrete data."
+  - "Correct. In the form 10-14, 15-19 there is a gap between 14 and 15, so a value such as 14.5 has no interval. That works only for whole numbers: the slide's method B, for **discrete variables only** (slide 44)."
+  - "Continuous data need forms with no gaps, such as 10-14.9 (method D)."
+  - "The forms that suit both kinds are 'to less than' (method A) and the open form '10-' (method C)."
+  - "Class intervals group quantitative data; categories are listed one by one."
+  explanation:
+  - "Four ways to avoid duplicating interval limits (slide 44):"
+  - table:
+      columns: ["Method", "Written as", "Suits"]
+      rows:
+      - ["A", "10 to less than 15, 15 to less than 20", "Continuous and discrete"]
+      - ["**B**", "**10-14, 15-19**", "**Discrete only**"]
+      - ["C", "10-, 15-, 20-", "Continuous and discrete"]
+      - ["D", "10-14.9, 15-19.9", "Continuous"]
+  objective: "Intervals written 10-14, 15-19 leave gaps between limits, so they suit only discrete data."
   src:
     page: 44
     quote: |-
@@ -1103,11 +1156,13 @@ items:
   - '3'
   answer: 0
   why:
-  - "Correct. The midpoint of an interval is (lower limit + upper limit) ÷ 2: (6 + 8) ÷ 2 = 7, shown in red on the slide (slide 47)."
-  - "Wrong: 6.5 would be the midpoint of 6 and 7 only."
-  - "Wrong: 8 is the upper limit."
-  - "Wrong: 3 is the interval width (6, 7, 8), not its midpoint."
-  objective: "An interval's midpoint is (lower limit + upper limit) ÷ 2."
+  - "Correct. The midpoint is (lower limit + upper limit) ÷ 2 = (6 + 8) ÷ 2 = **7**, shown in red on the slide (slide 47)."
+  - "6.5 would be the midpoint of 6 and 7; the interval runs to 8."
+  - "8 is the upper limit, not the midpoint."
+  - "3 is the interval width for this discrete table (6, 7 and 8 are three values), not the midpoint."
+  explanation:
+  - "For the discrete intervals 0-2, 3-5, 6-8 … the midpoints are 1, 4, **7**, 10, 13 (slide 47). The width of a discrete interval is (UL − LL) + 1 = (8 − 6) + 1 = 3, the number of counts it holds (slide 50)."
+  objective: "An interval's midpoint is (lower limit + upper limit) ÷ 2; here (6 + 8) ÷ 2 = 7."
   src:
     page: 47
     quote: |-
@@ -1169,11 +1224,13 @@ items:
   - '72.5'
   answer: 0
   why:
-  - "Correct. With open intervals 65-, 70-, 75-, the third runs from 75 to under 80, so its midpoint is (75 + 80) ÷ 2 = 77.5 (slide 69)."
-  - "Wrong: 75 is its lower limit."
-  - "Wrong: 80 is where the next interval starts."
-  - "Wrong: 72.5 is the midpoint of the second interval (70-)."
-  objective: "For open intervals (75-), the midpoint uses the next interval's start as the upper limit."
+  - "Correct. With open intervals 65-, 70-, 75-, the third interval runs from 75 to just under 80, so its upper limit is taken as 80 and its midpoint is (75 + 80) ÷ 2 = **77.5** (slide 69)."
+  - "75 is the lower limit of the third interval."
+  - "80 is where the next interval starts, the practical upper limit."
+  - "72.5 is the midpoint of the second interval (70-)."
+  explanation:
+  - "In an open interval such as '75-' the upper limit is just below the next lower limit (79.999, practically 80), as the slide shows for the first interval: (65 + 70)/2 = 67.5 (slide 49). So the third interval's midpoint is (75 + 80)/2 = **77.5** (slide 69)."
+  objective: "For open intervals (75-), the next interval's start is the upper limit, so the midpoint of 75- is 77.5."
   src:
     page: 69
     quote: |-
@@ -1207,11 +1264,13 @@ items:
   - 18.94% were aged under 23
   answer: 0
   why:
-  - "Correct. A cumulative percentage adds the percentages of every interval up to and including this one. At the 22- interval it covers 19-, 20-, 21- and 22-, so 55.63% were aged 19 to under 23 (slide 53)."
-  - "Wrong: the 22- interval alone holds 18.94%."
-  - "Wrong: those older than 22 are the rest, 100 − 55.63 = 44.37%."
-  - "Wrong: 18.94% is the 22- interval's own percentage."
-  objective: "A cumulative percentage gives the share up to and including an interval."
+  - "Correct. A cumulative percentage adds the percentages of every interval **up to and including** this one. At 22- it covers 19-, 20-, 21- and 22- (14.70 + 9.00 + 12.99 + 18.94 = 55.63), so 55.63% of the students were aged 19 to under 23 (slide 53)."
+  - "Aged 22 alone is the 22- interval's own percentage, 18.94%."
+  - "Those aged 23 and over are the remainder, 100 − 55.63 = 44.37%."
+  - "18.94% is the 22- interval's own percentage; the cumulative figure for under 23 is 55.63%."
+  explanation:
+  - "Read the cumulative column as 'this age and everything younger'. The running total at 22- is 14.70 + 9.00 + 12.99 + 18.94 = **55.63%**, and the column reaches 100% at the last interval (slide 53)."
+  objective: "A cumulative percentage gives the share up to and including an interval, so the rest (100 − it) lies above."
   src:
     page: 53
     quote: |-
@@ -1268,11 +1327,21 @@ items:
   - c × r association table of two quantitative variables
   answer: 0
   why:
-  - "Correct. A comparing frequency distribution table shows two or more groups (LBW and normal babies) distributed by one variable (mother's education), here with equal totals (slide 57)."
-  - "Wrong: a two way classification table classifies one group by two quantitative variables."
-  - "Wrong: a simple table has one group and one variable."
-  - "Wrong: education is qualitative, and the aim is comparing two groups' distributions, not relating two quantitative variables."
-  objective: "A comparing frequency table shows two or more groups by one variable."
+  - "Correct. **Two groups** (LBW and normal babies) are distributed by **one variable** (mother's education), with equal totals of 100 each: a comparing frequency distribution table (slides 55 and 57)."
+  - "A two way classification table classifies one group by two related quantitative variables, such as weight and height."
+  - "A simple table has one group and one variable; here there are two groups."
+  - "Education is qualitative, and the aim is to compare two groups' distributions, not to relate two quantitative variables."
+  explanation:
+  - "The four kinds of table on the slides (slides 29, 55, 58 and 62):"
+  - table:
+      columns: ["Table", "Groups × variables", "Slide example"]
+      rows:
+      - ["Simple frequency distribution", "1 group, 1 variable", "Patients by sex; parasites"]
+      - ["Association (2 × 2 or c × r)", "Condition × characteristic", "Smoking × lung cancer"]
+      - ["**Comparing frequency distribution**", "**2+ groups, 1 variable**", "**LBW and normal babies by mother's education**"]
+      - ["Two way classification", "1 group, 2 quantitative variables", "Weight × height"]
+  - "A comparing table should have equal group totals; if they differ, each frequency is given as a percent of its group's total (slide 55)."
+  objective: "A comparing frequency table shows two or more groups by one variable, with equal totals or percentages."
   src:
     page: 57
     quote: |-
@@ -1313,10 +1382,12 @@ items:
   - Two way classification table
   answer: 0
   why:
-  - "Correct. Two rows (smoker, non-smoker) by two columns (lung cancer yes/no) relate a condition to an outcome: a 2 × 2 table of association (slide 59)."
-  - "Wrong: a c × r table needs more than two possibilities in a row or column variable."
-  - "Wrong: a comparing table shows groups by one variable, not a relation between two."
-  - "Wrong: a two way classification table classifies one group by two quantitative variables."
+  - "Correct. Smoker/non-smoker by lung cancer yes/no is two possibilities in each variable, relating a condition to an outcome: a **2 × 2 table** of association, the slide's own Alexandria 2003 example (slide 59)."
+  - "A c × r table is used when one or both variables have more than two possibilities, such as three drugs by three outcomes."
+  - "A comparing table shows two or more groups by one variable, not a relation between two variables."
+  - "A two way classification table is one group classified by two quantitative variables, such as weight and height."
+  explanation:
+  - "A table of association shows the relation between a condition and a characteristic (slide 58). If **both** variables have exactly two categories it is a **2 × 2** table; if either has more than two, it is a c × r table (slides 59 and 60)."
   objective: "Two variables with two categories each, relating exposure to outcome, form a 2 × 2 table of association."
   src:
     page: 59
@@ -1355,11 +1426,13 @@ items:
   - Simple frequency distribution table
   answer: 0
   why:
-  - "Correct. When either variable has more than two possibilities, the association table is a c × r table; here both have three (3 × 3) (slide 61)."
-  - "Wrong: a 2 × 2 table has two possibilities for each variable."
-  - "Wrong: a two way classification table is for two quantitative variables."
-  - "Wrong: there are two variables here, not one."
-  objective: "An association table with more than two categories in a variable is a c × r table."
+  - "Correct. An association table in which one or both variables have **more than two possibilities** is a **c × r** table; here treatment has three (drugs A, B, C) and outcome three (cured, improved, worsened), a 3 × 3 table (slides 60 and 61)."
+  - "A 2 × 2 table has exactly two possibilities for each variable, such as smoker yes/no by cancer yes/no."
+  - "A two way classification table is one group classified by two quantitative variables; drugs and outcomes are categories."
+  - "A simple table has only one variable; this relates two."
+  explanation:
+  - "The deciding count is the number of categories: two by two gives a 2 × 2 table, anything larger in either variable gives a c × r (columns × rows) table, both being tables of association (slides 58–61)."
+  objective: "An association table with more than two categories in either variable is a c × r table."
   src:
     page: 61
     quote: |-
@@ -1400,11 +1473,13 @@ items:
   - Simple frequency distribution table
   answer: 0
   why:
-  - "Correct. A two way classification table shows one group classified by two related quantitative variables, looking for correlation; weight by height is the slide's own example (slide 63)."
-  - "Wrong: an association table relates a condition to a characteristic as categories."
-  - "Wrong: a comparing table has two or more groups and one variable."
-  - "Wrong: a simple table has one variable."
-  objective: "One group classified by two quantitative variables is a two way classification table."
+  - "Correct. **One group** (150 people) is classified by **two related quantitative variables** (weight and height) to look for a correlation: a two way classification table, with weight by height as the slide's own example (slides 62 and 63)."
+  - "An association table relates a condition to a characteristic as categories, such as smoking and lung cancer."
+  - "A comparing table has two or more groups and one variable."
+  - "A simple table has one variable; this has two."
+  explanation:
+  - "The clue is **two quantitative variables in one group**, both grouped into intervals. The slide adds age and blood pressure as another example; the aim is correlation between a dependent and an independent variable (slides 62 and 63)."
+  objective: "One group classified by two quantitative variables (weight and height) is a two way classification table."
   src:
     page: 63
     quote: |-
@@ -1430,11 +1505,13 @@ items:
   - Simple frequency table; quantitative discrete
   answer: 0
   why:
-  - "Correct. One variable with unordered categories and their frequencies is a simple frequency distribution table of a qualitative nominal variable; this is the slide's answer (slide 66)."
-  - "Wrong: there is only one group, and blood groups have no order."
-  - "Wrong: an association table needs two variables."
-  - "Wrong: blood group is a category, not a count."
-  objective: "Blood groups with frequencies form a simple frequency table of a nominal variable."
+  - "Correct. **One variable** with its categories and their frequencies is a simple frequency distribution table, and blood groups have **no order**, so the variable is qualitative nominal; this is the slide's own answer (slide 66)."
+  - "There is only one group, so it is not a comparing table, and blood groups cannot be ranked, so they are not ordinal."
+  - "A table of association needs two variables (a condition and a characteristic)."
+  - "Blood group is a category, not a count; the frequencies are counts, but the variable is not."
+  explanation:
+  - "Name a table by counting groups and variables (one group, one variable = simple), then type the variable by its values (A, B, AB, O = unordered categories = **nominal**) (slides 19 and 66)."
+  objective: "Blood groups with their frequencies form a simple frequency distribution table of a qualitative nominal variable."
   src:
     page: 66
     quote: |-
@@ -1454,11 +1531,13 @@ items:
   - Comparing frequency distribution table
   answer: 0
   why:
-  - "Correct. A relation between a condition (cancer colon) and a characteristic (eating fast food) goes in a table of association, also called a contingency table; this is the slide's answer (slide 67)."
-  - "Wrong: a simple table shows one variable only."
-  - "Wrong: a two way classification table is for two quantitative variables."
-  - "Wrong: a comparing table shows groups by one variable, not a relation."
-  objective: "A relation between a condition and a characteristic is shown in a table of association."
+  - "Correct. A relation between a **condition** (cancer colon) and a **characteristic** (eating fast food) is shown in a table of association, also called a contingency table; this is the slide's answer (slides 58 and 67)."
+  - "A simple table shows one variable only, so it cannot show a relation."
+  - "A two way classification table is for two quantitative variables, looking for correlation; cancer and fast food are categories."
+  - "A comparing table shows two groups by one variable; it compares distributions rather than testing a relation."
+  explanation:
+  - "Whenever the question says **'relation between a condition and a characteristic'** (smoking and lung cancer, fast food and colon cancer), the answer is the table of association; with yes/no for both it would be a 2 × 2 table (slides 58 and 67)."
+  objective: "A relation between a condition and a characteristic is shown in a table of association (contingency table)."
   src:
     page: 67
     quote: |-
@@ -1476,11 +1555,13 @@ items:
   - "Simple frequency distribution table of smoking"
   answer: 0
   why:
-  - "Correct. Smoking (exposed, not exposed) by CHD (cases, controls) gives two possibilities for each variable, relating an exposure to a disease in cells a, b, c and d: a 2 × 2 contingency table (slide 64)."
-  - "Wrong: a c × r table needs more than two possibilities in a variable; each has only two here."
-  - "Wrong: a two way classification table is for two quantitative variables; both here are categories."
-  - "Wrong: a simple table shows one variable; this has two."
-  objective: "Exposure (yes/no) by disease (cases/controls) is a 2 × 2 contingency table."
+  - "Correct. Smoking (exposed, not exposed) by CHD (cases, controls) gives **two possibilities for each variable**, relating an exposure to a disease in cells a, b, c and d: a 2 × 2 contingency table (slides 59 and 64)."
+  - "A c × r table needs more than two possibilities in at least one variable; each has only two here."
+  - "A two way classification table is for two quantitative variables; both here are categories."
+  - "A simple table shows one variable; this has two."
+  explanation:
+  - "The cells follow the usual layout: a = exposed cases (60), b = exposed controls (20), c = unexposed cases (40), d = unexposed controls (80). Both variables are qualitative nominal dichotomous, and the table relates an exposure to a disease, so it is a **2 × 2 table of association** (slides 58, 59 and 64)."
+  objective: "Exposure (yes/no) by disease (cases/controls) in cells a–d is a 2 × 2 contingency table."
   src:
     page: 64
     quote: |-
@@ -1542,11 +1623,21 @@ items:
   - Parasites found in 25 children's stool samples
   answer: 0
   why:
-  - "Correct. A line graph shows a variable that changes with time, with time on the X axis; birth and death rates over years are the slide's examples (slide 73)."
-  - "Wrong: blood groups are categories, shown by a bar or pie chart."
-  - "Wrong: Hb% of many women is a continuous frequency distribution, shown by a histogram or frequency polygon."
-  - "Wrong: types of parasite are categories of one variable, shown by a bar or pie chart."
-  objective: "A line graph shows how a variable changes over time."
+  - "Correct. A line graph shows a variable that **changes with time**, with time on the X axis; birth rate and death rate over years are the slide's examples, and the slides plot the crude birth rate of country X for 2004–2008 (slides 72, 73 and 76)."
+  - "Blood groups are categories of one variable, shown by a bar chart or a pie chart."
+  - "Hb% of 100 women is a continuous frequency distribution, shown by a histogram or a frequency polygon."
+  - "Types of parasite are categories, shown by a bar chart or a pie chart, as in the slide's parasite pie."
+  explanation:
+  - "Choose the graph by the data (slides 72–94):"
+  - table:
+      columns: ["Graph", "Use"]
+      rows:
+      - ["**Line graph**", "**A quantitative variable over time** (temperature chart, birth and death rates)"]
+      - ["Bar chart", "Qualitative or discrete categories; bars with spaces"]
+      - ["Pie chart", "Parts of a whole for one variable; angle = f × 360/total"]
+      - ["Histogram", "Continuous frequency distribution; columns touch"]
+      - ["Frequency polygon", "Continuous distribution; points at midpoints, can compare groups"]
+  objective: "A line graph shows how a quantitative variable changes over time, with time on the X axis."
   src:
     page: 73
     quote: |-
@@ -1624,11 +1715,13 @@ items:
   - 72°
   answer: 0
   why:
-  - "Correct. A pie sector's angle = the category's frequency ÷ the total × 360: 10 ÷ 25 × 360 = 144° (slide 89)."
-  - "Wrong: 86.4° is Ascaris (6 of 25)."
-  - "Wrong: 40 is the percentage (40%), not the angle."
-  - "Wrong: 72° is Oxyuris (5 of 25)."
-  objective: "Pie chart angle = frequency ÷ total × 360°."
+  - "Correct. Angle = frequency × 360 ÷ total = 10 × 360 ÷ 25 = **144°**, as in the slide's table (slides 88 and 89)."
+  - "86.4° is Ascaris, 6 × 360 ÷ 25."
+  - "40 is the percentage (10/25 = 40%), not the angle; 40% of 360° is 144°."
+  - "72° is Oxyuris, 5 × 360 ÷ 25."
+  explanation:
+  - "Worked: 10/25 = 0.4 of the circle, and 0.4 × 360° = **144°**. The four sectors (86.4 + 144 + 72 + 57.6) add to 360°, drawn from 12 o'clock clockwise (slides 88 and 89)."
+  objective: "Pie chart sector angle = frequency × 360° ÷ total frequency."
   src:
     page: 89
     quote: |-
@@ -1674,11 +1767,13 @@ items:
   - "Never, on either of the axes"
   answer: 0
   why:
-  - "Correct. A scale break is used when the first lower limit is far from zero, and in a histogram it is allowed only on the horizontal axis (slide 91)."
-  - "Wrong: breaking the vertical (frequency) axis would distort the column heights."
-  - "Wrong: only the horizontal axis may be broken."
-  - "Wrong: it is allowed, on the horizontal axis."
-  objective: "In a histogram a scale break is allowed only on the horizontal axis."
+  - "Correct. A scale break is used when the lower limit of the first interval is far from zero, and in a histogram it is **allowed only on the horizontal axis** (slide 91)."
+  - "The vertical axis carries the frequency; breaking it would cut the column heights, which show the frequencies, and distort the picture."
+  - "Only the horizontal axis may be broken in a histogram."
+  - "It is allowed, on the horizontal axis, when the first interval starts far from zero (heights from 100 cm, for example)."
+  explanation:
+  - "The slide's histogram of children's heights starts at 100 cm, so the X axis is broken between 0 and 100 to avoid a long empty stretch (slide 93). The Y axis must start at zero because each column's height is the frequency (slide 91)."
+  objective: "In a histogram a scale break is allowed only on the horizontal axis, when the first interval starts far from zero."
   src:
     page: 91
     quote: |-
@@ -1705,11 +1800,13 @@ items:
   - "Bar chart bars have unequal widths that depend on each frequency"
   answer: 0
   why:
-  - "Correct. A bar chart shows separate categories, so its bars have spaces between them; a histogram shows continuous intervals, so its columns touch with no space (slide 80)."
-  - "Wrong: bar charts are for qualitative or discrete data; continuous data go in a histogram."
-  - "Wrong: histograms are for continuous quantitative data; categories go in a bar chart."
-  - "Wrong: bars in a bar chart have equal widths; only their lengths show the frequency."
-  objective: "Bar chart bars are separated by spaces; histogram columns touch."
+  - "Correct. A bar chart shows **separate categories**, so its bars of equal width have **spaces** between them; a histogram shows **continuous intervals**, so its columns touch with no space (slides 80 and 91)."
+  - "Bar charts are for qualitative or discrete data; continuous data go in a histogram."
+  - "Histograms are for continuous quantitative data; categories go in a bar chart."
+  - "Bar chart bars have equal widths; only their heights show the frequency."
+  explanation:
+  - "The gap reflects the data: separate categories (blood groups) leave space between bars, while continuous intervals (heights 100–105, 105–110) follow on with no break, so their columns touch, each rising from the interval's lower to upper limit (slides 80 and 91)."
+  objective: "Bar chart bars (categories) are separated by spaces; histogram columns (continuous intervals) touch."
   src:
     page: 80
     quote: |-
@@ -1750,11 +1847,13 @@ items:
   - Width
   answer: 0
   why:
-  - "Correct. In a frequency polygon each interval's frequency is plotted as a point above the interval's midpoint, and the points are joined (slide 94)."
-  - "Wrong: a histogram column starts at the lower limit, but the polygon's point is in the middle."
-  - "Wrong: the column ends at the upper limit; the point is in the middle."
-  - "Wrong: the width is not plotted."
-  objective: "A frequency polygon plots each frequency above the interval's midpoint."
+  - "Correct. In a frequency polygon each interval is a single point plotted opposite its frequency on the Y axis and its **midpoint** on the X axis; consecutive points are joined by straight lines (slide 94)."
+  - "A histogram column rises from the lower limit to the upper limit; the polygon's point is at the middle."
+  - "The upper limit is where the column ends, not where the polygon's point sits."
+  - "The width is a property of the interval, not a plotted position."
+  explanation:
+  - "A frequency polygon is like joining the centres of the tops of histogram columns: one point per interval at (midpoint, frequency). Because it is only a line, several polygons can be drawn on one graph with a key (slides 94 and 95)."
+  objective: "A frequency polygon plots each interval's frequency above its midpoint and joins the points with straight lines."
   src:
     page: 94
     quote: |-
@@ -1777,11 +1876,13 @@ items:
   - A line graph against time
   answer: 0
   why:
-  - "Correct. Frequency polygons can share one pair of axes without hiding each other, so the slides draw the boys' and girls' polygons together with a key (slide 95)."
-  - "Wrong: overlapping histogram columns would hide each other."
-  - "Wrong: one pie shows one distribution; comparing needs two pies, and heights are continuous data."
-  - "Wrong: there is no time variable here."
-  objective: "Two distributions are compared on one graph with frequency polygons."
+  - "Correct. Polygons are lines, so two can share one pair of axes without hiding each other; the slides draw the boys' and girls' height polygons together with a **key** (slides 94–96)."
+  - "Two sets of histogram columns on one axis would overlap and hide each other."
+  - "One pie shows one distribution; comparisons need two pie charts, and height is continuous, better shown by a histogram or polygon."
+  - "There is no time variable here, so a line graph does not apply."
+  explanation:
+  - "The frequency polygon suits a simple **or complex** table, and a key may be used, which is why it is the slides' graph for comparing two distributions of a continuous variable (slide 94)."
+  objective: "Two continuous distributions (boys' and girls' heights) are compared on one graph with frequency polygons and a key."
   src:
     page: 95
     quote: |-
@@ -1806,11 +1907,13 @@ items:
   - It can display a frequency or a relative frequency distribution
   answer: 0
   why:
-  - "Correct. This statement is NOT true: a histogram is for continuous quantitative data, so it cannot replace a pie chart for categorical data, which go in a bar or pie chart (slide 123)."
-  - "Wrong: this is true; a histogram is like a bar chart with contiguous bars."
-  - "Wrong: this is true; bar height or area is proportional to the frequency."
-  - "Wrong: this is true; it can show frequencies or relative frequencies."
-  objective: "A histogram is for continuous quantitative data, not categories."
+  - "Correct. This statement is NOT true: a histogram is for **continuous quantitative** data, so it cannot replace a pie chart for categorical data; categories go in a bar or pie chart (slides 88, 91 and 123)."
+  - "This statement is true: a histogram is like a bar chart with no gaps between the bars, because its intervals are continuous."
+  - "This statement is true: each contiguous bar's height (or area) is proportional to the frequency of observations in its range."
+  - "This statement is true: a histogram can show either the frequency or the relative frequency of each interval."
+  explanation:
+  - "This is the slide's 'select the true statements' exercise (slide 123). Three statements are true; the two false ones are that a histogram can replace a pie chart for categorical data and that it shows the relation between two variables. A histogram shows one continuous variable's distribution."
+  objective: "A histogram displays one continuous quantitative variable, never categorical data."
   src:
     page: 123
     quote: |-
@@ -1833,11 +1936,13 @@ items:
   - Represent a continuous quantitative variable
   answer: 0
   why:
-  - "Correct. A histogram presents the distribution of one variable; it does not show the relationship between two variables (slide 123)."
-  - "Wrong: a histogram does use contiguous bars."
-  - "Wrong: a histogram can show a relative frequency distribution."
-  - "Wrong: representing a continuous quantitative variable is exactly its use."
-  objective: "A histogram shows one variable's distribution, not a relation between two."
+  - "Correct. A histogram presents the **distribution of one variable**; showing the relationship between two variables is not its job (slide 123). For two quantitative variables the slides use a two way classification table (slide 62)."
+  - "A histogram does use contiguous bars."
+  - "A histogram can show a relative frequency distribution as well as a frequency distribution."
+  - "Representing a continuous quantitative variable is exactly what a histogram is for (slide 91)."
+  explanation:
+  - "In the slide's exercise, 'is used to show the relationship between two variables' is one of the false statements: a histogram is built from a simple table of one variable (slides 91 and 123)."
+  objective: "A histogram shows one variable's distribution, not a relation between two variables."
   src:
     page: 123
     quote: |-
@@ -1887,11 +1992,13 @@ items:
   - '415'
   answer: 0
   why:
-  - "Correct. The mean is the sum of the values ÷ their number: 415 ÷ 5 = 83 (slide 103)."
-  - "Wrong: 85 is the median (65, 80, 85, 90, 95)."
-  - "Wrong: 80 is one of the values."
-  - "Wrong: 415 is the sum, not yet divided by n."
-  objective: "Mean = Σx ÷ n."
+  - "Correct. Mean = Σx ÷ n = (90 + 80 + 95 + 85 + 65) ÷ 5 = 415 ÷ 5 = **83** (slide 103)."
+  - "85 is the median: ordered 65, 80, 85, 90, 95, the middle value."
+  - "80 is just one of the values."
+  - "415 is the sum, not yet divided by n = 5."
+  explanation:
+  - "Worked: 90 + 80 + 95 + 85 + 65 = 415; 415 ÷ 5 = **83** (slide 103). The mean uses every observation, which is why it is the usual best measure of central location for quantitative data (slide 106)."
+  objective: "Mean = Σx ÷ n; here 415 ÷ 5 = 83."
   src:
     page: 103
     quote: |-
@@ -1930,11 +2037,23 @@ items:
   - 18.6 years
   answer: 0
   why:
-  - "Correct. For grouped data the mean = ΣfX ÷ Σf, where X is each interval's midpoint: 1860 ÷ 50 = 37.2 years (slide 105)."
-  - "Wrong: 40 is the middle midpoint, not the frequency-weighted mean."
-  - "Wrong: 35 is a lower limit."
-  - "Wrong: it comes from dividing by 100; Σf is 50."
-  objective: "Grouped mean = ΣfX ÷ Σf, using interval midpoints."
+  - "Correct. For grouped data the mean = ΣfX ÷ Σf, where X is each interval's midpoint: 1860 ÷ 50 = **37.2 years** (slide 105)."
+  - "40 is the middle midpoint of the five intervals, not the frequency-weighted mean."
+  - "35 is the lower limit of the third interval."
+  - "18.6 comes from dividing 1860 by 100; Σf is 50."
+  explanation:
+  - "Each interval is represented by its midpoint X, weighted by its frequency f (slides 104 and 105):"
+  - table:
+      columns: ["Age", "f", "Midpoint X", "fX"]
+      rows:
+      - ["15-", "10", "20", "200"]
+      - ["25-", "12", "30", "360"]
+      - ["35-", "15", "40", "600"]
+      - ["45-", "8", "50", "400"]
+      - ["55<65", "5", "60", "300"]
+      - ["Total", "Σf = 50", "", "ΣfX = 1860"]
+  - "Mean = 1860 ÷ 50 = **37.2 years**. It is below 40 because the younger intervals hold more people."
+  objective: "Grouped mean = ΣfX ÷ Σf, using each interval's midpoint as X."
   src:
     page: 105
     quote: |-
@@ -2019,11 +2138,13 @@ items:
   - '10'
   answer: 0
   why:
-  - "Correct. Order the values (5, 7, 8, 10, 12); with n odd the median's rank is (n + 1) ÷ 2 = 3, which is 8 (slide 108)."
-  - "Wrong: 7 is the 2nd value."
-  - "Wrong: 8.4 is the mean."
-  - "Wrong: 10 is the 4th value."
-  objective: "For odd n, the median is the value at rank (n + 1) ÷ 2 after ordering."
+  - "Correct. Order the values first: 5, 7, 8, 10, 12. With n = 5 (odd) the rank of the median is (n + 1) ÷ 2 = 3, and the 3rd value is **8** years (slide 108)."
+  - "7 is the 2nd ordered value."
+  - "8.4 is the mean (42 ÷ 5), not the median."
+  - "10 is the 4th ordered value; the 3rd value is the middle one when n = 5."
+  explanation:
+  - "The median is the middle value of the **ordered** observations. For odd n there is one middle value at rank (n + 1)/2 = (5 + 1)/2 = 3 → **8** years (slides 107 and 108)."
+  objective: "For odd n, order the data and take the value at rank (n + 1) ÷ 2."
   src:
     page: 108
     quote: |-
@@ -2046,11 +2167,13 @@ items:
     - "19.2"
   answer: 0
   why:
-    - "Correct. Order first: 8, 12, 15, 16, 18, 23, 24, 27, 30. With n odd the rank of the median is (n + 1)/2 = (9 + 1)/2 = 5, and the 5th ordered value is 18 (slide 107; Biostatistics Revision)."
-    - "Wrong: 15 is the 5th value of the list as written, before ordering. The median must be taken from the ordered values."
-    - "Wrong: 5 is the rank (position) of the median, not its value. Look up the 5th ordered value."
-    - "Wrong: 19.2 is about the mean (173/9). The median is the middle ordered value, not the average."
-  objective: "Order the data first; with n odd the median is the value at rank (n + 1)/2."
+  - "Correct. Order first: 8, 12, 15, 16, 18, 23, 24, 27, 30. With n = 9 (odd) the rank of the median is (9 + 1) ÷ 2 = 5, and the 5th ordered value is **18** (slide 107)."
+  - "15 is the 5th value of the list as written, before ordering; the median must come from ordered values."
+  - "5 is the rank (position) of the median, not its value."
+  - "19.2 is the mean (173 ÷ 9); the median is the middle ordered value, not the average."
+  explanation:
+  - "The three steps on the slide (slide 107): **order** the observations, find the **rank** (n + 1)/2 = 5, then read the **value** at that rank = 18. Each wrong option stops at a wrong step: no ordering (15), rank instead of value (5), or averaging (19.2)."
+  objective: "Order the data first; with n odd the median is the value at rank (n + 1)/2, not the rank itself."
   src: { page: 107, quote: "Median\nDefined as the middle value of the observations when arranged from smallest to largest.\nComputation of the median from ungrouped data:\nWhen n is odd:\nThe steps are:\nOrder observations ascending or descending\nDetermine the rank of the median given by (n+1)/2\nFind the value of median." }
   status: unverified
   tags: [revision, numbers]
@@ -2084,11 +2207,13 @@ items:
   - 6.83 kg
   answer: 0
   why:
-  - "Correct. Ordered: 3, 5, 6, 7, 8, 12. With n even the median is the mean of the two middle values (ranks 3 and 4): (6 + 7) ÷ 2 = 6.5 kg (slide 110)."
-  - "Wrong: 6 is only the 3rd value; with even n the two middle values are averaged."
-  - "Wrong: 7 is only the 4th value."
-  - "Wrong: 6.83 is the mean."
-  objective: "For even n, the median is the mean of the two middle values."
+  - "Correct. Ordered: 3, 5, 6, 7, 8, 12. With n = 6 (even) the two middle ranks are n/2 = 3 and n/2 + 1 = 4, the values 6 and 7, so the median = (6 + 7) ÷ 2 = **6.5 kg** (slide 110)."
+  - "6 is only the 3rd value; with even n the two middle values are averaged."
+  - "7 is only the 4th value."
+  - "6.83 is the mean (41 ÷ 6), pulled up by the 12."
+  explanation:
+  - "For **even n** there is no single middle value: take ranks n/2 and n/2 + 1 and average the two values there (slide 109). Here ranks 3 and 4 give (6 + 7)/2 = **6.5 kg** (slide 110)."
+  objective: "For even n, the median is the mean of the values at ranks n/2 and n/2 + 1."
   src:
     page: 110
     quote: |-
@@ -2169,11 +2294,13 @@ items:
   - '22'
   answer: 0
   why:
-  - "Correct. The mode is the value that occurs most often; 4 occurs three times, more than any other value (slide 112)."
-  - "Wrong: 10 occurs only twice."
-  - "Wrong: 3 occurs once."
-  - "Wrong: 22 is the largest value, not the most frequent."
-  objective: "The mode is the most frequent value."
+  - "Correct. The mode is the most common value; **4** occurs three times, more than any other value (slide 112)."
+  - "10 occurs only twice."
+  - "3 occurs once."
+  - "22 is the largest value, not the most frequent."
+  explanation:
+  - "Count each value: 4 appears three times, 10 twice, and every other value once, so the mode is **4** (slide 112). The mode needs no ordering or arithmetic, only counting."
+  objective: "The mode is the most frequent value in the data."
   src:
     page: 112
     quote: |-
@@ -2194,11 +2321,13 @@ items:
   - Multimodal (2, 6, 9)
   answer: 0
   why:
-  - "Correct. 2 and 6 each occur three times, more than any other value, so the data set has two modes: bimodal (slide 114)."
-  - "Wrong: 6 ties with 2, so there are two modes."
-  - "Wrong: some values repeat, so there is a mode."
-  - "Wrong: 9 occurs once."
-  objective: "Two values tied for the highest frequency make a bimodal data set."
+  - "Correct. 2 and 6 each occur **three times**, more than any other value, so the data set has two modes: it is **bimodal** (slides 113 and 114)."
+  - "6 ties with 2, so there is not a single mode."
+  - "Some values repeat, so there is a mode; 'no mode' fits data in which every value occurs equally often."
+  - "9 occurs once; multimodal would need three or more values tied for the highest frequency."
+  explanation:
+  - "The slides name the patterns (slides 113 and 114): one most frequent value = unimodal (set a, mode 5); two tied = **bimodal** (set b, 2 and 6); more = multimodal; all values equally frequent = no mode (set c). Getting two modes from one data set is one of the mode's listed disadvantages (slide 120)."
+  objective: "Two values tied for the highest frequency make a data set bimodal."
   src:
     page: 114
     quote: |-
@@ -2218,11 +2347,13 @@ items:
   - Many modes
   answer: 0
   why:
-  - "Correct. Every value occurs once, so no value is more frequent than another and there is no mode (slide 114)."
-  - "Wrong: 1 occurs once, like every other value."
-  - "Wrong: 10 occurs once, like every other value."
-  - "Wrong: no value repeats."
-  objective: "When every value occurs once, there is no mode."
+  - "Correct. Every value occurs **once**, so no value is more frequent than another and there is **no mode** (slide 114)."
+  - "1 occurs once, like every other value; being first does not make it the mode."
+  - "10 occurs once, like every other value; being largest does not make it the mode."
+  - "No value repeats, so there are no modes at all, not many."
+  explanation:
+  - "The mode sometimes cannot be determined: this happens when all observations have the same frequency, one of the mode's disadvantages on the slide (slides 114 and 120)."
+  objective: "When every value occurs equally often, there is no mode."
   src:
     page: 114
     quote: |-
@@ -2242,11 +2373,13 @@ items:
   - Divorced
   answer: 0
   why:
-  - "Correct. For qualitative data the mode is the category with the highest frequency: \"married\", with 10 (slide 119)."
-  - "Wrong: 10 is the frequency of the mode, not the mode itself; a classic trap."
-  - "Wrong: 19 is the total."
-  - "Wrong: divorced has only 4."
-  objective: "For categories, the mode is the category itself, not its frequency."
+  - "Correct. For qualitative data the mode is the **category** with the highest frequency: 'married', with 10 (slide 119)."
+  - "10 is the frequency of the mode, not the mode itself; a classic trap."
+  - "19 is the total."
+  - "Divorced has only 4."
+  explanation:
+  - "The mode is the only measure of central tendency that can be used with nominal data (slide 113): you cannot average or rank marital status, but you can name its most common category, **married** (slide 119)."
+  objective: "For categorical data the mode is the category itself (married), not its frequency."
   src:
     page: 119
     quote: |-
@@ -2289,11 +2422,13 @@ items:
   - 35 kg
   answer: 0
   why:
-  - "Correct. The modal interval is the one with the highest frequency, 30 to under 35 (f = 10); its midpoint (30 + 35) ÷ 2 = 32.5 kg, which the slide calls the better way to give the mode (slide 118)."
-  - "Wrong: 30 is the lower limit of the modal interval."
-  - "Wrong: 10 is the highest frequency, not a weight."
-  - "Wrong: 35 is the upper limit."
-  objective: "For grouped data, the mode is the midpoint of the interval with the highest frequency."
+  - "Correct. The modal interval is the one with the highest frequency, 30 to under 35 (f = 10), and its midpoint (30 + 35) ÷ 2 = **32.5 kg**, which the slide calls the better way to give the mode (slide 118)."
+  - "30 is the lower limit of the modal interval."
+  - "10 is the highest frequency, not a weight."
+  - "35 is the upper limit of the modal interval."
+  explanation:
+  - "For grouped data the mode can be given two ways (slide 117): the **modal interval** (here 30<35 kg) or, better for quantitative data, its **midpoint** = (LL + UL)/2 = (30 + 35)/2 = **32.5 kg** (slide 118)."
+  objective: "For grouped quantitative data, the mode is best given as the midpoint of the interval with the highest frequency."
   src:
     page: 118
     quote: |-
@@ -2357,10 +2492,18 @@ items:
   - It differs because the data are qualitative
   answer: 0
   why:
-  - "Correct. The mean uses every value, so one extreme value (623) pulls it far up; the median and mode are not affected by extreme values (slide 122)."
-  - "Wrong: an even n only changes how the median is found, not the mean."
-  - "Wrong: a repeated 64 decides the mode, not the mean."
-  - "Wrong: the data are numbers, not categories."
+  - "Correct. The mean uses every value, so the single extreme value **623** pulls it far up to 135.8; the median (55) and the mode (64) are not affected by extreme values (slides 106, 111, 120 and 122)."
+  - "An even n only changes how the median is found (averaging the two middle values), not the mean."
+  - "The repeated 64 decides the mode, not the mean."
+  - "The data are numbers (survival times), not categories; the mean could not be calculated for qualitative data."
+  explanation:
+  - "Worked: (3 + 15 + 46 + 64 + 64 + 623) ÷ 6 = 815 ÷ 6 = **135.8**; median = (46 + 64)/2 = 55; mode = 64 (slide 122). Without the 623, the mean of the other five would be only 38.4."
+  - table:
+      columns: ["Measure", "Affected by extreme values?", "Use with"]
+      rows:
+      - ["Mean", "**Yes**", "Quantitative only; not open-ended tables"]
+      - ["Median", "No", "Quantitative and ordinal; open-ended tables"]
+      - ["Mode", "No", "All types, the only one for nominal data"]
   objective: "The mean is pulled by extreme values; the median and mode resist them."
   src:
     page: 122
@@ -2381,11 +2524,13 @@ items:
   - '3.7'
   answer: 0
   why:
-  - "Correct. The sum is 4 + 6 + 2 + 2 + 4 + 3 + 2 + 1 + 7 = 31, and 31 ÷ 9 = 3.44, about 3.4 (slide 126)."
-  - "Wrong: 3.2 would need a sum of about 29; check the addition."
-  - "Wrong: 2.3 is too low; it is nearer the mode (2) than the mean."
-  - "Wrong: 3.7 would need a sum of about 33; check the addition."
-  objective: "Mean = sum ÷ n; here 31 ÷ 9 ≈ 3.4."
+  - "Correct. Sum = 4 + 6 + 2 + 2 + 4 + 3 + 2 + 1 + 7 = **31**, and 31 ÷ 9 = 3.44, about **3.4** children (slide 126)."
+  - "3.2 would need a sum of about 29; recheck the addition."
+  - "2.3 is too low; it is close to the mode (2), not the mean."
+  - "3.7 would need a sum of about 33; recheck the addition."
+  explanation:
+  - "Worked: 31 ÷ 9 = 3.44 ≈ **3.4**. The mean of a count can be a fraction although the variable takes only whole numbers, one of the mean's listed disadvantages (slides 106 and 126)."
+  objective: "Mean = sum ÷ n; here 31 ÷ 9 ≈ 3.4 children, a fraction even for a count."
   src:
     page: 126
     quote: |-
@@ -2408,11 +2553,13 @@ items:
   - '2.5'
   answer: 0
   why:
-  - "Correct. Ordered: 1, 2, 2, 2, 3, 4, 4, 6, 7. With n = 9 (odd) the median is at rank (9 + 1) ÷ 2 = 5, which is 3 (slide 126)."
-  - "Wrong: 4 is the 6th and 7th value."
-  - "Wrong: 2 is the mode."
-  - "Wrong: n is odd, so there is one middle value and no averaging."
-  objective: "For n = 9, the median is the 5th ordered value."
+  - "Correct. Ordered: 1, 2, 2, 2, 3, 4, 4, 6, 7. With n = 9 (odd) the median is at rank (9 + 1) ÷ 2 = 5, which is **3** (slide 126)."
+  - "4 is the 6th and 7th ordered value."
+  - "2 is the mode (it occurs three times), not the median."
+  - "n is odd, so there is a single middle value and no averaging; 2.5 would come from wrongly averaging two values."
+  explanation:
+  - "Order first, then count to rank 5: 1, 2, 2, 2, **3**. The same data give mean 3.4, median 3 and mode 2 (slide 126)."
+  objective: "For n = 9, the median is the 5th ordered value, here 3."
   src:
     page: 126
     quote: |-
@@ -2435,11 +2582,13 @@ items:
   - No mode
   answer: 0
   why:
-  - "Correct. 2 occurs three times, more than any other value, so the mode is 2 (slide 126)."
-  - "Wrong: 4 occurs only twice."
-  - "Wrong: 7 occurs once."
-  - "Wrong: 2 repeats most, so there is a mode."
-  objective: "The mode is the most frequent value."
+  - "Correct. **2** occurs three times, more than any other value, so the mode is 2 (slide 126)."
+  - "4 occurs only twice."
+  - "7 occurs once."
+  - "2 repeats most often, so there is a mode."
+  explanation:
+  - "Tally: 1 (once), **2 (three times)**, 3 (once), 4 (twice), 6 (once), 7 (once). The mode is **2**, the most common family size; the mean (3.4) and median (3) of the same data are higher (slide 126)."
+  objective: "The mode is the most frequent value, here 2 children."
   src:
     page: 126
     quote: |-
@@ -2514,10 +2663,12 @@ items:
     - "The variance (the squared standard deviation)"
   answer: 0
   why:
-    - "Correct. The IQR is the spread of the middle 50% of values (Q3 − Q1), so the few very long stays in the tail barely change it. Skewed data with outliers are summarized by the median and the IQR (slide 129; Biostatistics Revision)."
-    - "Wrong: the SD is built from distances to the mean and is pulled up by the long stays; it suits roughly normal (symmetrical) data, reported with the mean."
-    - "Wrong: the range uses only the two extreme values, so a single 60-day stay inflates it; it is the measure least resistant to outliers."
-    - "Wrong: the variance is the SD squared and is even more sensitive to extreme values; it would go with the mean in normal data."
+  - "Correct. The IQR is the spread of the **middle 50%** of values (Q3 − Q1), so the few very long stays in the tail barely change it. Skewed data with outliers are summarised by the median with the IQR (slide 129)."
+  - "The SD is built from distances to the mean and is inflated by the long stays; it suits roughly symmetrical data, reported with the mean."
+  - "The range uses only the two extreme values, so one 60-day stay inflates it; the slide lists 'not resistant to outliers' as its disadvantage (slide 130)."
+  - "The variance is the SD squared and is even more sensitive to extreme values; it would go with the mean in symmetrical data."
+  explanation:
+  - "Pair the measure of spread with the measure of centre. The **median** resists extreme values (slide 111), and its partner is the **IQR**, which ignores the lowest and highest quarters of the data. The SD and variance belong with the mean and, like the mean, are pulled by outliers; the range is the worst, depending only on the two extremes (slides 129–131)."
   objective: "For skewed data with outliers, report the median with the interquartile range, which covers the middle 50% and resists extreme values."
   src: { page: 129, quote: "Measures of Dispersion (variability)\nRange\nVariance\nStandard Deviation\nIQR\nStandard Error\nConfidence Intervals" }
   update: { text: "The choice of IQR for skewed data is stressed in the Biostatistics Revision; slide 129 lists the IQR among the measures of dispersion.", ref: "Biostatistics Revision (res course): Q1 = 25th percentile, median = 50th, Q3 = 75th; IQR = Q3 − Q1 covers the middle 50% and resists extreme values" }
@@ -2554,11 +2705,13 @@ items:
   - "It needs the mean first, so every error in the mean is carried over"
   answer: 0
   why:
-  - "Correct. The slide gives two disadvantages of the range: it uses only the two extreme scores and is not resistant to outliers (slide 130)."
-  - "Wrong: the range is easy to calculate (maximum − minimum)."
-  - "Wrong: the range is used for quantitative data."
-  - "Wrong: the range does not use the mean."
-  objective: "The range uses only the two extreme values and is not resistant to outliers."
+  - "Correct. The slide lists two disadvantages of the range: it **uses only the 2 extreme scores** and it is **not resistant to outliers** (slide 130)."
+  - "The range is easy to calculate (maximum − minimum), one of its listed advantages."
+  - "The range is used for quantitative data, such as the scores 4, 8, 10, 16, 26 on the slide."
+  - "The range does not use the mean; that weakness would describe the standard deviation's dependence on x̄."
+  explanation:
+  - "Range = X max − X min; for 4, 8, 10, 16, 26 it is 26 − 4 = 22 (slide 130). Because only the two ends count, the three middle values could change freely without changing the range, while one outlier changes it completely."
+  objective: "The range uses only the two extreme values, so it ignores the rest of the data and is not resistant to outliers."
   src:
     page: 130
     quote: |-
@@ -2634,11 +2787,21 @@ items:
   - 10 kg
   answer: 0
   why:
-  - "Correct. Mean = 6; squared deviations 1 + 1 + 4 + 4 + 0 = 10; variance = 10 ÷ (n − 1) = 10 ÷ 4 = 2.5; SD = √2.5 = 1.58 kg (slide 134)."
-  - "Wrong: 2.5 is the variance; take its square root."
-  - "Wrong: 1.41 comes from dividing by n (5) instead of n − 1."
-  - "Wrong: 10 is the sum of squared deviations."
-  objective: "SD = √[Σ(x − x̄)² ÷ (n − 1)] for a small sample."
+  - "Correct. Mean = 30 ÷ 5 = 6; squared deviations 1 + 1 + 4 + 4 + 0 = 10; variance = 10 ÷ (n − 1) = 10 ÷ 4 = 2.5; SD = √2.5 = **1.58 kg** (slide 134)."
+  - "2.5 is the variance; the SD is its square root."
+  - "1.41 comes from dividing by n (10 ÷ 5 = 2, √2 = 1.41) instead of n − 1; the slide divides by n only when n is 30 or more."
+  - "10 is the sum of squared deviations, before dividing and taking the root."
+  explanation:
+  - "The slide's four steps (slides 132 and 134):"
+  - table:
+      columns: ["Step", "Working"]
+      rows:
+      - ["1. Mean", "30 ÷ 5 = 6 kg"]
+      - ["2. Deviations", "−1, +1, −2, +2, 0"]
+      - ["3. Square and sum", "1 + 1 + 4 + 4 + 0 = 10"]
+      - ["4. Variance ÷ (n − 1), then root", "10 ÷ 4 = 2.5; √2.5 = **1.58 kg**"]
+  - "The shortcut formula gives the same: √[(ΣX² − (ΣX)²/n)/(n − 1)] = √[(190 − 900/5)/4] = √(10/4) = 1.58 kg (slide 135)."
+  objective: "Sample SD = √[Σ(x − x̄)² ÷ (n − 1)]; divide by n − 1 for small samples, and take the root of the variance."
   src:
     page: 134
     quote: |-
@@ -2698,11 +2861,14 @@ items:
   - 7608 years
   answer: 0
   why:
-  - "Correct. Sum of squares = ΣfX² − (ΣfX)² ÷ Σf = 76800 − 1860² ÷ 50 = 7608. With n ≥ 30 the slide divides by n = 50, giving a variance of 152.15 (152.16 unrounded), and SD = √152.16 = 12.34 years (slide 139)."
-  - "Wrong: 152.15 is the variance; take its square root."
-  - "Wrong: 37.2 is the mean (ΣfX ÷ Σf)."
-  - "Wrong: 7608 is the sum of squared deviations."
-  objective: "Grouped SD = √{[ΣfX² − (ΣfX)² ÷ Σf] ÷ n} on the slide (n ≥ 30)."
+  - "Correct. Sum of squares = ΣfX² − (ΣfX)² ÷ Σf = 76800 − 1860² ÷ 50 = 76800 − 69192 = 7608. With n ≥ 30 the slide divides by n = 50, giving a variance of 152.16, and SD = √152.16 = **12.34 years** (slides 133 and 139)."
+  - "152.15 is the variance (the slide rounds 152.16 down); the SD is its square root."
+  - "37.2 is the mean of the same table (ΣfX ÷ Σf), not its SD."
+  - "7608 is the sum of squared deviations, before dividing by n and taking the root."
+  explanation:
+  - "Worked (slide 139): (ΣfX)² = 1860² = 3,459,600; ÷ 50 = 69,192. Then 76,800 − 69,192 = **7608**; 7608 ÷ 50 = 152.16; √152.16 = **12.34 years**."
+  - "The grouped formula on slide 137 divides by Σf − 1, but the slide's worked answer divides by 50, applying its rule that when n is 30 or more you divide by n instead of n − 1 (slide 133). Dividing by 49 would give √155.27 = 12.46, close but not the slide's answer."
+  objective: "Grouped SD = √{[ΣfX² − (ΣfX)² ÷ Σf] ÷ n} when n ≥ 30 (n − 1 for smaller samples); here 12.34 years."
   src:
     page: 139
     quote: |-

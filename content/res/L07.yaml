@@ -153,10 +153,11 @@ items:
       - 1 - beta
     answer: 0
     why:
-      - The trial found a difference that is not really there, a false positive.
-      - A type 2 error misses a real difference; here there was none to miss.
-      - 1 - alpha is the chance of correctly finding no difference.
-      - 1 - beta is power, the chance of correctly finding a real difference.
+      - "Correct. The trial declared a difference (p < 0.05) that does not really exist: rejecting a true null hypothesis is a false positive, the type 1 (alpha) error (slide 3)."
+      - "Wrong: a type 2 error misses a real difference; here there was no difference to miss. It would be the answer if the drugs really differed and the trial found p > 0.05."
+      - "Wrong: 1 − alpha is the probability of correctly concluding there is no difference."
+      - "Wrong: 1 − beta is power, the probability of correctly detecting a real difference."
+    objective: "Finding a significant difference that does not exist in reality (rejecting a true null) is a type 1 (alpha) error."
     src: { page: 3, quote: "What is α (Type I error)?\n  describes the phenomenon of detecting a difference that is not really present\n  The probability of wrong rejection of the null hypothesis\n  (Put an useless medicine into the market!)" }
     status: unverified
     tags: [high-yield]
@@ -171,12 +172,14 @@ items:
       - The null is true and we fail to reject it.
     answer: 0
     why:
-      - Rejecting a true null is a false positive, which is a type I error.
-      - Rejecting a false null is the correct decision; its probability is the power.
-      - Failing to reject a false null is a type II error.
-      - Keeping a true null is the correct decision (1 - alpha).
+      - "Correct. A type I error is rejecting a null hypothesis that is actually true, a false positive (slide 3); its probability is alpha."
+      - "Wrong: rejecting a false null is the correct decision; its probability is the power (1 − beta)."
+      - "Wrong: failing to reject a false null is a type II error (false negative)."
+      - "Wrong: keeping a true null is the correct decision, with probability 1 − alpha."
+    objective: "Type I error = rejecting a true null hypothesis (false positive), with probability alpha."
     src: { page: 3, quote: "What is α (Type I error)?\n  describes the phenomenon of detecting a difference that is not really present\n  The probability of wrong rejection of the null hypothesis\n  (Put an useless medicine into the market!)" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.015
     kind: mcq
     topic: sample-size
@@ -188,12 +191,14 @@ items:
       - We fail to reject the null hypothesis when it is in fact valid.
     answer: 1
     why:
-      - That is a type I error.
-      - A false null that survives is a missed difference, a false negative.
-      - That is the correct decision (power).
-      - That is also a correct decision.
+      - "Wrong: rejecting a valid (true) null is a type I error."
+      - "Correct. A type II error is failing to reject a null hypothesis that is actually false: a real difference is missed, a false negative (slide 15). Its probability is beta."
+      - "Wrong: rejecting an invalid null is the correct decision (power)."
+      - "Wrong: keeping a valid null is also a correct decision."
+    objective: "Type II error = failing to reject a false null hypothesis (false negative), with probability beta."
     src: { page: 15, quote: "In a statistical test of hypotheses, a Type II error is committed if:\n  a. We reject the null hypothesis when, in fact, the null hypothesis is valid.\n  b. We fail to reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  c. We reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  d. We fail to reject the null hypothesis when, in fact, the null hypothesis is valid." }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.016
     kind: mcq
     topic: sample-size
@@ -201,12 +206,14 @@ items:
     options: ["0.025", "0.10", "0.01", "0.05"]
     answer: 2
     why:
-      - 0.025 allows a 2.5% chance, more than 0.01.
-      - 0.10 is the largest chance of the four.
-      - Alpha is the type I error rate itself, so the smallest alpha, 0.01, is the smallest chance.
-      - 0.05 allows a 5% chance.
+      - "Wrong: 0.025 allows a 2.5% chance of a type I error, more than 0.01."
+      - "Wrong: 0.10 allows the largest chance of the four (10%)."
+      - "Correct. Alpha is itself the probability of a type I error (slide 8), so the smallest alpha, 0.01, gives the smallest chance of a false positive."
+      - "Wrong: 0.05 allows a 5% chance, more than 0.01."
+    objective: "Alpha is the probability of a type I error, so a smaller alpha means a smaller chance of a false positive."
     src: { page: 8, quote: "Factors affecting sample size of RCT\n| Component | Definition |\n|---|---|\n| Alpha (type I error) | The probability of falsely rejecting H0 and detecting a significant difference when the groups in reality are not different |\n| Beta (type II error) | The probability of falsely accepting H0 and not detecting a statistically significant when a specified difference between the groups in reality exist |\n| Power (1-beta) | The possibility of correctly rejecting H0 and detecting statistically significant difference when it is true |\n| (MCRD) δ | The minimal difference between the groups that the investigator considers clinically relevant |\n| Variance | The variability of the outcome measure as the SD in case of continuous outcome |" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.017
     kind: mcq
     topic: sample-size
@@ -221,13 +228,15 @@ items:
       - It is not possible to decide which treatment is better from this information
     answer: 4
     why:
-      - A non-significant comparison says nothing about whether either works against no treatment.
-      - There was no placebo arm, so we cannot say neither works.
-      - Power is planned from alpha, beta, delta and variance; it is not 1 - p.
-      - The p value is a probability, not the size of the effect.
-      - p = 0.4 is not significant, and without the effect size and its confidence interval (CI) we cannot pick a winner.
+      - "Wrong: comparing two treatments says nothing about whether either works against no treatment."
+      - "Wrong: there was no placebo arm, so we cannot conclude that neither works."
+      - "Wrong: power is planned from alpha, beta, the clinically relevant difference and variance; it is not 1 − p."
+      - "Wrong: the p value is a probability, not the size of the treatment effect."
+      - "Correct. p = 0.4 is not significant, so the null of no difference is not rejected; without the effect size and its confidence interval we cannot tell whether the treatments are truly similar or the trial was too small (slide 17)."
+    objective: "A non-significant p value does not prove equal effect or no effect; it means the data cannot decide which treatment is better."
     src: { page: 17, quote: "In a well designed clinical trial of treatment of ovarian cancer, remission rate at one year is similar for new drug and usual care, p = 0.4. This means that:\n  a. Both treatment are effective\n  b. Neither treatment is effective\n  c. The statistical power of this study is 60%\n  d. The best estimate of treatment effect is 0.4\n  e. It is not possible to decide which treatment is better based on these information\nAnswer: e" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.018
     kind: mcq
     topic: sample-size
@@ -235,10 +244,11 @@ items:
     options: [Alpha error, Power, Minimal clinically relevant difference (MCRD) (delta), Beta error]
     answer: 1
     why:
-      - Accepting a larger alpha lowers Z-alpha, so fewer subjects are needed.
-      - Higher power raises Z-beta, so more subjects are needed.
-      - A larger difference is easier to detect, so fewer subjects are needed.
-      - Accepting a larger beta means lower power, so fewer subjects are needed.
+      - "Wrong (this one does lower the sample): accepting a larger alpha lowers Z-alpha, so fewer subjects are needed."
+      - "Correct (the exception). Raising the power (1 − beta) raises Z-beta in the sample-size formula, so more subjects are needed, not fewer (slide 18)."
+      - "Wrong (this one does lower the sample): a larger difference is easier to detect, so fewer subjects are needed."
+      - "Wrong (this one does lower the sample): accepting a larger beta means lower power and fewer subjects."
+    objective: "Sample size rises with higher power, smaller alpha, smaller clinically relevant difference and larger variance."
     src: { page: 18, quote: "All of the followings can be increased to get smaller sample size in RCT EXCEPT?\n  a. α error\n  b. Power\n  c. (MCRD) δ" }
     status: unverified
     tags: [high-yield]
@@ -251,13 +261,15 @@ items:
     options: [Standard deviation, Mean change, Effect size, Standard error, Significance level]
     answer: 2
     why:
-      - The SD is the variability of the outcome, a separate input.
-      - It is a planned difference between groups, not the mean change in one group.
-      - The smallest difference worth detecting is the effect size (MCRD, delta).
-      - The standard error comes out of the data, not the plan.
-      - The significance level is alpha, typically 0.05.
+      - "Wrong: the SD is the variability of the outcome, a separate input to the formula."
+      - "Wrong: the 10 is a planned difference between groups, not the mean change within one group."
+      - "Correct. The smallest difference worth detecting, here 10 points, is the effect size: the minimal clinically relevant difference (delta) of slide 8."
+      - "Wrong: the standard error comes from the data after the study, not from the plan."
+      - "Wrong: the significance level is alpha, typically 0.05."
+    objective: "The minimal clinically relevant difference to detect (delta) is the effect size in the sample-size formula."
     src: { page: 8, quote: "Factors affecting sample size of RCT\n| Component | Definition |\n|---|---|\n| Alpha (type I error) | The probability of falsely rejecting H0 and detecting a significant difference when the groups in reality are not different |\n| Beta (type II error) | The probability of falsely accepting H0 and not detecting a statistically significant when a specified difference between the groups in reality exist |\n| Power (1-beta) | The possibility of correctly rejecting H0 and detecting statistically significant difference when it is true |\n| (MCRD) δ | The minimal difference between the groups that the investigator considers clinically relevant |\n| Variance | The variability of the outcome measure as the SD in case of continuous outcome |" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.020
     kind: mcq
     topic: sample-size
@@ -271,12 +283,14 @@ items:
       - A type 2 error
     answer: 3
     why:
-      - The significance level is alpha, fixed before the test.
-      - Power is the chance of avoiding exactly this miss.
-      - A type 1 error is a false positive; this is a false negative.
-      - A real difference was missed, a false negative, which small samples make likely.
+      - "Wrong: the significance level is alpha, fixed before the test."
+      - "Wrong: power is the probability of avoiding exactly this miss."
+      - "Wrong: a type 1 error is a false positive; here a real difference was missed."
+      - "Correct. A real difference that the test fails to detect is a false negative, the type 2 error (slide 7). Small samples have low power, which makes this likely."
+    objective: "Missing a real difference because of a small sample is a type 2 error (low power)."
     src: { page: 7, quote: "Minimal clinically relevant difference (MCRD) δ:\n  For continuous outcome (body weight) the MCRD may be 5 Kg\n  For a trial with a binary outcome, for example the effect of a drug on the development of a myocardial infarction (yes/no), an investigator could choose a difference of 10% between the treatment group and the control group as MCRD" }
     status: unverified
+    tags: [slide-question]
   # ---------------- conduct (slides 22-25, 45-50) ----------------
   - id: res.L07.021
     kind: card
@@ -370,10 +384,11 @@ items:
       - "Loss to follow-up of participants"
     answer: 2
     why:
-      - Masking does not make people take their treatment.
-      - Randomization balances confounders on average but cannot guarantee it, so it is not surely avoided.
-      - "This is the slide's answer: masking is the tool against biased outcome assessment. Strictly, single masking hides the group from one party only."
-      - People can still drop out of a masked trial.
+      - "Wrong: masking does not make people take their treatment."
+      - "Wrong: randomisation balances confounders on average but cannot guarantee it, so confounding is not surely avoided."
+      - "Correct (the slide's answer). Masking is the tool against biased assessment of the outcome (slide 50): someone unaware of the group cannot rate the outcome in favour of one arm. Strictly, single masking hides the group from one party only."
+      - "Wrong: participants can still drop out of a masked trial."
+    objective: "Masking (blinding) is the design tool that protects against biased assessment of the outcome."
     src: { page: 50, quote: "Suppose that a randomized single masked experimental study is conducted. Which of the following problems are surely avoided in this study?\n  a. Noncompliance\n  b. Confounding\n  c. Biased assessment of the disease outcome\n  d. Loss to follow up" }
     status: unverified
   # ---------------- randomization (slides 26-34) ----------------
@@ -468,14 +483,29 @@ items:
         options: ["2", "4", "6", "1,000"]
         answer: 1
         why: Sex (2) x age (2) = 4 sub-groups, each randomized separately.
+        why_options:
+          - "Wrong: 2 counts only one factor (sex)."
+          - "Right: sex (2) × age (2) = 4 strata, each randomised separately (slide 32)."
+          - "Wrong: 6 has no basis; two factors with two levels give 4."
+          - "Wrong: 1,000 is the number of patients, not of strata."
       - question: How many young males end up on the new treatment?
         options: ["360", "180", "120", "150"]
         answer: 1
         why: Half of each stratum goes to each arm, so 360 / 2 = 180.
+        why_options:
+          - "Wrong: 360 is all the young males; only half go to each arm."
+          - "Right: half of each stratum goes to each arm: 360/2 = 180."
+          - "Wrong: 120 is half of the old males."
+          - "Wrong: 150 is half of the young females."
       - question: How many patients does each arm get in total?
         options: ["500 (180 + 120 + 150 + 50)", "600 (all the males)", "400 (all the females)", "It cannot be predicted"]
         answer: 0
         why: Each arm gets half of every stratum, so 180 + 120 + 150 + 50 = 500, balanced for sex and age.
+        why_options:
+          - "Right: each arm gets half of every stratum: 180 + 120 + 150 + 50 = 500, balanced for sex and age."
+          - "Wrong: 600 is all the males; each arm receives males and females."
+          - "Wrong: 400 is all the females."
+          - "Wrong: stratified randomisation with equal allocation makes the arm sizes predictable."
     src: { page: 32, quote: "Stratified Randomization: 1,000 Patients\n  Stratify By Sex: 600 Males; 400 Females\n  Stratify By Age: 360 Young, 240 Old (males); 300 Young, 100 Old (females)\n  Randomize Each Sub-Group: New Treatment 180 + 120 + 150 + 50 = 500; Current Treatment 180 + 120 + 150 + 50 = 500" }
     status: unverified
   - id: res.L07.039
@@ -498,10 +528,11 @@ items:
       - Randomization permits probability theory to judge whether a difference is due to chance
     answer: 1
     why:
-      - This is a true advantage.
-      - Randomization decides who gets what, and the control group by design does not get the intervention; it guarantees nothing about receiving it.
-      - This is a true advantage.
-      - This is a true advantage (slide 27).
+      - "This statement is true: randomisation removes selection bias in allocation."
+      - "Correct (the incorrect statement). Randomisation decides who gets what; the control group by design does not receive the intervention, so randomisation guarantees nothing about receiving it."
+      - "This statement is true: randomisation tends to balance measured and unmeasured confounders."
+      - "This statement is true: random allocation lets probability theory judge whether a difference is due to chance (slide 27)."
+    objective: "Randomisation removes selection bias, balances known and unknown confounders and allows tests of chance; it does not ensure anyone receives treatment."
     src: { page: 34, quote: "Which of the following statements about the advantages of randomized design is INCORRECT?\n  (A) Randomization removes selection bias in the allocation of participants to the intervention group or to the control;\n  (B) Randomization guarantee that all participants will receive the intervention;\n  (C) Randomization tends to produce comparable groups on measured as well as unknown or unmeasured confounding factors;" }
     status: unverified
   # ---------------- concealment (slides 35-44) ----------------
@@ -566,13 +597,14 @@ items:
       - It increases the power of the trial.
     answer: 0
     why:
-      - Concealment protects the sequence before assignment, so recruiters cannot steer patients, which prevents selection bias.
-      - Hiding the arm from participants after allocation is blinding.
-      - An identical placebo is part of blinding (step 9).
-      - Power depends on sample size, alpha and effect size, not on concealment.
+      - "Correct. Allocation concealment hides the sequence until each patient is assigned, so recruiters cannot steer particular patients into one arm (slide 40). It prevents selection bias at the moment of allocation."
+      - "Wrong: hiding the arm from participants after allocation is blinding, not concealment."
+      - "Wrong: an identical placebo is part of blinding."
+      - "Wrong: power depends on sample size, alpha and effect size, not on concealment."
+    objective: "Allocation concealment stops researchers influencing who is assigned to which group, preventing selection bias; blinding acts after allocation."
     src: { page: 40, quote: "Allocation concealment reduces bias as...\n  a. It prevents researchers from influencing which participants are assigned to the intervention/ control group.\n  b. prevents the participants from knowing which arm of the trial they are on" }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.047
     kind: mcq
     topic: concealment
@@ -580,12 +612,14 @@ items:
     options: [Contamination, Losses to follow-up, Recall bias, Bias in assessment of outcome]
     answer: 2
     why:
-      - Controls can pick up the intervention, which is a real RCT problem.
-      - Losses to follow-up can seriously bias the results.
-      - Recall bias comes from asking about past exposure, as in case-control studies; in an RCT the exposure is assigned and recorded.
-      - Without blinding, outcome assessment can be biased.
+      - "Wrong: contamination (controls picking up the intervention) is a real RCT problem."
+      - "Wrong: losses to follow-up can seriously bias an RCT."
+      - "Correct. Recall bias comes from asking people to remember past exposures, as in case-control studies; in an RCT the exposure is assigned and recorded by the investigator, so it does not arise (slide 41)."
+      - "Wrong: without blinding, outcome assessment in an RCT can be biased."
+    objective: "Recall bias is a case-control problem; RCTs face contamination, losses to follow-up and biased outcome assessment."
     src: { page: 41, quote: "Which is not an issue with RCTs?\n  a. Contamination\n  b. Losses to follow up\n  c. Recall bias\n  d. Bias in assessment of outcome" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.048
     kind: mcq
     topic: concealment
@@ -593,10 +627,11 @@ items:
     options: [Bias, Chance, Random error, Measurement error]
     answer: 0
     why:
-      - This is the slide's answer. A systematic baseline difference (for example from an unconcealed allocation) is selection bias.
-      - Chance imbalance can happen, but the slide treats a baseline difference as bias.
-      - Random error is the same idea as chance.
-      - Measurement error is about how outcomes are measured, not who is in each group.
+      - "Correct (the slide's answer). A systematic difference between the groups at the start, such as sicker patients in one arm (for example from unconcealed allocation), is bias, specifically selection bias (slide 42)."
+      - "Wrong here: chance imbalance can happen, but the slide treats a baseline difference between groups as bias."
+      - "Wrong: random error is the same idea as chance."
+      - "Wrong: measurement error concerns how outcomes are measured, not who is in each group."
+    objective: "A systematic baseline difference between trial groups is selection bias."
     src: { page: 42, quote: "Difference between groups at the start e.g. more severe illness is:\n  a. Bias\n  b. Chance\n  c. Random error" }
     status: unverified
   - id: res.L07.049
@@ -606,12 +641,14 @@ items:
     options: [Detection bias, Sampling bias, Selection bias, Recall bias]
     answer: 2
     why:
-      - Detection bias is about how outcomes are measured.
-      - Sampling bias is about how the sample represents the population.
-      - Knowing the next allocation lets recruiters choose who enters, which is selection bias, prevented by concealment.
-      - Recall bias is about remembering past exposure, as in case-control studies.
+      - "Wrong: detection bias is about how outcomes are measured."
+      - "Wrong: sampling bias is about how well the sample represents the population."
+      - "Correct. If recruiters know the next allocation, they can choose who enters each group, which is selection bias (slide 43); allocation concealment prevents it."
+      - "Wrong: recall bias is about remembering past exposure, as in case-control studies."
+    objective: "Recruiting with knowledge of the upcoming allocation causes selection bias; allocation concealment prevents it."
     src: { page: 43, quote: "When people are asked to take part in a trial based on knowledge of which study group they will be allocated:\n  a. Detection bias\n  b. Sampling bias\n  c. Selection bias" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.050
     kind: mcq
     topic: concealment
@@ -619,13 +656,15 @@ items:
     options: [Ascertainment bias, Selection bias, Recall bias, Publication bias, Bias in handling dropout]
     answer: 1
     why:
-      - Ascertainment bias is reduced by blinding.
-      - Random allocation (with concealment) stops investigators choosing who gets what, which is selection bias.
-      - Recall bias is a case-control problem.
-      - Publication bias happens after the trial, when results are or are not published.
-      - Dropout bias is handled by intention-to-treat analysis.
+      - "Wrong: ascertainment bias (biased outcome assessment) is reduced by blinding."
+      - "Correct. Random allocation, with concealment, stops investigators choosing who gets which treatment, so it reduces selection bias (slide 27)."
+      - "Wrong: recall bias is a case-control problem."
+      - "Wrong: publication bias happens after the trial, when results are or are not published."
+      - "Wrong: bias from dropouts is handled by intention-to-treat analysis."
+    objective: "Randomisation reduces selection bias; blinding reduces ascertainment bias; ITT handles dropout bias."
     src: { page: 27, quote: "Randomization:\n  \"It eliminates bias in treatment assignment,\" specifically selection bias and confounding.\n  \"It facilitates blinding (masking) of the identity of treatments from investigators, participants, and assessors.\"\n  \"It permits the use of probability theory to express the likelihood that any difference in outcome between treatment groups merely indicates chance.\"" }
     status: unverified
+    tags: [slide-question]
   # ---------------- effect-measures (slides 51-63) ----------------
   - id: res.L07.051
     kind: card
@@ -707,20 +746,41 @@ items:
         options: ["CER 20%, EER 6.67%", "CER 6.67%, EER 20%", "CER 9%, EER 3%", "CER 10%, EER 3%"]
         answer: 0
         why: CER = 9/45 = 20% in the untreated contacts; EER = 3/45 = 6.67% in those given isoniazid.
+        why_options:
+          - "Right: CER = 9/45 = 20% (untreated contacts); EER = 3/45 = 6.67% (isoniazid)."
+          - "Wrong: the two rates are swapped; the control group is the one without isoniazid."
+          - "Wrong: 9% and 3% divide by 100 instead of the 45 in each group."
+          - "Wrong: 10% wrongly uses the 10 children who already had TB."
       - question: What is the absolute risk reduction (ARR)?
         options: ["13.33%", "6.67%", "0.67", "3.0"]
         answer: 0
         why: ARR = CER - EER = 20% - 6.67% = 13.33%.
+        why_options:
+          - "Right: ARR = CER − EER = 20% − 6.67% = 13.33%."
+          - "Wrong: 6.67% is the EER, not the difference."
+          - "Wrong: 0.67 is the RRR."
+          - "Wrong: 3.0 is CER/EER, the inverse of the risk ratio."
       - question: What is the relative risk reduction (RRR)?
         options: ["0.67 (67%)", "0.33 (33%)", "13.33%", "3.0 (300%)"]
         answer: 0
         why: RRR = 13.33 / 20 = 0.67. Isoniazid removed two thirds of the risk.
+        why_options:
+          - "Right: RRR = 13.33/20 = 0.67: isoniazid removed two-thirds of the risk."
+          - "Wrong: 0.33 is the risk ratio EER/CER, not the reduction."
+          - "Wrong: 13.33% is the ARR."
+          - "Wrong: 3.0 is CER/EER."
       - question: What is the number needed to treat (NNT)?
         options: ["7.5, so 8 children", "13, so 13 children", "20, so 20 children", "3, so 3 children"]
         answer: 0
         why: NNT = 1 / 0.1333 = 7.5; round up to 8 children treated to prevent one case. The slide prints 7.69 (that is 1 / 0.13), but the rounded answer is the same, 8.
+        why_options:
+          - "Right: NNT = 1/0.1333 = 7.5, rounded up to 8 children."
+          - "Wrong: 13 comes from 1/ARR read as 13.33, the ARR itself."
+          - "Wrong: 20 is the CER."
+          - "Wrong: 3 is the number of cases in the treated group."
     src: { page: 59, quote: "| | Got TB | Did not get TB | Total |\n|---|---|---|---|\n| INH | 3 | 42 | 45 |\n| No INH | 9 | 36 | 45 |\n  CER = 9/45 = 20%\n  EER = 3/45 = 6.67%\n  Calculate ARR = 13.33%\n  Calculate RRR = 0.67\n  Calculate NNT = 1 / 13.33 = 7.69" }
     status: unverified
+    update: { text: "NNT is rounded up to the next whole patient, as this lecture does. res.L19's slides truncate instead (1/0.19 = 5.26 printed as 5; 1/0.16 = 6.25 as 6). Write the rounded-up value; in an L19 slide question whose options carry only the slide's number, pick that.", ref: "Altman DG, BMJ 1998;317:1309; Oxford Centre for Evidence-Based Medicine, NNT guidance" }
     tags: [high-yield]
   - id: res.L07.058
     kind: case
@@ -733,16 +793,32 @@ items:
         options: ["EER 0.07, CER 0.22", "EER 0.22, CER 0.07", "EER 0.13, CER 0.40", "EER 0.07, CER 0.15"]
         answer: 0
         why: EER = 13/180 = 0.07 (zidovudine); CER = 40/183 = 0.22 (placebo).
+        why_options:
+          - "Right: EER = 13/180 = 0.07 (zidovudine), CER = 40/183 = 0.22 (placebo)."
+          - "Wrong: the two rates are swapped."
+          - "Wrong: 0.13 and 0.40 divide by 100 instead of the group sizes."
+          - "Wrong: 0.15 is the ARR, not the CER."
       - question: What are the relative risk reduction (RRR) and absolute risk reduction (ARR)?
         options: ["RRR 68%, ARR 0.15", "RRR 15%, ARR 0.68", "RRR 32%, ARR 0.15", "RRR 68%, ARR 0.29"]
         answer: 0
         why: RRR = (0.22 - 0.07) / 0.22 = 68%; ARR = 0.22 - 0.07 = 0.15.
+        why_options:
+          - "Right: RRR = (0.22 − 0.07)/0.22 = 68%; ARR = 0.22 − 0.07 = 0.15."
+          - "Wrong: the two measures are swapped."
+          - "Wrong: 32% is the risk ratio (0.07/0.22), not the reduction."
+          - "Wrong: 0.29 is not the difference of the two rates."
       - question: "The slide prints RR = 3.14 and NNT = 100/15 = 6. What should you write?"
         options: ["RR = EER/CER = 0.33; NNT = 6.7, so 7", "RR = 3.14; NNT = 6, so 6 people", "RR = 0.68; NNT = 15, so 15", "RR = 3.14; NNT = 6.7, so 7"]
         answer: 0
         why: "3.14 is CER/EER, the inverse. The risk ratio of treated over untreated is 0.07/0.22 = about 0.33 (protective). 100/15 = 6.7, and NNT is always rounded up, so 7. With the unrounded rates (13/180 = 0.072, 40/183 = 0.219) the ARR is 0.146, the RRR 67% and the NNT 6.8, still rounded up to 7."
+        why_options:
+          - "Right: RR = EER/CER = 0.33 (protective), and NNT = 100/15 = 6.7, rounded up to 7."
+          - "Wrong: 3.14 is CER/EER, the inverse, and NNT is rounded up, not down."
+          - "Wrong: 0.68 is the RRR, and 15 is the ARR in percent, not the NNT."
+          - "Wrong: the NNT is right but 3.14 is the inverted ratio."
     src: { page: 60, quote: "| Outcome | Zidovudine | Placebo | Total |\n|---|---|---|---|\n| Infants HIV infected | 13 | 40 | 53 |\n| Non HIV Infected Infants | 167 | 143 | 11 |\n| Total | 180 | 183 | 363 |\nCompute all possible measures of association. Interpret the obtained results:\n  EER = 13 / 180 = 0.07\n  CER = 40 / 183 = 0.22\n  RR = 3.14\n  RRR = 0.22 - 0.07 / 0.22 = 68%\n  ARR = 0.22 - 0.07 = 0.15\n  NNT = 1 / 15% = 100 / 15 = 6" }
     status: unverified
+    update: { text: "NNT is rounded up to the next whole patient, as this lecture does. res.L19's slides truncate instead (1/0.19 = 5.26 printed as 5; 1/0.16 = 6.25 as 6). Write the rounded-up value; in an L19 slide question whose options carry only the slide's number, pick that.", ref: "Altman DG, BMJ 1998;317:1309; Oxford Centre for Evidence-Based Medicine, NNT guidance" }
   - id: res.L07.059
     kind: mcq
     topic: effect-measures
@@ -752,10 +828,11 @@ items:
     options: [The control event rate, The relative risk reduction, The absolute risk reduction, The number needed to treat]
     answer: 1
     why:
-      - The control event rate (CER) is just the control group's 5%.
-      - "\"In relative terms\" is relative risk reduction (RRR): (5 - 1) / 5 = 80%."
-      - The absolute risk reduction (ARR) is the absolute difference, 4%.
-      - The number needed to treat (NNT) is 1 / ARR = 25.
+      - "Wrong: the control event rate is just the control group's 5%; it compares nothing."
+      - "Correct. 'In relative terms' means the reduction relative to the control rate: RRR = (CER − EER)/CER = (5 − 1)/5 = 80% (slide 55)."
+      - "Wrong: the absolute risk reduction is the plain difference, 4%; it would answer 'by how much in absolute terms'."
+      - "Wrong: the NNT (1/ARR = 25) tells how many must be treated to prevent one event, not the relative decrease."
+    objective: "The relative risk reduction expresses the treatment's effect relative to the control event rate: (CER − EER)/CER."
     src: { page: 55, quote: "Relative Risk Reduction (RRR):\n  Is the extent to which a treatment reduces a risk, in comparison with patients not receiving the treatment of interest.\n  However does not discriminate between huge absolute treatment effects and trivial ones.\n  RRR = CER - EER / CER" }
     status: unverified
   - id: res.L07.060
@@ -770,11 +847,12 @@ items:
       - A greater RRR and lower baseline risk
     answer: 0
     why:
-      - Absolute risk reduction (ARR) = RRR x baseline risk, so both being high gives the biggest ARR and the smallest NNT.
-      - Both low gives the smallest ARR and the largest NNT.
-      - The lower RRR shrinks the ARR.
-      - A lower RRR always raises the NNT for a given baseline risk.
-      - The low baseline risk shrinks the ARR.
+      - "Correct. ARR = RRR × baseline risk (slide 56), and NNT = 1/ARR. A greater RRR and a higher baseline risk give the largest ARR and so the smallest NNT."
+      - "Wrong: both low give the smallest ARR and the largest NNT."
+      - "Wrong: the lower RRR shrinks the ARR and raises the NNT."
+      - "Wrong: for any given baseline risk a lower RRR raises the NNT."
+      - "Wrong: the low baseline risk shrinks the ARR, as slide 56 shows (same 50% RRR, NNT 4 vs 4000)."
+    objective: "NNT = 1/(RRR × baseline risk), so NNT is lowest when both the RRR and the baseline risk are high."
     src: { page: 56, quote: "Importance of NNT\n| CER | EER | RRR | ARR | NNT |\n|---|---|---|---|---|\n| 50% | 25% | 50% | 25% | 4 |\n| 5% | 2.50% | 50% | 2.50% | 40 |\n| 0.05% | 0.025% | 50% | 0.03% | 4000 |" }
     status: unverified
     tags: [high-yield]
@@ -789,13 +867,14 @@ items:
       - RR = 1.0, RRR = 30%, ARR 20%, NNT 20
     answer: 1
     why:
-      - RR is treated over control, 10/20 = 0.5, not 2.0.
-      - RR = 10/20 = 0.5; RRR = 1 - 0.5 = 50%; ARR = 20 - 10 = 10%; NNT = 1/0.10 = 10.
-      - RR is upside down; it is 0.5.
-      - None of these numbers fit.
+      - "Wrong: RR is treated over control, 10/20 = 0.5, not 2.0, and the RRR is 50%."
+      - "Correct. RR = 10/20 = 0.5; RRR = 1 − RR = 50%; ARR = 20% − 10% = 10%; NNT = 1/0.10 = 10 (slide 53)."
+      - "Wrong: the RR is upside down; it is 0.5."
+      - "Wrong: none of these numbers fit the data."
+    objective: "With CER 20% and EER 10%: RR = 0.5, RRR = 50%, ARR = 10%, NNT = 10."
     src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.062
     kind: case
     topic: effect-measures
@@ -807,14 +886,29 @@ items:
         options: ["12%", "60%", "8%", "40%"]
         answer: 0
         why: The absolute risk reduction is ARR = control event rate (CER) - experimental event rate (EER) = 20% - 8% = 12%.
+        why_options:
+          - "Right: ARR = CER − EER = 20% − 8% = 12%."
+          - "Wrong: 60% is the RRR."
+          - "Wrong: 8% is the EER."
+          - "Wrong: 40% is the risk ratio (8/20)."
       - question: What is the relative risk reduction (RRR)?
         options: ["60%", "12%", "40%", "2.5"]
         answer: 0
         why: RRR = (20 - 8) / 20 = 60%.
+        why_options:
+          - "Right: RRR = (20 − 8)/20 = 60%."
+          - "Wrong: 12% is the ARR."
+          - "Wrong: 40% is the risk ratio EER/CER."
+          - "Wrong: 2.5 is CER/EER."
       - question: What is the number needed to treat (NNT), and how do you report it?
         options: ["9 patients for one year", "8.3 patients for one year", "12 patients for one year", "60 patients for one year"]
         answer: 0
         why: NNT = 100 / 12 = 8.3, rounded up to 9, and an NNT always carries its time frame (one year here).
+        why_options:
+          - "Right: NNT = 100/12 = 8.3, rounded up to 9, reported with its time frame (one year)."
+          - "Wrong: an NNT is a whole number of patients, rounded up."
+          - "Wrong: 12 is the ARR in percent."
+          - "Wrong: 60 is the RRR in percent."
     src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
     status: unverified
   # ---------------- chance (slides 64-68) ----------------
@@ -878,11 +972,12 @@ items:
     options: ["0.03", "0.06", "0.07", "0.09", "0.15"]
     answer: 0
     why:
-      - The 95% CI excludes 1, so p must be below 0.05; and the upper limit 0.98 is close to 1, so p is just under 0.05.
-      - p = 0.06 would give a CI that just crosses 1.
-      - A CI with p = 0.07 would include 1.
-      - A CI with p = 0.09 would include 1.
-      - A CI with p = 0.15 would clearly include 1.
+      - "Correct. The 95% CI (0.59-0.98) does not include 1, the null value for a relative risk, so p must be below 0.05; the upper limit is close to 1, so p is just under 0.05 (slide 65)."
+      - "Wrong: p = 0.06 would go with a CI that just crosses 1."
+      - "Wrong: p = 0.07 would go with a CI that includes 1."
+      - "Wrong: p = 0.09 would go with a CI that includes 1."
+      - "Wrong: p = 0.15 would go with a CI that clearly includes 1."
+    objective: "A 95% CI for a ratio that excludes 1 means p < 0.05; a limit close to 1 means p is just under 0.05."
     src: { page: 65, quote: "Confidence intervals:\n  show a range within which the true effect of the intervention is likely to be.\n  a confidence interval that includes the value of no effect (e.g. RR=1 or RRR=0) shows that the intervention group is not statistically significantly different from the control." }
     status: unverified
     tags: [high-yield]
@@ -915,14 +1010,27 @@ items:
         options: ["10/90 = 0.11", "20/100 = 0.20", "10/100 = 0.10", "20/90 = 0.22"]
         answer: 0
         why: Per protocol keeps only those who got surgery, so the 10 early strokes vanish from the numerator and denominator.
+        why_options:
+          - "Right: per protocol keeps only the 90 operated, so 10/90 = 0.11; the 10 early strokes vanish."
+          - "Wrong: 20/100 counts all strokes over everyone randomised: that is the ITT rate."
+          - "Wrong: 10/100 drops the early strokes but keeps their patients in the denominator."
+          - "Wrong: 20/90 mixes the ITT numerator with the per-protocol denominator."
       - question: What does each analysis show, as relative risk reduction (RRR), per protocol and by intention-to-treat (ITT)?
         options: ["Per protocol RRR 0.45; ITT RRR 0", "Both analyses show RRR 0.45", "Per protocol RRR 0; ITT RRR 0.45", "Both analyses show RRR 0"]
         answer: 0
         why: Per protocol 0.11 vs 0.20 gives RRR 0.45; ITT counts everyone, 20/100 vs 20/100, so RRR 0.
+        why_options:
+          - "Right: per protocol 0.11 vs 0.20 gives RRR 0.45; ITT 20/100 vs 20/100 gives RRR 0."
+          - "Wrong: ITT counts the early strokes, so its RRR is 0."
+          - "Wrong: the two analyses are swapped."
+          - "Wrong: per protocol shows a spurious benefit (RRR 0.45)."
       - question: Which one shows the underlying truth?
         options: [Intention to treat, Per protocol]
         answer: 0
         why: The ITT analysis suggests the true effect is zero; per protocol made surgery look good by dropping the sickest patients (Montori, CMAJ 2001).
+        why_options:
+          - "Right: ITT keeps everyone as randomised, so it shows the true effect, here none (slide 71)."
+          - "Wrong: per protocol dropped the sickest patients and made surgery look good."
     src: { page: 71, quote: "Per protocol analysis of the treatment group (surgery + acetylsalicylic acid [ASA]) includes only those patients who adhered to the protocol (in this case, those who received surgery); \"nonadherent\" patients (those who died before having the opportunity to undergo surgery) are excluded.\nWith this analysis, the event rate is 0.11 in the surgery + ASA arm and 0.20 in the control arm, which represents a relative risk reduction (RRR) of 0.45.\nThe intention-to-treat analysis, which counts all events in all randomized patients, shows equal event rates (0.20) in both arms and no risk reduction. This analysis suggests the underlying truth, a treatment effect of zero." }
     status: unverified
     tags: [high-yield]
@@ -937,10 +1045,10 @@ items:
   - id: res.L07.121
     kind: card
     topic: itt
-    front: "Slide 72 shows a table of 523 randomised patients: Drug A or Drug B, and intensive or conventional insulin. How do you read it?"
+    front: "Slide 72 shows a table of randomised patients (printed total 523): Drug A or Drug B, and intensive or conventional insulin. How do you read it?"
     back: >-
-      Each patient falls in one cell of a two-by-two grid: Drug A 155 (72 intensive, 83 conventional), Drug B 378 (194 intensive, 184 conventional);
-      intensive insulin 266 and conventional insulin 267, total 523. It looks like a factorial allocation, and under intention to treat each patient
+      The slide's printed total (523) is a typo: the cells add up to 533. Each patient falls in one cell of a two-by-two grid: Drug A 155 (72 intensive, 83 conventional), Drug B 378 (194 intensive, 184 conventional);
+      intensive insulin 266 and conventional insulin 267. It looks like a factorial allocation, and under intention to treat each patient
       is analysed in the cell they were randomised to. The slide was shown without explanation in the recorded lecture, so this reading is ours, not the lecturer's.
     src: { page: 72, quote: "Treatment group\nIntensive Conventional Total\ninsulin insulin\nDrug A 72 83 155\nDrug B 194 184 378\nTotal 266 267 523" }
     status: unverified
@@ -965,13 +1073,14 @@ items:
       - All subjects must agree to be randomized and to take the treatment of their group.
     answer: 1
     why:
-      - A run-in period is about choosing compliant subjects, not about analysis.
-      - Analyse as randomized, whatever happened afterwards.
-      - That describes per-protocol analysis.
-      - That is consent to randomization, not an analysis method.
+      - "Wrong: a run-in period selects compliant subjects before randomisation; it is not an analysis method."
+      - "Correct. Intention to treat analyses everyone in the group to which they were randomised, whether or not they adhered (slide 69). It keeps the balance that randomisation created."
+      - "Wrong: including only those who took the drug throughout is per-protocol analysis."
+      - "Wrong: agreeing to be randomised is consent, not an analysis method."
+    objective: "Intention-to-treat analysis includes every randomised subject in the group assigned, regardless of adherence."
     src: { page: 69, quote: "Intention-to-treat analysis: all study participants are included in the analyses as part of the groups to which they were randomized regardless of whether they completed the study or not\nPer protocol analysis: excludes patients who deviate from protocol" }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.075
     kind: mcq
     topic: itt
@@ -983,12 +1092,14 @@ items:
       - All of the above
     answer: 3
     why:
-      - True, but not the only reason.
-      - True, but not the only reason.
-      - True, but not the only reason.
-      - Losses shrink the sample (power) and are rarely random, so they bias the result (internal validity).
+      - "True but incomplete: losses shrink the sample and the power, but they also bias the results."
+      - "True but incomplete: losses harm internal validity, and they also cut power."
+      - "True but incomplete: those lost may differ (more side effects), which is one way the bias arises."
+      - "Correct. Loss to follow-up shrinks the sample (less power) and is rarely random, so those who leave differ from those who stay (for example more side effects), biasing the conclusions and harming internal validity (slide 76)."
+    objective: "Loss to follow-up reduces power and, because it is rarely random, biases results and threatens internal validity."
     src: { page: 76, quote: "Investigators worry about lost-to-follow-up:\n  a. Because it reduces the power of the study.\n  b. Because it often has a negative influence on internal validity.\n  c. Because subjects lost-to-follow-up may have a higher rate of side effects than those that remain in the study resulting in biased conclusions.\n  d. All of the above\nAnswer: d" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.076
     kind: mcq
     topic: itt
@@ -1001,13 +1112,15 @@ items:
       - All of the above
     answer: 0
     why:
-      - This is the slide's answer. A very selected sample is unlike everyday patients, so the results generalize poorly.
-      - A homogeneous sample can help internal validity, but that is not the problem being asked about.
-      - True in practice, but the slide keys external validity.
-      - True in practice, but the slide keys external validity.
-      - "\"All of the above\" is defensible, but the slide keys decreased external validity."
+      - "Correct (the slide's answer). Excessive exclusions leave a highly selected sample unlike everyday patients, so the results generalise poorly: decreased external validity (slide 77)."
+      - "Wrong here: a homogeneous sample can help internal validity, but that is not the problem the slide asks about."
+      - "Defensible in practice, but the slide keys decreased external validity."
+      - "Defensible in practice, but the slide keys decreased external validity."
+      - "Defensible, but the slide keys decreased external validity, so choose that in the exam."
+    objective: "Excessive exclusion criteria reduce external validity (generalisability)."
     src: { page: 77, quote: "Excessive exclusion criteria may result in which of the following:\n  a. Decreased external validity\n  b. Increased internal validity\n  c. Problems with recruitment\n  d. Increased costs\n  e. All of the above\nAnswer: a" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.077
     kind: mcq
     topic: itt
@@ -1019,10 +1132,11 @@ items:
       - It is not optimal for measuring benefit of the intervention
     answer: 2
     why:
-      - Intention-to-treat (ITT) ignores compliance.
-      - It is the best estimate of benefit, not of harm.
-      - Analyse as randomized.
-      - It is the optimal estimate of benefit.
+      - "Wrong: ITT ignores compliance; analysing by compliance is per protocol."
+      - "Wrong: ITT is the optimal estimate of benefit, not of harm (slide 78)."
+      - "Correct. ITT follows the original randomised assignment, whatever happened afterwards (slide 78)."
+      - "Wrong: slide 78 says ITT is the optimal estimate of benefit."
+    objective: "ITT analyses subjects by their original randomised assignment and gives the best estimate of benefit."
     src: { page: 78, quote: "Which of the followings is CORRECT about Intention to treat?\n  a. Analysis is according to whether they comply with treatment or not\n  b. Optimal estimate of the true harm of the intervention\n  c. Performing the analysis of RCTs according to original randomised assignment\n  d. Not optimal for measuring benefit of the intervention" }
     status: unverified
   # ---------------- ethics (slides 79-85, 101-105) ----------------
@@ -1117,13 +1231,14 @@ items:
       - One drug is more effective, but the other is easier to take with fewer side effects.
     answer: 2
     why:
-      - If we already knew they were equal, there would be no question to test.
-      - Known extra toxicity would make giving that drug unethical.
-      - Genuine uncertainty about which is better is equipoise.
-      - If one is known to be better, withholding it is unethical.
+      - "Wrong: if the drugs were known to be equal, there would be no question to test."
+      - "Wrong: known extra toxicity would make giving that drug unethical."
+      - "Correct. Equipoise is genuine uncertainty about which treatment is better (slide 82); only then is it ethical to let chance decide which one a patient gets."
+      - "Wrong: if one drug is known to be more effective, withholding it is unethical."
+    objective: "Equipoise, genuine uncertainty about which treatment is better, is the ethical basis for randomisation."
     src: { page: 82, quote: "Equipoise: Is a state of mind characterized by genuine uncertainty about the appropriate course of action, that is, to give or withhold a particular treatment.\nIt is ethical to conduct an experimental study only when there is a state of equipoise in the expert community:\n  Sufficient belief to justify exposing subjects to treatment\n  Sufficient doubt to justify withholding treatment from subjects" }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   # ---------------- appraisal (slides 86-96) ----------------
   - id: res.L07.086
     kind: enumerate
@@ -1273,12 +1388,14 @@ items:
       - Eliminates the need for monitoring compliance
     answer: 1
     why:
-      - Every trial needs standardization; it is not specific to crossover.
-      - The first treatment can carry over into the second period, so a washout is needed.
-      - A crossover suits chronic stable disease only, which narrows generalisability.
-      - Compliance must still be monitored in each period.
+      - "Wrong: every trial needs standardisation; it is not specific to crossover."
+      - "Correct. In a crossover the first treatment can leave residual (carryover) effects into the second period, so the design must allow for them with a washout (slide 19)."
+      - "Wrong: crossover suits chronic stable disease only, which narrows generalisability."
+      - "Wrong: compliance must still be monitored in each period."
+    objective: "A crossover design must account for residual (carryover) effects, usually with a washout period."
     src: { page: 19, quote: "Question 5: In a RCT, a planned crossover design:\n  a. Requires standardization\n  b. Must take into account possible residual effects\n  c. Enhances generalisability of the study\n  d. Eliminates need for monitoring compliance/non compliance" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.100
     kind: card
     topic: practice
@@ -1299,13 +1416,15 @@ items:
       - None of the above is true
     answer: 2
     why:
-      - Cohorts can be retrospective too, so this is not generally true.
-      - The slide keys the confounding option; generalisability depends on the trial.
-      - Randomization balances known and unknown confounders, which a cohort cannot do.
-      - Only the confounding statement is keyed true.
-      - The confounding statement is true.
+      - "Wrong: cohorts can be retrospective, so 'both prospective' is not generally true."
+      - "Wrong here: generalisability depends on each trial's entry criteria; the slide keys the confounding statement."
+      - "Correct. Randomisation balances known and unknown confounders between the groups, which an observational cohort cannot do, so RCT results are less likely to be confounded (slide 108)."
+      - "Wrong: only the confounding statement is keyed true."
+      - "Wrong: the confounding statement is true."
+    objective: "Because of randomisation, RCT results are less affected by confounding than cohort results."
     src: { page: 108, quote: "When comparing randomized controlled trials (RCT) to cohort studies, which of the following is generally true?\n  a. Both are prospective\n  b. The results of the RCT are less likely to be generalisable than the results of the cohort study.\n  c. The results of the RCT are less likely to be affected by confounding\n  d. A, B and C are all true\n  e. None of the above statements is true" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.102
     kind: mcq
     topic: practice
@@ -1317,13 +1436,14 @@ items:
       - Introduce observer and subject bias
     answer: 2
     why:
-      - Comparable groups come from randomization.
-      - Sampling variation is reduced by a larger sample.
-      - Hiding the treatment from both subject and observer stops each from biasing the outcome.
-      - Blinding removes these biases.
+      - "Wrong: comparable groups come from randomisation."
+      - "Wrong: sampling variation is reduced by a larger sample."
+      - "Correct. Hiding the allocation from both the subject and the observer stops either from biasing the reported or assessed outcome (slide 47)."
+      - "Wrong: blinding removes these biases; it does not introduce them."
+    objective: "Double blinding prevents subject and observer bias in the outcome."
     src: { page: 47, quote: "Step 10 - Ensure Blinding:\n  Knowledge of whether the participant is in a treatment or control group can influence behaviour\n  Overcome through blinding the participants and/or observer and/or data reviewer" }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.103
     kind: mcq
     topic: practice
@@ -1335,13 +1455,14 @@ items:
       - Reduce ascertainment bias
     answer: 2
     why:
-      - It helps blinding, but that is not its main purpose.
-      - Measurement depends on protocols, not on allocation.
-      - Randomization makes the groups comparable at baseline, including on unknown factors.
-      - Ascertainment bias is reduced by blinding.
+      - "Wrong: randomisation can help blinding, but that is not its main purpose."
+      - "Wrong: measurement depends on the protocol, not on allocation."
+      - "Correct. The major purpose of random assignment is to make the groups comparable at baseline, including on unknown factors (slide 110), so a difference at the end can be attributed to the treatment."
+      - "Wrong: ascertainment bias is reduced by blinding."
+    objective: "Random assignment makes trial groups comparable on baseline characteristics, known and unknown."
     src: { page: 110, quote: "The major purpose of random assignment in a RCT is to:\n  a. Facilitate double blinding\n  b. Facilitate measurement of outcome variables\n  c. Ensure study groups are comparable on baseline characteristics\n  d. Reduce ascertainment bias." }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.104
     kind: mcq
     topic: practice
@@ -1353,12 +1474,14 @@ items:
       - Small studies of 20-80 subjects looking at the toxic and pharmacological effects of drugs
     answer: 3
     why:
-      - Large numbers belong to phase 3.
-      - Post-marketing surveillance is phase 4.
-      - Multicentre trials are typically phase 3.
-      - Phase 1 is the first, small, safety and pharmacology step.
+      - "Wrong: large numbers comparing treatments belong to phase 3."
+      - "Wrong: post-marketing surveillance after approval is phase 4."
+      - "Wrong: multicentre efficacy trials against standard treatment are typically phase 3."
+      - "Correct. Phase 1 trials are small (about 20-80 subjects) and study the toxic and pharmacological effects of the drug, the first step in humans (slide 111)."
+    objective: "Phase 1 trials are small studies (20-80 subjects) of a drug's toxicity and pharmacology."
     src: { page: 111, quote: "Phase 1 trials are:\n  a. Trials with large number of subjects are recruited\n  b. Done for post marketing surveillance\n  c. Multi-centered\n  d. Small studies with 20-80 patients looking at toxic & pharmacological effects of drugs\nAnswer: d" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.105
     kind: mcq
     topic: practice
@@ -1373,10 +1496,11 @@ items:
       - A simple random sample
     answer: 2
     why:
-      - Nobody was assigned to use a phone.
-      - An experiment needs the investigator to assign the exposure.
-      - The investigators only looked at records of what people did, so it is observational.
-      - A simple random sample is a sampling method, not a design.
+      - "Wrong: nobody was assigned to use a phone."
+      - "Wrong: an experiment needs the investigator to assign the exposure, with or without randomisation."
+      - "Correct. The investigators only looked at records of what people had done; they assigned nothing (slide 112). A study in which the investigator observes exposures is observational."
+      - "Wrong: a simple random sample is a sampling method, not a study design."
+    objective: "A study in which investigators only observe exposures from records, assigning nothing, is observational."
     src: { page: 112, quote: "Does using a cell phone while driving make an accident more likely? Researchers compared telephone company and police records to find 699 people who had cell phones and were also involved in an auto accident. Using phone billing records, they compared cell phone use in the period of the accident with cell phone use the same period on a previous day. Result: the risk of an accident was four times higher when using a cell phone. This study is:\n  a. A randomized comparative experiment\n  b. An experiment but without randomization\n  c. An observational study\n  d. A simple random sample\nAnswer: c" }
     status: unverified
   - id: res.L07.106
@@ -1386,10 +1510,11 @@ items:
     options: [Study of risk factors, Preventive trial, Therapeutic trial, Health system evaluation trial]
     answer: 0
     why:
-      - Exposing people to a risk factor on purpose is unethical, so risk factors are studied by observation.
-      - Preventive trials are experiments.
-      - Therapeutic trials are experiments.
-      - New ways of delivering services can be tested by experiment.
+      - "Correct (the exception). Deliberately exposing people to a risk factor would be unethical, so risk factors are studied by observation (slide 113)."
+      - "Wrong: preventive trials (for example vaccines) are experiments."
+      - "Wrong: therapeutic trials are experiments."
+      - "Wrong: new ways of delivering services can be tested by experiment."
+    objective: "Risk factors are studied observationally because assigning harmful exposures is unethical; prevention, treatment and service trials can be experimental."
     src: { page: 113, quote: "8. Experimental study can be used in the following setting except:\n  (a) Study of risk factors\n  (b) Preventive trial\n  (c) Therapeutic trial\n  (d) Health system evaluation trial\nAnswer: a" }
     status: unverified
   - id: res.L07.107
@@ -1408,12 +1533,14 @@ items:
     options: [Post-marketing surveillance, Clinical trial, Animal studies, None of the above]
     answer: 0
     why:
-      - Phase IV follows the drug after approval to catch rare and long-term effects.
-      - Phases I to III are the pre-approval clinical trials.
-      - Animal studies are preclinical.
-      - Post-marketing surveillance is correct.
+      - "Correct. Phase IV follows the drug after approval and marketing (post-marketing surveillance) to catch rare and long-term effects (slide 115)."
+      - "Wrong: phases I to III are the pre-approval clinical trials."
+      - "Wrong: animal studies are preclinical."
+      - "Wrong: post-marketing surveillance is correct."
+    objective: "Phase IV is post-marketing surveillance."
     src: { page: 115, quote: "Phase IV of clinical trial is:\n  (a) Post marketing surveillance\n  (b) Clinical trial\n  (c) Animal studies\n  (d) None of the above\nAnswer: a" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.109
     kind: order
     topic: practice
@@ -1433,12 +1560,14 @@ items:
     options: [Analyzer, Observer, Subject, All of the above]
     answer: 2
     why:
-      - The analyzer is blinded only in triple blinding.
-      - The observer is added in double blinding.
-      - Single blinding hides the group from the subject only.
-      - All three is triple blinding.
+      - "Wrong: the analyser is blinded only in triple blinding."
+      - "Wrong: the observer is added in double blinding."
+      - "Correct. Single blinding hides the allocation from the subject only (slide 117)."
+      - "Wrong: subject, observer and analyser together are triple blinding."
+    objective: "Single blinding hides the group from the subject; double adds the observer; triple adds the analyst."
     src: { page: 117, quote: "In single blinding, … is unaware of the status of the subject?\n  (a) Analyzer\n  (b) Observer\n  (c) Subject\n  (d) All of the above" }
     status: unverified
+    tags: [slide-question]
   - id: res.L07.111
     kind: order
     topic: practice
@@ -1457,13 +1586,14 @@ items:
     options: [Blinding, Statistical analysis, Randomization, None of the above]
     answer: 2
     why:
-      - Blinding prevents measurement bias.
-      - Analysis can adjust only for measured confounders, after the fact.
-      - Randomization balances known and unknown confounders at the design stage.
-      - Randomization is correct.
+      - "Wrong: blinding prevents measurement and assessment bias, not confounding at allocation."
+      - "Wrong: analysis can adjust only for measured confounders, after the fact."
+      - "Correct. Randomisation balances known and unknown confounders at the design stage (slide 26); it is the tool for controlling confounding in an experiment."
+      - "Wrong: randomisation is correct."
+    objective: "Randomisation controls known and unknown confounders at the design stage of an experiment."
     src: { page: 26, quote: "Step 8 - Randomization. Randomization avoids bias by:\n  Ensuring unpredictability of next assignment\n  Reduces baseline differences in risk between treatment and control groups.\n  Only way to control for unknown factors\n  should make both groups similar in terms of the distribution of confounding variables\n  larger the randomized groups, the greater the probability of equal baseline risks." }
     status: unverified
-    tags: [high-yield]
+    tags: [slide-question, high-yield]
   - id: res.L07.113
     kind: mcq
     topic: practice
@@ -1475,10 +1605,11 @@ items:
       - It always leads to Food and Drug Administration (FDA) approval of a new drug.
     answer: 0
     why:
-      - This is the slide's answer. Phase I finds a safe dose, which phase II then tests for efficacy.
-      - Phase II usually studies one condition.
-      - The first human experience is phase I.
-      - Many drugs fail at phase II or III.
+      - "Correct (the slide's answer). Phase I finds a safe dose, and phase II uses that dose to test efficacy in patients with the condition (slide 120)."
+      - "Wrong: phase II usually studies one condition."
+      - "Wrong: the first human experience is phase I."
+      - "Wrong: many drugs fail at phase II or III."
+    objective: "Phase II tests efficacy at the dose found safe in phase I."
     src: { page: 120, quote: "Which one of the following characterizes phase II drug testing?\n  a. It uses a single dose of drug determined from the Phase I experience.\n  b. It always treats divergent pathologies in a single trial.\n  c. It is the first human clinical experience with a new agent.\n  d. It always leads to a new drug approval from FDA." }
     status: unverified
   - id: res.L07.114
@@ -1492,10 +1623,11 @@ items:
       - Randomization and triple blind
     answer: 1
     why:
-      - A patient always knows whether they are getting psychotherapy, so double blinding is impossible.
-      - Randomize, but the label stays open because therapy versus a pill cannot be hidden.
-      - Both arms are active treatments; no placebo is being compared.
-      - Triple blinding is impossible when patients can see their treatment.
+      - "Wrong: a patient always knows whether he is getting psychotherapy, so double blinding is impossible."
+      - "Correct. Randomise to remove selection bias, but the label stays open, because therapy versus a pill cannot be hidden (slide 121)."
+      - "Wrong: both arms are active treatments; there is no placebo."
+      - "Wrong: triple blinding is impossible when patients can see their treatment."
+    objective: "When treatments cannot be disguised (psychotherapy vs a pill), randomise but run the trial open label."
     src: { page: 121, quote: "Which of the following research methods is best suited to comparing cognitive behavioural therapy with a selective reuptake inhibitor in anxiety disorder:\n  a. Double blind and placebo controlled\n  b. Randomization and open label\n  c. Randomization and placebo controlled (un blinded)\n  d. Randomization and triple blind" }
     status: unverified
   # ---------------- added from the recorded lecture and the revisions (2026-11-11) ----------------
@@ -1541,11 +1673,12 @@ items:
       - Controlled trial
     answer: 3
     why:
-      - The men can still be allocated to exercise or usual lifestyle by randomization.
-      - Allocation concealment can always be implemented, for example with sealed envelopes.
-      - The men are followed forwards in time, so the trial is prospective.
-      - A man always knows whether he is exercising, so the participants cannot be blinded. Blinding cannot always be implemented.
-      - The unmodified-lifestyle group is the control group.
+      - "Wrong: the men can still be randomised to exercise or usual lifestyle."
+      - "Wrong: allocation concealment can always be done, for example with sealed envelopes."
+      - "Wrong: the men are followed forward in time, so the trial is prospective."
+      - "Correct. A man always knows whether he is exercising, so the participants cannot be blinded; blinding cannot always be implemented (slide 37)."
+      - "Wrong: the unmodified-lifestyle group is the control group."
+    objective: "Blinding is impossible when participants know their intervention (exercise); randomisation and concealment remain possible."
     src: { page: 37, quote: "| Allocation concealment | Blinding |\n|---|---|\n| Prevents selection bias | Prevents ascertainment bias |\n| Protects the randomization sequence before and until the interventions are given to study participants | Protects the randomization sequence after allocation |\n| Can always be implemented | Can not always be implemented |" }
     status: unverified
     tags: [revision, high-yield]
@@ -1558,11 +1691,12 @@ items:
     options: ["20", "5", "2", "1", "10"]
     answer: 3
     why:
-      - 20 (percentage points) is the absolute difference, 40% - 20%, not the relative one.
-      - 5 is the number needed to treat for an absolute difference of 20%, not a relative measure.
-      - 2 is the risk ratio, 40% / 20%, not the relative change.
-      - Right. (40 - 20) / 20 = 1, that is a 100% relative increase in response. The difference is divided by the control event rate.
-      - 10 does not come from these numbers.
+      - "Wrong: 20 percentage points is the absolute difference, not the relative one."
+      - "Wrong: 5 is the NNT for an absolute difference of 20%."
+      - "Wrong: 2 is the ratio of the two rates (40%/20%), not the relative change."
+      - "Correct. Relative change = (40 − 20)/20 = 1, a 100% relative increase in response; the difference is divided by the control event rate, as in the RRR formula (slide 53)."
+      - "Wrong: 10 does not come from these numbers."
+    objective: "A relative change divides the difference between groups by the control event rate."
     src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
     status: unverified
     tags: [revision]
@@ -1575,11 +1709,49 @@ items:
     options: ["20", "5", "80", "1", "100"]
     answer: 1
     why:
-      - 20 is the absolute risk reduction in percent, not the number needed to treat.
-      - Right. Number needed to treat (NNT) = 1 / ARR = 1 / 0.20 = 5 patients a year.
-      - 80 is 100 - 20, which has no meaning here.
-      - One patient would only be enough if the drug prevented every hospitalization (ARR 100%).
-      - 100 would correspond to an ARR of 1%.
+      - "Wrong: 20 is the absolute risk reduction in percent, not the NNT."
+      - "Correct. '20% more patients than placebo' is an ARR of 0.20, so NNT = 1/ARR = 1/0.20 = 5 patients treated for a year to prevent one hospitalisation (slide 53)."
+      - "Wrong: 80 is 100 − 20, which has no meaning here."
+      - "Wrong: one patient would be enough only if the ARR were 100%."
+      - "Wrong: 100 would correspond to an ARR of 1%."
+    objective: "NNT = 1/ARR; an absolute reduction of 20% gives an NNT of 5."
     src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
     status: unverified
     tags: [revision, high-yield]
+  # ---------- 2026-12-01: MCQs for the appraisal topic ----------
+  - id: res.L07.122
+    kind: mcq
+    topic: appraisal
+    stem: "A trial of a new asthma inhaler enrols only non-smoking adults aged 20-40 with no other illness. Which disadvantage of RCTs does this design show most clearly?"
+    options:
+      - "Results are not always generalisable"
+      - "It cannot give strong evidence for causality"
+      - "Allocation to the arms will be made with prejudice"
+      - "Confounders will be spread unequally between arms"
+    answer: 0
+    why:
+      - "Correct. Slide 86 lists 'not always generalisable' among the disadvantages of RCTs. A trial limited to young, healthy non-smokers tells us little about older smokers with other illnesses, who make up much of real practice."
+      - "Wrong: best evidence for causality is an advantage of RCTs on slide 86; narrow entry criteria do not take it away."
+      - "Wrong: randomisation allocates people without prejudice (an advantage on slide 86); prejudice would be the problem if the doctors chose who got the inhaler."
+      - "Wrong: randomisation minimises unequal spread of factors that affect the outcome (an advantage on slide 86); this would be a risk in a non-randomised comparison."
+    objective: "Strict entry criteria make an RCT internally strong but limit generalisability, one of the listed disadvantages of RCTs."
+    src: { page: 86, quote: "| Advantages | Disadvantages |\n|---|---|\n| Best evidence for causality | Expensive (time and money). |\n| ensures that individuals are allocated to the intervention or control groups without prejudice | Organisationally difficult. |\n| Minimizes/ eliminates unequal distribution of factors that influence clinical outcome between groups | Not always generalisable. |\n| | Sometimes ethical problems. |" }
+    status: unverified
+  - id: res.L07.123
+    kind: mcq
+    topic: appraisal
+    stem: "A reviewer wants to judge the quality of 30 RCTs for a review. Which approach does the lecture recommend, and why?"
+    options:
+      - "A checklist, as scores vary with the instrument used"
+      - "A quality score, as one number per trial is easier to compare"
+      - "Either one, as both rank trials the same whatever the tool"
+      - "Neither, as published RCTs are of high quality by definition"
+    answer: 0
+    why:
+      - "Correct. Slide 94 names two approaches, the checklist approach and the quality-scoring approach, and says quality scores are complicated and tend to vary depending on the instrument used, so they are not encouraged. A checklist such as the Users' Guides (slide 96) is preferred."
+      - "Wrong: a single number looks convenient, but slide 94 discourages scores because the result depends on which scale is used."
+      - "Wrong: different scoring instruments can rank the same trials differently, which is exactly why slide 94 discourages scores."
+      - "Wrong: publication does not guarantee quality; that is why quality assessment of RCTs exists at all."
+    objective: "For appraising RCTs, the checklist approach is preferred; quality scores are discouraged because they vary with the instrument used."
+    src: { page: 94, quote: "Quality assessment of RCTs. Various approaches used:\n  Checklist approach\n  Quality scoring system approach\nQuality scores are complicated and tend to vary depending on the instrument used, so, not encouraged" }
+    status: unverified

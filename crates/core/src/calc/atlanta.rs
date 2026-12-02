@@ -4,7 +4,11 @@
 //! no local or systemic complications. Moderately severe: organ failure that
 //! resolves within 48 h, and/or local or systemic complications without
 //! persistent organ failure. Severe: organ failure persisting > 48 h (single
-//! or multiple). The book's organ-failure list is on the same page.
+//! or multiple). The book's organ-failure list is on the same page, but it
+//! mixes in GI bleeding (a 1992 Atlanta criterion) and pulse > 90 (SIRS); the
+//! revised classification (Banks et al., Gut 2013) defines organ failure as a
+//! modified Marshall score of 2 or more for breathing, kidneys or
+//! circulation, which the hint teaches and `modified_marshall` computes.
 
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, choice, flag};
 
@@ -17,8 +21,8 @@ pub const SPEC: CalcSpec = CalcSpec {
     area: Area::Pancreas,
     fields: &[
         choice("organ_failure", "Organ failure", ORGAN_FAILURE).hint(
-            "Shock (SBP < 90 or MAP < 70), PaO2 < 60 or ventilation, creatinine > 2 mg/dL after fluids or \
-             dialysis, GI bleeding > 500 mL/24 h, pulse > 90.",
+            "Revised Atlanta: modified Marshall ≥ 2 in one system: PaO2/FiO2 ≤ 300, creatinine ≥ 1.9 mg/dL, \
+             or SBP < 90 not fluid-responsive (the modified Marshall calculator).",
         ),
         flag("complications", "Local or systemic complications"),
     ],
@@ -67,8 +71,9 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
             Part::met("Local or systemic complications", comp),
         ],
         notes: vec![
-            "The book lists the organ failures on p. 285; the revised Atlanta paper defines organ failure as a \
-             modified Marshall score of 2 or more for breathing, kidneys or circulation (Banks 2013)."
+            "Organ failure here is a modified Marshall score of 2 or more for breathing, kidneys or circulation \
+             (Banks 2013). The book's list (p. 285) also has GI bleeding > 500 mL/24 h, from the 1992 Atlanta \
+             criteria, and pulse > 90, a SIRS criterion: neither is organ failure in the revised classification."
                 .to_owned(),
         ],
     })

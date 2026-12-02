@@ -61,7 +61,26 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         meaning: meaning.to_owned(),
         page: Some(81),
         parts,
-        notes: Vec::new(),
+        notes: {
+            let mut notes = vec![
+                "The book's 20 days is Seattle's limit; Baltimore allows 21 days and needs bilirubin ≥ 2 mg/dL \
+                 plus 2 of hepatomegaly, ascites and weight gain ≥ 5%."
+                    .to_owned(),
+            ];
+            // Mohty et al., Bone Marrow Transplant 2016 (EBMT adult criteria).
+            notes.push(if !early {
+                "EBMT 2016: SOS can start after day 21 (late-onset SOS): the classical criteria, or histology, \
+                 or a raised hepatic venous pressure gradient, or 2 criteria with ultrasound evidence. EBMT also \
+                 grades severity (mild to very severe) by bilirubin, transaminases, weight gain, creatinine and \
+                 how fast they change."
+                    .to_owned()
+            } else {
+                "EBMT 2016 adult criteria: no day limit for late-onset SOS (after day 21 it needs histology, \
+                 haemodynamics or ultrasound), and a severity grade from mild to very severe."
+                    .to_owned()
+            });
+            notes
+        },
     })
 }
 

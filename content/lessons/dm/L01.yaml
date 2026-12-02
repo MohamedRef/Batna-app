@@ -156,7 +156,7 @@ lessons:
       - "من غير insulin الكبد فاكر إنه صيام فبيضخ سكر."
       - "Microvascular specific (عين، كلية، أعصاب: بتدخّل السكر من غير insulin)؛ macrovascular non-specific."
       - "مصر 9.5% (20–79 سنة). Type 1 : type 2 = 1 : 9. الستات أكتر في type 2. مشكلة صحة عامة: epidemic + morbidity/mortality."
-    practice: [dm.L01.001, dm.L01.002, dm.L01.003, dm.L01.004, dm.L01.005, dm.L01.006, dm.L01.007, dm.L01.008, dm.L01.009, dm.L01.010, dm.L01.011, dm.L01.012]
+    practice: [dm.L01.001, dm.L01.002, dm.L01.003, dm.L01.004, dm.L01.005, dm.L01.006, dm.L01.007, dm.L01.008, dm.L01.009, dm.L01.010, dm.L01.011, dm.L01.012, dm.L01.134, dm.L01.135, dm.L01.136]
   # ------------------------------------------------------------------
   # Split from lesson1 on 2026-11-13 (#828): the classification.
   - id: dm.L01.lesson7
@@ -916,18 +916,18 @@ lessons:
       - kind: check
         page: 11
         quote: "A1C may not be a suitable diagnostic test in people with anemia, people treated with erythropoietin, or people undergoing hemodialysis or HIV treatment"
-        question: "A man on regular hemodialysis is being checked for diabetes. Which test is least suitable?"
+        question: "A 60-year-old woman on erythropoietin for anaemia of CKD has thirst and polyuria. Random plasma glucose 260 mg/dl; A1C 5.4%. Which result do you act on?"
         options:
-          - "A1C"
-          - "Fasting plasma glucose"
-          - "2-h plasma glucose after 75 g"
-          - "Random plasma glucose with symptoms"
+          - "The random glucose: with symptoms it is diagnostic"
+          - "The A1C: it averages the last three months"
+          - "Neither: an OGTT must settle it first"
+          - "The average of the two results together"
         answer: 0
         why:
-          - "صح: الكتاب بيقول الـ A1C **may not be suitable** في الـ hemodialysis، لأن الـ anemia والـ erythropoietin بيقصّروا عمر الكرات."
-          - "سكر البلازما مش معتمد على عمر الكرة، فمناسب."
-          - "نفس الكلام: بيقيس السكر نفسه."
-          - "مع أعراض، random 200 يكفي ومش متأثر بالـ dialysis."
+          - "صح: random ≥200 مع أعراض = diabetes (p10). والـ A1C عندها واطي غلط: الـ erythropoietin والـ anemia بيغيّروا عمر الكرات، فالكتاب بيقول الـ A1C **may not be suitable** هنا (p11)."
+          - "الـ A1C بيعكس عمر الكرة الحمرا؛ لما الكرات بتتجدد بسرعة (erythropoietin) بيطلع أوطى من الحقيقة."
+          - "الـ OGTT مش محتاجينه: الأعراض مع random ≥200 كفاية."
+          - "مفيش حاجة اسمها نجيب متوسط اختبارين؛ كل اختبار ليه cut-off بتاعه."
         lecturer:
           - tone: tip
             text: |
@@ -1113,18 +1113,18 @@ lessons:
       - kind: check
         page: 13
         quote: "IFG and IGT are not clinical entities but are risk factors for: 1- Cardiovascular /cerebrovascular diseases"
-        question: "Why does prediabetes (IFG/IGT) matter even though it is not a clinical entity?"
+        question: "A 46-year-old man has FPG 108 and a 2-h OGTT value of 150 mg/dl. He asks what this means for him. Best answer?"
         options:
-          - "It is a risk factor for cardiovascular disease and later diabetes"
-          - "It always progresses to diabetes within a year unless insulin is given"
-          - "It already causes microvascular complications at the time of diagnosis"
-          - "It is diagnosed by glycosuria, so it must be found and treated early"
+          - "A higher risk of heart and brain vascular disease, and of later diabetes"
+          - "Certain diabetes within a year unless he starts insulin straight away"
+          - "Kidney and eye damage has already begun and needs yearly screening"
+          - "Nothing at all, because prediabetes is not a clinical entity of its own"
         answer: 0
         why:
-          - "صح: الكتاب بيعدّ cardiovascular/cerebrovascular disease، و predictor للـ diabetes، وقيم diabetic مع الـ stress."
-          - "هو **predictor**، مش ضمان."
-          - "الكتاب بيتكلم عن خطر القلب والأوعية الكبيرة، مش microvascular."
-          - "الـ glycosuria مش بتشخّص حاجة."
+          - "صح: FPG 108 = IFG و 2-h 150 = IGT. الكتاب بيقول دول risk factors للـ cardiovascular/cerebrovascular disease، و predictor للـ diabetes (p13)."
+          - "هو **predictor**، مش ضمان، ومفيش insulin للـ prediabetes في المحاضرة."
+          - "الكتاب بيتكلم عن خطر القلب والأوعية الكبيرة، مش microvascular حاصل دلوقتي."
+          - "«مش clinical entity» معناها إنه مش مرض لوحده، بس لسه risk factor مهم (p13)."
       - kind: try
         items: [dm.L01.078, dm.L01.080, dm.L01.083, dm.L01.086, dm.L01.122]
     recap:
@@ -1367,11 +1367,11 @@ lessons:
       - kind: check
         page: 16
         quote: "The diagnosis of GDM is made when any of the following plasma glucose values are met or exceeded"
-        question: "At 26 weeks: fasting 94, 1 h 172, 2 h 140 mg/dL. Interpretation?"
+        question: "At 25 weeks: fasting 85, 1 h 176, 2 h 158 mg/dL. Interpretation?"
         options: ["GDM", "Normal: two values are normal", "Repeat at 32 weeks", "Prediabetes"]
         answer: 0
         why:
-          - "صح: الـ fasting **94 ≥ 92**، وقيمة واحدة تكفي."
+          - "صح: الـ 2 h **158 ≥ 153**، وقيمة واحدة تكفي."
           - "مش محتاج اتنين؛ **any one** value."
           - "التشخيص اتعمل خلاص."
           - "مفيش prediabetes في الـ one-step test."

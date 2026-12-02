@@ -138,3 +138,36 @@ fn failed_finish_keeps_the_answer_and_success_records_once() {
     assert_eq!(events[0].grade, Grade::Good);
     assert_eq!(events[0].origin, Origin::Case);
 }
+
+#[test]
+fn a_step_with_why_options_explains_every_option_in_the_order_shown() {
+    use batna_core::content::CaseStep;
+    use study_ui::WhyMark;
+    let step = CaseStep {
+        reveal: None,
+        question: "Next step?".into(),
+        options: opts(&["Paracentesis", "CT abdomen", "Liver biopsy"]),
+        answer: Some(0),
+        why: "New ascites is tapped first.".into(),
+        why_options: opts(&[
+            "Diagnostic tap answers SAAG and infection.",
+            "CT comes after the tap.",
+            "Biopsy is not first line.",
+        ]),
+    };
+    // Shown C, A, B; he picked CT (written 1).
+    let lines = player::why_lines(&step, &[2, 0, 1], 1);
+    let keys: Vec<_> = lines.iter().map(|l| (l.key.as_str(), l.mark)).collect();
+    assert_eq!(keys, [("A", WhyMark::Other), ("B", WhyMark::Right), ("C", WhyMark::Picked)]);
+    assert_eq!(lines[1].text, "Diagnostic tap answers SAAG and infection.");
+    let html = dioxus::ssr::render_element(rsx! {
+        study_ui::WhyList { lines, right: tx::MARK_RIGHT, wrong: tx::MARK_YOURS, class: "case-why-list" }
+    });
+    assert!(
+        html.contains(&format!("✓ {}", tx::MARK_RIGHT)) && html.contains(&format!("✗ {}", tx::MARK_YOURS)),
+        "{html}"
+    );
+    // Without why_options nothing is listed: the step keeps its `why` alone.
+    let plain = CaseStep { why_options: Vec::new(), ..step };
+    assert!(player::why_lines(&plain, &[0, 1, 2], 0).is_empty());
+}

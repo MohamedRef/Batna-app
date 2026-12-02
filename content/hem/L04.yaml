@@ -382,7 +382,7 @@ items:
   - id: hem.L04.039
     kind: cloze
     topic: blood-film
-    text: "Leukemoid reaction = {{c1::leukocytosis}} + {{c2::left shift}}; leukoerythroblastic picture = left shift + {{c3::nucleated RBCs}}."
+    text: "Leukemoid reaction = {{c1::leukocytosis}} + {{c2::left shift}}; leukoerythroblastic picture = immature granulocytes + {{c3::nucleated RBCs}}."
     src: { page: 66, quote: "In other words (leukocytosis + left shift). Usually it is a neutrophil leukocytosis. It can be lymphoid" }
     status: unverified
   - id: hem.L04.040
@@ -755,6 +755,10 @@ items:
         options: [Drugs, Immune disorders, Marrow aplasia, Hypersplenism]
         answer: 0
         why: "Drugs are cause 6 of neutropenia (p68). The other options are separate groups in the same list."
+      - question: What is the first action?
+        options: ["Stop carbimazole and start broad-spectrum IV antibiotics", "Halve the carbimazole dose and start oral antibiotics", "Continue carbimazole and give granulocyte transfusion now", "Stop carbimazole and observe without antibiotics until cultures return"]
+        answer: 0
+        why: "Accepted answer (not in the book): the book lists drugs as a cause of neutropenia (p68), so the culprit drug is stopped at once, and fever with an ANC of 0.2 × 10⁹/L is treated as an emergency with cultures and empirical broad-spectrum IV antibiotics. Granulocytes come only if infection persists despite antibiotics."
       - reveal: "Blood cultures grow Pseudomonas and she worsens despite antibiotics; ANC stays below 0.5."
         question: Which blood component could be considered?
         options: [Granulocyte transfusion, Platelet concentrate transfusion, Cryoprecipitate transfusion, Human albumin infusion]
@@ -840,7 +844,155 @@ items:
   - id: hem.L04.071
     kind: cloze
     topic: other-counts
-    text: "Cut-offs: basophilia above {{c1::0.1}} × 10⁹/L, monocytosis above {{c2::0.8}} × 10⁹/L, and recurrent infections with neutrophils below {{c3::0.5}} × 10⁹/L."
+    text: "Cut-offs: basophilia above {{c1::0.1}} × 10⁹/L and monocytosis above {{c2::0.8}} × 10⁹/L; the usual cause of basophilia is a {{c3::myeloproliferative disorder (CML, PV)}}."
     src: { page: 68, quote: "An increase in blood basophils above 0.1 *10 9 /L is uncommon.\nThe usual cause is a myeloproliferative disorder such as chronic myeloid leukemia or polycythaemia vera. Reactive basophil increases are sometimes seen in myxoedema, during smallpox or chickenpox infection and in ulcerative colitis.\nMonocytosis: A rise in blood monocyte count above\n0.8 *10 9 /L is infrequent." }
     status: unverified
     tags: [numbers]
+  # ---------- added in critique fix round 2026-12-01 ----------
+  - id: hem.L04.072
+    kind: mcq
+    topic: blood
+    stem: "A blood sample is centrifuged and the packed red layer makes up 44% of the tube's height. What does this percentage measure, according to the lecture?"
+    options:
+      - "The haematocrit: % of blood volume made of erythrocytes"
+      - "The buffy coat: % made of leukocytes and platelets"
+      - "The plasma fraction: % of water, ions and proteins"
+      - "The serum fraction: % of plasma without clotting factors"
+      - "The formed elements other than erythrocytes"
+    answer: 0
+    why:
+      - "Correct. The lecture defines the clinically important haematocrit as the percentage of blood volume consisting of erythrocytes, found by centrifuging blood; the average is 47 in males and 42 in females (p57). A value of 44% is in the normal range."
+      - "The buffy coat is the thin layer of leukocytes and platelets between red cells and plasma, under 1% of whole blood (p58). It would be the answer for that thin middle layer."
+      - "Plasma is the top layer, about 55% of whole blood (p58). It would be the answer for the clear upper fraction of an anticoagulated sample."
+      - "Serum is the fluid left after blood clots, plasma without clotting factors (p58). It would be the answer for a clotted, not centrifuged, sample."
+      - "White cells and platelets together form the buffy coat, which is under 1%. They would be the answer for the buffy coat question."
+    objective: "The haematocrit is the percentage of blood volume made of erythrocytes (average 47 in males, 42 in females)."
+    src: { page: 57, quote: "Blood\n  Centrifuged (spun) to separate\n  Clinically important hematocrit\n    % of blood volume consisting of erythrocytes (red blood cells)\n    Male average 47; female average 42" }
+    status: unverified
+  - id: hem.L04.073
+    kind: mcq
+    topic: blood
+    stem: "A tube of blood without anticoagulant is left on the bench and clots. What is the clear fluid above the clot, and how does it differ from plasma?"
+    options:
+      - "Serum: plasma without the clotting factors"
+      - "Plasma: it is identical to the fluid of anticoagulated blood"
+      - "Buffy coat: leukocytes and platelets above the red cells"
+      - "Serum: plasma with extra fibrinogen released from the clot"
+      - "Lymph: tissue fluid returned from the clot"
+    answer: 0
+    why:
+      - "Correct. The book says blood that is allowed to stand clots, and the clear fluid left is serum, which is plasma without the clotting factors (p58). The clotting factors, fibrinogen among them, are used up in the clot."
+      - "Plasma still holds the clotting factors and is obtained by spinning anticoagulated blood. It would be the answer for the top layer of a centrifuged anticoagulated tube."
+      - "The buffy coat is the layer of leukocytes and platelets in a centrifuged tube, not fluid above a clot (p58). It would be the answer for that thin middle layer."
+      - "Fibrinogen is consumed to make the fibrin of the clot, so serum has less, not more. This would contradict the book's definition."
+      - "Lymph is not discussed in this lecture and is not what remains above clotted blood. It is a distractor."
+    objective: "Serum is the fluid left after blood clots: plasma without the clotting factors."
+    src: { page: 58, quote: "Serum\n  Blood that is allowed to stand clots\n  Clot is a tangle of the \"formed elements\" (some are not truly cells)\n    RBCs lack nuclei and organelles\n    Platelets are fragments\n    Most cannot divide\n  Clear fluid serum is left = plasma without the clotting factors\n    When spun in centrifuge, buffy coat lies between RBCs and plasma: of leukocytes (white blood cells) and platelets" }
+    status: unverified
+  - id: hem.L04.074
+    kind: mcq
+    topic: hematopoiesis
+    stem: "A child is born with a defect confined to the myeloid stem cell; his lymphoid stem cells are normal. Which cells would still be produced normally?"
+    options:
+      - "Lymphocytes"
+      - "Erythrocytes"
+      - "Platelets"
+      - "Monocytes"
+      - "Neutrophils"
+    answer: 0
+    why:
+      - "Correct. The lecture divides blood stem cells into myeloid and lymphoid stem cells and says all blood cells except lymphocytes arise from myeloid stem cells (p61). Lymphocytes come from the lymphoid stem cell, so they are spared."
+      - "Erythrocytes come from the myeloid stem cell, so they would fail. They would be spared only by a purely lymphoid defect."
+      - "Platelets come from megakaryocytes of the myeloid line. They would be the answer if the defect were lymphoid."
+      - "Monocytes arise from the myeloid stem cell. They would be spared only in a lymphoid defect."
+      - "Neutrophils are granulocytes from the myeloid line. They would fall with a myeloid stem cell defect."
+    objective: "All blood cells except lymphocytes arise from the myeloid stem cell; lymphocytes come from the lymphoid stem cell."
+    src: { page: 61, quote: "Blood stem cells\n  1. Myeloid stem\n  2. Lymphoid stem cells\nAll except for lymphocytes arise from myeloid stem cells" }
+    status: unverified
+  - id: hem.L04.075
+    kind: mcq
+    topic: hematopoiesis
+    stem: "A healthy 35-year-old man has a routine CBC. Which result is outside the lecture's normal range?"
+    options:
+      - "Platelets 120,000/mm³"
+      - "WBC 7,000/mm³"
+      - "Hemoglobin 15 g/dL"
+      - "MCV 90 µm³ per cell"
+      - "RDW 13"
+    answer: 0
+    why:
+      - "Correct. The lecture's normal platelet count is 150,000–400,000/mm³, so 120,000/mm³ is low, a thrombocytopenia (p62). Every other value sits inside its range."
+      - "Normal WBC is 4,000–10,000/mm³ (p62). A WBC would be abnormal below 4,000 or above 10,000."
+      - "Normal Hb in males is 14–18 g/dL (p62). It would be abnormal below 14 in a man (below 12 in a woman)."
+      - "Normal MCV is 86–98 µm³ per cell (p62). An MCV below 86 or above 98 would be abnormal."
+      - "Normal RDW is 11.5–14.5 (p62). A wide RDW above 14.5 would show anisocytosis."
+    objective: "Normal adult values (lecture table): WBC 4,000–10,000/mm³, platelets 150,000–400,000/mm³, Hb 14–18 g/dL (men) and 12–16 g/dL (women), MCV 86–98, RDW 11.5–14.5."
+    src: { page: 62, quote: "Complete Blood Count (CBC)\n  WBC: White Blood Cells: 4,000 - 10,000 / mm3\n  RBC: Red Blood Cells: 4.2 - 5.9 million / mm3\n  Hb.: Hemoglobin: Males: 14 - 18 g / dL; Females: 12 - 16 g / dL\n  Hematocrit: Males: 40 - 54%; Females: 37 - 47%\n  MCV: Mean Corpuscular Volume: 86 - 98 μm3 / cell\n  MCH: Mean Corpuscular Hemoglobin: 27 - 32 μμg / RBC\n  RDW: Red Cell Distribution Width – 11.5-14.5\n  Platelet Count: 150,000 - 400,000 / mm3\n  WBC Differential:\n    Neutrophils: 40-75%\n    Lymphocytes: 15-45%\n    Monocytes: 1-10%\n    Eosinophils: 1-6%\n    Basophils: 0-2%" }
+    status: unverified
+  - id: hem.L04.076
+    kind: mcq
+    topic: leukocytes
+    stem: "Which group of white cells does the lecture call the phagocytes?"
+    options:
+      - "Neutrophils, eosinophils and basophils, together with monocytes"
+      - "Lymphocytes, their precursors and plasma cells"
+      - "Only neutrophils and their marrow precursors"
+      - "T cells, B cells and natural killer cells"
+      - "Platelets and megakaryocytes"
+    answer: 0
+    why:
+      - "Correct. The lecture says the granulocytes (neutrophils, eosinophils and basophils), together with monocytes, comprise the phagocytes; lymphocytes, their precursors and plasma cells make up the immunocytes (p63)."
+      - "Lymphocytes, their precursors and plasma cells are the immunocytes. That would be the answer for the immunocyte question."
+      - "Neutrophils are phagocytes, but so are eosinophils, basophils and monocytes. This list is incomplete."
+      - "T, B and NK cells are the three lymphocyte types (p64), part of the immunocytes. They would be the answer for the lymphocyte types."
+      - "Platelets and megakaryocytes are not white cells. They would be the answer for the platelet lineage."
+    objective: "Phagocytes are the granulocytes (neutrophils, eosinophils, basophils) plus monocytes; immunocytes are lymphocytes, their precursors and plasma cells."
+    src: { page: 63, quote: "Leukocytes\n  Granulolcytes, which include three types of cells: neutrophils, eosinophils & basophils; together with monocyte comprise the phagocytes. Normally only mature phagocytic cells and lymphocytes are found in the peripheral blood.\n  Lymphocyte, their precursor cells and plasma cells make up the immunocytes." }
+    status: unverified
+  - id: hem.L04.077
+    kind: mcq
+    topic: leukocytes
+    stem: "Monocytes make up a small fraction of the white count and leave the blood for the tissues. What do they become in connective tissue?"
+    options:
+      - "Macrophages"
+      - "Plasma cells"
+      - "Natural killer cells"
+      - "Cytotoxic T cells"
+      - "Megakaryocytes"
+    answer: 0
+    why:
+      - "Correct. The lecture says monocytes are 4–8% of WBCs and transform into macrophages (phagocytic cells with pseudopods) in connective tissue (p64)."
+      - "Plasma cells come from B cells that differentiate after meeting antigen and then secrete antibody (p64). They would be the answer for the B-cell question."
+      - "NK cells are one of the three lymphocyte types (p64). They would be the answer for a lymphocyte type, not a monocyte fate."
+      - "Cytotoxic (CD8+) T cells are lymphocytes that attack foreign cells directly (p64). They would be the answer for direct cell killing."
+      - "Megakaryocytes are marrow cells that shed platelets. They would be the answer for platelet formation."
+    objective: "Monocytes (4–8% of WBCs) transform into macrophages in connective tissue."
+    src: { page: 64, quote: "Monocytes\n  4-8% of WBCs\n  In connective tissue they transform into macrophages (phagocytic cells with pseudopods)" }
+    status: unverified
+  - id: hem.L04.078
+    kind: card
+    topic: blood
+    image: { file: hem/L04-blood-cells.webp, book: true }
+    front: "Name the three kinds of formed element in this book figure (p59), and say which of them are not truly cells."
+    back: "Erythrocytes (red, biconcave, the great majority), leukocytes (few, with nuclei) and platelets (small fragments). The book says the formed elements are not all truly cells: RBCs lack nuclei and organelles, platelets are only fragments, and most cannot divide (p58). (accepted reading of the figure)"
+    src: { page: 58, quote: "Serum\n  Blood that is allowed to stand clots\n  Clot is a tangle of the \"formed elements\" (some are not truly cells)\n    RBCs lack nuclei and organelles\n    Platelets are fragments\n    Most cannot divide\n  Clear fluid serum is left = plasma without the clotting factors\n    When spun in centrifuge, buffy coat lies between RBCs and plasma: of leukocytes (white blood cells) and platelets" }
+    status: unverified
+    tags: [figure]
+  - id: hem.L04.079
+    kind: card
+    topic: hematopoiesis
+    image: { file: hem/L04-marrow-section.webp, book: true }
+    front: "This book figure (p60) zooms from a vertebra into its marrow. Where do the immature blood cells sit, and where are the mature erythrocytes?"
+    back: "Immature blood cells lie outside the sinusoids, between bone trabeculae, fat cells and the reticular network with megakaryocytes; mature erythrocytes are inside the blood sinusoids, ready to enter the circulation (p60)."
+    src: { page: 60, quote: "Immature blood cells outside sinusoids Erythrocytes in sinusoids" }
+    status: unverified
+    tags: [figure]
+  - id: hem.L04.080
+    kind: card
+    topic: blood
+    image: { file: hem/L04-smear-slides.webp, book: true }
+    front: "Two slides with a drop of blood spread on each (book photo, p62). What is this preparation, and why is one of them purple?"
+    back: "A blood smear. The left one is unstained; the right one has been stained, which colours nuclei and granules so the white cells can be counted and told apart. The book: blood is examined in a smear, and smears are stained (p58). (accepted reading of the photo)"
+    src: { page: 58, quote: "Blood is examined in a ―smear‖\n  Smears are stained" }
+    status: unverified
+    tags: [figure]

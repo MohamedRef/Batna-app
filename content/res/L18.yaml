@@ -41,11 +41,13 @@ items:
       - That the data are normally distributed
     answer: 0
     why:
-      - "Slide 2: they test that medians (or mean rank), rather than mean, are equal."
-      - Equal means is the hypothesis of parametric tests (t-test, ANOVA).
-      - Equal variances is an assumption check, not what these tests compare.
-      - Normality is exactly what non-parametric tests don't need to assume.
+      - "Correct. The slide says non-parametric tests test that the medians (or mean ranks), rather than the means, are equal. They work on ranks, so they do not rely on the mean of a normal distribution (slide 2)."
+      - "Wrong: equal means is the null hypothesis of parametric tests such as the t-test and ANOVA."
+      - "Wrong: equal variances is an assumption sometimes checked, not the hypothesis these tests compare."
+      - "Wrong: normality is exactly what non-parametric tests do not need to assume."
+    objective: "Non-parametric tests test equality of medians (mean ranks), not means."
     src: { page: 2, quote: "They actually test the hypothesis that medians (or mean rank), rather than mean, are equal." }
+    update: { text: "Strictly, rank tests such as Mann-Whitney and Kruskal-Wallis compare whole distributions (mean ranks); they test equal medians only when the groups have similar shapes. In the exam, write the slide's wording (medians or mean ranks).", ref: "Hart, BMJ 2001 (Mann-Whitney test is not just a test of medians)" }
     status: unverified
     tags: [high-yield]
   - id: res.L18.004
@@ -56,6 +58,7 @@ items:
       About 68% within ±1 SD, 95% within ±1.96 SD and 99% within ±2.58 SD. The slide's example is a blood pressure
       of 120 ± 10 mmHg.
     src: { page: 3, quote: "Empirical properties of the standard normal distribution\nBp 120±10 mm/Hg\n-2.58 -1.96 -1.00 0 1.00 1.96 2.58\n68% of area\n95% of area\n99% of area" }
+    update: { text: "res.L16 rounds ±3 SD to '99%' (slides 4-16) while this slide puts 99% at ±2.58 SD. Both are standard: ±3 SD holds 99.7% and ±2.58 SD holds exactly 99%. For a question on this slide or on a 99% confidence interval, use 2.58.", ref: "Altman, Practical Statistics for Medical Research, 1991; res.L16 slides 4-28" }
     status: unverified
   - id: res.L18.005
     kind: mcq
@@ -64,10 +67,11 @@ items:
     options: ["100.4 to 139.6 mmHg", "110 to 130 mmHg", "94.2 to 145.8 mmHg", "90 to 150 mmHg"]
     answer: 0
     why:
-      - "95% lies within ±1.96 SD: 1.96 × 10 = 19.6, so 120 ± 19.6 = 100.4 to 139.6."
-      - "That is ±1 SD, which holds about 68%."
-      - "That is ±2.58 SD, which holds about 99%."
-      - "That is ±3 SD, more than 99%."
+      - "Correct. 95% of a normal distribution lies within ±1.96 SD of the mean: 1.96 × 10 = 19.6, so 120 ± 19.6 = 100.4 to 139.6 mmHg (slide 3)."
+      - "Wrong: 110 to 130 is ±1 SD, which holds about 68%."
+      - "Wrong: 94.2 to 145.8 is ±2.58 SD, which holds 99%."
+      - "Wrong: 90 to 150 is ±3 SD, which holds more than 99%."
+    objective: "95% of a normal distribution lies within mean ± 1.96 SD; 99% within ± 2.58 SD."
     src: { page: 3, quote: "Empirical properties of the standard normal distribution\nBp 120±10 mm/Hg\n-2.58 -1.96 -1.00 0 1.00 1.96 2.58\n68% of area\n95% of area\n99% of area" }
     status: unverified
     tags: [numbers]
@@ -98,10 +102,11 @@ items:
       - Kruskal-Wallis H test on ranks
     answer: 0
     why:
-      - "Paired comparison (one group measured twice) with non-normal data: Wilcoxon signed rank."
-      - The paired t-test is the parametric choice; it needs normally distributed differences.
-      - Mann-Whitney compares 2 independent groups, not the same people twice.
-      - Kruskal-Wallis compares 3 or more independent groups.
+      - "Correct. The same patients measured twice (paired data) with differences that are not normal call for the Wilcoxon signed rank test, the non-parametric partner of the paired t-test (slide 4)."
+      - "Wrong: the paired t-test is the parametric choice; it needs normally distributed differences."
+      - "Wrong: Mann-Whitney compares two independent groups, not the same people twice."
+      - "Wrong: Kruskal-Wallis compares three or more independent groups."
+    objective: "Paired non-normal data use the Wilcoxon signed rank test."
     src: { page: 4, quote: "| Paired comparison (mean difference)--------one group | Paired t-test | Wilcoxon signed rank test |" }
     status: unverified
     tags: [high-yield]
@@ -112,10 +117,11 @@ items:
     options: [Kruskal-Wallis test, ANOVA, Mann-Whitney test, Spearman correlation]
     answer: 0
     why:
-      - "3 or more independent groups, not normal: Kruskal-Wallis, the non-parametric ANOVA."
-      - ANOVA is the parametric test for 3 or more means; it assumes normal data.
-      - Mann-Whitney compares only 2 independent groups.
-      - Spearman measures correlation between two variables, not a difference between groups.
+      - "Correct. Three or more independent groups with non-normal (skewed) data call for the Kruskal-Wallis test, the non-parametric partner of ANOVA (slide 4)."
+      - "Wrong: ANOVA is the parametric test for three or more means and assumes normal data."
+      - "Wrong: Mann-Whitney compares only two independent groups."
+      - "Wrong: Spearman measures correlation between two variables, not a difference between groups."
+    objective: "Three or more independent groups with non-normal data use the Kruskal-Wallis test."
     src: { page: 4, quote: "| 3 or more groups (A means) | ANOVA | Kruskall wallis |" }
     status: unverified
   - id: res.L18.009
@@ -127,10 +133,11 @@ items:
     options: [Mann-Whitney test, Student t-test, Wilcoxon signed rank test, ANOVA]
     answer: 0
     why:
-      - Two independent groups and a score that isn't normal → Mann-Whitney, the non-parametric Student t-test.
-      - The Student t-test is right for two independent groups only when the data are normal.
-      - Wilcoxon signed rank is for paired data (the same people measured twice).
-      - ANOVA is for 3 or more groups, and it is parametric.
+      - "Correct. Two independent groups (working women and housewives) with a score that is not normally distributed call for the Mann-Whitney test, the non-parametric partner of Student's t-test (slide 34)."
+      - "Wrong: Student's t-test fits two independent groups only when the data are normal."
+      - "Wrong: Wilcoxon signed rank is for paired data, the same people measured twice."
+      - "Wrong: ANOVA is for three or more groups, and it is parametric."
+    objective: "Two independent groups with non-normal data use the Mann-Whitney test."
     src: { page: 34, quote: "To compare the mean knowledge score about osteoporosis among a group of working females and another group of housewives, knowing that the knowledge score was not normally distributed, the most suitable test is:\n1. Student t test\n2. Wilcoxon signed rank test\n3. Mann whitney test\n4. ANOVA" }
     status: unverified
     tags: [high-yield, past-paper]
@@ -143,18 +150,38 @@ items:
         options: ["Paired t-test", "Student t-test", "Wilcoxon signed rank test", "Pearson correlation"]
         answer: 0
         why: "Same group measured twice with normal data: paired t-test."
+        why_options:
+          - "Correct: the same patients measured twice with normal data."
+          - "Wrong: Student's t compares two independent groups."
+          - "Wrong: Wilcoxon signed rank is for paired data that are not normal."
+          - "Wrong: Pearson correlation relates two variables; it does not compare before and after."
       - question: "Neuropathy pain score (skewed) of men vs women?"
         options: ["Mann-Whitney test", "Student t-test", "Kruskal-Wallis test", "Paired t-test"]
         answer: 0
         why: "Two independent groups with non-normal data: Mann-Whitney."
+        why_options:
+          - "Correct: two independent groups with skewed data."
+          - "Wrong: Student's t needs normal data."
+          - "Wrong: Kruskal-Wallis is for three or more groups."
+          - "Wrong: the paired t is for the same people measured twice."
       - question: "Duration of diabetes vs creatinine, both skewed: are they related?"
         options: ["Spearman rank correlation", "Pearson correlation coefficient (r)", "One-way ANOVA (F test)", "Mann-Whitney test of two groups"]
         answer: 0
         why: "Relationship between two quantitative variables that are not normal: Spearman."
+        why_options:
+          - "Correct: a relation between two non-normal quantitative variables."
+          - "Wrong: Pearson needs normally distributed variables."
+          - "Wrong: ANOVA compares group means, not a relation."
+          - "Wrong: Mann-Whitney compares two groups, not a relation."
       - question: "BMI (normal) across 4 social classes?"
         options: ["ANOVA", "Kruskal-Wallis test", "Student t-test", "Paired t-test"]
         answer: 0
         why: "3 or more independent groups with normal data: ANOVA."
+        why_options:
+          - "Correct: three or more independent groups with normal data."
+          - "Wrong: Kruskal-Wallis is for non-normal data."
+          - "Wrong: Student's t compares only two groups."
+          - "Wrong: the paired t is for repeated measurements."
     src: { page: 4, quote: "| Comparison | Parametric Test | Non parametric test |\n|---|---|---|\n| One sample against the population | One sample t test | Kolmogrov Sminrov test |\n| Paired comparison (mean difference)--------one group | Paired t-test | Wilcoxon signed rank test |\n| 2 independent groups | Student t-test | Mann whitney |\n| 3 or more groups (A means) | ANOVA | Kruskall wallis |\n| Correlation (r) | Pearson | Spearman |" }
     status: unverified
   # ---------------- correlation (slides 5-18) ----------------
@@ -173,10 +200,11 @@ items:
     options: [Drawing a scatter diagram, Calculating Pearson's r, Fitting a regression line, Testing for normality]
     answer: 0
     why:
-      - "Slide 6: the first step is always to draw a scatter diagram."
-      - r comes after the scatter shows whether the relation is linear at all.
-      - The regression line summarizes the scatter, so the scatter comes first.
-      - Normality decides Pearson vs Spearman later; the slide's first step is the scatter diagram.
+      - "Correct. The slide says the first step in studying the relation between two quantitative variables is always to draw a scatter diagram, which shows whether the relation looks linear at all (slide 6)."
+      - "Wrong: r is calculated after the scatter shows whether a linear relation is present."
+      - "Wrong: the regression line summarizes the scatter, so the scatter comes first."
+      - "Wrong: normality later decides Pearson or Spearman; the first step is the scatter diagram."
+    objective: "The first step in studying two quantitative variables is a scatter diagram."
     src: { page: 6, quote: "The first step in examining\nthe relationship between two quantitative variables,\nmeasured on the same subjects,\nis always to draw a scatter diagram." }
     status: unverified
     tags: [high-yield]
@@ -208,18 +236,19 @@ items:
   - id: res.L18.016
     kind: mcq
     topic: correlation
-    stem: A scatter plot shows a clear U-shaped relation between two variables and r = 0. What is the best conclusion?
+    stem: "A scatter plot shows a clear U-shaped relation between two variables and r = 0. What is the best conclusion?"
     options:
-      - There is no linear relationship, but a curvilinear one may still exist
-      - The variables are completely unrelated
-      - There is a strong negative correlation
-      - The regression line will predict y well
+      - "There is no linear relationship, but a curvilinear one may still exist"
+      - "The two variables are completely unrelated to each other in every possible way"
+      - "There is a strong negative correlation between the two variables"
+      - "The straight regression line will predict y well from x in this data"
     answer: 0
     why:
-      - Correlation and regression describe only linear relationships; a curvilinear pattern can give r = 0.
-      - r = 0 only rules out a linear relation; the scatter shows a curved one.
-      - A negative correlation would give r below 0.
-      - A straight regression line fits a U-shape badly.
+      - "Correct. Correlation and regression describe only linear relationships. A U-shaped pattern can give r = 0 even though the variables are clearly related in a curve (slide 7)."
+      - "Wrong: r = 0 rules out only a linear relation; the scatter shows a curved one."
+      - "Wrong: a negative correlation would give r below 0."
+      - "Wrong: a straight line fits a U-shape badly, so it would predict poorly."
+    objective: "r measures only linear relationships; r = 0 does not exclude a curved relation."
     src: { page: 7, quote: "An important point to note is that correlation & regression describe only linear relationship" }
     status: unverified
   - id: res.L18.017
@@ -248,6 +277,25 @@ items:
       variables, i.e. knowing x tells us nothing about the value of y.
     src: { page: 14, quote: "If r = 0,\nthere is no linear relationship between y and x.\nThis may mean that there is no relationship at all between the two variables\ni.e. knowing x tells us nothing about the value of y." }
     status: unverified
+  - id: res.L18.046
+    kind: mcq
+    topic: correlation
+    stem: "In one study, r between exercise hours and body fat is −0.95; in another, r between height and weight is +0.95. How do the two correlations compare?"
+    options:
+      - "Equally strong, but in opposite directions"
+      - "The +0.95 correlation is the stronger of the two"
+      - "The −0.95 correlation is weak, since it is below zero"
+      - "They cannot be compared, as the units differ"
+    answer: 0
+    why:
+      - "Correct. The size of r (ignoring the sign) gives the strength and the sign gives the direction. |−0.95| = |+0.95|, both ≥ 0.6, so both are strong (slide 15); one is inverse (more exercise, less fat) and one positive (Biostatistics Revision)."
+      - "Wrong: the sign shows direction only; +0.95 and −0.95 are the same distance from 0, so neither is stronger."
+      - "Wrong: a negative r means an inverse relation, not a weak one; strength is judged on the absolute value, and 0.95 is strong."
+      - "Wrong: r has no units, so correlations from different pairs of variables can be compared directly."
+    objective: "The absolute value of r gives the strength and its sign the direction: r = +0.95 and r = −0.95 are equally strong."
+    src: { page: 15, quote: "Strength of Correlation coefficient \"r\"\nr = 0 : no association\n0 < r <0.4 : weak association\n0.6 > r ≥ 0.4 : moderate association\n1 > r ≥ 0.6 : strong association\nr = 1 : perfect association" }
+    status: unverified
+    tags: [revision, high-yield]
   - id: res.L18.020
     kind: table
     topic: correlation
@@ -270,10 +318,11 @@ items:
     options: [Moderate inverse association, Weak inverse association, Strong inverse association, Moderate positive association]
     answer: 0
     why:
-      - "|r| = 0.45 falls in 0.4–0.6 (moderate) and the minus sign means inverse."
-      - Weak is below 0.4.
-      - Strong is 0.6 and above.
-      - The negative sign makes it inverse, not positive.
+      - "Correct. Strength is judged by the size of r: |r| = 0.45 falls in 0.4-0.6, moderate; the minus sign means the association is inverse (slide 15)."
+      - "Wrong: weak is below 0.4."
+      - "Wrong: strong is 0.6 and above."
+      - "Wrong: the negative sign makes it inverse, not positive."
+    objective: "r of 0.4-0.6 is moderate; the sign gives the direction."
     src: { page: 15, quote: "0 < r <0.4 : weak association\n0.6 > r ≥ 0.4 : moderate association\n1 > r ≥ 0.6 : strong association" }
     status: unverified
   - id: res.L18.022
@@ -287,10 +336,11 @@ items:
       - r = −0.3
     answer: 0
     why:
-      - "Strength is the size of r regardless of sign: 0.99 is closest to 1."
-      - 0.9 is strong but smaller than 0.99.
-      - 0.5 is moderate.
-      - 0.3 is weak.
+      - "Correct. Strength depends on the size of r regardless of its sign; 0.99 is closest to 1, so r = −0.99 is the strongest (slide 11)."
+      - "Wrong: 0.90 is strong but smaller than 0.99."
+      - "Wrong: 0.5 is moderate."
+      - "Wrong: 0.3 is weak."
+    objective: "Correlation strength is the absolute size of r, whatever its sign."
     src: { page: 11, quote: "Correlation r = 0\nCorrelation r = -0.3\nCorrelation r = 0.5\nCorrelation r = -0.7\nCorrelation r = 0.9\nCorrelation r = -0.99" }
     status: unverified
   - id: res.L18.023
@@ -304,10 +354,11 @@ items:
       - When we want to predict one variable from the other
     answer: 0
     why:
-      - "Slide 17: not normally distributed → Spearman rank correlation."
-      - Normally distributed variables → Pearson.
-      - Two qualitative variables are related with chi-square, not correlation.
-      - Prediction is the job of regression.
+      - "Correct. When the variables are not normally distributed, the slide uses Spearman rank correlation instead of Pearson (slide 17)."
+      - "Wrong: normally distributed variables use Pearson correlation."
+      - "Wrong: two qualitative variables are related with chi-square, not correlation."
+      - "Wrong: predicting one variable from the other is the job of regression."
+    objective: "Spearman rank correlation is used when the variables are not normally distributed."
     src: { page: 17, quote: "If the two variables are normally distributed Pearson correlation is calculated while if not normally distributed Spearman rank correlation is calculated." }
     status: unverified
     tags: [high-yield]
@@ -320,10 +371,11 @@ items:
     options: [Pearson correlation, Student t-test, Chi-square test, None of the above]
     answer: 0
     why:
-      - Direction and strength of a linear relation between two quantitative variables = the correlation coefficient (Pearson).
-      - The t-test compares two means; it doesn't measure a relationship.
-      - Chi-square tests association between qualitative variables.
-      - Pearson fits, so "none" is wrong.
+      - "Correct. The direction and strength of a linear relation between two quantitative variables are measured by the correlation coefficient, Pearson's r (slide 35)."
+      - "Wrong: the t-test compares two means; it does not measure a relationship."
+      - "Wrong: chi-square tests association between qualitative variables."
+      - "Wrong: Pearson correlation fits, so \"none\" is wrong."
+    objective: "Pearson's r measures the direction and strength of a linear relation between two quantitative variables."
     src: { page: 35, quote: "To estimate the direction and strength of the linear relationship between the systolic blood pressure (dependent variable) and blood cholesterol (independent variable) among a group of workers, which of the following tests is most suitable:\nA. Student t test\nB. Pearson correlation\nC. Chi-square test\nD. None of the above" }
     status: unverified
     tags: [past-paper]
@@ -348,10 +400,11 @@ items:
       - The pulse rises 0.81 beats per degree
     answer: 0
     why:
-      - "r² = 0.9 × 0.9 = 0.81: 81% of the variation in the dependent variable (pulse) is explained."
-      - 0.9 is r itself; the % explained is r squared.
-      - r² is a share of variation, not a share of people.
-      - A change per unit is the regression slope b, not r².
+      - "Correct. r² is the coefficient of determination: 0.9 × 0.9 = 0.81, so 81% of the variation in the dependent variable (pulse) is explained by temperature (slide 18)."
+      - "Wrong: 0.9 is r itself; the share explained is r squared."
+      - "Wrong: r² is a share of variation, not a share of people."
+      - "Wrong: the change per unit is the regression slope b, not r²."
+    objective: "r² is the share of variation in the dependent variable explained by the independent one."
     src: { page: 18, quote: "Example: if (r) is 0.9 between temperature & pulse, it means that 81% of variation in pulse is explained by temperature." }
     status: unverified
     tags: [numbers, high-yield]
@@ -366,10 +419,11 @@ items:
       - The two parameters are positively correlated, and the link is strong
     answer: 0
     why:
-      - "r² = 0.829² ≈ 0.687, about 69% of the variation explained."
-      - The sign is negative, so not positive; and 0.83 is strong, not weak.
-      - Inverse is right, but |r| = 0.83 is strong (≥ 0.6), not weak.
-      - Strong is right, but the minus sign makes it inverse, not positive.
+      - "Correct. r² = 0.829² ≈ 0.69, so about 69% of the variation in the dependent parameter is explained by the independent one. The negative sign only gives the direction (slide 33)."
+      - "Wrong: the sign is negative, so not positive; and |r| = 0.83 is strong, not weak."
+      - "Wrong: inverse is right, but |r| = 0.83 is strong (≥ 0.6), not weak."
+      - "Wrong: strong is right, but the minus sign makes it inverse, not positive."
+    objective: "Square r to get the share of variation explained; the sign gives only the direction."
     src: { page: 33, quote: "The correlation coefficient (r) computed for two parameters measured in 429 patients is =- 0.829. This means that:\n1. The two parameters are positively correlated, and the link is weak\n2. The two parameters are inversely correlated, and the link is Weak\n3. The two parameters are positively correlated, and the link is strong\n4. 69% of variation in the dependent parameter could be explained by variation in the independent one" }
     status: unverified
     tags: [past-paper, high-yield]
@@ -417,10 +471,11 @@ items:
     options: ["110 mmHg", "90 mmHg", "200 mmHg", "180.5 mmHg"]
     answer: 0
     why:
-      - "Y = a + bX = 20 + 0.5 × 180 = 20 + 90 = 110 mmHg."
-      - "90 is only b × X; the intercept a = 20 must be added."
-      - "That adds X to a without multiplying by the slope."
-      - "That just adds the slope to X."
+      - "Correct. Y = a + bX = 20 + 0.5 × 180 = 20 + 90 = 110 mmHg (slide 22)."
+      - "Wrong: 90 is only bX; the intercept a = 20 must be added."
+      - "Wrong: it adds X to a without multiplying by the slope."
+      - "Wrong: it just adds the slope to X."
+    objective: "Predict with the regression equation Y = a + bX."
     src: { page: 22, quote: "Y = a + b (x)\nwhere (a) is the intercept (constant)\nwhile b ( slope of line ) is value changing each time when X increases by one unit." }
     status: unverified
     tags: [numbers]
@@ -435,28 +490,30 @@ items:
       - In positive correlation it runs upward and forward
     answer: 0
     why:
-      - The line alone doesn't show strength; that is r (how tightly the dots hug the line).
-      - "True: it is the fitted line through the scatter."
-      - "True: slide 19, it predicts the dependent variable."
-      - "True: a positive slope rises from left to right."
+      - "Correct. This is the false statement: the regression line alone does not show the strength of correlation; that is r, how tightly the dots hug the line (slide 36)."
+      - "Wrong: this is true; the line is the best fit through the dots."
+      - "Wrong: this is true; the line predicts the dependent variable from the independent one (slide 19)."
+      - "Wrong: this is true; with positive correlation the line rises from left to right."
+    objective: "The regression line predicts and fits the data; the strength of correlation is given by r."
     src: { page: 36, quote: "All the followings are TRUE for regression line EXCEPT:\n1. It give an idea about the strength of correlation between two quantitative parameters\n2. It represent the best fit of dots in the scatter plot\n3. It can be used to predict the value of the dependent variable when the independent variable is known\n4. In positive correlation it runs upward and forward." }
     status: unverified
     tags: [past-paper]
   - id: res.L18.034
     kind: mcq
     topic: regression
-    stem: In Y = 20 + 0.5X, what does 0.5 mean?
+    stem: "In Y = 20 + 0.5X, what does 0.5 mean?"
     options:
-      - Y rises by 0.5 units for every one-unit increase in X
-      - The correlation between X and Y is moderate
-      - 50% of the variation in Y is explained by X
-      - Y equals 0.5 when X is zero
+      - "Y rises by 0.5 units for every one-unit increase in X"
+      - "The correlation between X and Y is moderate, at 0.5"
+      - "50% of the variation in Y is explained by changes in X"
+      - "Y equals 0.5 when X is zero, at the start of the line"
     answer: 0
     why:
-      - b, the regression coefficient, is the change in y when X increases by one unit.
-      - b is not r; a slope says nothing about how tightly the dots fit.
-      - That would be r² = 0.5, a different number.
-      - The value of Y at X = 0 is the intercept a (20 here).
+      - "Correct. In Y = a + bX, b is the regression coefficient (slope): the change in Y for each one-unit increase in X, here 0.5 (slide 22)."
+      - "Wrong: b is not r; a slope says nothing about how tightly the dots fit the line."
+      - "Wrong: that would be r² = 0.5, a different quantity."
+      - "Wrong: the value of Y when X = 0 is the intercept a, which is 20 here."
+    objective: "In Y = a + bX, b is the change in Y per one-unit increase in X; a is Y at X = 0."
     src: { page: 22, quote: "(b) is the regression coefficient\nThe amount of change in the value of y when X increase by one unit" }
     status: unverified
   # ---------------- multivariate (slides 23-32, 37) ----------------
@@ -500,10 +557,11 @@ items:
     options: [Quantitative, Nominal dichotomous, Nominal multi-chotomous, Dummy coded]
     answer: 0
     why:
-      - Multiple LINEAR regression needs a numerical (quantitative) dependent variable.
-      - A dichotomous dependent variable calls for multiple logistic regression.
-      - A multi-category outcome isn't analysed by linear regression.
-      - Dummy coding (0 & 1) is for dichotomous independent variables, not the dependent one.
+      - "Correct. Multiple linear regression needs a quantitative (numerical) dependent variable (slide 37)."
+      - "Wrong: a dichotomous dependent variable calls for multiple logistic regression."
+      - "Wrong: a multi-category outcome is not analysed by linear regression."
+      - "Wrong: dummy (0/1) coding is for dichotomous independent variables, not the dependent one."
+    objective: "Multiple linear regression needs a quantitative dependent variable."
     src: { page: 37, quote: "In multiple linear regression analysis the dependent variable should be:\n1. Nominal dichotomous\n2. Nominal multi-chotomous\n3. Quantitative\n4. Dummy coded" }
     status: unverified
     tags: [past-paper, high-yield]
@@ -560,10 +618,11 @@ items:
       - "Multiple logistic regression, as r² values"
     answer: 0
     why:
-      - A dichotomous outcome (dead/alive) with several predictors → multiple logistic regression; its coefficient is an odds ratio.
-      - Linear regression needs a numerical dependent variable.
-      - Correlation handles only two quantitative variables, and the outcome here is yes/no.
-      - The slide expresses MLogRA coefficients as odds ratios, not r².
+      - "Correct. A dichotomous outcome (dead or alive) with several predictors calls for multiple logistic regression, whose coefficients are expressed as odds ratios (slide 32)."
+      - "Wrong: linear regression needs a numerical dependent variable."
+      - "Wrong: correlation handles two quantitative variables, and the outcome here is yes/no."
+      - "Wrong: the slide expresses logistic regression coefficients as odds ratios, not r²."
+    objective: "A yes/no outcome with several predictors uses multiple logistic regression, reported as odds ratios."
     src: { page: 32, quote: "Dealing with qualitative dependent variable (dichotomy, 0&1) = two outcomes (e.g survival, recurrence, cure.........)\n, against independent variables (Nominal Dichotomy, Or Numerical).\nRegression coefficient in MLogRA is expressed as odds ratio" }
     status: unverified
   - id: res.L18.044
@@ -575,18 +634,38 @@ items:
         options: ["Multivariate analysis (multiple regression)", "Many separate Pearson correlations, one factor at a time", "A chi-square test of all the factors together", "A Mann-Whitney test of all the factors together"]
         answer: 0
         why: "Multivariate analysis examines the simultaneous effect of many independent variables on one outcome."
+        why_options:
+          - "Correct: multivariate analysis looks at many independent variables together."
+          - "Wrong: separate correlations look at one factor at a time and miss their joint effect."
+          - "Wrong: chi-square relates two qualitative variables, not many factors at once."
+          - "Wrong: Mann-Whitney compares two groups on one variable."
       - question: "The outcome is % narrowing (a number). Which regression?"
         options: ["Multiple linear regression", "Multiple logistic regression", "Simple linear regression", "Kruskal-Wallis"]
         answer: 0
         why: "A numerical dependent variable → multiple linear regression."
+        why_options:
+          - "Correct: a numerical dependent variable calls for multiple linear regression."
+          - "Wrong: logistic regression is for a yes/no outcome."
+          - "Wrong: simple regression takes only one independent variable."
+          - "Wrong: Kruskal-Wallis compares groups; it is not regression."
       - question: "How is sex entered as an independent variable?"
-        options: ["Dummy coded 0 and 1, the choice of which is 1 being arbitrary", "It can't be entered", "As a Spearman rank", "As the dependent variable"]
+        options: ["Dummy coded 0 and 1, the choice of which is 1 being arbitrary", "It cannot be entered, because regression accepts only numbers", "As a Spearman rank, because sex is not normally distributed", "As the dependent variable, since it is fixed at birth"]
         answer: 0
         why: "Nominal dichotomous independents enter linear regression with 0 & 1 (dummy) coding."
+        why_options:
+          - "Correct: dichotomous independents are dummy coded 0 and 1."
+          - "Wrong: it can be entered, as 0 and 1 (dummy coding)."
+          - "Wrong: ranks are for Spearman correlation, not for entering a category."
+          - "Wrong: sex is an independent variable here; the outcome is % narrowing."
       - question: "If the outcome becomes 'significant stenosis: yes/no', what changes?"
         options: ["Multiple logistic regression, with odds ratios", "Nothing; multiple linear regression still applies, with B coefficients", "Pearson correlation, with the r coefficient", "A paired t-test, with the mean difference"]
         answer: 0
         why: "A dichotomous dependent variable → multiple logistic regression; coefficients are odds ratios."
+        why_options:
+          - "Correct: a yes/no outcome calls for logistic regression with odds ratios."
+          - "Wrong: linear regression needs a numerical outcome."
+          - "Wrong: correlation does not handle several predictors or a yes/no outcome."
+          - "Wrong: a paired t compares the same people measured twice."
     src: { page: 26, quote: "If dependent variable is numerical (quantitative) – use Multiple linear regression.\nIf nominal -Qualitative (dichotomy) --- use Multiple logistic regression." }
     status: unverified
   - id: res.L18.045

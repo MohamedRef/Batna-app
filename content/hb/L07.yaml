@@ -407,6 +407,9 @@ items:
     front: How is pegylated interferon given for HBV, and what are the two brands in the lecture?
     back: Subcutaneously. Peg-Intron and Pegasys.
     src: { page: 119, quote: "Peg interferon Peg-intron 1.5 mg/kg S.C Pegasys 180 µg/kg S.C" }
+    update:
+      text: "The book's doses are misprinted (mg/kg and µg/kg). Peginterferon alfa-2a (Pegasys) is 180 µg SC once weekly; peginterferon alfa-2b (PegIntron) is 1.5 µg/kg SC once weekly. In HBV it is a finite 48-week course and is contraindicated in decompensated cirrhosis."
+      ref: "EASL HBV Clinical Practice Guidelines 2017"
     status: unverified
   - id: hb.L07.044
     kind: card
@@ -860,8 +863,7 @@ items:
     topic: serology
     stem: A 40-year-old Egyptian man is found HBsAg positive at blood donation. He feels well.
     steps:
-      - reveal: ""
-        question: Which tests come next per the book's serology algorithm?
+      - question: Which tests come next per the book's serology algorithm?
         options: ["Liver panel, HBeAg, anti-HBe and HBV DNA", "Anti-HAV IgM, anti-HEV IgM and a liver panel", "HCV RNA by PCR and an abdominal ultrasound", "A liver biopsy straight away, before serology"]
         answer: 0
         why: An HBsAg-positive screen needs a liver panel, HBeAg, anti-HBe and HBV DNA.
@@ -890,8 +892,7 @@ items:
     topic: reactivation
     stem: A 52-year-old woman with rheumatoid arthritis is to start rituximab. Screening shows HBsAg negative, anti-HBc positive, anti-HBs negative.
     steps:
-      - reveal: ""
-        question: How is rituximab classified for HBV reactivation risk?
+      - question: How is rituximab classified for HBV reactivation risk?
         options: ["High risk (B-cell depleting)", "Moderate risk (like TNF-alpha inhibitors)", "Low risk category", "No risk of reactivation"]
         answer: 0
         why: B-cell-depleting therapy and stem cell transplant are high risk.
@@ -912,13 +913,11 @@ items:
     topic: phases
     stem: A 22-year-old man, infected at birth, is HBsAg positive and HBeAg positive. HBV DNA 2 × 10^8 IU/mL. ALT 28 IU/L. FibroScan 5 kPa.
     steps:
-      - reveal: ""
-        question: Which phase is he in?
+      - question: Which phase is he in?
         options: ["HBeAg-positive chronic infection (immune tolerant)", "HBeAg-positive chronic hepatitis (immune reactive)", "HBeAg-negative chronic infection (inactive carrier)", "Acute HBV infection acquired in the last 6 months"]
         answer: 0
         why: Very high DNA, normal ALT and minimal fibrosis after perinatal infection.
-      - reveal: ""
-        question: How often is he monitored untreated?
+      - question: How often is he monitored untreated?
         options: [Every 3–6 months, Every 6–12 months, Every 2 years, Only if symptomatic]
         answer: 0
         why: HBeAg-positive untreated patients are seen every 3–6 months.
@@ -967,3 +966,43 @@ items:
     src: { page: 120, quote: "Patients with compensated or decompensated cirrhosis need treatment, with any detectable HBV DNA level and regardless of ALT levels. A NA with high barrier to resistance should be used." }
     status: unverified
     tags: [book-question]
+  - id: hb.L07.087
+    kind: mcq
+    topic: virology
+    stem: "A 30-year-old man with HBeAg-positive chronic hepatitis B is considering pegylated interferon. Which HBV genotype does the lecture link to a better interferon response?"
+    options:
+      - "Genotype A"
+      - "Genotype C"
+      - "Genotype D"
+      - "Genotype E"
+      - "Genotype J"
+    answer: 0
+    why:
+      - "Correct. The lecture says genotype A responds better to interferon (p113). HBV has 10 genotypes (A to J), and genotype helps predict who may benefit from a finite interferon course."
+      - "Genotype C is linked to delayed HBeAg seroconversion and a higher HCC risk (p113), not a better interferon response."
+      - "Genotype D responds less well to interferon than A; the lecture names A as the better responder."
+      - "Genotype E is not named for interferon response in the lecture."
+      - "Genotype J is the last of the 10 genotypes; nothing is said about its interferon response."
+    objective: "HBV genotype A responds better to interferon; genotype C has delayed HBeAg seroconversion and a higher HCC risk."
+    src: { page: 113, quote: "Genotype A: better response to interferon." }
+    status: unverified
+  - id: hb.L07.088
+    kind: mcq
+    topic: virology
+    stem: "A patient on tenofovir for 5 years has undetectable HBV DNA, but the lecturer explains why stopping therapy can bring the virus back. Which structure in the hepatocyte nucleus keeps HBV alive because nucleos(t)ide analogues do not remove it?"
+    options:
+      - "Covalently closed circular DNA (cccDNA)"
+      - "Pregenomic RNA inside the capsid"
+      - "The envelope protein HBsAg in the ER"
+      - "Relaxed circular DNA in the virion"
+      - "The DNA polymerase in the cytoplasm"
+    answer: 0
+    why:
+      - "Correct. After uncoating, HBV DNA is converted in the nucleus to cccDNA, the template for all viral transcripts (p113). Nucleos(t)ide analogues block reverse transcription of pregenomic RNA into new DNA, but they do not eliminate cccDNA, so replication can restart when the drug is stopped."
+      - "Pregenomic RNA is reverse-transcribed inside the capsid; that is the step nucleos(t)ide analogues block, so it falls on treatment."
+      - "HBsAg is made from cccDNA transcripts and secreted; it persists but is a product, not the reservoir."
+      - "Relaxed circular DNA is the genome in the virion; it is converted to cccDNA after entry."
+      - "The polymerase is the drug's target; it is inhibited, not the reason for relapse."
+    objective: "HBV persists because cccDNA in the hepatocyte nucleus is not eliminated by nucleos(t)ide analogues, which only block reverse transcription."
+    src: { page: 113, quote: "HBV life cycle:\n  HBV virion → Receptor → Viral entry → Endocytosis → Uncoating\n  Nucleus: cccDNA formation → cccDNA → Transcription → 2.4/2.1 kb RNA; 3.5 kb RNA → Pregenomic RNA\n  Encapsidation → Negative strand synthesis HBV DNA → Positive strand synthesis HBV DNA (‖ Nucleoside/tide analogues)\n  cccDNA amplification → cccDNA\n  Envelope protein (ER) → Budding → Secretion" }
+    status: unverified

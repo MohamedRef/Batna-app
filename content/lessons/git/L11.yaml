@@ -129,7 +129,7 @@ lessons:
     title: "الأسباب: مين بينزف وليه؟"
     hook: "القرحة لوحدها قرب نص الحالات، والدوالي لحد الخُمس. والباقي أسماء غريبة بس كل واحد ليه شكل يتحفظ."
     minutes: 8
-    pages: [300, 308]
+    pages: [300, 309]
     topics: [causes]
     goals:
       - "تحفظ أسباب الـ upper gastrointestinal bleeding (UGIB) بنسبها"
@@ -226,6 +226,21 @@ lessons:
           - { text: "Post sphincterotomy", bin: 3 }
           - { text: "Cameron ulcer", bin: 3 }
         why: "الجدول بيقسّم: ulcer/inflammation، vascular، congestive (PHG)، malignant (GIST، non-GIST زي lipoma و schwannoma، cancer، metastases)، post procedural، و others (Mallory-Weiss و Cameron)."
+      - kind: "figure"
+        page: 309
+        quote: "Figure 2: Different causes of GI bleeding."
+        title: "شكل 2 في الكتاب: أسباب مختلفة للنزيف"
+        image: {"file": "git/L11-bleeding-causes.webp", "book": true}
+        marks: [{"at": [0.17, 0.42], "label": "Pigmented protuberance (visible vessel) in an ulcer base", "kind": "arrow"}, {"at": [0.55, 0.45], "label": "Flat red stellate lesion (A)"}, {"at": [0.85, 0.62], "label": "Bright red stellate lesion (B)"}]
+        alt: "Three endoscopy photos. Left: an ulcer crater with a raised red-and-white spot in its base. A: a flat pinkish-red patch with a feathery, star-shaped edge on smooth mucosa. B: a bright red, sharply outlined star-shaped patch on pale mucosa."
+        caption: "الكتاب كاتب تحت الصور «Different causes» بس، من غير أسماء، فدي ==القراءة المقبولة (مش في الكتاب)==:\n- **الشمال (1)**: قرحة في قاعها نتوء ملوّن، يعني **non-bleeding visible vessel** = ==Forrest IIA==، high-risk ومحتاجة علاج بالمنظار (محاضرة 1).\n- **A و B (2، 3)**: بقع حمرا مسطحة شكلها نجمة على mucosa ناعمة = **angioectasias**: الـ bright red stellate appearance اللي الكتاب وصفه (ص 301)، وأشهر مكان ليها الـ right colon.\n\nيعني نفس العَرَض (نزيف) ممكن يجي من قرحة أو من وعاء دموي، والمنظار هو اللي بيفرّق."
+      - kind: "check"
+        page: 301
+        quote: "They have a bright red stellate appearance and occur throughout the gastrointestinal tract but most commonly in the right colon."
+        question: "A 72-year-old woman has recurrent iron-deficiency anemia with occult blood in the stool. Colonoscopy shows several flat, bright red, star-shaped lesions in the caecum. What are they most likely?"
+        options: ["Angioectasias", "Dieulafoy lesions", "Telangiectasias of HHT", "Forrest IIC ulcers"]
+        answer: 0
+        why: ["صح: bright red stellate، وأشهر مكان الـ right colon (ص 301).", "الـ Dieulafoy شريان كبير واحد في الـ proximal stomach، مش بقع كتير في الـ caecum.", "الـ telangiectasias صغيرة cherry red وجزء من HHT أو CREST؛ القصة هنا مفيهاش عيلة ولا جلد.", "الـ Forrest IIC بقعة pigmented مسطحة في قاع قرحة، مش بقع نجمة على mucosa سليمة."]
       - kind: case
         page: 301
         quote: "The Dieulafoy lesion is an aberrant, large-caliber submucosal artery, most commonly in the proximal stomach that causes recurrent, intermittent bleeding."
@@ -252,7 +267,7 @@ lessons:
       - "Angioectasia: أوعية 1-10 mm من انسداد الـ veins المتقطع، أكتر في الـ right colon. Telangiectasia: HHT و CREST."
       - "Dieulafoy = شريان كبير في الـ proximal stomach، بينزف ويقف ويرجع. Aortoenteric fistula في 2% من الـ grafts."
       - "Table 1: ulcer/inflammation، vascular، congestive، malignant، post procedural، و Mallory-Weiss و Cameron."
-    practice: [git.L11.012, git.L11.013, git.L11.014, git.L11.015, git.L11.016, git.L11.017, git.L11.018, git.L11.019, git.L11.020, git.L11.021, git.L11.022, git.L11.023, git.L11.024, git.L11.025, git.L11.026, git.L11.027, git.L11.028]
+    practice: [git.L11.012, git.L11.013, git.L11.014, git.L11.015, git.L11.016, git.L11.017, git.L11.018, git.L11.019, git.L11.020, git.L11.021, git.L11.022, git.L11.023, git.L11.024, git.L11.025, git.L11.026, git.L11.027, git.L11.028, git.L11.106, git.L11.107]
   # ------------------------------------------------------------------
   - id: git.L11.lesson2
     title: "أول ساعة: GBS ومحاليل ودم"
@@ -272,6 +287,7 @@ lessons:
         by: "د. محمود علام"
     steps:
       - kind: explain
+        remind: [git.L11.029]
         page: 301
         quote: "When the patient with acute bleeding can be discharged and followed up as an outpatient?"
         title: "خمس أسئلة لأي نزيف"
@@ -338,6 +354,7 @@ lessons:
             answer: 0
             why: "GBS ≤1 بس هو اللي يروّح. 13 = محتاج hospital-based care."
       - kind: explain
+        remind: [git.L11.033]
         page: 302
         quote: "Patients with active bleeding manifested by hematemesis or bright red blood on nasogastric aspirate, shock, persistent hemodynamic derangement despite fluid resuscitation, serious comorbid medical illness, or evidence of advanced liver disease require admission to an ICU."
         title: "مين يدخل ICU؟"
@@ -372,6 +389,11 @@ lessons:
           - في الدوالي (الدرس 4): خليه حوالي **8**.
 
           ليه restrictive؟ التفسير المقبول (مش في الكتاب): الدم الزيادة بيرفع الـ volume والضغط، فممكن يفك الجلطة اللي قفلت القرحة، وفي الدوالي بيرفع الـ portal pressure فتنزف تاني. وليه مريض القلب حدّه أعلى؟ لأن عضلة القلب بتسحب أغلب الأكسجين من الدم أصلًا، فأي نقص في الـ Hb ممكن يعمل ischemia.
+      - kind: aside
+        tone: trap
+        page: 303
+        quote: "Packed RBCs transfusion is recommended if Hb <7gm targeting 7-9 gm, in patients with cardiovascular diseases transfusion should start if Hg <8 gm targeting > 10 gm."
+        text: "فخ بين الكورسات: كورس الدم (hem.L02، ص 17) بيقول انقل عند **Hb <10** في الـ **chronic anaemia** مع مرض الشريان التاجي. ده setting تاني. في **النزيف الهضمي الحاد** (المحاضرة دي، ومتفقة مع ESGE 2021): ==Hb <8== مع القلب، والهدف 10. سؤال GI bleeding = اكتب 8."
       - kind: figure
         page: 303
         quote: "A restrictive red blood cell (RBC) transfusion strategy is considered standard of care in non- massive, acute UGIH both in variceal or nonvariceal."
@@ -888,7 +910,7 @@ lessons:
       - "Variceal أخطر بسبب الكبد. الدوالي 5-11% من الـ GI bleeding."
       - "BAVE: Blood (Hb ~8)، Antibiotics (max 7 أيام)، Vasoactive (أول ما تشك، 3-5 أيام)، Endoscopy (EVL خلال 12 h)."
       - "Gastric varices غير GOV1 = cyanoacrylate. Refractory = rescue TIPS، و C أقل من 14 أو B بينزف = early TIPS خلال 72 h. Balloon max 24 h."
-    practice: [git.L11.074, git.L11.076, git.L11.078, git.L11.079, git.L11.080, git.L11.081, git.L11.082, git.L11.083, git.L11.084, git.L11.085, git.L11.086, git.L11.093, git.L11.094, git.L11.095, git.L11.101]
+    practice: [git.L11.074, git.L11.076, git.L11.078, git.L11.079, git.L11.080, git.L11.081, git.L11.082, git.L11.083, git.L11.084, git.L11.085, git.L11.086, git.L11.093, git.L11.094, git.L11.095, git.L11.101, git.L11.105]
   # ------------------------------------------------------------------
   # Split from lesson4 on 2026-11-13 (#828): risk, scores, screening and prevention.
   - id: git.L11.lesson7
@@ -909,6 +931,7 @@ lessons:
         by: "د. محمود علام"
     steps:
       - kind: explain
+        remind: [git.L11.077]
         page: 306
         quote: "Variceal size, red wale marks on varices, and advanced liver disease are risk factors for variceal hemorrhage."
         title: "مين هينزف؟"

@@ -182,5 +182,55 @@ pub fn tables() -> Vec<Table> {
             .score(6.0, 0.0)
             .paper("eosinophils take 4 off: 6 − 4 = 2", ins![p_anca_mpo: true, eosinophils: true], "mpa_2022.not_met")
             .score(2.0, 0.0),
+        Table::new("asdas_crp", &["asdas_crp.inactive", "asdas_crp.moderate", "asdas_crp.high", "asdas_crp.very_high"])
+            .paper(
+                "Lukas 2009 formula: back pain 6, stiffness 5, global 7, peripheral 2, CRP 15 → 3.54 (shown 3.5: high)",
+                ins![back_pain: 6, stiffness_duration: 5, patient_global: 7, peripheral: 2, crp_mg_l: 15],
+                "asdas_crp.high",
+            )
+            .score(3.538, 0.001)
+            .paper(
+                "every item 10, CRP 50 → 5.88, very high",
+                ins![back_pain: 10, stiffness_duration: 10, patient_global: 10, peripheral: 10, crp_mg_l: 50],
+                "asdas_crp.very_high",
+            )
+            .unit(
+                "CRP 0.5 mg/L counts as 2 (ASAS): 0.58 × ln 3 = 0.64",
+                ins![back_pain: 0, stiffness_duration: 0, patient_global: 0, peripheral: 0, crp_mg_l: 0.5],
+                "asdas_crp.inactive",
+            )
+            .score(0.637, 0.001)
+            .noted("taken as 2")
+            .cut(
+                "back pain 5 / 6 with CRP 2: 1.24 / 1.36 (inactive < 1.3)",
+                ins![stiffness_duration: 0, patient_global: 0, peripheral: 0, crp_mg_l: 2],
+                "back_pain",
+                (5.0, "asdas_crp.inactive"),
+                (6.0, "asdas_crp.moderate"),
+            ),
+        Table::new("basdai", &["basdai.active", "basdai.controlled"])
+            .paper(
+                "Garrett 1994: (6 + 7 + 3 + 4 + (6 + 4)/2) / 5 = 5.0",
+                ins![fatigue: 6, spinal_pain: 7, peripheral: 3, enthesis: 4, stiffness_severity: 6, stiffness_duration: 4],
+                "basdai.active",
+            )
+            .score(5.0, 0.0)
+            .cut(
+                "stiffness duration 3 / 4, the rest 4: 3.9 / 4.0 (4 or more active)",
+                ins![fatigue: 4, spinal_pain: 4, peripheral: 4, enthesis: 4, stiffness_severity: 4],
+                "stiffness_duration",
+                (3.0, "basdai.controlled"),
+                (4.0, "basdai.active"),
+            ),
+        Table::new("sledai_2k", &["sledai_2k.none", "sledai_2k.mild", "sledai_2k.moderate", "sledai_2k.severe"])
+            .paper("Gladman 2002: nothing active → 0", ins![], "sledai_2k.none")
+            .paper("arthritis 4 + rash 2 = 6: mild (book ≤ 6)", ins![arthritis: true, rash: true], "sledai_2k.mild")
+            .score(6.0, 0.0)
+            .paper("seizure 8 + proteinuria 4 + fever 1 = 13: severe (book > 12)", ins![seizure: true, proteinuria: true, fever: true], "sledai_2k.severe")
+            .score(13.0, 0.0)
+            .edge("6: mild", ins![arthritis: true, rash: true], "sledai_2k.mild")
+            .edge("7 (+ fever): moderate", ins![arthritis: true, rash: true, fever: true], "sledai_2k.moderate")
+            .edge("12: moderate", ins![arthritis: true, proteinuria: true, rash: true, alopecia: true], "sledai_2k.moderate")
+            .edge("13 (+ fever): severe", ins![arthritis: true, proteinuria: true, rash: true, alopecia: true, fever: true], "sledai_2k.severe"),
     ]
 }

@@ -24,7 +24,8 @@ pub const SPEC: CalcSpec = CalcSpec {
         num("mcv_fl", "MCV", "fL", 40.0, 150.0, 1.0).normal_as(normals::MCV_FL),
         num("inr", "INR", "", 0.5, 15.0, 0.1).normal_as(normals::INR),
         num("creatinine_mg_dl", "Serum creatinine", "mg/dL", 0.1, 30.0, 0.01)
-            .normal_as(normals::CREATININE_MG_DL),
+            .normal_as(normals::CREATININE_MG_DL)
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
         flag("active_cancer", "Active cancer"),
         flag("transplant", "Solid-organ or stem-cell transplant"),
     ],

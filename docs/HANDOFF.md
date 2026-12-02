@@ -341,7 +341,17 @@ quote cap there is outdated), course briefs in [courses/](courses/).
 7. **Calculators** must rest on cited original papers/guidelines. Every
    result band states what it means, the **next step** and the **DD**
    (`GUIDES` per module; app test `every_result_has_a_next_step` blocks a band
-   without a guide). Normal ranges in `calc::normals` (book first, then NBME
+   without a guide, and core `every_clinical_band_has_a_next_step_and_a_differential`
+   plus app `every_clinical_result_has_a_differential` block an empty next step
+   or DD on any non-research band; a research band's DD is "what else could
+   explain it", headed «ممكن يكون إيه تاني»). Where the book's rule is
+   clinically dangerous, the band follows the source criteria and a note gives
+   the book's wording (Runyon 2-of-3 secondary peritonitis; Atlanta organ
+   failure = modified Marshall ≥ 2); where a guideline gives a different band
+   for the same value (FIB-4 at 65 or over, BCLC single nodule > 5 cm) the band
+   uses it and says so. A guide names only scores Batna has, or marks one
+   "(not in Batna)". A calculator the book does not print (Maddrey, GAHS,
+   Lille) shows its original paper where the page chip would be. Normal ranges in `calc::normals` (book first, then NBME
    lab values April 2026). Every cited page has its book quote
    (`content/calc-quotes.yaml`). Each calculator needs an Arabic blurb in
    `i18n::calc`. Always call `spec.run`, never `(spec.compute)`. Regenerate
@@ -837,6 +847,15 @@ a book page, «اشرحهولي») doesn't write the place on opening; moving on
 answering there does. With no plan, the hero's lesson shortcut does the same.
 Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
 
+### UWorld-style explanations (2026-12-01)
+
+- Every MCQ explanation (bank tutor sets, timed papers, mocks, the result's review list, the mistakes log's retest, lecture and topic practice: all through `bank::question::QuestionView`) shows «الشرح», then one why line per option with the right answer ✓ «صح» and his wrong pick ✗ «إجابتك», then the item's `objective` under «الهدف التعليمي» (English, isolated), the page and note chips, after a miss «اللي ورا الغلطة» (`bank::behind`, ported from Steps: up to 4 cards of the question's topic on its page, then its topic, and a button that studies them now), the ✓ / ✎ / ✗ check and any update. Phones keep each why line under its option; the list shows from 840dp.
+- A case step with `why_options` shows one line per option (same marks) after the pick, then its `why` under «الخلاصة»; a step without them looks as before (`case::player::why_lines`).
+- The why list and the objective are study-libs' `study_ui::{WhyList, Objective}` with `EXPLANATION_CSS` (loaded in `main.rs`), shared with Steps; their colours use `--ui-ok` and the new `--ui-bad` roles (fallbacks `--good`, `--bad`).
+- The Anki export puts the objective after an MCQ's why lines and a case step's why lines after its `why` (`batna_anki::notes_for`).
+- MCQs never enter spaced review (`study::PLAYABLE`), so the bank is the one place an MCQ explanation shows. The ✎ editor doesn't offer `objective` yet.
+- Content rule: docs/CONTENT.md (Explanations are UWorld style). Tests: `bank::flow::a_tutor_set_checks_each_answer_once_and_logs_it`, `bank::behind::tests`, `case::tests::a_step_with_why_options_*`, `batna_anki` `the_back_carries_the_objective_*`.
+
 ### Full-text search (#1350)
 
 - `batna_core::search`: one `Index` of every lesson step's shown text
@@ -1006,6 +1025,8 @@ Today groups lessons from active courses in compact cards. Progress shows each s
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
+MCQ explanations are UWorld style (2026-12-01, § 10 UWorld-style explanations): the right answer and why, why each other option is wrong, the educational objective, and after a miss the cards behind it; case steps may explain each option too. The content workers are adding `objective` and `why_options` course by course.
+
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes; a step's reminders (تحشيشة) and lecturer notes sit in a side column beside it (2026-11-29). Inline page and glossary hints preserve the active step.
 
 Refresh this table (and its date) in any PR that changes one of its rows.
@@ -1015,7 +1036,7 @@ come from `batna-tools packs build --check` (its last line).
 
 | Area | State |
 |---|---|
-| App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 102 calculators, stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
+| App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 111 calculators (every band with its meaning, next step and DD), stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
 | Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews every 4 h. The stable feed is not published (the app reads its 404 as "nothing here yet") |
 | Content | 9 courses, 141 lectures, 1,059 lessons in 141 lesson files, 15,557 items, 936 lesson pictures (18 MB, book figures and open-licence images; 2026-11-16). 2026-11-13 to 11-15: lesson depth passes, book figures placed in lessons at their pages (#983) and on cards/MCQs/cases (#1154). `res` L01–L20 written and checked against the enriched lecture copies. Approved by Mohamed: none yet (`content/approved.txt` holds no ids) 2026-11-19 review round (#1385): first-mention spell-outs fixed in every course (#1383), every question the 11-16 option rewrite changed read against its page (no key turned wrong), and the lesson text of hb, hem and res checked against the book; printed lesson copies keep the printed options (#1402). 2026-11-21: Dr. Allam's revision course (docs/ALLAM.md) gives 771 video links on 432 lessons and 412 lecturer notes on 263 lessons in eight courses (all but res), every note checked against the book by a separate agent |
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
@@ -1036,6 +1057,7 @@ come from `batna-tools packs build --check` (its last line).
 | UX backlog | Weak-topic insight on Today; configurable review shortcuts with conflict checks; a focused phone Study view (keep exit, progress, reveal, grades; don't collide with Mac Focus Mode); medical reading polish (mixed Arabic/English, zoomable figures, optional haptics); a warning before a new session replaces a live one |
 | Device QA (Mohamed) | Native Mac: WKWebView shortcuts, pane dragging, window resizing, focus, IME. S24 Ultra: Back-key routing, update notifications, lock/unlock freeze fix (`vendor/`, tested on desktop sockets only), Study across background, lock and process death. Browser screenshots are SSR previews, not device checks |
 | Low, deliberately not fixed | IndexedDB handle never closed per save; Argon2 on the web main thread (~0.5 s); a second tab on a borrowed computer wipes the first tab's data |
+| Calculators | Review round 2026-12-01 fixed (Runyon, Atlanta/Marshall, CHA₂DS₂-VASc, MELD, FIB-4, BCLC, notes, 9 new calculators). Still open: `calc` practice items for the 59 calculators with none (content lanes, critique #2); the R-ISS (hem p. 183) and ASDAS (rheum p. 289) figure tables need Mohamed's `quote-ok` read off the page image before their quotes can carry the tables |
 | Test debt | Merge the duplicate click-test helpers (`testdom.rs`, `test_dom.rs`, `tap_dom.rs`, `testing.rs`); more calculator tests against original-paper examples and cut-offs |
 | Big files | 14 Rust files over 800 lines (`scripts/check-file-sizes.sh`); split each when a PR already changes it a lot (AGENTS.md § Small files) |
 
@@ -1051,6 +1073,9 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-02. Calculator review fixes (critique round 2026-12-01, `calc.md`): secondary peritonitis needs 2 of Runyon's 3 criteria (or polymicrobial / PMN > 5,000); CHA₂DS₂-VASc rebuilt around stroke risk (Friberg 2012 annual rates, ESC 2020 bands, CHA₂DS₂-VA note, the book's forced-high recent stroke/valvular items, endoscopy reading as a note, Blood area); MELD 3-month mortality and MELD 3.0 note; FIB-4 uses 2.0 at 65 or over and flags under 35; BCLC single nodule > 5 cm is stage A; notes for APRI, BISAP, Baveno VII, SOS EBMT 2016, King's pH and Bernal lactate, Hillier sodium, GBS ≥ 7; µmol/L hints; new `modified_marshall`, `lille`, `r_iss`, `dipss`, `asdas_crp`, `basdai`, `sledai_2k`, `kfre`, `kt_v_pd` (111 calculators); every band has a DD, enforced by tests.
+
+- 2026-12-01. MCQ explanations are UWorld style: the right answer ✓ and his pick ✗ with every option's why line, the new `objective` («الهدف التعليمي»), and after a miss «اللي ورا الغلطة» (ported from Steps); case steps take `why_options`; both reach the Anki back. The why list and objective come from study-libs `study_ui` (§ 10 UWorld-style explanations).
 - 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).
 - 2026-12-01. the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.
 - 2026-12-01. The page quote card's scroll linger only extends a countdown a finger or pen release started (`lingering` in `hover.js`), so a mouse wheel over a hovered or pinned card never closes it (Gitar on #1546).

@@ -109,7 +109,7 @@ lessons:
       - "Allo = ضد antigen عند غيرك؛ auto = ضد كراتك. أغلب الـ allo-Abs محتاجة sensitization قبلها."
       - "Anti-A و anti-B naturally occurring (بكتيريا وأكل، مش كرات حمرا)، بتظهر 3–6 months. الباقي immune بعد transfusion أو pregnancy."
       - "IgM بيعمل agglutination في saline. IgG محتاج AHG (Coombs)."
-    practice: [hem.L06.001, hem.L06.002, hem.L06.003, hem.L06.004, hem.L06.005, hem.L06.006, hem.L06.007, hem.L06.008, hem.L06.009, hem.L06.010, hem.L06.011, hem.L06.012, hem.L06.013, hem.L06.014]
+    practice: [hem.L06.001, hem.L06.002, hem.L06.003, hem.L06.004, hem.L06.005, hem.L06.006, hem.L06.007, hem.L06.008, hem.L06.009, hem.L06.010, hem.L06.011, hem.L06.012, hem.L06.013, hem.L06.014, hem.L06.126, hem.L06.127, hem.L06.128, hem.L06.129]
   # ------------------------------------------------------------------
   # Split from lesson1 on 2026-11-13 (#828): blood group systems and ABO compatibility.
   - id: hem.L06.lesson6
@@ -363,14 +363,18 @@ lessons:
       - kind: check
         page: 90
         quote: "Recipients of Fludarabine/Nelarabine/Clofarabine"
-        question: "A man with CLL on fludarabine needs red cells. Which modification is a must?"
-        options: ["Irradiated", "Washed", "CMV-negative only", "None"]
+        question: "A 30-year-old with T-cell ALL is treated with nelarabine and needs a platelet transfusion. Which modification is a must?"
+        options:
+          - "Irradiated"
+          - "Washed"
+          - "CMV-negative only"
+          - "None needed"
         answer: 0
         why:
-          - "صح: الـ fludarabine في قايمة الـ irradiation، عشان يمنع الـ TA-GVHD."
-          - "الـ washing للـ IgA deficiency والـ K والـ allergy."
-          - "الـ CMV مش القضية هنا؛ الخطر lymphocytes المتبرع."
-          - "الـ fludarabine indication صريحة للـ irradiation."
+          - "صح: الـ nelarabine (زي الـ fludarabine والـ clofarabine) في قايمة الـ irradiation عشان يمنع الـ TA-GVHD."
+          - "الـ washing للـ IgA deficiency والـ allergy."
+          - "الـ CMV مش القضية؛ الخطر lymphocytes المتبرع."
+          - "الكتاب صريح: الأدوية دي indication للـ irradiation."
       - kind: try
         items: [hem.L06.024, hem.L06.026, hem.L06.029, hem.L06.032, hem.L06.033]
     recap:
@@ -409,12 +413,16 @@ lessons:
       - kind: check
         page: 90
         quote: "Immune-mediated: repeated transfusions especially with non-leukocyte reduced PLT and multiparity (alloimmunization to HLA and human PLT antigens)."
-        question: "A woman with five previous pregnancies and acute leukaemia gets no platelet rise after several transfusions. No fever, no splenomegaly. Best next product?"
-        options: ["HLA-compatible or cross-match compatible platelets", "More random-donor platelets, given at double the usual dose", "Fresh frozen plasma, to supply the clotting factors", "Cryoprecipitate, to supply fibrinogen and factor VIII"]
+        question: "A man with aplastic anaemia has had 40 platelet transfusions; increments are now poor, with no fever, normal spleen and no DIC. Best next product?"
+        options:
+          - "HLA-compatible platelets"
+          - "Random-donor platelets at double dose"
+          - "Fresh frozen plasma for clotting factors"
+          - "Cryoprecipitate for fibrinogen"
         answer: 0
         why:
-          - "صح: الـ multiparity بتشاور على immune refractoriness (HLA/HPA)، فالحل platelets متوافقة."
-          - "نفس الـ antibodies هتكسّرها تاني."
+          - "صح: النقل المتكرر بيعمل alloimmunization لـ HLA والـ platelet antigens، فالحل platelets متوافقة."
+          - "نفس الـ antibodies هتكسّرها تاني مهما كانت الجرعة."
           - "الـ FFP factors مش platelets."
           - "الـ cryo للـ fibrinogen، مش للـ platelets."
       - kind: explain
@@ -540,7 +548,85 @@ lessons:
       - "FFP: كل الـ factors (DIC، liver، warfarin، TTP exchange)، مش للـ volume. Cryo = **8-1-13-W**."
       - "Derivatives: من plasma مجمعة ومتعالجة ضد الفيروسات. Rh Ig تمنع anti-D، albumin يمسك bilirubin، IVIG ليه قايمة."
       - "rFVIIa للـ inhibitors والـ FVII deficiency. Factor IX complex للـ hemophilia B و X و VII."
-    practice: [hem.L06.034, hem.L06.035, hem.L06.036, hem.L06.037, hem.L06.038, hem.L06.039, hem.L06.040, hem.L06.041, hem.L06.042, hem.L06.043, hem.L06.046, hem.L06.047, hem.L06.048, hem.L06.049, hem.L06.050, hem.L06.051, hem.L06.052, hem.L06.053, hem.L06.054, hem.L06.055, hem.L06.121]
+    practice: [hem.L06.034, hem.L06.035, hem.L06.036, hem.L06.037, hem.L06.038, hem.L06.039, hem.L06.040, hem.L06.041, hem.L06.042, hem.L06.043, hem.L06.046, hem.L06.047, hem.L06.048, hem.L06.049, hem.L06.050, hem.L06.051, hem.L06.052, hem.L06.053, hem.L06.054, hem.L06.055, hem.L06.121, hem.L06.130, hem.L06.131]
+  # ------------------------------------------------------------------
+  - id: hem.L06.lesson9
+    title: "مش في الكتاب: الـ ITP"
+    hook: "بنت صاحية وكويسة وصفايحها 12. الكتاب ذاكر الـ ITP في سطر في الـ IVIG؛ هنا التشخيص والعلاج خطوة خطوة."
+    minutes: 7
+    pages: [93, 93]
+    topics: [itp, derivatives]
+    goals:
+      - "تشخّص الـ ITP كـ diagnosis of exclusion"
+      - "تعرف إمتى تعالج وتختار الـ first line"
+      - "تعرف ليه نقل الصفايح مش الحل والـ second line إيه"
+    status: unverified
+    steps:
+      - kind: "aside"
+        tone: "exam"
+        page: 93
+        quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome."
+        text: "**مش في الكتاب.** الكتاب بيذكر الـ ITP مرة واحدة: **refractory ITP** من دواعي الـ **IVIG** (ص 93). التشخيص والعلاج هنا من الـ guidelines (ASH 2019 و International Consensus 2019) عشان الـ ITP سؤال امتحان مشهور. لو السؤال عن دواعي الـ IVIG، اكتب كلام الكتاب."
+      - kind: "update"
+        page: 93
+        quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome."
+        text: "**Immune thrombocytopenia (ITP)**: antibodies ضد الصفايح (وكمان إنتاج أقل) ← ==isolated thrombocytopenia== (أقل من 100 × 10⁹/L).\n\n- **Diagnosis of exclusion**: باقي الـ CBC والـ film طبيعيين (صفايح كبيرة بس)، **مفيش splenomegaly**، ومفيش سبب تاني: أدوية، HIV، HCV، SLE، CLL، حمل.\n- الـ marrow مش لازم في الحالة النموذجية.\n- الأطفال: غالبًا بعد فيروس وبتخف لوحدها. الكبار: غالبًا مزمنة."
+        ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+      - kind: "check"
+        question: "A 28-year-old woman has platelets 40 × 10⁹/L and a spleen tip palpable; Hb 9.5 g/dL with a few teardrop cells. Is this typical ITP?"
+        options:
+          - "No: splenomegaly and an abnormal film argue against ITP"
+          - "Yes: ITP often gives a big spleen and teardrop cells"
+          - "Yes: any thrombocytopenia in a young woman is ITP"
+          - "No: ITP needs platelets below 10 × 10⁹/L"
+        answer: 0
+        why:
+          - "صح: الـ ITP صفايح بس؛ طحال كبير وأنيميا و teardrop cells يشاوروا على مرض في النخاع أو الطحال، دوّر عليه (مش في الكتاب)."
+          - "الـ ITP مافيهوش splenomegaly، ولو فيه يبقى فكّر في سبب تاني."
+          - "الـ ITP diagnosis of exclusion؛ لازم تستبعد الأسباب التانية الأول."
+          - "التعريف أقل من 100، مش 10؛ الرقم بيحدد إمتى تعالج مش التشخيص."
+      - kind: "update"
+        page: 93
+        quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome."
+        text: "العلاج في الكبار: **عالج لو الصفايح أقل من 30** أو فيه نزيف.\n\n- **First line**: ==corticosteroids== (prednisone 1 mg/kg مدة قصيرة، أو dexamethasone 40 mg لـ 4 أيام).\n- **IVIG** (1 g/kg) مع الـ steroids لو محتاج الصفايح تعلى بسرعة: نزيف أو قبل عملية. ودي فكرة الكتاب: IVIG للـ refractory ITP.\n- **Second line**: TPO receptor agonists (eltrombopag، romiplostim، avatrombopag)، rituximab، fostamatinib، أو splenectomy بعد 12 شهر على الأقل."
+        ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+      - kind: "figure"
+        page: 93
+        quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome."
+        title: "سلّم علاج الـ ITP (رسمة مش من الكتاب)"
+        svg: "<svg viewBox=\"0 0 330 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><marker id=\"L06i\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" class=\"fg-head\"/></marker></defs>\n  <rect x=\"45\" y=\"10\" width=\"240\" height=\"44\" rx=\"10\" class=\"fg-box\"/>\n  <text x=\"165\" y=\"30\" text-anchor=\"middle\" class=\"t-sm t-b\">Platelets under 30 or bleeding</text>\n  <text x=\"165\" y=\"46\" text-anchor=\"middle\" class=\"t-sm\">(adult ITP)</text>\n  <path d=\"M165 54 V82\" class=\"fg-arrow\" marker-end=\"url(#L06i)\"/>\n  <rect x=\"45\" y=\"84\" width=\"240\" height=\"56\" rx=\"10\" class=\"fg-acc\"/>\n  <text x=\"165\" y=\"104\" text-anchor=\"middle\" class=\"t-sm t-b\">First line: corticosteroids</text>\n  <text x=\"165\" y=\"120\" text-anchor=\"middle\" class=\"t-sm\">+ IVIG if a fast rise is needed</text>\n  <text x=\"165\" y=\"134\" text-anchor=\"middle\" class=\"t-sm t-mut\">(the book: IVIG for refractory ITP)</text>\n  <path d=\"M165 140 V168\" class=\"fg-arrow\" marker-end=\"url(#L06i)\"/>\n  <rect x=\"45\" y=\"170\" width=\"240\" height=\"56\" rx=\"10\" class=\"fg-good\"/>\n  <text x=\"165\" y=\"190\" text-anchor=\"middle\" class=\"t-sm t-b\">Second line</text>\n  <text x=\"165\" y=\"206\" text-anchor=\"middle\" class=\"t-sm\">TPO receptor agonist, rituximab,</text>\n  <text x=\"165\" y=\"220\" text-anchor=\"middle\" class=\"t-sm\">fostamatinib, splenectomy after 12 m</text>\n  <rect x=\"45\" y=\"238\" width=\"240\" height=\"34\" rx=\"10\" class=\"fg-bad\"/>\n  <text x=\"165\" y=\"260\" text-anchor=\"middle\" class=\"t-sm\">Platelets: life-threatening bleeding only</text>\n</svg>"
+        alt: "Ladder: adult ITP with platelets under 30 or bleeding; first line corticosteroids plus IVIG if a fast rise is needed (the book lists IVIG for refractory ITP); second line TPO receptor agonist, rituximab, fostamatinib, splenectomy after 12 months; platelet transfusion only for life-threatening bleeding."
+        caption: "الرسمة مش من الكتاب (ASH 2019). من فوق لتحت: **صفايح أقل من 30 أو نزيف** ← ==corticosteroids== ومعاها **IVIG** لو مستعجل (ودي اللي الكتاب ذاكرها: IVIG للـ refractory ITP) ← لو رجعت: **second line**. والصندوق الأحمر تحت: نقل الصفايح بس للنزيف اللي يهدد الحياة."
+      - kind: "reveal"
+        page: 93
+        quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome."
+        prompt: "الصفايح 8 والعيانة بتنزف من اللثة. ليه نقل الصفايح مش الحل الأساسي؟"
+        answer: "لأن نفس الـ **antibody** اللي بياكل صفايحها هياكل الصفايح اللي إنت نقلتها في ساعات. فالنقل بس للنزيف اللي ==يهدد الحياة== (زي نزيف في المخ)، ومعاه **IVIG** و steroids عشان يوقفوا الأكل ده (مش في الكتاب، ASH 2019). الكتاب في درس الصفايح (ص 90) بيقول الصفايح لـ bleeding associated with thrombocytopenia، بس ده في نقص الإنتاج أكتر."
+      - kind: "check"
+        question: "A 45-year-old man with ITP relapses each time prednisone is tapered over 9 months. Platelets 18 × 10⁹/L. Which is a reasonable next step?"
+        options:
+          - "A thrombopoietin receptor agonist such as eltrombopag"
+          - "Long-term high-dose prednisone indefinitely"
+          - "Splenectomy within the first month of diagnosis"
+          - "Regular weekly platelet transfusions"
+        answer: 0
+        why:
+          - "صح: بعد فشل الـ steroids، الـ TPO receptor agonist من خيارات الـ second line (مش في الكتاب، ASH 2019)."
+          - "الـ steroids لفترة طويلة أعراضها الجانبية كتير؛ الـ guideline بتقول ما تطولش عن 6 أسابيع."
+          - "الـ splenectomy بيتأخر 12 شهر على الأقل لأن ناس كتير بتخف."
+          - "النقل المنتظم مالوش لازمة؛ الـ antibody بياكلها بسرعة."
+      - kind: "try"
+        items:
+          - "hem.L06.122"
+          - "hem.L06.123"
+          - "hem.L06.124"
+          - "hem.L06.052"
+    recap:
+      - "الكتاب: IVIG لـ refractory ITP بس؛ الباقي مش في الكتاب (ASH 2019)."
+      - "ITP = صفايح بس أقل من 100، film طبيعي ومفيش طحال؛ diagnosis of exclusion."
+      - "عالج لو أقل من 30 أو نزيف: steroids أولًا، و IVIG لو محتاج سرعة."
+      - "الصفايح بس للنزيف اللي يهدد الحياة؛ second line: TPO receptor agonists، rituximab، splenectomy بعد سنة."
+    practice: [hem.L06.122, hem.L06.123, hem.L06.124, hem.L06.125]
   # ------------------------------------------------------------------
   - id: hem.L06.lesson3
     title: "العيان سخن وهو بياخد دم"

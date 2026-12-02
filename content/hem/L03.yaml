@@ -607,15 +607,15 @@ items:
     topic: thal-rx
     prompt: Mention the lines of treatment of beta thalassaemia major.
     points:
-      - Regular blood transfusion (keep Hb above 9.5–10 g/dL)
+      - Regular blood transfusion
       - Iron chelation (desferrioxamine, deferiprone, deferasirox)
       - Splenectomy for hypersplenism (not before 5–6 years)
       - Luspatercept
       - Folic acid and hormone replacement
       - Haematopoietic stem cell transplantation (the only cure)
     pass: 5
-    hook: "علاج الـ major 6: «دم (Hb فوق 9.5–10)، شيل الحديد (desferrioxamine، deferiprone، deferasirox)، شيل الطحال (مش قبل 5–6 سنين)، luspatercept، folic وهرمونات، وHSCT (الشفا الوحيد)»."
-    src: { page: 29, quote: "5. General measures: These include folic acid supplementation, hormone replacement therapy in endocrine failure.\n6. Haematopoietic stem cell transplantation: it is the only form of therapy that can cure the disease." }
+    hook: "علاج الـ major 6: «دم منتظم، شيل الحديد (desferrioxamine، deferiprone، deferasirox)، شيل الطحال (مش قبل 5–6 سنين)، luspatercept، folic وهرمونات، وHSCT (الشفا الوحيد)»."
+    src: { page: 29, quote: "Problems associated with DF therapy include mode of administration, non complicance, and adverse reactions such as convulsions, coma, cataracts, retinal damage, deafness, impairment of growth, and infections by Yersinia.\nDeferiprone: major side effects are agranulocytosis, arthropathy, and possible hepatic fibrosis.\nDeferasirox: given by oral administration dose 20-30mg/kg/day. Main side effects are GIT troubles, renal impairement.\n3. Splenectomy: in hypersplenism. Due to the risk of sepsis, splenectomy should be avoided before 5-6 years of age.\n4. Luspatercept is a recombinant fusion protein . It binds TGF (transforming growth factor beta) superfamily ligands to reduce SMAD signaling. The reduction in SMAD signaling leads to enhanced erythroid maturation\n5. General measures: These include folic acid supplementation, hormone replacement therapy in endocrine failure.\n6. Haematopoietic stem cell transplantation: it is the only form of therapy that can cure the disease." }
     status: unverified
   # ---------- p30-31: sickle cell disease ----------
   - id: hem.L03.059
@@ -932,6 +932,9 @@ items:
     src: { page: 35, quote: "G6PD deficiency is an X-linked disorder and therefore, occurs exclusively in males." }
     status: unverified
     tags: [high-yield]
+    update:
+      text: "G6PD deficiency is X-linked, so it is mostly seen in males, but females are affected too: heterozygous women can haemolyse because of lyonization (random X inactivation), and homozygous women are not rare where the gene is common, as in Egypt (favism occurs in girls). The exam answer is the book's 'males'."
+      ref: "WHO Working Group on G6PD deficiency 1989; Luzzatto et al., Blood 2020"
   - id: hem.L03.088
     kind: card
     topic: g6pd
@@ -1236,7 +1239,7 @@ items:
   - id: hem.L03.114
     kind: cloze
     topic: ttp
-    text: "In thrombotic thrombocytopenic purpura (TTP) about {{c1::60%}} have neurological symptoms at presentation; acute renal failure is {{c2::unusual}}, with creatinine typically below {{c3::2 mg/dL}}."
+    text: "In thrombotic thrombocytopenic purpura (TTP) renal involvement is mainly an isolated {{c1::proteinuria/haematuria}}; acute renal failure is {{c2::unusual}}, with creatinine typically below {{c3::2 mg/dL}}."
     src: { page: 43, quote: "4. Renal manifestations consist mainly of an isolated proteinuria/hematuria; acute renal failure is unusual in TTP, with typically a serum creatinine level below 2 mg/dL at presentation." }
     status: unverified
     tags: [numbers, high-yield]
@@ -1914,3 +1917,123 @@ items:
     back: "Nucleated red cells, basophilic stippling, anisopoikilocytosis with marked hypochromia and target cells: β thalassaemia major. (accepted reading, not printed in the book: the film is on p25, its description on p24)"
     src: { page: 24, quote: "Peripheral blood examination: Patients presents with severe anaemia ,a haemoglobin concentration between 2-6 gm/dl. Anaemia is typically microcytic and hypochromic.\nOn peripheral blood smear examination, red blood cells show marked anisopoikilocytosis severe hypochromia, plenty of target cells, basophilic stippling and nucleated red cells. Reticulocytosis is modest." }
     status: unverified
+  # ---------- added in critique fix round 2026-12-01 ----------
+  - id: hem.L03.171
+    kind: essay
+    topic: thal-rx
+    prompt: "Discuss beta thalassaemia major: pathophysiology, clinical picture, diagnosis and management."
+    outline:
+      - "Definition": ["Most severe β thalassaemia (Cooley's anaemia): reduced or absent β chain synthesis"]
+      - "Pathophysiology": ["Excess α chains precipitate: ineffective erythropoiesis", "Rigid cells trapped in the spleen: splenomegaly", "HbF predominates and worsens hypoxia"]
+      - "Clinical picture": ["Severe anaemia after the first months", "Marrow expansion: thalassaemic facies, hair-on-end skull, fractures", "Iron overload from transfusion and increased absorption: endocrine, liver and cardiac damage", "Hypersplenism, extramedullary haematopoiesis", "Death from anaemia or infection before 5 years if untreated"]
+      - "Investigations": ["Hb 2–6 g/dL, microcytic hypochromic", "Film: anisopoikilocytosis, target cells, basophilic stippling, nucleated red cells; modest reticulocytosis", "Hb electrophoresis: HbF 10–98%, HbA2 normal or high", "Erythroid hyperplasia, raised ferritin and unconjugated bilirubin"]
+      - "Management": ["Regular transfusion keeping Hb above 9.5–10 g/dL", "Iron chelation from about 3 years: desferrioxamine, deferiprone, deferasirox", "Splenectomy for hypersplenism, not before 5–6 years", "Luspatercept; folic acid and hormone replacement", "HSCT: the only cure"]
+    src: { page: 28, quote: "Regular red cell transfusions and chelation therapy for iron overload are the cornerstones of therapy for β thalassaemia major." }
+    status: unverified
+  - id: hem.L03.172
+    kind: essay
+    topic: scd-rx
+    prompt: "Discuss sickle cell disease: pathogenesis, clinical features, investigations and treatment."
+    outline:
+      - "Definition and genetics": ["HbSS (anaemia) from both parents; HbAS (trait) from one", "β6 Glu → Val substitution"]
+      - "Pathogenesis": ["HbS polymerisation when deoxygenated: rigid sickled cells destroyed in the spleen", "Sickling increased by high HbS concentration, dehydration, low O2, cold, acidosis", "Vaso-occlusion and tissue hypoxia"]
+      - "Clinical features": ["Vaso-occlusive crises: sudden pain in bones, joints, chest, abdomen", "Spleen big in infancy, then infarcted and fibrotic: infection risk, highest under 5", "Priapism, leg ulcers and other complications"]
+      - "Investigations": ["Normocytic normochromic anaemia (Hb 6–9 g/dL) with sickled cells", "High reticulocytes and unconjugated bilirubin", "HbS on Hb electrophoresis"]
+      - "Treatment": ["Prevention: early treatment of infection, pneumococcal and influenza vaccines, penicillin", "Crisis: analgesia, warmth, fluids, oxygen, treat infection", "Exchange transfusion before surgery", "Hydroxyurea raises HbF", "HSCT: the only cure"]
+    src: { page: 34, quote: "Treatment of vaso-occlusive episode involves relieving pain by analgesics, keeping patient warm, maintaining adequate fluid intake, oxygenation, and treatment of infections." }
+    status: unverified
+  - id: hem.L03.173
+    kind: essay
+    topic: g6pd
+    prompt: "Write short notes on glucose-6-phosphate dehydrogenase (G6PD) deficiency."
+    outline:
+      - "Definition and inheritance": ["Reduced red cell G6PD activity; haemolysis after oxidant stress", "X-linked (the book: exclusively in males; see the update on hem.L03.087)"]
+      - "Pathogenesis": ["H2O2 accumulates, Hb is oxidised, globin denatures and precipitates", "Extravascular (spleen) and intravascular destruction"]
+      - "Clinical manifestations": ["Neonatal jaundice", "Drug-induced and infection-induced haemolysis", "Favism (Mediterranean and Arab countries)", "Chronic haemolytic anaemia", "Acute attack: pallor, jaundice, dark urine, renal failure if severe"]
+      - "Investigations": ["Fragmented and bite cells, unconjugated hyperbilirubinaemia, haemoglobinuria", "Fluorescent spot test (screen), quantitative G6PD assay"]
+      - "Management": ["Avoid oxidant drugs and fava beans, treat infections promptly", "Attack: supportive care, transfusion if severe, good urine output"]
+    src: { page: 36, quote: "Clinical manifestations of G6PD deficiency\nNeonatal jaundice.\nDrug-induced haemolytic anaemia.\nChronic haemolytic anaemia.\nFavism.\nHaemolysis following infection." }
+    status: unverified
+  - id: hem.L03.174
+    kind: essay
+    topic: aiha
+    prompt: "Discuss autoimmune haemolytic anaemia: types, diagnosis and treatment."
+    outline:
+      - "Warm AIHA (most common)": ["IgG or C3b on red cells recognised by macrophages; destroyed in the spleen", "Anaemia, icterus, splenomegaly; secondary forms dominated by the underlying disease", "Film: microspherocytes, reticulocytosis; DAT positive"]
+      - "Cold AIHA": ["Autoagglutination on the film; DAT positive", "Treat the cause (e.g. lymphoma), avoid cold", "Chlorambucil, sutimlimab (anti-C1s), plasmapheresis", "Transfuse only when essential, with warmed blood"]
+      - "Common laboratory evidence of haemolysis": ["Reticulocytosis, raised unconjugated bilirubin and LDH, low haptoglobin"]
+    src: { page: 37, quote: "This is the most common form of AIHA. In this type, IgG antibodies or complement (C3b) bind to red cell membrane and are recognized by specific receptors on macrophages.\nIgG-coated red cells are trapped in the spleen. And are sequestered and destroyed ." }
+    status: unverified
+  - id: hem.L03.175
+    kind: essay
+    topic: pnh
+    prompt: "Discuss paroxysmal nocturnal haemoglobinuria (PNH)."
+    outline:
+      - "Definition": ["Triad: haemolytic anaemia, pancytopenia, thrombosis", "About 50% die from thrombosis"]
+      - "Pathogenesis": ["Acquired PIGA mutation: no GPI anchor", "Loss of CD55 and CD59: complement lysis; NO depletion"]
+      - "Clinical features": ["Haemoglobinuria, NO-depletion symptoms (abdominal pain, dysphagia, erectile dysfunction, fatigue)", "Thrombosis at unusual sites: hepatic (Budd-Chiari), cerebral, abdominal veins"]
+      - "Investigations": ["Anaemia, leucopenia, mild thrombocytopenia; reticulocytes lower than expected", "Iron deficiency from haemosiderinuria", "Flow cytometry for GPI-anchored proteins (CD59, CD55); Ham and sucrose tests", "Marrow to look for aplasia or MDS"]
+      - "Treatment": ["Eculizumab or ravulizumab (anti-C5); meningococcal protection", "Thrombosis: complement inhibitor plus heparin then warfarin", "Leuko-depleted red cells", "Marrow hypoplasia: BMT or ATG; allogeneic HSCT is the only cure"]
+    src: { page: 50, quote: "The triad of hemolytic anemia, pancytopenia, and thrombosis makes PNH a unique clinical syndrome." }
+    status: unverified
+  - id: hem.L03.176
+    kind: essay
+    topic: ttp
+    prompt: "Discuss thrombotic thrombocytopenic purpura (TTP): pathogenesis, diagnosis and management."
+    outline:
+      - "Definition": ["A thrombotic microangiopathy: thrombocytopenia, MAHA and end-organ injury"]
+      - "Pathogenesis": ["Severe ADAMTS13 deficiency; acquired form from IgG anti-ADAMTS13 antibodies", "Ultralarge VWF multimers make platelet thrombi"]
+      - "Clinical picture": ["Classic pentad present in < 10%, now obsolete", "Severe thrombocytopenia (< 30 × 10⁹/L), MAHA with schistocytes, brain ischaemia; renal failure unusual", "Associations: infection, SLE, pregnancy, drugs, HIV"]
+      - "Investigations": ["Severe anaemia and thrombocytopenia, schistocytes", "Raised reticulocytes, bilirubin, LDH; absent haptoglobin", "Normal PT and fibrinogen (unlike DIC)"]
+      - "Management": ["Therapeutic plasma exchange as soon as suspected, daily until recovery", "Immunosuppression and caplacizumab (anti-VWF)", "Avoid platelet transfusion unless life-threatening bleeding"]
+    src: { page: 43, quote: "TPE) should be started as soon as the diagnosis of TTP is established or even suspected." }
+    status: unverified
+  - id: hem.L03.177
+    kind: mcq
+    topic: scd
+    stem: "A 7-year-old Egyptian boy has recurrent painful crises; Hb electrophoresis shows HbS with no HbA. Which change in the beta globin chain causes his disease?"
+    options:
+      - "Valine replaces glutamic acid at position 6"
+      - "Glutamic acid replaces valine at position 6"
+      - "Deletion of both beta globin genes"
+      - "Reduced synthesis of a structurally normal beta chain"
+      - "Excess gamma chains forming gamma-4 tetramers"
+    answer: 0
+    why:
+      - "Correct. In HbS a single base change (A → T) in the sixth codon of the β gene substitutes valine for glutamic acid at position 6 (β6 Glu → Val) (p30). No HbA means he is homozygous (HbSS), sickle cell anaemia."
+      - "This reverses the substitution: glutamic acid is the normal residue and valine the abnormal one. Remember 'S' sticks: the hydrophobic valine makes HbS polymerise."
+      - "Loss of β genes causes β0 thalassaemia, a quantitative defect, not a structurally abnormal Hb. It would be the answer for thalassaemia major with no HbA but high HbF."
+      - "Reduced synthesis of a normal chain defines the thalassaemias (p21). It would be the answer for β thalassaemia, not a sickling disorder."
+      - "Gamma-4 tetramers are Hb Bart's, seen in α thalassaemia hydrops fetalis (p26). It would be the answer for a stillborn hydropic baby."
+    objective: "Sickle haemoglobin results from a point mutation in codon 6 of the β globin gene that substitutes valine for glutamic acid (β6 Glu → Val)."
+    src: { page: 30, quote: "This in turn results in substitution of valine for glutamic acid at position 6 of β polypeptide chain. The amino acid substitution in HbS is represented as β6 Glu → Val." }
+    status: unverified
+  - id: hem.L03.178
+    kind: mcq
+    topic: scd
+    stem: "A 15-year-old with sickle cell anaemia develops severe bone pain an hour after swimming in cold sea water in winter. Which factor in the book best explains why this triggered a crisis?"
+    options:
+      - "Cold causes vasoconstriction and increases sickling"
+      - "High oxygen tension in cold water promotes sickling"
+      - "Cold raises fetal haemoglobin, which joins the polymer"
+      - "Cold causes alkalosis, which favours the deoxy state"
+      - "Cold water overhydrates the red cells"
+    answer: 0
+    why:
+      - "Correct. Among the factors that influence sickling, the book lists cold, which induces vasoconstriction and increases sickling (p31). Slower flow gives the cells more time to deoxygenate and polymerise."
+      - "Low, not high, oxygen tension promotes sickling (p31). High oxygen keeps HbS in the oxy state and protects against sickling."
+      - "HbF does not join HbS in sickling, so it retards polymerisation; that is why hydroxyurea helps (p34). A rise in HbF would reduce crises."
+      - "Acidosis, not alkalosis, increases sickling, probably by inducing the deoxy state (p31). Acidosis would be the answer for a crisis during sepsis or dehydration."
+      - "Cellular dehydration increases sickling by concentrating HbS (p31); overhydration would do the opposite. Dehydration would be the answer after vomiting or heat."
+    objective: "Sickling is increased by high intracellular HbS concentration, cellular dehydration, low oxygen tension, cold (vasoconstriction) and acidosis; HbF retards it."
+    src: { page: 31, quote: "Factors which influence sickling\n  1) Intra cellular concentration of HbS and of other haemoglobins\n  2) cellular dehydration\n  3) Decreased oxygen tension\n  4) Cold induces vasoconstriction and increases sickling.\n  5) Low pH: acidosis increases sickling probably by inducing the deoxy state of haemoglobin." }
+    status: unverified
+  - id: hem.L03.179
+    kind: card
+    topic: beta-major
+    image: { file: hem/L03-target-cells.webp, book: true }
+    front: "This red cell, arrowed in the book's film (p25), has a dark central dot inside a pale ring. Name it, and in which disease does the book describe 'plenty' of them?"
+    back: "A target cell. The book describes plenty of target cells, with marked anisopoikilocytosis, severe hypochromia, basophilic stippling and nucleated red cells, on the film of β thalassaemia major (p24); target cells also appear in HbH disease. (accepted reading of the photo, not printed as a caption)"
+    src: { page: 24, quote: "On peripheral blood smear examination, red blood cells show marked anisopoikilocytosis severe hypochromia, plenty of target cells, basophilic stippling and nucleated red cells. Reticulocytosis is modest." }
+    status: unverified
+    tags: [figure]

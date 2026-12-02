@@ -44,6 +44,18 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         parts: vec![Part::new("AST ÷ ULN", ast / uln)],
         notes: if at > 2.0 {
             vec!["WHO 2016 (hepatitis C): above 2.0 suggests cirrhosis.".to_owned()]
+        } else if at < 0.5 {
+            vec![
+                "WHO 2016: below 1.0 makes cirrhosis unlikely; below 0.5 rules out significant fibrosis \
+                  (F2–F4, Wai 2003)."
+                    .to_owned(),
+            ]
+        } else if at <= 1.5 {
+            vec![
+                "Wai 2003: 0.5–1.5 is the indeterminate zone for significant fibrosis (F2–F4): confirm with \
+                  transient elastography. The book reads it as moderate or significant fibrosis (p. 34)."
+                    .to_owned(),
+            ]
         } else {
             Vec::new()
         },
@@ -60,7 +72,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Treat the liver disease and repeat a fibrosis score over time",
                 "If it does not fit the clinical picture, confirm with elastography (p. 35)",
             ],
-            dd: &[],
+            dd: &[
+                "Falsely low: a high platelet count from inflammation, iron deficiency or a myeloproliferative disease hides fibrosis",
+                "APRI misses some cirrhosis (sensitivity is modest): a clinical sign of portal hypertension, such as varices, splenomegaly or ascites, outweighs a low score",
+            ],
         },
     ),
     (
@@ -107,6 +122,8 @@ mod tests {
         assert!((o.score.unwrap() - 2.0).abs() < 1e-9);
         assert_eq!(o.band, "apri.high");
         assert!(o.notes.is_empty());
+        assert!(run(60.0, 40.0, 100.0).notes[0].contains("indeterminate"));
+        assert!(run(30.0, 40.0, 250.0).notes[0].contains("below 1.0"));
         // 1.75 sat in "significant fibrosis likely" before #90.
         assert_eq!(run(70.0, 40.0, 100.0).band, "apri.high");
         assert_eq!(run(60.0, 40.0, 100.0).band, "apri.mid");

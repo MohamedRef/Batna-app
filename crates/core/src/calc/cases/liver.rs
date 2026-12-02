@@ -227,7 +227,7 @@ pub fn tables() -> Vec<Table> {
                 "fib4.low",
             )
             .score(0.4, 1e-9)
-            .noted("Less accurate")
+            .noted("not validated under 35")
             .cut(
                 "1.287 / 1.30 (book p. 102: 1.3 is intermediate)",
                 ins![age_years: 13, alt_u_l: 1, platelets_10e9_l: 1000],
@@ -453,6 +453,26 @@ pub fn tables() -> Vec<Table> {
                 "glasgow.low",
             )
             .score(7.0, 0.0),
+        Table::new("lille", &["lille.responder", "lille.non_responder"])
+            .paper(
+                "Louvet 2007 formula: age 50, albumin 25 g/L, bilirubin 300 → 200 µmol/L, PT 20 s → 0.210",
+                ins![age_years: 50, albumin_g_dl: 2.5, bilirubin_day0_mg_dl: 17.5439, bilirubin_day7_mg_dl: 11.6959, creatinine_mg_dl: 1.0, pt_s: 20],
+                "lille.responder",
+            )
+            .score(0.210, 0.001)
+            .noted("partial response")
+            .cut(
+                "day-7 bilirubin 13.7 / 13.8 mg/dL: Lille 0.44 / 0.45 (≥ 0.45 non-responder)",
+                ins![age_years: 55, albumin_g_dl: 2.5, bilirubin_day0_mg_dl: 17.5, creatinine_mg_dl: 1.0, pt_s: 20],
+                "bilirubin_day7_mg_dl",
+                (13.7, "lille.responder"),
+                (13.8, "lille.non_responder"),
+            )
+            .unit(
+                "creatinine 1.4 mg/dL with day-7 bilirubin 13.3 (0.41 without it): renal insufficiency above 1.3 (115 µmol/L) lowers R by 0.206",
+                ins![age_years: 55, albumin_g_dl: 2.5, bilirubin_day0_mg_dl: 17.5, bilirubin_day7_mg_dl: 13.3, creatinine_mg_dl: 1.4, pt_s: 20],
+                "lille.non_responder",
+            ),
         Table::new("saag", &["saag.high", "saag.low"])
             .paper(
                 "Runyon 1992 / book p. 150: serum 3.5 − ascitic 1.0 = 2.5, portal hypertension; protein 1.0 is low",
@@ -496,27 +516,33 @@ pub fn tables() -> Vec<Table> {
             .paper("PMN 100, one organism: bacterascites", ins![pmn_per_mm3: 100, culture: "monomicrobial"], "ascitic.bacterascites")
             .paper("PMN 100, several organisms: gut puncture", ins![pmn_per_mm3: 100, culture: "polymicrobial"], "ascitic.polymicrobial")
             .paper(
-                "Runyon: PMN 800 with glucose 40 mg/dL → secondary peritonitis",
-                ins![pmn_per_mm3: 800, culture: "negative", glucose_mg_dl: 40],
+                "Runyon 1990: PMN 800 with glucose 40 mg/dL and protein 1.2 g/dL (2 of 3) → secondary peritonitis",
+                ins![pmn_per_mm3: 800, culture: "negative", glucose_mg_dl: 40, protein_g_dl: 1.2],
                 "ascitic.secondary",
             )
             .paper(
-                "LDH above serum LDH → secondary",
-                ins![pmn_per_mm3: 800, culture: "monomicrobial", ldh_above_serum: true],
+                "Runyon 1990: glucose 40 alone (1 of 3) stays SBP, with a note",
+                ins![pmn_per_mm3: 800, culture: "negative", glucose_mg_dl: 40],
+                "ascitic.sbp_culture_negative",
+            )
+            .noted("2 of 3")
+            .paper(
+                "Runyon: LDH above the serum ULN and glucose 30 → secondary",
+                ins![pmn_per_mm3: 800, culture: "monomicrobial", ldh_above_serum: true, glucose_mg_dl: 30],
                 "ascitic.secondary",
             )
             .cut("PMN 249 / 250 (≥ 250 is SBP)", ins![culture: "negative"], "pmn_per_mm3", (249.0, "ascitic.no_sbp"), (250.0, "ascitic.sbp_culture_negative"))
             .cut("PMN 5000 / 5001 (> 5000 secondary)", ins![culture: "pending"], "pmn_per_mm3", (5000.0, "ascitic.sbp"), (5001.0, "ascitic.secondary"))
             .cut(
-                "protein 1.5 / 1.6 g/dL (> 1.5 secondary)",
-                ins![pmn_per_mm3: 400, culture: "negative"],
+                "protein 1.0 / 1.1 g/dL with glucose 40 (Runyon: > 1 g/dL, 2 of 3)",
+                ins![pmn_per_mm3: 400, culture: "negative", glucose_mg_dl: 40],
                 "protein_g_dl",
-                (1.5, "ascitic.sbp_culture_negative"),
-                (1.6, "ascitic.secondary"),
+                (1.0, "ascitic.sbp_culture_negative"),
+                (1.1, "ascitic.secondary"),
             )
             .cut(
-                "glucose 50 / 49 mg/dL (< 50 secondary)",
-                ins![pmn_per_mm3: 400, culture: "negative"],
+                "glucose 50 / 49 mg/dL with protein 1.6 (< 50, 2 of 3)",
+                ins![pmn_per_mm3: 400, culture: "negative", protein_g_dl: 1.6],
                 "glucose_mg_dl",
                 (50.0, "ascitic.sbp_culture_negative"),
                 (49.0, "ascitic.secondary"),
@@ -537,45 +563,63 @@ pub fn tables() -> Vec<Table> {
             )
             .edge("one sign only", ins![ascites: true, days_since_transplant: 5], "sos_criteria.not_met")
             .edge("two signs", ins![ascites: true, jaundice: true, days_since_transplant: 5], "sos_criteria.met"),
-        Table::new("cha2ds2_vasc", &["cha2ds2_vasc.low", "cha2ds2_vasc.mid", "cha2ds2_vasc.high"])
+        Table::new(
+            "cha2ds2_vasc",
+            &["cha2ds2_vasc.no_oac", "cha2ds2_vasc.consider", "cha2ds2_vasc.oac", "cha2ds2_vasc.valvular"],
+        )
             .paper(
-                "Lip 2010: woman 72 with hypertension and diabetes = age 1 + sex 1 + 1 + 1 = 4; ESC 2020: anticoagulate",
+                "Lip 2010: woman 72 with hypertension and diabetes = age 1 + sex 1 + 1 + 1 = 4; ESC 2020: anticoagulate; Friberg 2012: 4.8%/year",
                 ins![age_years: 72, sex: "female", hypertension: true, diabetes: true],
-                "cha2ds2_vasc.low",
+                "cha2ds2_vasc.oac",
             )
             .score(4.0, 0.0)
-            .noted("recommended")
-            .paper("ESC 2020: woman 50, nothing else = 1 (sex only): no anticoagulation", ins![age_years: 50, sex: "female"], "cha2ds2_vasc.low")
+            .noted("1–4 is low thrombotic risk")
+            .paper("ESC 2020: woman 50, nothing else = 1 (sex only): no anticoagulation", ins![age_years: 50, sex: "female"], "cha2ds2_vasc.no_oac")
             .score(1.0, 0.0)
-            .noted("no anticoagulation")
-            .paper("ESC 2020: man 50 with hypertension = 1: consider", ins![age_years: 50, sex: "male", hypertension: true], "cha2ds2_vasc.low")
-            .noted("consider")
-            .cut("age 64 / 65 (65–74 = 1)", ins![sex: "male"], "age_years", (64.0, "cha2ds2_vasc.low"), (65.0, "cha2ds2_vasc.low"))
-            .cut("age 74 / 75 (≥ 75 = 2)", ins![sex: "male"], "age_years", (74.0, "cha2ds2_vasc.low"), (75.0, "cha2ds2_vasc.low"))
+            .paper("ESC 2020: man 50 with hypertension = 1: consider", ins![age_years: 50, sex: "male", hypertension: true], "cha2ds2_vasc.consider")
+            .paper(
+                "book p. 87: AF with a TIA within 3 months is high thrombotic risk whatever the score",
+                ins![age_years: 50, sex: "male", recent_stroke: true],
+                "cha2ds2_vasc.oac",
+            )
+            .score(2.0, 0.0)
+            .noted("whatever the score")
+            .paper(
+                "book p. 87: AF with mitral stenosis: valvular, warfarin",
+                ins![age_years: 50, sex: "female", valvular: true],
+                "cha2ds2_vasc.valvular",
+            )
+            .noted("whatever the score")
+            .cut("age 64 / 65 (65–74 = 1)", ins![sex: "male"], "age_years", (64.0, "cha2ds2_vasc.no_oac"), (65.0, "cha2ds2_vasc.consider"))
+            .cut("age 74 / 75 (≥ 75 = 2)", ins![sex: "male"], "age_years", (74.0, "cha2ds2_vasc.consider"), (75.0, "cha2ds2_vasc.oac"))
             .edge(
-                "4 points: low (book p. 87: 1–4)",
+                "4 points: low for endoscopy (book p. 87: 1–4)",
                 ins![age_years: 80, sex: "male", heart_failure: true, hypertension: true],
-                "cha2ds2_vasc.low",
+                "cha2ds2_vasc.oac",
             )
+            .noted("1–4 is low")
             .edge(
-                "5 points: between the rows",
+                "5 points: between the book's rows",
                 ins![age_years: 80, sex: "female", heart_failure: true, hypertension: true],
-                "cha2ds2_vasc.mid",
+                "cha2ds2_vasc.oac",
             )
+            .noted("case by case")
             .edge(
                 "6 points: between the rows",
                 ins![age_years: 80, sex: "female", heart_failure: true, hypertension: true, diabetes: true],
-                "cha2ds2_vasc.mid",
+                "cha2ds2_vasc.oac",
             )
+            .noted("case by case")
             .edge(
-                "7 points: high (≥ 7)",
+                "7 points: high for endoscopy (≥ 7)",
                 ins![age_years: 80, sex: "female", heart_failure: true, hypertension: true, diabetes: true, vascular: true],
-                "cha2ds2_vasc.high",
+                "cha2ds2_vasc.oac",
             )
+            .noted("7 or more")
             .paper(
-                "all items: 9",
+                "all items: 9; Friberg 2012: 12.2%/year",
                 ins![age_years: 80, sex: "female", heart_failure: true, hypertension: true, diabetes: true, vascular: true, stroke_tia: true],
-                "cha2ds2_vasc.high",
+                "cha2ds2_vasc.oac",
             )
             .score(9.0, 0.0),
         Table::new("bclc", &["bclc.0", "bclc.a", "bclc.b", "bclc.c", "bclc.d"])
@@ -595,7 +639,13 @@ pub fn tables() -> Vec<Table> {
                 "bclc.c",
             )
             .cut("single nodule 2.0 / 2.1 cm (very early ≤ 2)", ins![performance_status: 0, child_pugh_points: 5, nodules: 1], "largest_cm", (2.0, "bclc.0"), (2.1, "bclc.a"))
-            .cut("single nodule 5.0 / 5.1 cm (early ≤ 5)", ins![performance_status: 0, child_pugh_points: 5, nodules: 1], "largest_cm", (5.0, "bclc.a"), (5.1, "bclc.b"))
+            .paper(
+                "BCLC 2018/2022: a single nodule of 5.1 cm, PS 0 is stage A (the book places none over 5 cm)",
+                ins![performance_status: 0, child_pugh_points: 5, nodules: 1, largest_cm: 5.1],
+                "bclc.a",
+            )
+            .noted("BCLC 2018 and 2022 call it stage A")
+            .cut("1 / 2 nodules, largest 5.1 cm (two is multifocal: B)", ins![performance_status: 0, child_pugh_points: 5, largest_cm: 5.1], "nodules", (1.0, "bclc.a"), (2.0, "bclc.b"))
             .cut("3 nodules 3.0 / 3.1 cm (early: up to 3, each ≤ 3)", ins![performance_status: 0, child_pugh_points: 5, nodules: 3], "largest_cm", (3.0, "bclc.a"), (3.1, "bclc.b"))
             .cut("3 / 4 nodules of 2 cm", ins![performance_status: 0, child_pugh_points: 5, largest_cm: 2.0], "nodules", (3.0, "bclc.a"), (4.0, "bclc.b"))
             .cut("PS 0 / 1 (A and B need PS 0)", ins![child_pugh_points: 5, nodules: 1, largest_cm: 1.5], "performance_status", (0.0, "bclc.0"), (1.0, "bclc.c"))

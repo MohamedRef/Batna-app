@@ -416,6 +416,18 @@ const REPORT_P: &str =
     "Report the exact P value rather than only 'significant' or 'not significant' (L17 slide 17)";
 const CHANCE_ONLY: &str = "A significant test rules out chance only, not bias or confounding, and an association is not causation (L17 slide 2; L12)";
 
+// What else could explain the test result (Basics of Research L04).
+const SIG_DD: &[&str] = &[
+    "Chance (type I error): 1 in 20 at p 0.05, more with many tests",
+    "Significant is not large: look at the effect size and its confidence interval",
+    "Bias and confounding give significant results too",
+];
+const NOT_SIG_DD: &[&str] = &[
+    "Too few people (type II error, low power)",
+    "A real but small effect: look at the confidence interval",
+    "Broken assumptions: expected counts under 5 (use Fisher's exact test) or skewed data (a non-parametric test)",
+];
+
 /// How to read each result: the slides (L17) and Kirkwood and Sterne,
 /// Essential Medical Statistics, 2nd ed. 2003; Altman and Bland, "Absence
 /// of evidence is not evidence of absence", BMJ 1995; Cochran, Biometrics
@@ -431,7 +443,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CHANCE_ONLY,
                 REPORT_P,
             ],
-            dd: &[],
+            dd: SIG_DD,
         },
     ),
     (
@@ -443,7 +455,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 NOT_PROOF,
                 REPORT_P,
             ],
-            dd: &[],
+            dd: NOT_SIG_DD,
         },
     ),
     (
@@ -456,7 +468,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CHANCE_ONLY,
                 REPORT_P,
             ],
-            dd: &[],
+            dd: SIG_DD,
         },
     ),
     (
@@ -468,7 +480,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 NOT_PROOF,
                 REPORT_P,
             ],
-            dd: &[],
+            dd: NOT_SIG_DD,
         },
     ),
 ];

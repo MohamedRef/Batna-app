@@ -65,18 +65,18 @@ lessons:
       - kind: check
         page: 6
         quote: "Threats to External validity:\n1. Selecting a convenient sample\n2. Participants characteristics (affects both internal and external validity)\n3. Timing of the research\n4. Setting of conducting the research"
-        question: "Which threat affects both internal and external validity?"
+        question: "A trial recruits only young, motivated volunteers. On the slide's list, this threat (participants' characteristics) affects:"
         options:
-          - "Participants characteristics"
-          - "Timing of the research"
-          - "Setting (place) of the research"
-          - "A convenient sample"
+          - "Both internal and external validity"
+          - "External validity only, like timing"
+          - "Internal validity only, not generalizing"
+          - "Neither, as long as the sample is large"
         answer: 0
         why:
-          - "صح: الشريحة كاتباها جنبها بين قوسين."
-          - "ده تهديد للـ external بس."
-          - "ده تهديد للـ external بس."
-          - "ده تهديد للـ external (التعميم)."
+          - "صح: الشريحة كاتبة جنب participants' characteristics إنه بيأثر على الاتنين."
+          - "ده صح للـ timing والـ setting والـ convenient sample، مش للـ participants."
+          - "الـ participants بيأثروا على التعميم كمان، مش الداخلية بس."
+          - "حجم العينة مش بيصلّح خصائص المشاركين."
       - kind: aside
         page: 7
         quote: "Threats to internal validity:\n1. Potential confounding variables\n2. Bias (systematic errors)\n3. Pretest/post test design"
@@ -287,6 +287,11 @@ lessons:
         quote: "1. Stratification\nDivide up the subjects into different categories (strata) of the possible confounders. Calculate the measure of risk for each stratum as well as the overall one.\nIf sex is might be a confounder: Calculate the overall risk in the study group the calculate the risk among males and that among females. If the are widely different, then sex act as a potential confounder."
         title: "في الـ analysis: 1. Stratification"
         text: "==Stratification== = تقسّم الناس **strata** حسب الـ confounder المحتمل، وتحسب الـ **measure of risk** لكل stratum وكمان الـ overall.\n\nمثال: شاكك في الـ **sex**؟ احسب الـ risk الكلي، وبعدين في الـ males لوحدهم والـ females لوحدهم. لو **مختلفين جدًا**، يبقى sex ==potential confounder==."
+      - kind: update
+        page: 23
+        quote: "1. Stratification\nDivide up the subjects into different categories (strata) of the possible confounders. Calculate the measure of risk for each stratum as well as the overall one.\nIf sex is might be a confounder: Calculate the overall risk in the study group the calculate the risk among males and that among females. If the are widely different, then sex act as a potential confounder."
+        text: "بالدقة: بنقارن الـ **crude** (overall) OR/RR بالـ OR/RR **جوّه كل stratum**. الـ crude مختلف والـ strata **شبه بعض** = ==confounding== (خد الـ adjusted). الـ strata نفسها **مختلفة عن بعض** = ==effect modification== (interaction؛ اعرض كل stratum لوحده). مثال: crude OR 3، وفي الـ smokers 1.1 وفي الـ non-smokers 1.0 ← smoking confounder. في الامتحان، سؤال السلايد إجابته زي السلايد."
+        ref: "Rothman, Greenland and Lash, Modern Epidemiology, 3rd ed., 2008; Dr Heba revision (res course)"
       - kind: explain
         page: 24
         quote: "2. Multivariate analysis:\nComputer software has permitted the adjustment of associations simultaneously for a number of potential confounders\nExamine the simultaneous effect of many independent variables over one dependent variable\nIs the best way to control for the effect of confounding factors"
@@ -300,13 +305,17 @@ lessons:
       - kind: check
         page: 17
         quote: "1. Randomization\nThe best method to minimize the effect of confounders in planning phase\nAll study population will be randomly distributed into two groups, experimental group and control group\nIt help to distribute both known and unknown confounders equal in both groups"
-        question: "Which method balances unknown confounders between groups?"
-        options: ["Randomization", "Matching", "Restriction", "Stratification"]
+        question: "A trialist worries about a confounder nobody has discovered yet. Which planning method protects against it?"
+        options:
+          - "Random allocation of the subjects"
+          - "Matching each case to a control"
+          - "Restricting entry to one subgroup"
+          - "Stratifying the analysis by that factor"
         answer: 0
         why:
-          - "صح: القرعة بتوزع المعروف والمجهول."
+          - "صح: القرعة بتوزع المعروف والمجهول بالتساوي."
           - "الـ matching بيوازن الـ known confounders بس."
-          - "مش هتقدر تمنع حاجة متعرفهاش."
+          - "مش هتقدر تمنع دخول حاجة متعرفهاش."
           - "مش هتقسّم بحاجة مقستهاش."
       - kind: try
         items: [res.L12.019, res.L12.020, res.L12.025, res.L12.029, res.L12.031]
@@ -335,6 +344,8 @@ lessons:
       - res.L12.034
       - res.L12.035
       - res.L12.036
+      - res.L12.084
+      - res.L12.085
   - id: res.L12.lesson4
     title: "الـ bias ونوعه الأول: selection bias"
     hook: "عايز تعرف التدخين بيعمل stroke؟ لو جبت الـ controls من نفس المستشفى، هتلاقي أثر التدخين «أصغر من الحقيقة». ليه؟"
@@ -447,14 +458,18 @@ lessons:
       - kind: check
         page: 34
         quote: "3.Non response and volunteer bias :\n1. Those who volunteer to participate in the study might be at low risk or non-exposed to risk factors\n2. On the other hand, those who refuse to participate might be at high risk for developing a disease\nE.g. survey for studying STDs , those who practice unsafe sex will not respond."
-        question: "A survey on sexually transmitted diseases (STDs): those who practise unsafe sex don't respond. This is:"
-        options: ["Non-response bias", "Recall bias", "Neyman bias", "Interviewer bias"]
+        question: "In a mailed survey on alcohol use, heavy drinkers are the least likely to send the questionnaire back. This is:"
+        options:
+          - "Non-response bias"
+          - "Recall bias of drinkers"
+          - "Interviewer bias"
+          - "Neyman (incidence) bias"
         answer: 0
         why:
-          - "صح: الرافضين هم الـ high risk؛ مثال الشريحة."
-          - "الـ recall عن الذاكرة."
-          - "الـ Neyman عن الـ prevalent cases القديمة."
-          - "ده من طريقة السؤال، مش من مين رد."
+          - "صح: اللي مردّوش مختلفين (الأكتر خطورة) = non-response bias."
+          - "الـ recall عن الذاكرة، مش عن مين رد."
+          - "مفيش interviewer هنا أصلًا."
+          - "الـ Neyman عن الـ prevalent cases."
       - kind: explain
         page: 36
         quote: "Hospital controls\nA control group drawn from among hospitalized patients will be easier and less expensive to recruit, have a higher response rate, and provide better information about medical exposures.\nBut if the conditions that bring people to the hospital are related to the exposure under study, then the control group and the overall study will be biased."
@@ -551,18 +566,18 @@ lessons:
       - kind: check
         page: 44
         quote: "4. Prevarication bias:\nThe patient might escape truth either by exaggeration or minimizing according to what they wish.\ne.g. workers may minimize their symptoms because of fear of loosing their jobs, others may exaggerate to increase compensation"
-        question: "Factory workers minimize their symptoms because they fear losing their jobs, while others exaggerate them to increase compensation. This is:"
+        question: "Applicants for a disability pension overstate their back pain at the assessment interview. This is:"
         options:
           - "Prevarication bias"
-          - "Recall bias"
-          - "Instrumental bias"
+          - "Recall bias of the pain"
           - "Detection bias"
+          - "Attrition bias in follow-up"
         answer: 0
         why:
-          - "صح: العيان بيهرب من الحقيقة بالتهويل أو التهوين حسب مصلحته."
-          - "الـ recall مشكلة ذاكرة مش مصلحة."
-          - "الأداة مش هي المشكلة."
-          - "الـ detection bias selection bias في اكتشاف الحالات."
+          - "صح: بيهوّل عشان مصلحته = prevarication."
+          - "الـ recall غلط في الذاكرة من غير قصد."
+          - "الـ detection في اكتشاف الحالات."
+          - "الـ attrition فقد في المتابعة."
       - kind: explain
         page: 45
         quote: "5. Ascertainment bias:\nIt occurs if data about the outcome of interest is obtained by using different methods in the two comparison groups."
@@ -735,6 +750,7 @@ lessons:
       - res.L12.081
       - res.L12.082
       - res.L12.083
+      - res.L12.086
   # ------------------------------------------------------------------
   - id: res.L12.lesson7
     title: "مراجعة الكويز: bias و confounding"
@@ -807,9 +823,9 @@ lessons:
         question: "All are sources of selection bias EXCEPT:"
         options:
           - "Interpreting the same information differently on different occasions"
-          - "High non-response rate"
-          - "No standard case definition for selecting cases"
-          - "All cases from one hospital"
+          - "A high non-response rate among the people invited to take part"
+          - "No standard case definition for deciding who counts as a case"
+          - "All of the cases taken from one referral hospital, not the community"
         answer: 0
         why:
           - "صح: ده interviewer bias، يعني information bias."

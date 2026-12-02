@@ -191,6 +191,23 @@ pub fn tables() -> Vec<Table> {
             .edge("organ failure resolving within 48 h", ins![organ_failure: "transient"], "atlanta_2012.moderately_severe")
             .edge("transient organ failure", ins![organ_failure: "transient", complications: true], "atlanta_2012.moderately_severe")
             .edge("persistent organ failure", ins![organ_failure: "persistent", complications: true], "atlanta_2012.severe"),
+        Table::new("modified_marshall", &["modified_marshall.none", "modified_marshall.failure"])
+            .paper(
+                "Banks 2013: PaO2/FiO2 250, creatinine 1.0, SBP normal → respiratory 2: organ failure",
+                ins![pao2_fio2: 250, creatinine_mg_dl: 1.0, circulation: "normal"],
+                "modified_marshall.failure",
+            )
+            .score(2.0, 0.0)
+            .paper(
+                "Banks 2013: PaO2/FiO2 450, creatinine 1.0, SBP normal → 0",
+                ins![pao2_fio2: 450, creatinine_mg_dl: 1.0, circulation: "normal"],
+                "modified_marshall.none",
+            )
+            .score(0.0, 0.0)
+            .cut("PaO2/FiO2 301 / 300 (≤ 300 = 2)", ins![creatinine_mg_dl: 1.0, circulation: "normal"], "pao2_fio2", (301.0, "modified_marshall.none"), (300.0, "modified_marshall.failure"))
+            .cut("creatinine 1.8 / 1.9 mg/dL (1.9–3.6 = 2)", ins![pao2_fio2: 450, circulation: "normal"], "creatinine_mg_dl", (1.8, "modified_marshall.none"), (1.9, "modified_marshall.failure"))
+            .edge("SBP < 90, fluid responsive = 1", ins![pao2_fio2: 450, creatinine_mg_dl: 1.0, circulation: "fluid_responsive"], "modified_marshall.none")
+            .edge("SBP < 90, not fluid responsive = 2", ins![pao2_fio2: 450, creatinine_mg_dl: 1.0, circulation: "not_responsive"], "modified_marshall.failure"),
         Table::new("glasgow_blatchford", &["glasgow_blatchford.very_low", "glasgow_blatchford.not_low"])
             .paper(
                 "Blatchford 2000: man, BUN 30 (4), Hb 11 (3), SBP 95 (2), HR 105 (1), melena (1) = 11",

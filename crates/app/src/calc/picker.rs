@@ -141,7 +141,18 @@ fn keywords(id: &str) -> &'static str {
         "saag" => "ascites serum albumin gradient portal hypertension",
         "ascitic_pmn" => "spontaneous bacterial peritonitis paracentesis neutrophils",
         "sos_criteria" => "sinusoidal obstruction syndrome veno-occlusive vod bmt hsct seattle baltimore",
-        "cha2ds2_vasc" => "chads atrial fibrillation af stroke anticoagulation bridging endoscopy",
+        "cha2ds2_vasc" => {
+            "chads atrial fibrillation af stroke anticoagulation warfarin doac bridging endoscopy"
+        }
+        "lille" => "alcoholic hepatitis steroid response prednisolone day 7",
+        "modified_marshall" => "pancreatitis organ failure atlanta",
+        "r_iss" => "myeloma staging iss beta2 microglobulin",
+        "dipss" => "myelofibrosis prognosis ipss",
+        "asdas_crp" => "ankylosing spondylitis axial spa activity",
+        "basdai" => "ankylosing spondylitis axial spa activity bath",
+        "sledai_2k" => "lupus sle activity flare",
+        "kfre" => "ckd kidney failure risk referral tangri",
+        "kt_v_pd" => "peritoneal dialysis capd apd adequacy clearance",
         "bclc" => "hcc barcelona liver cancer",
         "milan" => "hcc transplant liver cancer",
         "okuda" => "hcc liver cancer stage",
@@ -603,7 +614,10 @@ mod tests {
         assert!(renal.contains(&"kdigo_aki") && renal.contains(&"anion_gap"), "{renal:?}");
         assert_eq!(ids(&search("كلى", None)), renal);
         // An English word for a calculator named by its author.
-        assert_eq!(ids(&search("pancreatitis", None)), ["ranson", "bisap", "ctsi", "atlanta_2012"]);
+        assert_eq!(
+            ids(&search("pancreatitis", None)),
+            ["ranson", "bisap", "ctsi", "atlanta_2012", "modified_marshall"]
+        );
         assert!(search("zzz", None).is_empty());
     }
 
@@ -613,7 +627,7 @@ mod tests {
         assert!(renal.contains(&"delta_ratio") && !renal.contains(&"odds_ratio"), "{renal:?}");
         let only = groups("", Some(Area::Pancreas), &["meld"], &["apri"]);
         assert_eq!(only.len(), 1, "no pins or recents under a filter");
-        assert_eq!(only[0].ids, ["ranson", "bisap", "ctsi", "atlanta_2012"]);
+        assert_eq!(only[0].ids, ["ranson", "bisap", "ctsi", "atlanta_2012", "modified_marshall"]);
     }
 
     #[test]

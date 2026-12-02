@@ -16,7 +16,9 @@ pub const SPEC: CalcSpec = CalcSpec {
         flag("tumour_over_half", "Tumour > 50% of the liver"),
         flag("ascites", "Ascites"),
         num("albumin_g_dl", "Albumin", "g/dL", 0.5, 7.0, 0.1).normal_as(normals::ALBUMIN_G_DL),
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 60.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 60.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
     ],
     source: "Okuda 1985 (the book names it, Lecture 18, p. 361 and 355, without the criteria)",
     compute,
@@ -53,17 +55,20 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     })
 }
 
+const DD: &[&str] = &[
+    "Portal vein thrombosis: bland clot or tumour thrombus (enhancing on contrast imaging); tumour thrombus moves HCC to advanced stage",
+    "Intrahepatic cholangiocarcinoma or a mixed HCC-cholangiocarcinoma: atypical enhancement, raised CA 19-9; biopsy",
+    "Metastases to the liver, especially without cirrhosis",
+];
+
 pub const GUIDES: &[(&str, Guide)] = &[
     (
         "okuda.1",
-        Guide { next: &["Choose treatment by BCLC stage (the book's staging for therapy)."], dd: &[] },
+        Guide { next: &["Choose treatment by BCLC stage (the book's staging for therapy)."], dd: DD },
     ),
     (
         "okuda.2",
-        Guide {
-            next: &["Choose treatment by BCLC stage; check Child-Pugh and performance status."],
-            dd: &[],
-        },
+        Guide { next: &["Choose treatment by BCLC stage; check Child-Pugh and performance status."], dd: DD },
     ),
     (
         "okuda.3",

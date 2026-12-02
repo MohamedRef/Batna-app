@@ -42,6 +42,10 @@ pub const SOURCE: &str = "المصدر";
 pub const NEXT_STEP: &str = "الخطوة الجاية";
 /// Over the differential diagnosis for a result (`calc::guide`).
 pub const DD: &str = "التشخيص التفريقي";
+/// Over the same list for a research measure: what else could explain it.
+pub const DD_RESEARCH: &str = "ممكن يكون إيه تاني";
+/// Where the page chip would be, for a calculator the book doesn't print.
+pub const NOT_IN_BOOK: &str = "مش في الكتاب، من الورقة الأصلية:";
 pub const RESET: &str = "امسح";
 pub const BACK: &str = "كل الحاسبات";
 pub const AREA_LIVER: &str = "الكبد";
@@ -95,8 +99,26 @@ pub fn hint(calc: &str, field: &str) -> Option<&'static str> {
         ("ascitic_pmn", "pmn_per_mm3") => "عدد كرات الدم البيضا الكلي × نسبة النيوتروفيل.",
         ("bisap", "bun_mg_dl") => "اليوريا ÷ 2.14.",
         ("atlanta_2012", "organ_failure") => {
-            "صدمة (SBP أقل من 90 أو MAP أقل من 70)، PaO2 أقل من 60 أو جهاز تنفّس، كرياتينين فوق 2 بعد السوايل أو غسيل، نزيف أكتر من 500 مل في اليوم، نبض فوق 90."
+            "Atlanta المعدّلة: modified Marshall ‏2 أو أكتر في جهاز واحد: PaO2/FiO2 ‏300 أو أقل، كرياتينين 1.9 mg/dL أو أكتر، أو SBP أقل من 90 ومش بيستجيب للسوايل (حاسبة الـ modified Marshall)."
         }
+        ("ascitic_pmn", "ldh_above_serum") => {
+            "Runyon: أعلى من الحد الأعلى الطبيعي للـ LDH في الدم؛ الكتاب كاتب أعلى من LDH الدم."
+        }
+        ("modified_marshall", "pao2_fio2") => {
+            "الـ PaO2 (mmHg) ÷ الـ FiO2؛ هوا الغرفة 0.21، يعني PaO2 ‏80 على هوا الغرفة = 381."
+        }
+        ("lille", "bilirubin_day7_mg_dl") => "µmol/L ÷ 17.1 = mg/dL. اليوم الرابع بيتستخدم كمان.",
+        ("lille", "creatinine_mg_dl") => "µmol/L ÷ 88.4 = mg/dL. فوق 1.3 يتحسب قصور كلوي.",
+        ("asdas_crp", "crp_mg_l") => "mg/dL × 10 = mg/L؛ أقل من 2 يتحسب 2.",
+        ("basdai", "stiffness_duration") => "0 = مفيش، 5 = ساعة، 10 = ساعتين أو أكتر.",
+        ("kfre", "acr_mg_g") => "mg/mmol × 8.84 = mg/g؛ يعني 3 mg/mmol = 30 mg/g.",
+        ("kt_v_pd", "dialysate_urea") => "أي وحدة، بس نفس وحدة يوريا الدم والبول.",
+        (_, "urine_cr_mg_dl") => "mmol/L × 11.3 = mg/dL.",
+        (_, "creatinine_mg_dl" | "baseline_cr_mg_dl" | "current_cr_mg_dl" | "plasma_cr_mg_dl") => {
+            "µmol/L ÷ 88.4 = mg/dL."
+        }
+        (_, "bilirubin_mg_dl" | "bilirubin_day0_mg_dl") => "µmol/L ÷ 17.1 = mg/dL.",
+        (_, "glucose_mg_dl") => "سكر عشوائي؛ الطبيعي وانت صايم 70–99 mg/dL.",
         ("glasgow_blatchford", "bun_mg_dl") => "اليوريا ÷ 2.14.",
         ("oakland", "hb_g_dl") => "جدول الكتاب بالـ g/L: ‏7 g/dL = 70 g/L.",
         ("kyoto_gastritis", "diffuse_redness") => {
@@ -209,7 +231,16 @@ pub fn blurb(calc: &str) -> Option<&'static str> {
         "saag" => "سبب الاستسقاء: من الـ portal hypertension ولا لأ",
         "ascitic_pmn" => "تشخيص الـ SBP من عدد الـ PMN في سائل البطن",
         "sos_criteria" => "تشخيص الـ SOS (VOD) بعد زرع النخاع",
-        "cha2ds2_vasc" => "خطر الجلطات في الـ AF: وقف المسيّل قبل المنظار والـ bridging",
+        "cha2ds2_vasc" => "خطر السكتة في الـ AF ومين ياخد مسيّل، وخطر الجلطات لو المسيّل اتوقف قبل المنظار",
+        "lille" => "الـ alcoholic hepatitis بيستجيب للستيرويد ولا لأ في اليوم السابع",
+        "modified_marshall" => "فشل الأعضاء في الـ pancreatitis: التنفس والكلى والدورة الدموية",
+        "r_iss" => "مرحلة الـ multiple myeloma من الـ β2-microglobulin والألبومين والـ LDH والجينات",
+        "dipss" => "توقّع الـ myelofibrosis في أي وقت من المرض، مش بس عند التشخيص",
+        "asdas_crp" => "نشاط الـ ankylosing spondylitis من الأعراض والـ CRP",
+        "basdai" => "نشاط الـ ankylosing spondylitis من 6 أسئلة للعيان",
+        "sledai_2k" => "نشاط الـ lupus وشدته (خفيف ولا متوسط ولا شديد)",
+        "kfre" => "خطر الفشل الكلوي في سنتين و5 سنين، ومين يتحوّل للنفرولوجي",
+        "kt_v_pd" => "كفاية الـ peritoneal dialysis: الـ Kt/V في الأسبوع",
         "bclc" => "مرحلة الـ HCC والعلاج المناسب ليها",
         "milan" => "الـ HCC ينفع معاه زرع كبد ولا لأ",
         "okuda" => "مرحلة الـ HCC من حجم الورم ووظيفة الكبد",

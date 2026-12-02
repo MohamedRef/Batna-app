@@ -34,6 +34,11 @@ lessons:
           لأن في الداتا الـ **skewed** الـ mean بيتشد ناحية القيم المتطرفة (مريض واحد قعد 90 يوم في القسم يبوّظ الـ mean). الـ **median** والـ **ranks** مش بيتأثروا بيه.
 
           عشان كده الـ non-parametric بيرتّب القيم (1، 2، 3…) ويشتغل على **الرتب**.
+      - kind: update
+        page: 2
+        quote: "They actually test the hypothesis that medians (or mean rank), rather than mean, are equal."
+        text: "بالدقة: الـ Mann-Whitney والـ Kruskal-Wallis بيقارنوا ==التوزيع كله (mean ranks)==؛ بيبقوا test للـ medians بس لو شكل التوزيع في المجموعات متشابه. في الامتحان اكتب جملة السلايد (medians or mean rank)."
+        ref: "Hart, BMJ 2001"
       - kind: figure
         page: 3
         quote: "Empirical properties of the standard normal distribution\nBp 120±10 mm/Hg\n-2.58 -1.96 -1.00 0 1.00 1.96 2.58\n68% of area\n95% of area\n99% of area"
@@ -282,20 +287,20 @@ lessons:
           - "القوي من 0.6 وطالع."
           - "الإشارة سالبة، يبقى inverse."
       - kind: check
-        page: 11
-        quote: "Correlation r = 0\nCorrelation r = -0.3\nCorrelation r = 0.5\nCorrelation r = -0.7\nCorrelation r = 0.9\nCorrelation r = -0.99"
-        question: "Which correlation coefficient shows the strongest association?"
+        page: 15
+        quote: "Strength of Correlation coefficient \"r\"\nr = 0 : no association\n0 < r <0.4 : weak association\n0.6 > r ≥ 0.4 : moderate association\n1 > r ≥ 0.6 : strong association\nr = 1 : perfect association"
+        question: "Four studies report these r values. Which one shows the weakest association?"
         options:
-          - "r = −0.99"
-          - "r = +0.9"
-          - "r = +0.5"
-          - "r = −0.3"
+          - "r = +0.2"
+          - "r = −0.8"
+          - "r = +0.6"
+          - "r = −0.95"
         answer: 0
         why:
-          - "صح: القوة هي حجم الـ r من غير الإشارة، و 0.99 أقرب حاجة للـ 1."
-          - "0.9 قوية، بس أصغر من 0.99."
-          - "0.5 متوسطة."
-          - "0.3 ضعيفة."
+          - "صح: القوة حجم الـ r من غير الإشارة، و0.2 أبعد حاجة عن 1."
+          - "0.8 قوية."
+          - "0.6 قوية على سلم الشريحة."
+          - "0.95 أقوى واحدة."
       - kind: figure
         page: 11
         quote: "Correlation r = 0"
@@ -362,13 +367,15 @@ lessons:
         quote: "Example: if (r) is 0.9 between temperature & pulse, it means that 81% of variation in pulse is explained by temperature."
         text: |
           الـ r² زي ما تقول «81% من زعل مراتك سببه إنك نسيت عيد الجواز». الـ 19% الباقيين؟ لسه بتدوّر عليهم. 😄
+      - kind: try
+        items: [res.L18.012, res.L18.016, res.L18.021, res.L18.022, res.L18.046]
     recap:
       - "Correlation = قوة العلاقة الخطية بين متغيرين كميين؛ أول خطوة دايمًا scatter diagram."
       - "الـ r من -1 لـ +1: الإشارة = الاتجاه، الرقم = القوة. 0.4 و0.6 هما الحدود."
       - "r = 0: مفيش علاقة خطية (ممكن تكون منحنية)."
       - "Normal ← Pearson، مش normal ← Spearman."
       - "r² = % من تغير الـ dependent اللي بيفسره الـ independent (0.9 ← 81%)."
-    practice: [res.L18.011, res.L18.012, res.L18.013, res.L18.014, res.L18.015, res.L18.016, res.L18.017, res.L18.018, res.L18.019, res.L18.020, res.L18.021, res.L18.022, res.L18.023, res.L18.024, res.L18.025, res.L18.026, res.L18.027, res.L18.045]
+    practice: [res.L18.011, res.L18.012, res.L18.013, res.L18.014, res.L18.015, res.L18.016, res.L18.017, res.L18.018, res.L18.019, res.L18.020, res.L18.021, res.L18.022, res.L18.023, res.L18.024, res.L18.025, res.L18.026, res.L18.027, res.L18.045, res.L18.046]
   # ------------------------------------------------------------------
   - id: res.L18.lesson3
     title: "الـ regression: من الوصف للتوقّع"

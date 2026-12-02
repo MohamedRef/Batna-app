@@ -6,15 +6,23 @@
 //! values below 1 are set to 1, creatinine is capped at 4 mg/dL (and set to 4
 //! with dialysis twice in the past week), sodium is bounded to 125–137, and
 //! the result is capped at 40. MELD 3.0 (2023) is not used, because the book
-//! and the exam use MELD and MELD-Na.
+//! and the exam use MELD and MELD-Na; a note says so.
+//!
+//! MELD measures 3-month mortality. Each result states it, from the classic
+//! UNOS figures (Wiesner et al., Gastroenterology 2003): 9 or less 1.9%,
+//! 10–19 6.0%, 20–29 19.6%, 30–39 52.6%, 40 or more 71.3%.
 
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, flag, normals, num};
 
 const FIELDS_MELD: &[super::Field] = &[
-    num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+    num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+        .normal_as(normals::BILIRUBIN_MG_DL)
+        .hint("µmol/L ÷ 17.1 = mg/dL."),
     num("inr", "INR", "", 0.5, 15.0, 0.1).normal_as(normals::INR),
-    num("creatinine_mg_dl", "Creatinine", "mg/dL", 0.1, 20.0, 0.1).normal_as(normals::CREATININE_MG_DL),
-    flag("dialysis", "Dialysis twice in the past week"),
+    num("creatinine_mg_dl", "Creatinine", "mg/dL", 0.1, 20.0, 0.1)
+        .normal_as(normals::CREATININE_MG_DL)
+        .hint("µmol/L ÷ 88.4 = mg/dL."),
+    flag("dialysis", "Dialysis twice in the past week (or CVVHD 24 h)"),
 ];
 
 pub const MELD: CalcSpec = CalcSpec {
@@ -31,10 +39,14 @@ pub const MELD_NA: CalcSpec = CalcSpec {
     name: "MELD-Na",
     area: Area::Liver,
     fields: &[
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
         num("inr", "INR", "", 0.5, 15.0, 0.1).normal_as(normals::INR),
-        num("creatinine_mg_dl", "Creatinine", "mg/dL", 0.1, 20.0, 0.1).normal_as(normals::CREATININE_MG_DL),
-        flag("dialysis", "Dialysis twice in the past week"),
+        num("creatinine_mg_dl", "Creatinine", "mg/dL", 0.1, 20.0, 0.1)
+            .normal_as(normals::CREATININE_MG_DL)
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
+        flag("dialysis", "Dialysis twice in the past week (or CVVHD 24 h)"),
         num("sodium_mmol_l", "Sodium", "mmol/L", 100.0, 170.0, 1.0).normal_as(normals::SODIUM),
     ],
     source: "Formula: UNOS/OPTN MELD-Na 2016 (Kim 2008). The book (Lecture 1, p. 14) names MELD-Na without a formula.",
@@ -84,10 +96,25 @@ fn band(score: u32) -> (&'static str, &'static str, &'static str) {
         _ => (
             "meld.gt30",
             "MELD above 30",
-            "Very high short-term mortality; the book's programme discusses MELD >30 case by case.",
+            "Very high short-term mortality; the book's programme discusses MELD >30 case by case. In acute \
+             liver failure, MELD > 32 predicts poor transplant-free survival (p. 186).",
         ),
     }
 }
+
+/// 3-month mortality by MELD (Wiesner 2003, UNOS).
+fn mortality(score: u32) -> &'static str {
+    match score {
+        0..=9 => "1.9%",
+        10..=19 => "6.0%",
+        20..=29 => "19.6%",
+        30..=39 => "52.6%",
+        _ => "71.3%",
+    }
+}
+
+const MELD_3: &str = "OPTN has allocated livers by MELD 3.0 (adds sex and albumin) since July 2023; the book and \
+                      the exam use MELD and MELD-Na.";
 
 fn finish(v: f64, parts: Vec<Part>, mut notes: Vec<String>) -> Outcome {
     let mut score = v.round().max(6.0);
@@ -97,12 +124,14 @@ fn finish(v: f64, parts: Vec<Part>, mut notes: Vec<String>) -> Outcome {
     }
     let s = score as u32;
     let (band, label, meaning) = band(s);
+    let meaning = format!("3-month mortality about {} (Wiesner 2003). {meaning}", mortality(s));
+    notes.push(MELD_3.to_owned());
     Outcome {
         score: Some(score),
         display: s.to_string(),
         band,
         label,
-        meaning: meaning.to_owned(),
+        meaning,
         page: Some(189),
         parts,
         notes,
@@ -218,6 +247,8 @@ mod tests {
         let o = compute_meld(&labs(4.0, 2.0, 2.0)).unwrap();
         assert_eq!(o.score, Some(26.0));
         assert_eq!(o.band, "meld.15_30");
+        assert!(o.meaning.starts_with("3-month mortality about 19.6%"));
+        assert!(o.notes.iter().any(|n| n.contains("MELD 3.0")));
     }
 
     #[test]

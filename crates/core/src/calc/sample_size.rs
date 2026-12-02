@@ -341,6 +341,13 @@ pub const TWO_PROPORTIONS: CalcSpec = CalcSpec {
     },
 };
 
+// Why the real study may need more (Basics of Research L04).
+const SIZE_DD: &[&str] = &[
+    "The assumed prevalence or effect is off: a smaller true effect needs more people",
+    "Non-response, drop-out and a cluster design (design effect) all raise the number",
+    "Subgroups or several outcomes need more power than the main analysis",
+];
+
 /// How to use each result: the slides (L11 slides 64–72, 88–89) and
 /// Lwanga and Lemeshow (WHO 1991). A sample size has no differential.
 pub const GUIDES: &[(&str, Guide)] = &[
@@ -354,7 +361,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Add for non-response: divide n by the expected response rate, since participation shapes how representative the sample is (L11 slide 12)",
                 "A smaller margin of error or a higher confidence level makes the sample bigger: 5% → 3% takes 322 to 888 (L11 slides 75–76)",
             ],
-            dd: &[],
+            dd: SIZE_DD,
         },
     ),
     (
@@ -367,7 +374,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Fleiss with continuity correction is the most cautious of the three columns",
                 "For a mean difference (a quantitative outcome), use G*Power instead (L11 slide 88)",
             ],
-            dd: &[],
+            dd: SIZE_DD,
         },
     ),
     (
@@ -380,7 +387,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Fleiss with continuity correction is the most cautious of the three columns",
                 "For a mean difference (a quantitative outcome), use G*Power instead (L11 slide 88)",
             ],
-            dd: &[],
+            dd: SIZE_DD,
         },
     ),
 ];

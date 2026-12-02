@@ -212,11 +212,27 @@ fn points_print_without_trailing_zeros_and_a_card_without_a_guide_has_none() {
 }
 
 #[test]
-fn a_guide_with_next_steps_only_shows_no_empty_dd() {
+fn every_guide_shows_its_next_step_and_dd() {
+    // Review 2026-12-01 (#11): no guide has an empty DD any more.
     let html = card("premixed_insulin", inputs(&[("weight_kg", n(80.0))]));
-    assert!(html.contains(tx::NEXT_STEP), "{html}");
-    assert!(!html.contains(tx::DD));
+    assert!(html.contains(tx::NEXT_STEP) && html.contains(tx::DD), "{html}");
     assert!(html.contains("16 U before breakfast and 8 U before dinner"), "{html}");
+}
+
+#[test]
+fn a_research_result_heads_its_dd_as_other_explanations() {
+    let html = card(
+        "incidence",
+        inputs(&[("new_cases", n(10.0)), ("population_at_risk", n(1000.0)), ("per", t("1000"))]),
+    );
+    assert!(html.contains(tx::DD_RESEARCH) && !html.contains(tx::DD), "{html}");
+}
+
+#[test]
+fn a_calculator_not_in_the_book_shows_its_paper() {
+    let html =
+        card("maddrey", inputs(&[("pt_s", n(20.0)), ("pt_control_s", n(12.0)), ("bilirubin_mg_dl", n(5.0))]));
+    assert!(html.contains(tx::NOT_IN_BOOK) && html.contains("Maddrey 1978"), "{html}");
 }
 
 #[test]

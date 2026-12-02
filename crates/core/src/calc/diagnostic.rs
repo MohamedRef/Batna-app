@@ -192,6 +192,17 @@ fn show_odds(v: f64) -> String {
     s.trim_end_matches('0').trim_end_matches('.').to_owned()
 }
 
+// What else could explain the result (Gordis 2019; Basics of Research L05).
+const PV_DD: &[&str] = &[
+    "A different prevalence in your patients than the one entered: predictive values move with it",
+    "Sensitivity and specificity from a study with spectrum or verification bias",
+];
+const POST_TEST_DD: &[&str] = &[
+    "The pre-test probability is an estimate: another estimate changes the answer",
+    "Likelihood ratios from a study population may not transfer (spectrum bias)",
+    "Tests in a row are not independent: multiplying their LRs overstates the change",
+];
+
 /// How to read each result. The slides (L14) teach the predictive values;
 /// the likelihood-ratio steps rest on Jaeschke et al., JAMA 1994, and
 /// Deeks and Altman, BMJ 2004.
@@ -204,7 +215,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "So confirm a positive screening result with a diagnostic test before treating (L14 slides 5–6)",
                 "Where false positives are costly or stigmatising, choose a high-specificity cut-point (L14 slide 21)",
             ],
-            dd: &[],
+            dd: PV_DD,
         },
     ),
     (
@@ -215,7 +226,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Where missing a case is costly (fatal, treatable, or spreads easily), choose a high-sensitivity cut-point (L14 slide 21)",
                 "A negative result from a very sensitive test helps rule the disease out, SnNout (L14 slide 16)",
             ],
-            dd: &[],
+            dd: PV_DD,
         },
     ),
     (
@@ -225,7 +236,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR above 10 makes a large, often conclusive change: act on it if the post-test probability passes your treatment threshold (Jaeschke 1994)",
                 PRETEST,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -235,7 +246,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR of 5–10 makes a moderate change: often enough with a fair pre-test probability, otherwise add a test (Jaeschke 1994)",
                 CHAIN,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -245,7 +256,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR of 2–5 makes a small, sometimes important change: usually needs another test (Jaeschke 1994)",
                 CHAIN,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -255,7 +266,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR of 0.5–2 rarely changes the decision: this test adds little here (Jaeschke 1994)",
                 "Choose a test with a stronger LR for this question (Deeks 2004)",
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -265,7 +276,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR of 0.2–0.5 makes a small, sometimes important fall: not enough to rule out alone (Jaeschke 1994)",
                 CHAIN,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -275,7 +286,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR of 0.1–0.2 makes a moderate fall: often enough when the pre-test probability was low (Jaeschke 1994)",
                 CHAIN,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
     (
@@ -285,7 +296,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An LR below 0.1 makes a large, often conclusive fall: the disease is usually ruled out (Jaeschke 1994)",
                 PRETEST,
             ],
-            dd: &[],
+            dd: POST_TEST_DD,
         },
     ),
 ];

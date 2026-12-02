@@ -255,8 +255,8 @@ lessons:
   - id: geri.L01.lesson2
     title: "الضغط: رقمين، guidelineين، وحاج عنده 85"
     hook: "130 ولا 140؟ الإجابة بتعتمد على مين بيسأل، وعلى سن العيان، وعلى هو frail ولا لأ."
-    minutes: 10
-    pages: [4, 7]
+    minutes: 6
+    pages: [4, 6]
     topics: [htn, htn-treatment]
     goals:
       - "تحفظ أرقام الـ key facts"
@@ -382,6 +382,24 @@ lessons:
           لسه مش at goal؟ ظبّط الجرعات أو زوّد دوا، وفكّر في hypertension specialist.
 
           ليه combination في الـ stage 2؟ التفسير المقبول (مش في الكتاب): الدوا الواحد بينزّل الضغط حوالي **10 mmHg** بس، وعيان الـ stage 2 محتاج ينزل **20 أو أكتر**. ودوايين من مجموعتين مختلفتين بيكمّلوا بعض: الـ thiazide بيقلّل الملح والسوايل، فالجسم يرد يرفع الـ renin، والـ ACEI أو ARB بيقفل الـ renin ده.
+      - kind: try
+        items: [geri.L01.013, geri.L01.016, geri.L01.020]
+    recap:
+      - "46% مش عارفين، 42% بيتعالجوا، 21% متظبطين."
+      - "ACC/AHA: الضغط >130/80. ESC/ESH: >140/90، و target ≥65 = <140/80."
+      - "Stage 1: thiazide لأغلبهم. Stage 2: combination."
+    practice: [geri.L01.012, geri.L01.013, geri.L01.014, geri.L01.015, geri.L01.016, geri.L01.017, geri.L01.018, geri.L01.019, geri.L01.020, geri.L01.021, geri.L01.022]
+  - id: geri.L01.lesson8
+    title: "الضغط عند الكبار: 65–79 ضد 80+ والـ frail"
+    hook: "نفس رقم الضغط، علاج مختلف: السن والـ frailty هما اللي بيقرروا تبدأ بإيه."
+    minutes: 5
+    pages: [6, 7]
+    topics: [htn-treatment]
+    goals:
+      - "تعالج الضغط في الـ 65–79 والـ 80+"
+      - "تعرف إمتى تبعد عن الـ combinations وإمتى تفكّر في de-prescription"
+    status: unverified
+    steps:
       - kind: figure
         page: 6
         quote: "Treatment of Hypertension"
@@ -420,8 +438,12 @@ lessons:
           - **Monitor**: postural hypotension، hypotensive episodes، **injurious falls**، وظايف الكلى.
 
           الأدوية المفضلة: thiazide-like و ACEI و ARB و dihydropyridine CCB. وابعد عن ==loop diuretics و alpha-blockers== (مرتبطين بالوقعات).
-
-          ليه الحذر ده كله؟ ارجع لأول درس: الكبير عنده **postural hypotension** أصلًا (20%) وقلبه مش بيسرّع كويس. فالـ alpha-blocker اللي بيوسّع الأوعية، والـ loop diuretic اللي بيسحب سوايل كتير بسرعة، الاتنين بيزوّدوا الدوخة لما يقف، والوقعة عند الكبير ممكن تبقى كسر في الحوض.
+      - kind: reveal
+        page: 7
+        quote: "Old, very old and/or frail hypertensive patients\n| | AGE 65-79 years* (SBP ≥140 mm Hg and/or DBP ≥90 mm Hg) | AGE ≥80 years (SBP ≥160 mm Hg and/or DBP ≥90 mm Hg) |\n|---|---|---|\n| Evaluate frailty, and cardiometabolic/non-cardiometabolic comorbidities | Treat hypertension preferentially starting from combinations at the lowest available dose. If well tolerated and BP uncontrolled: increase doses. Prefer fixed combinations (2 or 3 drugs) to increase adherence | Treat hypertension preferentially starting from a single drug, low dose approach. If well tolerated and BP uncontrolled: use combinations, starting from the lowest available doses. Consider fixed combinations to increase adherence |\nNon-pharmacologic treatment + antihypertensive drugs** are recommended in fit old and very old patients\nAntihypertensive drugs** can be considered in frail older patients, if tolerated (avoid combinations)\nConsider temporary or permanent de-prescription in specific situations (i.e. SBP ≤130 mm Hg, acute illnesses, changes in external temperature, etc)\nCarefully monitor for any adverse effects or tolerability problems (i.e. postural hypotension, hypotensive episodes, injurious falls, renal function deterioration)\n* Approach to these and even younger patients may be similar to older ones based on the individual characteristics (vascular age, comorbidities etc)\n** diuretics (preferentially thiazide-like), ACE-inhibitors, ARBs and dihydropyridine calcium antagonists; unless required for concomitant diseases, loop diuretics and alpha-blockers should be avoided because of their association with injurious falls."
+        prompt: "ليه الحذر ده كله؟"
+        answer: |
+          ارجع لأول درس: الكبير عنده **postural hypotension** أصلًا (20%) وقلبه مش بيسرّع كويس. فالـ alpha-blocker اللي بيوسّع الأوعية، والـ loop diuretic اللي بيسحب سوايل كتير بسرعة، الاتنين بيزوّدوا الدوخة لما يقف، والوقعة عند الكبير ممكن تبقى كسر في الحوض.
       - kind: explain
         page: 7
         title: "ليه 80 غير 65؟"
@@ -460,19 +482,16 @@ lessons:
             question: "Now?"
             options:
               - "Consider temporary de-prescription"
-              - "Add a second drug to protect her"
-              - "Ignore it and keep the same doses"
+              - "Add a second drug to hold her pressure"
+              - "Keep the same doses and recheck later"
             answer: 0
             why: "SBP ≤130, acute illness and hot weather are all reasons to consider de-prescription, with postural BP checks."
       - kind: try
-        items: [geri.L01.013, geri.L01.016, geri.L01.023, geri.L01.020, geri.L01.025]
+        items: [geri.L01.023, geri.L01.024, geri.L01.025, geri.L01.028]
     recap:
-      - "46% مش عارفين، 42% بيتعالجوا، 21% متظبطين."
-      - "ACC/AHA: الضغط >130/80. ESC/ESH: >140/90، و target ≥65 = <140/80."
-      - "Stage 1: thiazide لأغلبهم. Stage 2: combination."
       - "65–79: علاج من SBP ≥140 و combination. ≥80: من SBP ≥160 و single drug."
       - "Frail: ممنوع combinations، فكّر في de-prescription، وابعد عن loop diuretics و alpha-blockers."
-    practice: [geri.L01.012, geri.L01.013, geri.L01.014, geri.L01.015, geri.L01.016, geri.L01.017, geri.L01.018, geri.L01.019, geri.L01.020, geri.L01.021, geri.L01.022, geri.L01.023, geri.L01.024, geri.L01.025, geri.L01.026, geri.L01.027, geri.L01.028, geri.L01.114]
+    practice: [geri.L01.023, geri.L01.024, geri.L01.025, geri.L01.026, geri.L01.027, geri.L01.028, geri.L01.114]
   # ------------------------------------------------------------------
   - id: geri.L01.lesson3
     title: "الـ angina اللي مش بتوجع"
@@ -754,14 +773,18 @@ lessons:
 
           **العلامات:** faint heart sounds، **S3 و S4 gallop**، mitral regurgitation (MR) murmur، **pericardial rub**، fine basal crepitations.
 
-          ليه الألم ده غير ألم الـ angina؟ لأن في الـ angina العضلة **جعانة** وبترجع لما تريّح أو تاخد nitroglycerin. في الـ MI العضلة **ماتت**، فمفيش راحة ولا دوا يرجّعها، علشان كده **أكتر من 30 دقيقة** و **مش بيروح بالـ nitroglycerin**.
-
           والعلامات كلها من نفس الموت ده (التفسير المقبول، مش في الكتاب):
           - **Fever و tachycardia**: الخلايا الميتة بتعمل التهاب.
           - **S3**: الـ LV ضعف فاتمدّ؛ **S4**: الجزء الحي اتنشّف.
           - **MR murmur**: الـ papillary muscle ماتت أو اتشلّت.
           - **Pericardial rub**: الالتهاب وصل للـ pericardium اللي فوق الـ infarct.
           - **Basal crepitations**: الـ LV مش قادر يطلّع، فالدم رجع على الرئة.
+      - kind: reveal
+        page: 11
+        quote: "How to suspect clinically?\n  Symptoms:\n    Pain:\n      Retrosternal\n      Precordial\n      Stabbing, compressing\n      More than 30 min\n      Not relived by Nitroglycerine\n      Associated with fever and tachycardia\n      Radiate to left shoulder, jaw, inner aspect of left arm"
+        prompt: "ليه الألم ده غير ألم الـ angina؟"
+        answer: |
+          لأن في الـ angina العضلة **جعانة** وبترجع لما تريّح أو تاخد nitroglycerin. في الـ MI العضلة **ماتت**، فمفيش راحة ولا دوا يرجّعها، علشان كده **أكتر من 30 دقيقة** و **مش بيروح بالـ nitroglycerin**.
       - kind: table
         page: 11
         quote: "STEMI/Q-wave\n  ST segment elevation\n  Reciprocal ST depression\n  Hyper-acute T-wave\n  Q wave"
@@ -852,13 +875,17 @@ lessons:
           - **gastrointestinal (GI) complaints**
           - **Conduction defects** كتير
 
-          ليه عند الكبير بالذات؟ التفسير المقبول (مش في الكتاب):
+          يعني أي كبير جه **فجأة** بلخبطة أو نهجان أو وقعة، الـ ECG والـ enzymes لازم.
+      - kind: reveal
+        page: 12
+        quote: "Myocardial In fraction (Cont.)\n  The presenting symptoms of (MI) can be quite atypical, specially in patients over age 80 or Silent MI\n  Dyspnea is very common early manifestation,\n  Mental confusion, syncope\n  Gastrointestinal complaints\n  Many patients have conduction defects."
+        prompt: "ليه عند الكبير بالذات؟"
+        answer: |
+          التفسير المقبول (مش في الكتاب):
           - **الألم**: الإحساس بالألم بيضعف مع السن، ومع الـ diabetes الأعصاب نفسها بتتأذي.
           - **Dyspnea**: الـ LV الناشف من الدرس الأول، أول ما يتأذي ضغطه يعلى ويرجع على الرئة.
           - **Confusion و syncope**: الـ output يقع، والمخ أول عضو يحس.
           - **Conduction defects**: الـ conduction system أصلًا فقد خلايا مع السن، فأي ischemia عليه تعمل block.
-
-          يعني أي كبير جه **فجأة** بلخبطة أو نهجان أو وقعة، الـ ECG والـ enzymes لازم.
       - kind: mnemonic
         page: 12
         quote: "Myocardial In fraction (Cont.)\n  The presenting symptoms of (MI) can be quite atypical, specially in patients over age 80 or Silent MI\n  Dyspnea is very common early manifestation,\n  Mental confusion, syncope\n  Gastrointestinal complaints\n  Many patients have conduction defects."
@@ -998,6 +1025,37 @@ lessons:
             text: |
               من شرح د. علام: الـ HF مش دايمًا output قليل. في الـ **thyrotoxicosis** القلب بيضخ أكتر من الطبيعي، بس الـ metabolic rate عالي فالـ output ==مش مكفّي احتياج الجسم==: ده اسمه **high-output heart failure** (مش في الكتاب).
               وعلاجه الأساسي علاج السبب نفسه (مش في الكتاب).
+      - kind: figure
+        page: 14
+        quote: "Systolic dysfunction: is present when the ejection fraction is less than 40% (normal ejection fraction: 55-60%)"
+        title: "قلبين فاشلين بشكلين"
+        alt: "Two left ventricles side by side. Left: a large dilated chamber with a thin wall labelled systolic, EF under 40%, weak squeeze, main cause CAD. Right: a small chamber with a thick wall labelled diastolic, normal EF, stiff and does not fill, more with age and in women."
+        caption: "الـ systolic: الأوضة واسعة والجدار رفيع، مش بيعرف **يعصر** (EF أقل من 40%). الـ diastolic: الجدار تخين والأوضة صغيرة، بيعصر كويس بس **مش بيتملي**."
+        svg: |
+          <svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg">
+            <text x="82" y="20" text-anchor="middle" class="t-sm t-b">Systolic HF</text>
+            <ellipse cx="82" cy="100" rx="66" ry="70" class="fg-bad"/>
+            <ellipse cx="82" cy="100" rx="58" ry="62" class="fg-box"/>
+            <text x="82" y="96" text-anchor="middle" class="t-sm">Big cavity</text>
+            <text x="82" y="112" text-anchor="middle" class="t-sm">thin wall</text>
+            <text x="82" y="194" text-anchor="middle" class="t-sm t-b t-bad">EF under 40%</text>
+            <text x="82" y="212" text-anchor="middle" class="t-sm">Weak squeeze</text>
+            <text x="82" y="230" text-anchor="middle" class="t-sm t-mut">Commonest cause: CAD</text>
+            <text x="248" y="20" text-anchor="middle" class="t-sm t-b">Diastolic HF</text>
+            <ellipse cx="248" cy="100" rx="60" ry="66" class="fg-acc"/>
+            <ellipse cx="248" cy="100" rx="30" ry="36" class="fg-box"/>
+            <text x="248" y="96" text-anchor="middle" class="t-sm">Small</text>
+            <text x="248" y="112" text-anchor="middle" class="t-sm">cavity</text>
+            <text x="248" y="194" text-anchor="middle" class="t-sm t-b t-acc">Normal EF</text>
+            <text x="248" y="212" text-anchor="middle" class="t-sm">Stiff, fills poorly</text>
+            <text x="248" y="230" text-anchor="middle" class="t-sm t-mut">Rises with age, women</text>
+          </svg>
+        lecturer:
+          - tone: tip
+            text: |
+              من شرح د. علام: الـ **EF** نسبة مش كمية: الدم اللي اتضخ ÷ الدم اللي كان جوه آخر الـ diastole (**end-diastolic volume**) (مش في الكتاب).
+              في الـ diastolic HF الـ ventricle الناشف بيتملي قليل، بس بيعصر نسبة طبيعية من اللي جواه أو أكتر، فالـ EF يطلع ==طبيعي أو حتى عالي== والـ output قليل (مش في الكتاب).
+              علشان كده EF طبيعي ما ينفيش الـ HF، زي PS (5): EF 70% ومعاه congestion.
       - kind: update
         page: 14
         quote: "a. Systolic dysfunction: is present when the ejection fraction is less than 40% (normal ejection fraction: 55-60%)\n  Coronary artery disease (most common )\n  Hypertensive heart disease\n  Valvular heart disease:\n    Calcific degenerative aortic stenosis\n    Calcification of the mitral annulus\n    Cor pulmonale\n    Myocarditis\n    Thyroid disease\n    Tachy –or bradyarrhythmias\n    Idiopathic (diagnosis of exclusion )"
@@ -1036,37 +1094,6 @@ lessons:
         image: { file: geri/L01-nyha-deaths.webp, book: true }
         caption: "دايرتين، كل واحدة الجزء الرمادي فيها نسبة اللي ماتوا:\n\n- شمال: ==34%== من **NYHA class I and II**: يعني العيانين اللي **مالهمش أعراض أو أعراضهم خفيفة**.\n- يمين: ==42%== من **NYHA class III and IV**.\n\nالفرق بين الدايرتين صغير: تلت العيانين \"الكويسين\" ماتوا برضه. ده اللي الخطوة اللي فاتت قالته: الـ ==neurohormonal imbalance== شغال حتى لو الأعراض اتظبطت، فماتوقفش العلاج عشان العيان مرتاح."
         alt: "Book chart: two pie charts on a blue banner. Left: 34 percent of NYHA class I and II patients died. Right: 42 percent of NYHA class III and IV patients died."
-      - kind: figure
-        page: 14
-        quote: "Systolic dysfunction: is present when the ejection fraction is less than 40% (normal ejection fraction: 55-60%)"
-        title: "قلبين فاشلين بشكلين"
-        alt: "Two left ventricles side by side. Left: a large dilated chamber with a thin wall labelled systolic, EF under 40%, weak squeeze, main cause CAD. Right: a small chamber with a thick wall labelled diastolic, normal EF, stiff and does not fill, more with age and in women."
-        caption: "الـ systolic: الأوضة واسعة والجدار رفيع، مش بيعرف **يعصر** (EF أقل من 40%). الـ diastolic: الجدار تخين والأوضة صغيرة، بيعصر كويس بس **مش بيتملي**."
-        svg: |
-          <svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg">
-            <text x="82" y="20" text-anchor="middle" class="t-sm t-b">Systolic HF</text>
-            <ellipse cx="82" cy="100" rx="66" ry="70" class="fg-bad"/>
-            <ellipse cx="82" cy="100" rx="58" ry="62" class="fg-box"/>
-            <text x="82" y="96" text-anchor="middle" class="t-sm">Big cavity</text>
-            <text x="82" y="112" text-anchor="middle" class="t-sm">thin wall</text>
-            <text x="82" y="194" text-anchor="middle" class="t-sm t-b t-bad">EF under 40%</text>
-            <text x="82" y="212" text-anchor="middle" class="t-sm">Weak squeeze</text>
-            <text x="82" y="230" text-anchor="middle" class="t-sm t-mut">Commonest cause: CAD</text>
-            <text x="248" y="20" text-anchor="middle" class="t-sm t-b">Diastolic HF</text>
-            <ellipse cx="248" cy="100" rx="60" ry="66" class="fg-acc"/>
-            <ellipse cx="248" cy="100" rx="30" ry="36" class="fg-box"/>
-            <text x="248" y="96" text-anchor="middle" class="t-sm">Small</text>
-            <text x="248" y="112" text-anchor="middle" class="t-sm">cavity</text>
-            <text x="248" y="194" text-anchor="middle" class="t-sm t-b t-acc">Normal EF</text>
-            <text x="248" y="212" text-anchor="middle" class="t-sm">Stiff, fills poorly</text>
-            <text x="248" y="230" text-anchor="middle" class="t-sm t-mut">Rises with age, women</text>
-          </svg>
-        lecturer:
-          - tone: tip
-            text: |
-              من شرح د. علام: الـ **EF** نسبة مش كمية: الدم اللي اتضخ ÷ الدم اللي كان جوه آخر الـ diastole (**end-diastolic volume**) (مش في الكتاب).
-              في الـ diastolic HF الـ ventricle الناشف بيتملي قليل، بس بيعصر نسبة طبيعية من اللي جواه أو أكتر، فالـ EF يطلع ==طبيعي أو حتى عالي== والـ output قليل (مش في الكتاب).
-              علشان كده EF طبيعي ما ينفيش الـ HF، زي PS (5): EF 70% ومعاه congestion.
       - kind: explain
         page: 15
         title: "ليه الـ diastolic بيزيد مع السن؟"
@@ -1090,10 +1117,10 @@ lessons:
         quote: "The neurohormonal imbalance that causes the disease to progress is present in all heart failure patients, even in those who are considered asymptomatic (NYHA class I) or mildly symptomatic (NYHA class II)."
         question: "A 76-year-old with HFrEF is symptom-free (NYHA I) on ramipril and bisoprolol and asks to stop them. Per the book's reasoning:"
         options:
-          - "Continue: the neurohormonal imbalance progresses even in NYHA I"
-          - "Stop: NYHA I patients are at low risk"
-          - "Stop the beta-blocker only"
-          - "Stop both and recheck in a year"
+          - "Continue: the imbalance progresses even in NYHA I"
+          - "Stop both: symptom-free NYHA I patients are at low risk"
+          - "Stop the beta-blocker only, since it slows the heart"
+          - "Stop both now and recheck the echo after one year"
         answer: 0
         why:
           - "صح: الكتاب بيقول الـ imbalance شغال في كل العيانين حتى NYHA I، وكلهم high risk of dying."
@@ -1165,8 +1192,6 @@ lessons:
           - **الشمال تعبان** ← الدم يرجع على **الرئة**: tachypnea، bibasilar rales، pulmonary edema، و wheezing اسمه **cardiac asthma** لأن الـ bronchi نفسها بتورم.
           - **اليمين تعبان** ← الدم يرجع على **الأوردة**: **JVP** عالي، hepatojugular reflux، **كبد كبير وبيوجع** (الكبسولة بتتمط)، ascites، و edema.
 
-          ليه **sacral** edema؟ لأن الـ edema بينزل لأوطى حتة. العيان الواقف بيورم في رجليه، والراقد في السرير بيورم في **ضهره** (الـ sacrum).
-
           وليه **S3**؟ التفسير المقبول (مش في الكتاب): الدم بيترمي في ventricle متمدد ومليان، فيخبط في جداره بدري في الـ diastole.
         lecturer:
           - tone: exam
@@ -1174,6 +1199,12 @@ lessons:
               من شرح د. علام: أشهر سبب للـ right-sided failure هو الـ ==left-sided failure== نفسه: الرئة تحتقن، أوعيتها تنقبض، يحصل pulmonary hypertension، والـ right ventricle يتعب (مش في الكتاب).
               وده معنى **congestive heart failure (CHF)** عنده: right فوق left؛ علشان كده جدول الكتاب جامع علامات الرئة وعلامات الأوردة مع بعض (مش في الكتاب).
               وقاعدته: bilateral lower limb edema + congested neck veins = right-sided HF (مش في الكتاب).
+      - kind: reveal
+        page: 17
+        quote: "Abdomen, back and extremities: Large, tender liver Ascites Sacral edema Peripheral edema"
+        prompt: "ليه **sacral** edema؟"
+        answer: |
+          لأن الـ edema بينزل لأوطى حتة. العيان الواقف بيورم في رجليه، والراقد في السرير بيورم في **ضهره** (الـ sacrum).
       - kind: figure
         page: 18
         title: "Kerley B lines من الكتاب"
@@ -1223,7 +1254,7 @@ lessons:
         options:
           - "Cheyne-Stokes breathing"
           - "Sleep apnea"
-          - "Normal breathing"
+          - "Normal breathing pattern"
           - "Biot's breathing"
         answer: 0
         why:
@@ -1542,9 +1573,9 @@ lessons:
             why: "Give maintenance digoxin on the basis of creatinine clearance and for a short time; serum creatinine misleads in thin old people."
           - question: "What else should you check, given the furosemide?"
             options:
-              - "Electrolytes and magnesium"
-              - "Lipid profile"
-              - "Thyroid antibodies"
+              - "Serum K+ and magnesium"
+              - "Fasting lipid profile"
+              - "Thyroid antibody titres"
             answer: 0
             why: "Check serum electrolytes and magnesium and replace them; hypokalemia and hypomagnesemia worsen digoxin toxicity."
       - kind: case

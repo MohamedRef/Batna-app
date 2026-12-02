@@ -801,11 +801,11 @@ items:
     topic: fibrosis
     stem: Which factor in the book's table is linked to a lower risk of fibrosis progression in MASH?
     options:
-      - Male sex
-      - Older age
-      - Pre-menopausal female sex
-      - New-onset diabetes
-      - PNPLA3 polymorphism
+      - "Male sex in adult life"
+      - "Older age at diagnosis"
+      - "Pre-menopausal female sex"
+      - "New-onset type 2 diabetes"
+      - "PNPLA3 gene polymorphism"
     answer: 2
     why:
       - Men are at higher risk.
@@ -841,8 +841,7 @@ items:
     topic: screening
     stem: A 55-year-old man with type 2 diabetes (HbA1c 7.9%), BMI 33 and hypertension is seen in diabetes clinic. ALT 28 IU/L. Ultrasound shows a bright liver.
     steps:
-      - reveal: ""
-        question: Does his normal ALT rule out significant liver disease?
+      - question: Does his normal ALT rule out significant liver disease?
         options: ["No; NASH and advanced fibrosis are common in T2DM with normal enzymes", "Yes; an ALT under 30 U/L reliably excludes NASH and advanced fibrosis", "Yes, provided the liver ultrasound and the platelet count are also normal", "It cannot be known: only a liver biopsy can say anything about his liver"]
         answer: 0
         why: Do not trust liver enzymes in type 2 diabetes.
@@ -868,8 +867,7 @@ items:
     topic: nomenclature
     stem: A 38-year-old woman, not of Asian ethnicity, has steatosis on ultrasound. BMI 23, waist 74 cm, fasting glucose 86 mg/dL, HbA1c 5.1%, BP 118/74, normal lipids. She drinks no alcohol and takes no drugs.
     steps:
-      - reveal: ""
-        question: Does she meet MASLD criteria?
+      - question: Does she meet MASLD criteria?
         options: ["No; she has none of the cardiometabolic criteria", "Yes; hepatic steatosis alone is enough to call it MASLD", "Yes, because steatosis in a woman always counts", "Only if her FIB-4 score is above the upper cut-off"]
         answer: 0
         why: MASLD needs at least 1 of 5 cardiometabolic criteria.
@@ -885,8 +883,7 @@ items:
     topic: cirrhosis-dm
     stem: A 60-year-old woman with MASLD cirrhosis (Child-Pugh A, no varices) has type 2 diabetes on metformin and glimepiride.
     steps:
-      - reveal: ""
-        question: Which caution applies to metformin in her cirrhosis?
+      - question: Which caution applies to metformin in her cirrhosis?
         options: ["Watch for cirrhotic decompensation", "Stop the drug at once in any cirrhosis", "No caution is needed at all", "Double the dose for effect"]
         answer: 0
         why: "The figure says be cautious of cirrhotic decompensation with metformin; she is compensated (Child-Pugh A), so it need not be stopped outright."
@@ -964,4 +961,134 @@ items:
     front: "A FibroScan screen. Is this reading reliable, and what do the two medians (E in kPa, CAP in dB/m) measure?"
     back: "Reliable: IQR/median is 13% and 18%, both under 30% (above 30% means no reliability). The median of 10 valid measurements is the result: E is liver stiffness (fibrosis), 36.8 kPa here, very high; CAP measures steatosis, 239 dB/m here."
     src: { page: 102, quote: "Fibroscan\n| | MEDIAN | IQR | IQR/med. |\n|---|---|---|---|\n| E [kPa] | 36.8 | 4.7 | 13% |\n| CAP [dB/m] | 239 | 43 | 18% |\nMedian:\n  Calculated from 10 valid measurements\n  Is used as the final result\nInterquartile range (IQR):\n  Spread of the middle half of observations\n  Should be small\nIQR/median:\n  Ratio of IQR to median\n  Indicates variability in different readings\n  High values mean large variation\n  If >30%, implies no reliability" }
+    status: unverified
+  - id: hb.L06.089
+    kind: mcq
+    topic: t2dm
+    stem: "A 52-year-old man with type 2 diabetes and a waist of 110 cm has steatosis on ultrasound and an ALT of 26 IU/L. He asks whether normal enzymes mean his liver is fine. What does the lecture say?"
+    options:
+      - "No: NASH and advanced fibrosis are common despite low ALT"
+      - "Yes: an ALT under 30 IU/L excludes significant liver disease"
+      - "Yes: steatosis with a normal ALT never progresses to fibrosis"
+      - "No: but only an ALT above 3 times normal predicts fibrosis"
+      - "No: so every diabetic needs a liver biopsy at once"
+    answer: 0
+    why:
+      - "Correct. In the biopsy study on p99, NASH was present in about 58% of type 2 diabetics even though 63% had ALT below 30 IU/L, so the lecture warns not to trust liver enzymes (p99). His waist circumference is also one of the clinical predictors of advanced fibrosis."
+      - "The study found NASH and advanced fibrosis in diabetics with ALT below 30 IU/L, so a normal ALT does not exclude disease."
+      - "Steatosis in diabetes can progress to MASH, fibrosis and cirrhosis; type 2 diabetes is the strongest risk factor (p100)."
+      - "The lecture's predictors of advanced fibrosis are GGT, waist circumference, low HDL and FIB-4, not an ALT above three times normal."
+      - "Non-invasive tests such as FIB-4 and elastography come first; biopsy is reserved for indeterminate results."
+    objective: "In type 2 diabetes, normal liver enzymes do not exclude MASH or advanced fibrosis ('do not trust liver enzymes')."
+    src: { page: 99, quote: "Hunting for Progressive NAFLD in Type 2 Diabetes: Do Not Trust Liver Enzymes! (Diabetes Care 2023;46(7):1332–1334). High prevalence of NASH and advanced fibrosis in individuals with type 2 diabetes\n| Population | Prevalence of fibrosis | Prevalence of NASH |\n|---|---|---|\n| Patients were selected for liver biopsy at low cutoffs of liver enzymes: 37% ALT >20 IU/L; 63% ALT <30 IU/L | F0 22%, F1 23%, F2 17%, F3 28%, F4 10% | no NASH 42%, NASH 58% |\n| Characteristics: Age = 52-66 years; BMI = 28-36 kg/m²; HbA1c = 6.8-8.4%; ALT = 34-70 IU/L | Clinical predictors of advanced fibrosis (F3 -F4) (AUROC 0.77): GGT (IU/L), OR=1.008; Waist (M>102, F>88 cm), OR=2.24; HDL (M<1.03, F<1.29 mmol/L) OR=2.57; FIB-4, OR=3.01 | Clinical predictors of NASH (AUROC 0.81): Serum albumin (g/L), OR=0.905; Serum creatinine (µmol/L), OR=0.987; AST (IU/L), OR=1.072; Hypertension (Y/N), OR=1.77; Triglycerides >1.7 (mmol/L), OR=2.24; Waist (M>102, F>88 cm), OR=2.84 |" }
+    status: unverified
+    tags: [high-yield]
+  - id: hb.L06.090
+    kind: mcq
+    topic: t2dm
+    stem: "In the study of type 2 diabetics on page 99, which of these is NOT one of the clinical predictors of advanced fibrosis (F3-F4)?"
+    options:
+      - "Serum ALT level"
+      - "Gamma-glutamyl transferase"
+      - "Waist circumference"
+      - "Low HDL cholesterol"
+      - "FIB-4 score"
+    answer: 0
+    why:
+      - "Correct. The predictors of advanced fibrosis in that study were GGT, waist circumference (men >102 cm, women >88 cm), low HDL and FIB-4 (p99). ALT was not a predictor, which matches the lecture's message that liver enzymes cannot be trusted in diabetes."
+      - "GGT is one of the four predictors listed (p99)."
+      - "Waist circumference (men >102 cm, women >88 cm) is one of the predictors (p99)."
+      - "Low HDL (men <1.03, women <1.29 mmol/L) is one of the predictors (p99)."
+      - "FIB-4 is one of the predictors (p99)."
+    objective: "Predictors of advanced fibrosis in type 2 diabetes (p99): GGT, waist circumference, low HDL and FIB-4; ALT is not reliable."
+    src: { page: 99, quote: "Hunting for Progressive NAFLD in Type 2 Diabetes: Do Not Trust Liver Enzymes! (Diabetes Care 2023;46(7):1332–1334). High prevalence of NASH and advanced fibrosis in individuals with type 2 diabetes\n| Population | Prevalence of fibrosis | Prevalence of NASH |\n|---|---|---|\n| Patients were selected for liver biopsy at low cutoffs of liver enzymes: 37% ALT >20 IU/L; 63% ALT <30 IU/L | F0 22%, F1 23%, F2 17%, F3 28%, F4 10% | no NASH 42%, NASH 58% |\n| Characteristics: Age = 52-66 years; BMI = 28-36 kg/m²; HbA1c = 6.8-8.4%; ALT = 34-70 IU/L | Clinical predictors of advanced fibrosis (F3 -F4) (AUROC 0.77): GGT (IU/L), OR=1.008; Waist (M>102, F>88 cm), OR=2.24; HDL (M<1.03, F<1.29 mmol/L) OR=2.57; FIB-4, OR=3.01 | Clinical predictors of NASH (AUROC 0.81): Serum albumin (g/L), OR=0.905; Serum creatinine (µmol/L), OR=0.987; AST (IU/L), OR=1.072; Hypertension (Y/N), OR=1.77; Triglycerides >1.7 (mmol/L), OR=2.24; Waist (M>102, F>88 cm), OR=2.84 |" }
+    status: unverified
+  - id: hb.L06.091
+    kind: mcq
+    topic: progression
+    stem: "Four patients have MASLD. Which pair of risk factors does the lecture call the strongest for fibrosis, cirrhosis, HCC and death?"
+    options:
+      - "Type 2 diabetes and obesity"
+      - "Hypertension and smoking"
+      - "Female sex and young age"
+      - "Hypothyroidism and statin use"
+      - "Alcohol below 20 g/day and coffee"
+    answer: 0
+    why:
+      - "Correct. The lecture says type 2 diabetes and obesity are the strongest risk factors for fibrosis, cirrhosis, HCC and mortality in MASLD (p100). Both reflect insulin resistance, the root of the hepatic and metabolic disease."
+      - "Hypertension is part of the metabolic syndrome, but neither it nor smoking is named as the strongest risk factor."
+      - "Pre-menopausal women are at lower risk of fibrosis (p101), and older age goes with more fibrosis."
+      - "Statins are part of MASH treatment, not a risk factor; hypothyroidism is not named."
+      - "Light alcohol and coffee are not among the lecture's risk factors."
+    objective: "Type 2 diabetes and obesity are the strongest risk factors for fibrosis, cirrhosis, HCC and death in MASLD."
+    src: { page: 100, quote: "Type 2 DM and obesity are the strongest risk factors associated with the development of fibrosis, cirrhosis, HCC and mortality." }
+    status: unverified
+    tags: [high-yield]
+  - id: hb.L06.092
+    kind: mcq
+    topic: progression
+    stem: "In the lecture's MASLD progression figure, which event turns steatohepatitis (MASH) into fibrosis?"
+    options:
+      - "Activation of hepatic stellate cells"
+      - "Loss of Kupffer cells from the sinusoids"
+      - "Rise in free fatty acid oxidation alone"
+      - "Regeneration of hepatocytes into nodules"
+      - "Increased insulin sensitivity of the liver"
+    answer: 0
+    why:
+      - "Correct. The progression figure shows obesity, insulin resistance and free fatty acids driving steatosis, then MASH, and activation of hepatic stellate cells driving the step from MASH to fibrosis (p100). Stellate cells are the liver's main fibrogenic cells (hb.L01)."
+      - "Kupffer cells are activated, not lost, in MASH, and they signal to stellate cells; the figure names stellate cell activation."
+      - "Free fatty acids drive steatosis and lipotoxicity earlier in the cascade; the fibrosis step is stellate cell activation."
+      - "Regenerative nodules are the end stage (cirrhosis), after fibrosis, not the cause of it."
+      - "MASLD is driven by insulin resistance, not increased insulin sensitivity."
+    objective: "In MASLD, activation of hepatic stellate cells drives progression from MASH to fibrosis."
+    src: { page: 100, quote: "Progression and Metabolic complications of MASLD\nNormal Liver ↔ Steatosis ↔ MASH ↔ Fibrosis → Cirrhosis → HCC\n  ↑ Obesity, Insulin Resistance, Free Fatty acids → Steatosis\n  MASH → Type 2 DM; Cardiovascular diseases\n  Activation of Hepatic stellate cells → MASH ↔ Fibrosis" }
+    status: unverified
+  - id: hb.L06.093
+    kind: mcq
+    topic: steatosis
+    stem: "A 45-year-old obese woman with raised aminotransferases is suspected of having fatty liver. Which imaging test does the lecture prefer first?"
+    options:
+      - "Abdominal ultrasound"
+      - "Magnetic resonance spectroscopy"
+      - "Contrast-enhanced CT scan"
+      - "Liver biopsy under guidance"
+      - "Transient elastography alone"
+    answer: 0
+    why:
+      - "Correct. The lecture names ultrasound as the preferred first-line imaging for diagnosing NAFLD (p101): it is cheap, widely available and detects moderate to severe steatosis."
+      - "MRS gives a quantitative estimate of liver fat (p101); it is precise but not the first-line test."
+      - "CT exposes her to radiation and is not the lecture's first-line test for steatosis."
+      - "Biopsy is invasive and reserved for diagnostic doubt or staging; it is not first-line imaging."
+      - "Transient elastography mainly stages fibrosis (with CAP it estimates fat), but the lecture's first-line imaging for steatosis is ultrasound."
+    objective: "Ultrasound is the preferred first-line imaging for diagnosing fatty liver; MR spectroscopy quantifies liver fat."
+    src: { page: 101, quote: "US is the preferred 1st line diagnostic procedure for imaging of NAFLD." }
+    status: unverified
+  - id: hb.L06.094
+    kind: mcq
+    topic: steatosis
+    stem: "A research trial needs to measure the change in liver fat content precisely before and after a drug. Which test does the lecture name for a quantitative estimate of liver fat?"
+    options:
+      - "Magnetic resonance spectroscopy"
+      - "Conventional abdominal ultrasound"
+      - "The Fatty Liver Index from blood tests"
+      - "The NAFLD Liver Score from blood tests"
+      - "Serum ALT and AST measured monthly"
+    answer: 0
+    why:
+      - "Correct. The lecture says magnetic resonance spectroscopy gives a quantitative estimate of liver fat (p101). Ultrasound is the first-line test but is only qualitative, which is why a trial needs MRS."
+      - "Ultrasound is the preferred first-line test, but it grades fat only roughly and misses mild steatosis."
+      - "The Fatty Liver Index (triglycerides, BMI, waist, GGT) predicts steatosis; it does not measure fat content precisely."
+      - "The NAFLD Liver Score (metabolic syndrome, diabetes, insulin, aminotransferases) is a blood-based score, not a fat measurement."
+      - "Aminotransferases are unreliable in MASLD and do not measure fat."
+    objective: "Magnetic resonance spectroscopy gives a quantitative estimate of liver fat; ultrasound is the first-line qualitative test."
+    src: { page: 101, quote: "MRS (Magnetic Resonance Spectroscopy) can give quantitative estimation of liver fat." }
+    status: unverified
+  - id: hb.L06.095
+    kind: card
+    topic: steatosis
+    image: { file: hb/L06-fibrosis-stages.webp, book: true }
+    front: "The bottom row of this book figure shows three liver histology panels. Name them, and the three pathological aspects of steatotic liver disease the lecture lists."
+    back: "Normal liver, simple steatosis (many fat vacuoles) and NASH (fat plus inflammation and fibrous strands), the reading printed on the figure. The three pathological aspects: steatosis, inflammation and fibrosis."
+    src: { page: 97, quote: "| Normal | Simple Steatosis | NASH |\n|---|---|---|\nNAFLD Spectrum" }
     status: unverified

@@ -136,7 +136,7 @@ lessons:
       - "Insulin therapy = start + titration + modification؛ جرعة البداية آمنة مش كافية."
       - "Fact 1: progressive، stepwise. Fact 2: أغلبهم هيحتاجوا insulin (17% ← 53% في 6 سنين)."
       - "الـ stepwise المتأخر بيسيب العيان فوق الهدف سنين، فما تستناش."
-    practice: [dm.L11.001, dm.L11.002, dm.L11.003, dm.L11.004, dm.L11.005, dm.L11.006, dm.L11.007, dm.L11.008]
+    practice: [dm.L11.001, dm.L11.002, dm.L11.003, dm.L11.004, dm.L11.005, dm.L11.006, dm.L11.007, dm.L11.008, dm.L11.049, dm.L11.050]
   # ------------------------------------------------------------------
   # Split from lesson1 on 2026-11-13 (#828): the fears and beliefs, the
   # targets and the physiological insulin profile.
@@ -450,6 +450,18 @@ lessons:
             options: ["A long-acting analogue with no distinct peak", "Regular insulin injected at bedtime instead of NPH", "More NPH in the evening dose, given later", "A premixed insulin given at bedtime instead"]
             answer: 0
             why: "الـ ideal basal: no distinct peak و reduce nocturnal hypoglycemia، والـ qualified A1c أحسن من NPH."
+      - kind: update
+        page: 135
+        quote: "Initiate insulin with a single injection of a basal insulin (Glargine)\n| Step | What to do |\n|---|---|\n| INITIATE | Bedtime or morning long-acting insulin OR bedtime intermediate-acting insulin. Daily dose: 10 units or 0.2 units/kg |\n| (Check FPG daily) TITRATE | Increase dose by 2 units every 3 days until FPG (80–130 mg/dL). If FPG is >180 mg/dL, increase dose by 4 units every 3 days |\n| In the event of hypoglycemia or FPG level <70 mg/dL | Reduce bedtime insulin dose by ≥4 units, or by 10% if >60 units |\n| MONITOR | Continue regimen and check HbA1c every 3 months |"
+        text: |
+          **مش في الكتاب**: الكتاب بيقول «قلّل الجرعة» بعد الـ hypo، بس ما بيقولش **تعالجها إزاي**. ودي سؤال امتحان ثابت:
+          - **المستويات**: level 1 أقل من 70، level 2 أقل من 54 mg/dl، و level 3 = نوبة محتاج حد يساعده فيها.
+          - **واعي وبيبلع**: ==15–20 g glucose== (أقراص، عصير، سكر)، وقيس تاني بعد **15 دقيقة**، وكرّر لو لسه واطي، وبعدين وجبة أو snack.
+          - **مش قادر يبلع**: ==glucagon== (1 mg IM أو SC، أو 3 mg في الأنف) في البيت، أو **IV dextrose** في المستشفى (25 g، يعني 50 ml من 50%).
+          - **Hypoglycemia unawareness**: ارفع الأهداف وامنع أي hypo لأسابيع عشان الإحساس يرجع، و CGM، و glucagon للأهل.
+          - **الأسباب عند عيان السكر**: جرعة insulin أو sulfonylurea زيادة، وجبة فاتت أو اتأخرت، مجهود، كحول، والكلى بتضعف.
+          وبعدها خطوة الكتاب: قلّل الـ basal **≥4 units أو 10%**.
+        ref: "ADA Standards of Care in Diabetes 2025, section 6 (Glycemic goals and hypoglycemia)"
       - kind: try
         items: [dm.L11.017, dm.L11.018, dm.L11.022, dm.L11.023]
     recap:
@@ -459,7 +471,7 @@ lessons:
       - "Ideal basal: **MPLNOP**."
       - "Qualified A1c: analogue أحسن من NPH بـ 0.4–0.6% عند نفس الـ hypo."
       - "Start 10 U أو 0.2 U/kg؛ +2 كل 3 أيام لحد 80–130؛ +4 لو >180؛ hypo ← −≥4 أو 10%."
-    practice: [dm.L11.014, dm.L11.015, dm.L11.016, dm.L11.017, dm.L11.018, dm.L11.019, dm.L11.020, dm.L11.021, dm.L11.022, dm.L11.023, dm.L11.024, dm.L11.025, dm.L11.044, dm.L11.046, dm.L11.047]
+    practice: [dm.L11.014, dm.L11.015, dm.L11.016, dm.L11.017, dm.L11.018, dm.L11.019, dm.L11.020, dm.L11.021, dm.L11.022, dm.L11.023, dm.L11.024, dm.L11.025, dm.L11.044, dm.L11.046, dm.L11.047, dm.L11.051, dm.L11.052, dm.L11.054, dm.L11.055, dm.L11.056, dm.L11.057]
   # ------------------------------------------------------------------
   - id: dm.L11.lesson3
     title: "بعد الـ basal: prandial ولا premix؟"
@@ -651,6 +663,11 @@ lessons:
           4. **الرابعة**: سهم لتحت **قبل الغدا** = hypoglycemia لو الغدا اتأخر.
           5. **الخامسة**: سهم لفوق **العصر** = hyperglycemia بعد الغدا.
           6. **الأخيرة**: قمة زرقا **تالتة عند الغدا** = حقنة سريعة للغدا، والطريق للـ basal-bolus.
+      - kind: update
+        page: 139
+        quote: "III. Basal-bolus regimen"
+        text: "مش في الكتاب: الرسمة الأولى تحت عنوان **III. Basal-bolus regimen** (hypo بعد نص الليل) هي أساس سؤال ==Somogyi ولا dawn==؟ لو السكر الصبح عالي، قيس الساعة **3 الفجر**: لو **واطي** وبعدين الصبح عالي = **Somogyi** (rebound)، فـ **قلّل** جرعة الليل أو أخّر الـ NPH لوقت النوم أو snack. لو الساعة 3 **طبيعي أو عالي** والصبح أعلى = ==dawn phenomenon== (growth hormone و cortisol الفجر)، فـ **زوّد** أو أخّر الـ basal. وخلي بالك: الـ CGM بيقول إن الـ Somogyi الحقيقي قليل، وأغلب الصبح العالي من insulin قليل."
+        ref: "ADA Standards of Care in Diabetes 2025, section 9"
       - kind: try
         items: [dm.L11.026, dm.L11.030, dm.L11.032, dm.L11.036, dm.L11.037]
     recap:
@@ -659,7 +676,7 @@ lessons:
       - "Prandial: ابدأ 4 IU أو 10% basal؛ +1–2 IU أو 10–15% مرتين في الأسبوع؛ hypo ← −10–20%."
       - "Premix: short + intermediate قبل الفطار والعشا؛ BIAsp 30: 30 U = 9 + 21."
       - "Titrate أسبوعيًا على أقل SMPG في 3 أيام: <80 −2، 80–120 0، 121–140 +2، 141–180 +4، >180 +6."
-    practice: [dm.L11.026, dm.L11.027, dm.L11.028, dm.L11.029, dm.L11.030, dm.L11.031, dm.L11.032, dm.L11.033, dm.L11.034, dm.L11.035, dm.L11.036, dm.L11.037, dm.L11.038, dm.L11.039, dm.L11.045]
+    practice: [dm.L11.026, dm.L11.027, dm.L11.028, dm.L11.029, dm.L11.030, dm.L11.031, dm.L11.032, dm.L11.033, dm.L11.034, dm.L11.035, dm.L11.036, dm.L11.037, dm.L11.038, dm.L11.039, dm.L11.045, dm.L11.053, dm.L11.058, dm.L11.059]
   # ------------------------------------------------------------------
   - id: dm.L11.lesson4
     title: "Basal-bolus: الحسبة والاختيار"

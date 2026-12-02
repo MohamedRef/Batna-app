@@ -218,7 +218,7 @@ lessons:
       - "Case-control: نختار على أساس **المرض** (cases vs controls) ونقارن الـ exposure في الماضي. **Backwards** (effect → cause)."
       - "الخطوات: define cases ← select cases ← select controls ← exposure ← analysis ← conclusion."
       - "Case definition موحّد، والأفضل **incident cases**."
-    practice: [res.L05.001, res.L05.002, res.L05.003, res.L05.004, res.L05.005, res.L05.006, res.L05.007, res.L05.008, res.L05.009, res.L05.010, res.L05.011, res.L05.073]
+    practice: [res.L05.001, res.L05.002, res.L05.003, res.L05.004, res.L05.005, res.L05.006, res.L05.007, res.L05.008, res.L05.009, res.L05.010, res.L05.011, res.L05.073, res.L05.074, res.L05.075]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson2
@@ -554,14 +554,14 @@ lessons:
       - kind: check
         page: 35
         quote: "The table below summarizes the findings of a case-control study.\n| Risk factor | Diseased | Non-diseased |\n|---|---|---|\n| Present | 30 | 20 |\n| Absent | 20 | 30 |\nThe Odd's ratio equals:\n  A. 0.44\n  B. 0.80\n  C. 1.50\n  D. 2.25"
-        question: "In a case-control study, risk factor present: 30 diseased, 20 non-diseased. Absent: 20 diseased, 30 non-diseased. OR = ?"
-        options: ["0.44", "0.80", "1.50", "2.25"]
+        question: "A case-control study: risk factor present in 40 diseased and 10 non-diseased; absent in 20 diseased and 30 non-diseased. OR = ?"
+        options: ["0.17", "0.33", "2.0", "6.0"]
         answer: 3
         why:
-          - "دي bc/ad، مقلوبة."
-          - "مش نسبة من الجدول ده."
-          - "دي 30/20، odds في الـ cases بس."
-          - "صح: (30 × 30)/(20 × 20) = 900/400 = **2.25**."
+          - "دي bc/ad = 200/1200، مقلوبة."
+          - "دي 10/30، odds الـ exposure في الـ non-diseased بس."
+          - "دي 40/20، odds الـ exposure في الـ diseased بس، لسه ماقسمتهاش على الـ controls."
+          - "صح: (40 × 30)/(10 × 20) = 1200/200 = **6**."
       - kind: sort
         page: 36
         quote: "Advantages and disadvantages of case-control studies\n| Advantages | Disadvantages |\n|---|---|\n| Cheap, easy and quick studies | Subject to bias (selection, recall, misclassification) |\n| Multiple exposures can be examined | Direct incidence estimation is not possible |\n| Rare diseases and diseases with long latency can be studied | Temporal relationship is not clear |\n| Suitable when randomization is unethical (e.g., alcohol and pregnancy outcome) | Multiple outcomes cannot be studied |\n| | If the incidence of exposure is high, it is difficult to show the difference between cases and controls |\n| | Relative and attributable risk cannot be estimated |"
@@ -615,7 +615,7 @@ lessons:
       - "OR = 1 لا علاقة، > 1 risk factor، < 1 protective."
       - "Case-control: رخيص، سريع، للنادر والـ long latency، exposures كتير، ولما الـ randomization unethical."
       - "مايدّيش incidence ولا RR/AR، والـ temporal مش واضح، و**outcome واحد**، وفيه selection/recall bias."
-    practice: [res.L05.021, res.L05.022, res.L05.023, res.L05.024, res.L05.025, res.L05.026, res.L05.027, res.L05.028, res.L05.029, res.L05.030, res.L05.062, res.L05.063, res.L05.071]
+    practice: [res.L05.021, res.L05.022, res.L05.023, res.L05.024, res.L05.025, res.L05.026, res.L05.027, res.L05.028, res.L05.029, res.L05.030, res.L05.062, res.L05.071]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson4
@@ -973,14 +973,14 @@ lessons:
       - kind: check
         page: 61
         quote: "For the Apgar score–infant mortality data, the attributable risk percent is ARP = (0.344 - 0.125) / 0.344 X 100 = 63.7%\nAlmost two thirds of the total risk of infant mortality for newborns who weigh more than 2500 g and have 10-minute Apgar scores of 0–3 (exposed) is related to an Apgar score below the 4–6 level.\nThe attributable risk percent typically is used as an indicator of the public health impact of exposure.\nThese data suggest that birth asphyxia is a major contributor (63.7%) to, but not the sole cause of, infant mortality among severely asphyxiated children."
-        question: "Death rate 34.4% with Apgar 0–3 vs 12.5% with Apgar 4–6. The attributable risk percent is:"
-        options: ["21.9%", "36.3%", "63.7%", "275%"]
+        question: "Death rate 40% among the exposed vs 10% among the unexposed. The attributable risk percent is:"
+        options: ["30%", "25%", "75%", "400%"]
         answer: 2
         why:
-          - "21.9 ده **AR** (34.4 − 12.5)، مش الـ ARP."
-          - "36.3% = Io/Ie، الجزء اللي **مش** من الـ exposure."
-          - "صح: (0.344 − 0.125)/0.344 × 100 = **63.7%**."
-          - "ده الـ RR (2.75) مكتوب كنسبة."
+          - "30 ده **AR** (40 − 10)، مش الـ ARP."
+          - "25% = Io/Ie، الجزء اللي **مش** من الـ exposure."
+          - "صح: (0.40 − 0.10)/0.40 × 100 = **75%**."
+          - "ده الـ RR (4) مكتوب كنسبة."
       - kind: aside
         tone: exam
         page: 61
@@ -1143,7 +1143,7 @@ lessons:
       - "Cohort: incidence/RR/AR، outcomes كتير، dose-response، temporal أكيد، rare exposure. بس attrition، عينة كبيرة، وقت وفلوس، ومش للمرض النادر."
       - "**DOC**: rare Disease ← case-control؛ many Outcomes ← cohort؛ rare Cause ← cohort."
       - "Case-control: selection bias دايمًا و recall bias، والـ RR مجرد تقدير (OR)."
-    practice: [res.L05.052, res.L05.053, res.L05.054, res.L05.055, res.L05.056, res.L05.060]
+    practice: [res.L05.052, res.L05.053, res.L05.054, res.L05.055, res.L05.056, res.L05.060, res.L05.063]
   - id: res.L05.lesson7
     title: "الـ cohort اللي بيرجع لورا: retrospective cohort"
     hook: "records مصنع من سنين، ونتتبع العمال لحد النهارده. ده cohort برضه، بس بيبدأ من الماضي. ونختم بأسئلة الدكتورة نفسها."
@@ -1233,11 +1233,11 @@ lessons:
       - kind: check
         page: 66
         quote: "Retrospective Cohort Study:\n  A retrospective cohort study is one in which the outcome have all occurred before the start of investigation.\n  Investigator goes back to the past to select study group from existing records of the past employment, medical and other records and traces them forward through time from the past date fixed on the records usually to the present.\n  Known with the name of Historical Cohort and noncurrent cohort"
-        question: "In 2026, researchers use 1995 factory records to find workers exposed and not exposed to benzene, then trace both to today to compare leukaemia. Design?"
+        question: "In 2026, a team uses 2005 school medical records to find children who were and were not exposed to lead in their water, then follows both groups through records to today to compare learning problems. Design?"
         options: ["Case-control study", "Retrospective (historical) cohort", "Prospective cohort study", "Cross-sectional survey"]
         answer: 1
         why:
-          - "الـ case-control كان هيبدأ من عيانين الـ leukaemia."
+          - "الـ case-control كان هيبدأ من الأطفال اللي عندهم learning problems."
           - "صح: اخترنا على أساس الـ **exposure** من records قديمة وتتبعناهم لحد النهارده."
           - "في الـ prospective الـ exposure بيتقاس دلوقتي والـ outcome في المستقبل."
           - "مش مقاسين في لحظة واحدة."

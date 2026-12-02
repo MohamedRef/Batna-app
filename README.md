@@ -40,7 +40,7 @@ imaging (`img`), biochemistry (`bioch`), physiology (`phys`), pathology
 (`path`), clinical pathology (`clinpath`), pharmacology (`pharm`) and
 microbiology (`micro`).
 
-Plus 102 calculators (each cites its original paper, and every result band
+Plus 111 calculators (each cites its original paper, and every result band
 says what it means, the next step and the differential), an abbreviations
 dictionary per course, normal-range chips on lab values and a تحشيشة
 (Egyptian-Arabic mnemonic) for every list.

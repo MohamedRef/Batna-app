@@ -289,18 +289,18 @@ lessons:
           Alpha : level of significance
           Rejection region
           Your decision before you conduct a research
-        question: "When is the level of significance (α) decided?"
+        question: "A researcher sees P = 0.07 and then changes α from 0.05 to 0.10 so the result becomes significant. What is wrong?"
         options:
-          - "Before conducting the research"
-          - "After seeing the P value"
-          - "After calculating the test value"
-          - "Only if the result is not significant"
+          - "α must be fixed before the research starts"
+          - "α can only ever be set at the 0.01 level"
+          - "α should be chosen after the test value is known"
+          - "Nothing is wrong; α may follow the P value"
         answer: 0
         why:
-          - "صح: «Your decision before you conduct a research»."
-          - "كده إنت بتفصّل القاعدة على النتيجة."
-          - "الـ test value بيتقارن بـ critical value الـ α حددتها قبل كده."
-          - "الـ α ثابتة مهما كانت النتيجة."
+          - "صح: الـ α قرار قبل البحث، مش بعد ما تشوف النتيجة."
+          - "الـ α غالبًا 0.05، مش لازم 0.01."
+          - "الـ test value بيتقارن بـ α اتحددت قبل كده."
+          - "تغيير الـ α بعد النتيجة تفصيل للقاعدة على المقاس."
       - kind: explain
         page: 14
         quote: |
@@ -409,18 +409,18 @@ lessons:
           | 22 | 1.321 | 1.717 | 2.074 | 2.508 | 2.819 | 3.792 |
           | 23 | 1.319 | 1.714 | 2.069 | 2.500 | 2.807 | 3.767 |
           | 24 | 1.318 | 1.711 | 2.064 | 2.492 | 2.797 | 3.745 |
-        question: "From the t table, what is the critical t at 5% with 24 degrees of freedom?"
+        question: "From the slide's t table, what is the critical t at 5% with 15 degrees of freedom?"
         options:
-          - "2.064"
-          - "1.711"
-          - "2.797"
-          - "2.060"
+          - "2.131"
+          - "1.753"
+          - "2.947"
+          - "2.120"
         answer: 0
         why:
-          - "صح: صف 24، عمود 5%."
+          - "صح: صف 15، عمود 5%."
           - "ده عمود الـ 10%."
           - "ده عمود الـ 1%."
-          - "ده صف 25 مش 24."
+          - "ده صف 16 مش 15."
       - kind: explain
         page: 17
         quote: |
@@ -466,18 +466,20 @@ lessons:
         quote: |
           If the test value is ≥ to the critical value then a decision is made to reject the null hypothesis.
           If the test value is < than the critical value, a decision is made to accept the null hypothesis and, concluding that there is no significant difference in the parameter of interest between the 2 groups.
-        question: "Calculated t = 1.80, critical t = 2.06. What is the decision?"
+        question: "Calculated t = 1.95; critical t (df 15, 5%) = 2.131. What is the decision?"
         options:
           - "Accept H0: no significant difference"
-          - "Reject H0: a significant difference"
-          - "Reject H0 and accept H1, because t is positive"
-          - "Lower α to 0.01 and then recalculate"
+          - "Reject H0: there is a significant difference"
+          - "Reject H0, because the t value is positive"
+          - "Lower α to 0.01 and then recalculate t"
         answer: 0
         why:
-          - "صح: 1.80 أصغر من 2.06."
+          - "صح: 1.95 أصغر من 2.131."
           - "الرفض محتاج test value ≥ critical."
           - "الإشارة مش بتفرق؛ الحجم هو اللي بيفرق."
           - "الـ α بتتحدد قبل البحث."
+      - kind: try
+        items: [res.L17.018, res.L17.023, res.L17.025, res.L17.028, res.L17.031]
     recap:
       - "α = level of significance، بتتحدد قبل البحث، وعادةً 0.05 في الطب."
       - "df: n − 1، أو n1 + n2 − 2، أو (c − 1)(r − 1)."
@@ -749,18 +751,18 @@ lessons:
         quote: |
           ∵ Calculated X2 > critical value
           ∴ reject Ho & accept H1
-        question: "Calculated X² = 13.84; critical value = 3.84. What do you conclude?"
+        question: "A 2 × 2 table of seat-belt use and serious injury gives a calculated X² of 2.10; the critical value at 5% (1 df) is 3.84. What do you conclude?"
         options:
-          - "Reject H0, accept H1: coffee is associated with hypertension"
-          - "Accept H0"
-          - "Coffee causes hypertension"
-          - "The test is invalid"
+          - "Accept H0: no significant association shown"
+          - "Reject H0: belt use is linked to serious injury"
+          - "Seat belts prevent injury, so H1 is now proved"
+          - "The test is invalid, because X² is so small here"
         answer: 0
         why:
-          - "صح: 13.84 أكبر من 3.84."
-          - "الـ H0 بتتقبل بس لو X² أصغر من الـ critical."
-          - "الـ test بيثبت association مش causation."
-          - "الـ test سليم: كل الـ expected (21.05 و18.94 و28.94 و26.05) أكبر من 5، ومفيش حد أقصى للـ X²."
+          - "صح: 2.10 أصغر من 3.84، فمنرفضش الـ H0: الفرق ممكن يكون صدفة."
+          - "نرفض H0 بس لو المحسوب أكبر من الـ critical."
+          - "الـ test مش بيثبت سببية، والنتيجة هنا مش significant أصلًا."
+          - "مفيش حد أدنى للـ X²؛ القيمة الصغيرة معناها دليل ضعيف ضد H0."
       - kind: order
         page: 25
         quote: "N.B. Your answer should include: Stating the hypothesis, formulae used, Calculations, and the interpretation)"
@@ -791,18 +793,18 @@ lessons:
           Which of the following is TRUE about Chi-square test?
           It requires that the expected value in each cell be at least 5
           It requires that the observed value in each cell be at least 5
-        question: "Which is TRUE about the chi-square test?"
+        question: "In a 2 × 2 table, one cell has an observed count of 3 but an expected count of 7. Is the chi-square test valid?"
         options:
-          - "The expected value in each cell must be at least 5"
-          - "The observed value in each cell must be at least 5"
-          - "It compares the means of two independent groups"
-          - "It needs normally distributed quantitative data"
+          - "Yes: the rule is an expected count of at least 5"
+          - "No: every observed count must be at least 5 or more"
+          - "No: chi-square needs normally distributed data in cells"
+          - "Only if the means of both groups are equal at the start"
         answer: 0
         why:
-          - "صح: الشرط على الـ expected، والسلايد حاطة خط تحتها."
+          - "صح: الشرط على الـ expected (≥ 5)، مش الـ observed."
           - "الشرط مش على الـ observed."
-          - "الـ means للـ t أو ANOVA."
           - "الـ chi-square على counts ومش محتاج normality."
+          - "الـ chi-square مش بيقارن means."
       - kind: aside
         tone: "exam"
         page: 28
@@ -906,18 +908,18 @@ lessons:
           Here to with level of significant 5% and d.f. = 24 is 2.064.
           Since 2.14 > to
           (2.064), so we accept H1, i.e.: pregnancy has a significant effect on Hb level.
-        question: "Calculated |t| = 2.14; critical t (df 24, 5%) = 2.064. What is the conclusion?"
+        question: "A one-sample t-test on 30 diabetics gives |t| = 2.90; the critical t at 5% with df 29 is 2.045. What is the conclusion?"
         options:
-          - "Accept H1: pregnancy has a significant effect on Hb level"
-          - "Accept H0: no effect"
-          - "Use df = 25"
-          - "Significant only at 1%"
+          - "Reject H0 and accept H1: the difference is significant"
+          - "Accept H0: the difference is due to chance alone, not the drug"
+          - "Recalculate first, using df = 30 instead of df = 29 here"
+          - "No conclusion is possible here without the exact P value"
         answer: 0
         why:
-          - "صح: 2.14 أكبر من 2.064."
-          - "الـ H0 بتتقبل لو الـ t أصغر من الـ critical."
-          - "الـ df = n − 1 = 24."
-          - "عند 1% الـ critical 2.797، فالنتيجة مش significant عنده."
+          - "صح: 2.90 أكبر من 2.045، فنرفض H0 ونقبل H1."
+          - "الـ H0 بتتقبل لو المحسوب أصغر من الـ critical."
+          - "الـ df = n − 1 = 29، صح زي ما هو."
+          - "مقارنة المحسوب بالـ critical كفاية للقرار."
       - kind: explain
         page: 29
         quote: |
@@ -952,6 +954,28 @@ lessons:
           - "مفيش قياس قبل وبعد."
           - "مفيش مجموعة تانية متقاسة."
           - "الـ Hb quantitative."
+      - kind: case
+        page: 32
+        quote: "t = (X - μ) / (S / √n) = (86 - 89) / (7 / √25) = 2.14"
+        stem: "باحثة بتدرس الـ fasting glucose. المتوسط المعروف في الكبار الأصحاء 90 mg/dL. عينة من 36 ست حامل: mean 95 وSD 12."
+        steps:
+        - question: "Which test compares the sample mean with the known population mean?"
+          options: ["One-sample t-test", "Chi-square test", "Paired t-test", "ANOVA (F-test)"]
+          answer: 0
+          why: "عينة واحدة مقارنة بـ population mean معروف = one-sample t-test، زي مثال الـ Hb في السلايد."
+        - question: "What is the calculated t?"
+          options: ["2.5", "0.42", "15", "5"]
+          answer: 0
+          why: "t = (95 − 90) ÷ (12 ÷ √36) = 5 ÷ 2 = 2.5."
+        - reveal: "df = n − 1 = 35؛ الـ critical t عند 5% حوالي 2.03."
+          question: "What is the conclusion?"
+          options:
+          - "Reject H0: pregnancy has a significant effect on fasting glucose"
+          - "Accept H0: the 5 mg/dL difference is only due to chance"
+          - "No decision is possible without knowing the P value first"
+          - "Reject H0 only if the critical value is greater than 2.5"
+          answer: 0
+          why: "2.5 أكبر من 2.03، فنرفض H0 ونقبل H1، زي ما الـ 2.14 > 2.064 في مثال السلايد."
       - kind: try
         items: ["res.L17.047", "res.L17.048", "res.L17.049"]
     recap:

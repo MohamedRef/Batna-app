@@ -24,7 +24,7 @@ Source: Formula: UNOS/OPTN MELD (Kamath 2001). The book (Lecture 1, p. 14) names
 | `bilirubin_mg_dl` | number, mg/dL | Bilirubin |
 | `inr` | number | INR |
 | `creatinine_mg_dl` | number, mg/dL | Creatinine |
-| `dialysis` | true / false (default false) | Dialysis twice in the past week |
+| `dialysis` | true / false (default false) | Dialysis twice in the past week (or CVVHD 24 h) |
 
 ## `meld_na`: MELD-Na
 
@@ -35,7 +35,7 @@ Source: Formula: UNOS/OPTN MELD-Na 2016 (Kim 2008). The book (Lecture 1, p. 14) 
 | `bilirubin_mg_dl` | number, mg/dL | Bilirubin |
 | `inr` | number | INR |
 | `creatinine_mg_dl` | number, mg/dL | Creatinine |
-| `dialysis` | true / false (default false) | Dialysis twice in the past week |
+| `dialysis` | true / false (default false) | Dialysis twice in the past week (or CVVHD 24 h) |
 | `sodium_mmol_l` | number, mmol/L | Sodium |
 
 ## `albi`: ALBI grade
@@ -121,6 +121,19 @@ Source: Forrest 2005 (Gut)
 | `inr` | number | INR or PT ratio |
 | `bilirubin_mg_dl` | number, mg/dL | Bilirubin |
 
+## `lille`: Lille model (steroid response)
+
+Source: Louvet 2007 (Lille model); Mathurin 2011 (response groups). Not in the book.
+
+| input | kind | |
+|---|---|---|
+| `age_years` | number, years | Age |
+| `albumin_g_dl` | number, g/dL | Albumin, day 0 |
+| `bilirubin_day0_mg_dl` | number, mg/dL | Bilirubin, day 0 |
+| `bilirubin_day7_mg_dl` | number, mg/dL | Bilirubin, day 7 of the steroid |
+| `creatinine_mg_dl` | number, mg/dL | Creatinine, day 0 |
+| `pt_s` | number, s | Prothrombin time, day 0 |
+
 ## `saag`: SAAG
 
 Source: Book Lecture 9, p. 150–151
@@ -133,7 +146,7 @@ Source: Book Lecture 9, p. 150–151
 
 ## `ascitic_pmn`: Ascitic PMN / SBP
 
-Source: Book Lecture 9, p. 167–168
+Source: Book Lecture 9, p. 167–168; Akriviadis & Runyon 1990 (secondary peritonitis: 2 of 3 criteria)
 
 | input | kind | |
 |---|---|---|
@@ -141,7 +154,7 @@ Source: Book Lecture 9, p. 167–168
 | `culture` | `pending`, `negative`, `monomicrobial`, `polymicrobial` | Ascitic culture |
 | `protein_g_dl` | number, g/dL | Ascitic total protein; optional |
 | `glucose_mg_dl` | number, mg/dL | Ascitic glucose; optional |
-| `ldh_above_serum` | true / false (default false) | Ascitic LDH above serum LDH |
+| `ldh_above_serum` | true / false (default false) | Ascitic LDH above the serum upper limit of normal |
 
 ## `sos_criteria`: Seattle / Baltimore criteria (SOS)
 
@@ -157,7 +170,7 @@ Source: McDonald 1984, Jones 1987, as the book merges them, Lecture 4, p. 81
 
 ## `cha2ds2_vasc`: CHA₂DS₂-VASc
 
-Source: Lip 2010, ESC 2020; book Lecture 4, p. 87 (thrombotic risk for endoscopy, ASGE/ACG 2022)
+Source: Lip 2010 (points), Friberg 2012 (annual stroke rates), ESC 2020 and 2024; book Lecture 4, p. 87 (thrombotic risk for endoscopy, ASGE/ACG 2022)
 
 | input | kind | |
 |---|---|---|
@@ -168,10 +181,12 @@ Source: Lip 2010, ESC 2020; book Lecture 4, p. 87 (thrombotic risk for endoscopy
 | `diabetes` | true / false (default false) | Diabetes |
 | `stroke_tia` | true / false (default false) | Previous stroke, TIA or thromboembolism |
 | `vascular` | true / false (default false) | Vascular disease (MI, PAD, aortic plaque) |
+| `recent_stroke` | true / false (default false) | Stroke or TIA within the last 3 months |
+| `valvular` | true / false (default false) | Rheumatic valve disease or mitral stenosis |
 
 ## `bclc`: BCLC staging
 
-Source: Book Lecture 18, p. 362 and 364–373 (BCLC 2018)
+Source: Book Lecture 18, p. 362 (the older BCLC stages) and 364–373; Reig 2022 (BCLC 2022) for a single nodule > 5 cm
 
 | input | kind | |
 |---|---|---|
@@ -291,6 +306,16 @@ Source: Banks 2013 (Atlanta 2012); book Lecture 15, table p. 285
 |---|---|---|
 | `organ_failure` | `none`, `transient`, `persistent` | Organ failure |
 | `complications` | true / false (default false) | Local or systemic complications |
+
+## `modified_marshall`: Modified Marshall (organ failure)
+
+Source: Banks 2013 (revised Atlanta, modified Marshall); book Lecture 15, p. 285 names it
+
+| input | kind | |
+|---|---|---|
+| `pao2_fio2` | number, mmHg | PaO2 / FiO2 |
+| `creatinine_mg_dl` | number, mg/dL | Creatinine |
+| `circulation` | `normal`, `fluid_responsive`, `not_responsive`, `ph_lt_7_3`, `ph_lt_7_2` | Systolic blood pressure (off inotropes) |
 
 ## `glasgow_blatchford`: Glasgow-Blatchford score
 
@@ -471,6 +496,33 @@ Source: KDIGO 2012 CKD guideline (Kidney Int Suppl 2013); book Nephrology Lectur
 |---|---|---|
 | `egfr` | number, mL/min/1.73 m² | eGFR |
 | `acr_mg_g` | number, mg/g | Urine albumin : creatinine ratio (ACR) |
+
+## `kfre`: Kidney Failure Risk Equation (4-variable)
+
+Source: Tangri 2011 and 2016 (non-North American calibration); book Nephrology Lecture 2, pp. 35–36 (KDIGO 2024)
+
+| input | kind | |
+|---|---|---|
+| `age_years` | number, years | Age |
+| `sex` | `male`, `female` | Sex |
+| `egfr` | number, mL/min/1.73 m² | eGFR |
+| `acr_mg_g` | number, mg/g | Urine albumin-creatinine ratio |
+
+## `kt_v_pd`: Weekly Kt/V (peritoneal dialysis)
+
+Source: Watson 1980 (V); ISPD 2006; book Nephrology Lecture 9, p. 316 (target 2 a week)
+
+| input | kind | |
+|---|---|---|
+| `dialysate_urea` | number, mg/dL | 24-h dialysate urea |
+| `plasma_urea` | number, mg/dL | Plasma urea |
+| `drained_l` | number, L | Dialysate drained in 24 h |
+| `urine_urea` | number, mg/dL | 24-h urine urea; optional |
+| `urine_l` | number, L | Urine volume in 24 h; optional |
+| `sex` | `male`, `female` | Sex |
+| `age_years` | number, years | Age |
+| `height_cm` | number, cm | Height |
+| `weight_kg` | number, kg | Weight |
 
 ## `aa_gradient`: A-a gradient
 
@@ -717,6 +769,32 @@ Source: van der Linden et al., Arthritis Rheum 1984; book Rheumatology Lecture 1
 | `si_grade_right` | number | Sacroiliitis grade, right |
 | `si_grade_left` | number | Sacroiliitis grade, left |
 
+## `asdas_crp`: ASDAS-CRP
+
+Source: Lukas 2009, Machado 2011; book Rheumatology Lecture 17, p. 289
+
+| input | kind | |
+|---|---|---|
+| `back_pain` | number, / 10 | Total back pain (BASDAI question 2) |
+| `stiffness_duration` | number, / 10 | Morning stiffness duration (BASDAI question 6) |
+| `patient_global` | number, / 10 | Patient global assessment |
+| `peripheral` | number, / 10 | Peripheral pain or swelling (BASDAI question 3) |
+| `crp_mg_l` | number, mg/L | CRP |
+| `previous` | number | Previous ASDAS (for the change); optional |
+
+## `basdai`: BASDAI
+
+Source: Garrett 1994; book Rheumatology Lecture 17, p. 289
+
+| input | kind | |
+|---|---|---|
+| `fatigue` | number, / 10 | 1. Fatigue |
+| `spinal_pain` | number, / 10 | 2. Neck, back or hip pain |
+| `peripheral` | number, / 10 | 3. Pain or swelling in other joints |
+| `enthesis` | number, / 10 | 4. Tenderness to touch or pressure (entheses) |
+| `stiffness_severity` | number, / 10 | 5. Morning stiffness severity |
+| `stiffness_duration` | number, / 10 | 6. Morning stiffness duration |
+
 ## `sle_acr_1997`: SLE 1997 ACR criteria
 
 Source: Hochberg, Arthritis Rheum 1997 (ACR, revising Tan 1982); book Rheumatology Lecture 19, p. 322
@@ -752,6 +830,37 @@ Source: Aringer et al., Ann Rheum Dis / Arthritis Rheumatol 2019 (EULAR/ACR); bo
 | `antiphospholipid` | true / false (default false) | Antiphospholipid antibodies |
 | `complement` | `none`, `c3_or_c4`, `c3_and_c4` | Complement; optional |
 | `specific_antibody` | true / false (default false) | Anti-dsDNA or anti-Sm antibody |
+
+## `sledai_2k`: SLEDAI-2K (lupus activity)
+
+Source: Gladman 2002 (SLEDAI-2K); book Rheumatology Lecture 19, p. 324 (severity by SLEDAI)
+
+| input | kind | |
+|---|---|---|
+| `seizure` | true / false (default false) | Seizure (recent onset) |
+| `psychosis` | true / false (default false) | Psychosis |
+| `organic_brain` | true / false (default false) | Organic brain syndrome |
+| `visual` | true / false (default false) | Visual disturbance (retinal changes) |
+| `cranial_nerve` | true / false (default false) | Cranial nerve disorder |
+| `lupus_headache` | true / false (default false) | Lupus headache (severe, persistent) |
+| `cva` | true / false (default false) | Cerebrovascular accident (new) |
+| `vasculitis` | true / false (default false) | Vasculitis (ulcers, gangrene, nail-fold infarcts…) |
+| `arthritis` | true / false (default false) | Arthritis (2 or more joints) |
+| `myositis` | true / false (default false) | Myositis |
+| `urinary_casts` | true / false (default false) | Urinary casts (heme-granular or RBC) |
+| `haematuria` | true / false (default false) | Haematuria (> 5 RBC/hpf, no other cause) |
+| `proteinuria` | true / false (default false) | Proteinuria (> 0.5 g/24 h) |
+| `pyuria` | true / false (default false) | Pyuria (> 5 WBC/hpf, no infection) |
+| `rash` | true / false (default false) | Inflammatory rash |
+| `alopecia` | true / false (default false) | Alopecia (abnormal hair loss) |
+| `mucosal_ulcers` | true / false (default false) | Mucosal ulcers |
+| `pleurisy` | true / false (default false) | Pleurisy |
+| `pericarditis` | true / false (default false) | Pericarditis |
+| `low_complement` | true / false (default false) | Low complement (C3 or C4) |
+| `anti_dsdna` | true / false (default false) | Raised anti-dsDNA |
+| `fever` | true / false (default false) | Fever > 38 °C (no infection) |
+| `thrombocytopenia` | true / false (default false) | Platelets < 100 × 10⁹/L |
+| `leukopenia` | true / false (default false) | WBC < 3 × 10⁹/L (not drug-induced) |
 
 ## `gpa_2022`: GPA 2022 ACR/EULAR criteria
 
@@ -845,6 +954,21 @@ Source: Cervantes 2009; book Hematology Lecture 9, p. 151
 | `blasts_pct` | number, % | Peripheral blasts |
 | `constitutional` | true / false (default false) | Constitutional symptoms |
 
+## `dipss`: DIPSS (myelofibrosis, any time)
+
+Source: Passamonti 2010 (DIPSS), Gangat 2011 (DIPSS-plus); book Hematology Lecture 9, p. 151 names them
+
+| input | kind | |
+|---|---|---|
+| `age_years` | number, years | Age |
+| `wbc_10e9_l` | number, × 10⁹/L | WBC |
+| `hb_g_dl` | number, g/dL | Haemoglobin |
+| `blasts_pct` | number, % | Peripheral blasts |
+| `constitutional` | true / false (default false) | Constitutional symptoms |
+| `unfavourable_karyotype` | true / false (default false) | Unfavourable karyotype (DIPSS-plus) |
+| `platelets_lt_100` | true / false (default false) | Platelets < 100 × 10⁹/L (DIPSS-plus) |
+| `transfusion` | true / false (default false) | Red cell transfusion need (DIPSS-plus) |
+
 ## `rpi`: Reticulocyte production index (RPI)
 
 Source: Hillman & Finch, Red Cell Manual (formula and maturation times, not printed in the book); book Hematology Lecture 2, p. 14 (RI < 2% / > 2%)
@@ -898,6 +1022,17 @@ Source: Shipp 1993, NEJM (points and groups, not in the book); book Hematology L
 | `ecog_2_plus` | true / false (default false) | ECOG performance status 2 or more |
 | `stage_3_4` | true / false (default false) | Ann Arbor stage III or IV |
 | `extranodal_2_plus` | true / false (default false) | More than one extranodal site |
+
+## `r_iss`: R-ISS (multiple myeloma)
+
+Source: Palumbo 2015 (R-ISS), Greipp 2005 (ISS); book Hematology Lecture 11, p. 183
+
+| input | kind | |
+|---|---|---|
+| `beta2m_mg_l` | number, mg/L | β2-microglobulin |
+| `albumin_g_dl` | number, g/dL | Serum albumin |
+| `ldh_high` | true / false (default false) | LDH above the upper limit of normal |
+| `high_risk_cytogenetics` | true / false (default false) | High-risk FISH: del(17p), t(4;14) or t(14;16) |
 
 ## `who_pv`: WHO 2016 criteria: polycythaemia vera
 

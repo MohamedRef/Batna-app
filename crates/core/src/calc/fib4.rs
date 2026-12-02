@@ -4,6 +4,11 @@
 //! Hepatology 2006). Bands from the book, Lecture 6, p. 102: < 1.3 low,
 //! 1.3–3.25 intermediate, > 3.25 high risk of advanced fibrosis. Lecture 2
 //! (EASL 2021) uses < 1.3 to rule out and refers above 1.3 for elastography.
+//! At 65 or over the low cut-off is 2.0 (McPherson et al., Am J
+//! Gastroenterol 2017), in the band itself, so the screen never says
+//! "intermediate" beside a note saying "low". Under 35 FIB-4 is not
+//! validated, and the result says so first. EASL/AASLD MASLD guidance uses
+//! 2.67 as the high cut-off; the book's 3.25 is Sterling's (HIV/HCV).
 
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, normals, num, show, shown};
 
@@ -28,30 +33,51 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     let plt = i.get_pos("platelets_10e9_l")?;
     let score = age * ast / (plt * alt.sqrt());
     let at = shown(score, 2);
-    let (band, label, meaning) = if at < 1.3 {
-        ("fib4.low", "Low risk (< 1.3)", "Advanced fibrosis unlikely.")
+    let older = age >= 65.0;
+    let low_cut = if older { 2.0 } else { 1.3 };
+    let (band, label, meaning) = if at < low_cut {
+        (
+            "fib4.low",
+            if older { "Low risk (< 2.0 at 65 or over)" } else { "Low risk (< 1.3)" },
+            "Advanced fibrosis unlikely.",
+        )
     } else if at <= 3.25 {
         (
             "fib4.mid",
-            "Intermediate (1.3–3.25)",
+            if older { "Intermediate (2.0–3.25 at 65 or over)" } else { "Intermediate (1.3–3.25)" },
             "Indeterminate: go on to elastography (Fibroscan) or a patented test.",
         )
     } else {
         ("fib4.high", "High risk (> 3.25)", "Advanced fibrosis likely.")
     };
+    let young = age < 35.0;
+    let meaning = if young {
+        format!("Not validated under 35 years: do not rely on it; use elastography. {meaning}")
+    } else {
+        meaning.to_owned()
+    };
     let mut notes = Vec::new();
-    if age < 35.0 || age > 65.0 {
-        notes.push("Less accurate below 35 or above 65 years.".to_owned());
+    if young {
+        notes.push("FIB-4 is not validated under 35 years (age drives the score down).".to_owned());
     }
-    if age >= 65.0 {
-        notes.push("65 or over: the low-risk cut-off is 2.0, not 1.3 (McPherson 2017).".to_owned());
+    if older {
+        notes.push(
+            "65 or over: the low-risk cut-off is 2.0, not 1.3 (McPherson 2017); the band uses it.".to_owned(),
+        );
+    }
+    if at > 2.67 && at <= 3.25 {
+        notes.push(
+            "EASL and AASLD MASLD guidance call FIB-4 above 2.67 high risk; the book's 3.25 is Sterling's \
+             cut-off from HIV/HCV."
+                .to_owned(),
+        );
     }
     Ok(Outcome {
         score: Some(score),
         display: show(score, 2),
         band,
         label,
-        meaning: meaning.to_owned(),
+        meaning,
         page: Some(102),
         parts: vec![Part::new("Age × AST", age * ast), Part::new("Platelets × √ALT", plt * alt.sqrt())],
         notes,
@@ -125,6 +151,17 @@ mod tests {
         assert_eq!(run(40.0, 20.0, 36.0, 250.0).band, "fib4.low");
         // 60 × 80 / (90 × √49) = 7.6.
         assert_eq!(run(60.0, 80.0, 49.0, 90.0).band, "fib4.high");
+    }
+
+    // Review 2026-12-01: at 65 or over the band itself uses 2.0.
+    #[test]
+    fn older_patients_use_two() {
+        // 70 × 30 / (200 × √36) = 1.75: low at 70, intermediate at 64.
+        let o = run(70.0, 30.0, 36.0, 200.0);
+        assert_eq!(o.band, "fib4.low");
+        assert!(o.label.contains("2.0"));
+        assert_eq!(run(64.0, 33.0, 36.0, 200.0).band, "fib4.mid");
+        assert!(run(30.0, 40.0, 25.0, 100.0).meaning.starts_with("Not validated under 35"));
     }
 
     #[test]

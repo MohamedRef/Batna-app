@@ -46,7 +46,11 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         meaning: meaning.to_owned(),
         page: Some(288),
         parts,
-        notes: Vec::new(),
+        notes: vec![
+            "Wu 2008: mortality rises from 3 points (about 5–20% at 3 or more, under 1% at 0–2); the book reads \
+             2 or more as severe (p. 288)."
+                .to_owned(),
+        ],
     })
 }
 

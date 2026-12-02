@@ -40,6 +40,29 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         )
     };
     let mut notes = Vec::new();
+    // Baveno VII (de Franchis, J Hepatol 2022): the CSPH rule-in and
+    // rule-out and beta-blockers without screening.
+    if lsm >= 25.0 {
+        notes.push(
+            "Baveno VII (2021): LSM ≥ 25 kPa rules in clinically significant portal hypertension; a \
+             non-selective beta-blocker (carvedilol) is started to prevent decompensation, and endoscopy can \
+             be skipped if it is taken."
+                .to_owned(),
+        );
+    } else if lsm <= 15.0 && plt >= 150.0 {
+        notes.push(
+            "Baveno VII (2021): LSM ≤ 15 kPa with platelets ≥ 150 also rules out clinically significant portal \
+             hypertension."
+                .to_owned(),
+        );
+    } else {
+        notes.push(
+            "Baveno VII (2021): LSM ≤ 15 kPa with platelets ≥ 150 rules out clinically significant portal \
+             hypertension, ≥ 25 kPa rules it in (then a beta-blocker without screening endoscopy); in between, \
+             follow the Baveno VI rule above."
+                .to_owned(),
+        );
+    }
     if lsm > 20.0 {
         notes.push(
             "LSM > 20–25 kPa diagnoses clinically significant portal hypertension in cACLD (p. 35)."
@@ -62,8 +85,14 @@ pub const GUIDES: &[(&str, Guide)] = &[
     (
         "baveno_vi.spare",
         Guide {
-            next: &["No screening endoscopy now; repeat elastography and platelets every year."],
-            dd: &[],
+            next: &[
+                "No screening endoscopy now; repeat elastography and platelets every year.",
+                "Treat the cause: removing it (viral cure, abstinence, weight loss) lowers stiffness and portal pressure.",
+            ],
+            dd: &[
+                "The rule holds only in cACLD from viral hepatitis, HIV-HCV, alcohol, MASLD, PBC or PSC (p. 35); in other causes, screen by endoscopy.",
+                "Falsely low stiffness: a failed or unreliable scan (obesity, ascites); a clinical sign of portal hypertension (varices on CT, collaterals) outweighs it.",
+            ],
         },
     ),
     (
@@ -97,6 +126,8 @@ mod tests {
         assert_eq!(run(20.0, 200.0).band, "baveno_vi.screen");
         let o = run(28.0, 120.0);
         assert_eq!(o.band, "baveno_vi.screen");
-        assert_eq!(o.notes.len(), 1);
+        assert_eq!(o.notes.len(), 2);
+        assert!(o.notes[0].contains("rules in"));
+        assert!(run(12.0, 200.0).notes[0].contains("also rules out"));
     }
 }

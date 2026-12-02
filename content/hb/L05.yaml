@@ -533,11 +533,11 @@ items:
     topic: special
     stem: A patient with HCV, Child-Pugh B decompensated cirrhosis, is to start sofosbuvir/velpatasvir. Per the lecture, how is the regimen adjusted?
     options:
-      - No adjustment is needed
-      - Add ribavirin or extend to 24 weeks
-      - Shorten to 8 weeks
-      - Halve the sofosbuvir dose
-      - Add pegylated interferon
+      - "Give the standard 12-week course unchanged"
+      - "Add ribavirin or extend to 24 weeks"
+      - "Shorten the course to 8 weeks only"
+      - "Halve the daily dose of sofosbuvir alone"
+      - "Add weekly pegylated interferon alfa"
     answer: 1
     why:
       - The lecture says decompensated cirrhosis needs adjusted regimens.
@@ -554,8 +554,7 @@ items:
     topic: management
     stem: A 45-year-old Egyptian man is found anti-HCV positive during a national screening campaign. He has no symptoms.
     steps:
-      - reveal: ""
-        question: What confirms active infection?
+      - question: What confirms active infection?
         options: [HCV RNA by PCR, Repeat anti-HCV, Liver biopsy, Genotyping]
         answer: 0
         why: HCV RNA (or core antigen) confirms viremia; antibody alone may mean cleared infection.
@@ -598,8 +597,7 @@ items:
     topic: special
     stem: A 30-year-old woman is anti-HCV positive with detectable HCV RNA at her first antenatal visit.
     steps:
-      - reveal: ""
-        question: Should DAAs be started now?
+      - question: Should DAAs be started now?
         options: ["Defer DAAs until after pregnancy and lactation", "Start sofosbuvir/velpatasvir now for 12 weeks", "Start glecaprevir/pibrentasvir now for 8 weeks", "Start DAAs after the first trimester is complete"]
         answer: 0
         why: "DAAs are not currently approved in pregnancy or lactation, so treatment waits until both are over (p94). Other options. Sofosbuvir/velpatasvir and glecaprevir/pibrentasvir: both are pangenotypic, but neither is approved in pregnancy. After the first trimester: there is no trimester in which the book approves DAAs."
@@ -630,10 +628,13 @@ items:
     prompt: Describe the natural history of HCV infection and its progression to chronic liver disease.
     outline:
       - "Acute vs chronic": ["15–45% clear spontaneously", "55–85% persist beyond 6 months"]
-      - "Host factors influencing progression": ["Not detailed in the lecture text; include factors that speed fibrosis such as alcohol, co-infection and insulin resistance"]
+      - "Host factors influencing progression": ["Not in the book (update, EASL HCV 2020): alcohol, HBV or HIV co-infection, older age at infection, male sex and insulin resistance speed fibrosis"]
       - "Long-term complications": ["Cirrhosis ~15–30% over 20 years", "HCC mainly in cirrhosis"]
       - "Role of fibrosis": ["Fibrosis stage drives prognosis and follow-up", "Staged by FibroScan, APRI, FIB-4"]
     src: { page: 91, quote: "Acute infection: 15-45% spontaneous clearance. Chronic infection: 55-85% persist >6 months." }
+    update:
+      text: "The book gives no host factors for HCV progression. Factors that speed fibrosis: alcohol, HBV or HIV co-infection, older age at infection, male sex, obesity/insulin resistance and steatosis."
+      ref: "EASL Recommendations on Treatment of Hepatitis C 2020"
     status: unverified
     tags: [book-question]
   - id: hb.L05.056
@@ -698,3 +699,43 @@ items:
     src: { page: 93, quote: "9. Management Strategies\nBefore Treatment:\n  1. Confirm HCV RNA\n  2. Assess fibrosis (FIB-4, Fibroscan)\n  3. Test for HIV, HBV (including testing for total HBcAb)\n  4. Check liver and renal function\n  5. Pregnancy test (if relevant)\n  6. Check for any possible drug-drug interactions. Example: Amiodarone is absolutely contraindicated… can result in serious bradycardia.\nDuring Treatment:\n  1. Monitor adherence\n  2. Check for drug interactions\nAfter Treatment:\n  1. Test HCV RNA at 12 weeks post-treatment (SVR12)\n  2. Continued monitoring if cirrhosis is present (e.g., HCC surveillance every 6 months, primary prophylaxis against variceal bleeding and decompensation in those with CSPH)" }
     status: unverified
     tags: [book-question]
+  - id: hb.L05.061
+    kind: mcq
+    topic: virology
+    stem: "A student is asked to classify hepatitis C virus. Which description matches the lecture?"
+    options:
+      - "Flaviviridae, Hepacivirus, single-stranded positive-sense RNA"
+      - "Hepadnaviridae, Orthohepadnavirus, partly double-stranded DNA"
+      - "Picornaviridae, Hepatovirus, single-stranded positive-sense RNA"
+      - "Hepeviridae, Orthohepevirus, single-stranded positive-sense RNA"
+      - "Flaviviridae, Hepacivirus, single-stranded negative-sense RNA"
+    answer: 0
+    why:
+      - "Correct. The lecture places HCV in the family Flaviviridae, genus Hepacivirus, with a single-stranded positive-sense RNA genome (p90). Positive-sense RNA is translated directly into the viral polyprotein, whose protease and polymerase are the targets of DAAs."
+      - "This describes hepatitis B virus, a partly double-stranded DNA virus that forms cccDNA (hb.L07)."
+      - "This describes hepatitis A virus, an enteric RNA virus spread faeco-orally."
+      - "This describes hepatitis E virus, another enteric RNA virus."
+      - "The family and genus are right, but HCV RNA is positive-sense, not negative-sense (p90)."
+    objective: "HCV is a single-stranded positive-sense RNA virus of the family Flaviviridae, genus Hepacivirus."
+    src: { page: 90, quote: "Genome: Single-stranded positive-sense RNA." }
+    status: unverified
+  - id: hb.L05.062
+    kind: mcq
+    topic: virology
+    stem: "An Egyptian patient asks which HCV genotypes are common in his region. What does the lecture say?"
+    options:
+      - "Genotypes 1 to 7 exist; 1, 3 and 4 are commonest here"
+      - "Genotypes 1 to 4 exist; genotype 2 is commonest here"
+      - "Genotypes 1 to 7 exist; genotype 5 is commonest here"
+      - "Genotypes A to J exist; genotype C is commonest here"
+      - "Genotypes 1 to 6 exist; genotype 6 is commonest here"
+    answer: 0
+    why:
+      - "Correct. The lecture lists HCV genotypes 1 to 7, with 1, 3 and 4 the most common in Egypt and the Middle East (p90). With pangenotypic DAAs genotype matters less for treatment, but it remains a classic question."
+      - "There are seven genotypes, not four, and genotype 2 is not named as common in the region."
+      - "Seven genotypes is right, but genotype 5 is not among the common ones in the lecture."
+      - "Genotypes A to J belong to hepatitis B virus (hb.L07), not HCV."
+      - "The lecture gives 1 to 7 genotypes; genotype 6 is not named as common in Egypt."
+    objective: "HCV has genotypes 1 to 7; genotypes 1, 3 and 4 are the most common in Egypt and the Middle East (per the lecture)."
+    src: { page: 90, quote: "Genotypes: 1 to 7 (most common: 1, 3, 4 in Egypt and Middle East)." }
+    status: unverified

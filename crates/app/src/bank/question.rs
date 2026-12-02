@@ -23,7 +23,7 @@ pub fn QuestionView(
     let Some((lecture, item)) = lookup(&q.id) else {
         return rsx! { p { class: "note", {tx::NOT_FOUND} } };
     };
-    let Body::Mcq { stem, options, why, objective, .. } = &item.body else {
+    let Body::Mcq { stem, options, why, explanation, objective, .. } = &item.body else {
         return rsx! { p { class: "note", {tx::NOT_FOUND} } };
     };
     let topic = item.topic.as_deref().map(|t| topic_title(&lecture.lecture, t));
@@ -113,9 +113,11 @@ pub fn QuestionView(
         })
         .collect();
     let objective = objective.clone().unwrap_or_default();
+    let blocks = explain_blocks(explanation);
     let secondary = rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Div, class: "q-explain",
             h2 { class: "q-explain-head", {tx::EXPLANATION} }
+            study_ui::Explanation { blocks, class: "q-explain-text" }
             study_ui::WhyList { lines, right: tx::RIGHT, wrong: tx::YOUR_ANSWER, class: "q-why-list" }
             study_ui::Objective { heading: tx::OBJECTIVE, text: objective, class: "q-objective" }
             div { class: "q-foot",
@@ -213,4 +215,18 @@ fn Report(item_id: String) -> Element {
             {tx::REPORT}
         }
     }
+}
+
+/// The item's teaching explanation as `study_ui` blocks.
+pub(crate) fn explain_blocks(explanation: &[batna_core::content::Explain]) -> Vec<study_ui::ExplainBlock> {
+    use batna_core::content::Explain;
+    explanation
+        .iter()
+        .map(|b| match b {
+            Explain::Para(p) => study_ui::ExplainBlock::Para(p.clone()),
+            Explain::Table { table } => {
+                study_ui::ExplainBlock::Table { columns: table.columns.clone(), rows: table.rows.clone() }
+            }
+        })
+        .collect()
 }

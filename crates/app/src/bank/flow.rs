@@ -139,6 +139,11 @@ fn a_tutor_set_checks_each_answer_once_and_logs_it() {
         )
     });
     assert_eq!(t.count("aside.q-objective"), usize::from(has_objective));
+    let has_explanation = t.in_root(|| {
+        lookup(&id)
+            .is_some_and(|(_, i)| matches!(&i.body, Body::Mcq { explanation, .. } if !explanation.is_empty()))
+    });
+    assert_eq!(t.count("div.q-explain-text"), usize::from(has_explanation));
     if has_objective {
         assert!(t.text().contains(tx::OBJECTIVE));
     }

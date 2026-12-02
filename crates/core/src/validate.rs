@@ -149,7 +149,7 @@ fn body_problems(body: &Body) -> Vec<String> {
                     content::Explain::Para(text) if text.matches("**").count() % 2 == 1 => {
                         p.push("mcq explanation has an unclosed ** bold mark".into());
                     }
-                    content::Explain::Table { table } => {
+                    content::Explain::Table(content::TableBlock { table }) => {
                         if table.columns.len() < 2 || table.rows.is_empty() {
                             p.push("mcq explanation table needs 2+ columns and a row".into());
                         }
@@ -461,7 +461,7 @@ mod tests {
         let Body::Mcq { explanation, .. } = &l.items[0].body else { panic!() };
         assert!(matches!(&explanation[0], content::Explain::Para(p) if p.contains("**volume**")));
         assert!(
-            matches!(&explanation[1], content::Explain::Table { table } if table.rows == [["High", "Low"]])
+            matches!(&explanation[1], content::Explain::Table(content::TableBlock { table }) if table.rows == [["High", "Low"]])
         );
         assert_eq!(explanation[1].text(), "Volume Urine Na High Low");
         let msgs: Vec<String> = lecture(&l, &Context::default()).iter().map(|p| p.to_string()).collect();
@@ -474,6 +474,11 @@ mod tests {
         }
         let back: Lecture = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&l).unwrap()).unwrap();
         assert_eq!(back, l);
+        // A key beside `table` is refused, not silently dropped.
+        let extra = serde_yaml_ng::from_str::<content::Explain>(
+            "{ table: { columns: [a, b], rows: [[c, d]] }, caption: lost }",
+        );
+        assert!(extra.is_err(), "{extra:?}");
     }
 
     #[test]

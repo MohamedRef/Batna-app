@@ -435,7 +435,7 @@ fn explanation_html(blocks: &[batna_core::content::Explain]) -> String {
     for block in blocks {
         match block {
             Explain::Para(p) => html.push_str(&format!("<p>{}</p>", rich(p))),
-            Explain::Table { table } => {
+            Explain::Table(batna_core::content::TableBlock { table }) => {
                 html.push_str(r#"<table class="explain">"#);
                 html.push_str("<tr>");
                 for c in &table.columns {
@@ -608,12 +608,12 @@ mod tests {
                     *objective = Some("Child-Pugh C <10> means high risk.".into());
                     *explanation = vec![
                         batna_core::content::Explain::Para("Score **all five** parts (p12).".into()),
-                        batna_core::content::Explain::Table {
+                        batna_core::content::Explain::Table(batna_core::content::TableBlock {
                             table: batna_core::content::ExplainTable {
                                 columns: vec!["Class".into(), "Points".into()],
                                 rows: vec![vec!["C".into(), "10–15".into()]],
                             },
-                        },
+                        }),
                     ];
                     mcq_id = item.id.clone();
                 }

@@ -89,7 +89,10 @@ items:
       - "A sulfonylurea lowers glucose strongly but has no cardiovascular benefit and carries hypoglycaemia risk (p39–40). It fits the glycaemic arm when cost is the main issue."
       - "A DPP-4 inhibitor has intermediate glucose efficacy and no proven cardiovascular benefit (p40). It would suit a patient without ASCVD who needs a weight-neutral oral drug."
       - "Basal insulin is a glycaemic choice, not the cardiorenal one (p39). It would come in when A1C is very high or oral drugs fail."
-    objective: "With established ASCVD, add a GLP-1 RA or SGLT2 inhibitor with proven cardiovascular benefit regardless of A1C."
+    explanation:
+      - "The ADA algorithm in this lecture runs two goals side by side (p38–40): **cardiorenal risk reduction** in high-risk patients, chosen by comorbidity **regardless of A1C**, and glycaemic and weight goals. ASCVD means established CVD such as MI, stroke or **any revascularisation procedure**, plus TIA, unstable angina, amputation or CAD (p38)."
+      - "A coronary stent last year is a revascularisation, so he has ASCVD and the cardiorenal arm applies: a **GLP-1 RA or SGLT2 inhibitor with proven CVD benefit** (p39). His A1C of 7.8% does not change that choice; if A1C stays above target, the other of the two classes (or a TZD) can be added (p39)."
+    objective: "Established ASCVD (including any revascularisation) in type 2 diabetes calls for a GLP-1 RA or SGLT2 inhibitor with proven cardiovascular benefit, regardless of A1C."
     src: { page: 39, quote: "+ASCVD/Indicators of High Risk:\n  GLP-1 RA with proven CVD benefit EITHER/ OR SGLT2i with proven CVD benefit\nIf HbA1c above target:\n  For patients on a GLP-1 RA consider adding SGLT2i with proven CVD benefit or vice versa\n  TZD" }
     status: unverified
     tags: [high-yield]
@@ -146,9 +149,18 @@ items:
     why:
       - "Correct. In the CKD arm, if an SGLT2 inhibitor is not tolerated or contraindicated, ADA uses a GLP-1 RA with proven cardiovascular benefit (p39)."
       - "Dual RAS blockade with two blockers is not recommended (p43). One maximal ARB is the right RAS treatment."
-      - "Pioglitazone is not the CKD alternative to an SGLT2 inhibitor in the algorithm (p39)."
+      - "Pioglitazone is not the CKD alternative in the algorithm (p39); it appears only as a glycaemic add-on (TZD) in the ASCVD arm. It causes fluid retention, which a patient with CKD tolerates poorly."
       - "Glimepiride lowers glucose but has no kidney benefit (p39–40). It would be a glycaemic add-on when cost matters."
-    objective: "In diabetic CKD, a GLP-1 RA with proven benefit replaces an SGLT2 inhibitor that is not tolerated."
+    explanation:
+      - "In the CKD arm of the algorithm (eGFR < 60 or ACR ≥30 mg/g, confirmed by repeat measurement), on a maximally tolerated ACEi or ARB, the order is (p39):"
+      - table:
+          columns: ["Step", "Drug"]
+          rows:
+            - ["Preferred", "SGLT2i with primary evidence of slowing CKD progression (eGFR ≥20; continue until dialysis or transplant)"]
+            - ["**If SGLT2i not tolerated or contraindicated**", "**GLP-1 RA with proven CVD benefit**"]
+            - ["If A1C above target", "Combine SGLT2i and GLP-1 RA"]
+      - "Recurrent genital mycotic infections are the typical intolerance of SGLT2 inhibitors, because they make the urine rich in glucose. With the SGLT2 inhibitor stopped, the GLP-1 RA is the next cardiorenal drug."
+    objective: "In diabetic CKD, a GLP-1 RA with proven benefit replaces an SGLT2 inhibitor that is not tolerated or contraindicated."
     src: { page: 39, quote: "+CKD: eGFR <60 mL/min per 1.73 m2 OR albuminuria (ACR ≥3.0 mg/mmol [30mg/g]). These measurements may vary over time; thus, a repeat measure is required to document CKD.\n+CKD (on maximally tolerated dose of ACEi/ARB):\n  PREFERABLY SGLT2i with primary evidence of reducing CKD progression\n    Use SGLT2i in people with an eGFR ≥20 mL/min per 1.73 m2; once initiated should be continued until initiation of dialysis or transplantation\n  OR GLP-1 RA with proven CVD benefit if SGLT2i not tolerated or contraindicated\n  If HbA1c above target, for patients on SGLT2i, consider incorporating a GLP-1 RA or vice versa" }
     status: unverified
   - id: dm.L04.016
@@ -216,7 +228,16 @@ items:
       - "Sulfonylureas have high efficacy (p40)."
       - "Pioglitazone (TZD) has high efficacy (p40)."
       - "Semaglutide has very high efficacy (p40). It would be the answer for the strongest non-insulin agent."
-    objective: "DPP-4 inhibitors have intermediate glucose-lowering efficacy in the ADA figure."
+    explanation:
+      - "The ADA figure rates glucose-lowering efficacy in three tiers (p40):"
+      - table:
+          columns: ["Efficacy", "Drugs"]
+          rows:
+            - ["Very high", "High-dose dulaglutide, semaglutide, tirzepatide, insulin, oral or injectable combinations"]
+            - ["High", "Other GLP-1 RAs, metformin, SGLT2i, sulfonylurea, TZD"]
+            - ["**Intermediate**", "**DPP-4i**"]
+      - "The book adds that higher-efficacy approaches are more likely to reach glycaemic goals (p40). DPP-4 inhibitors only protect the patient's own incretins from breakdown, which limits how far they can lower glucose."
+    objective: "DPP-4 inhibitors are the only class with intermediate glucose-lowering efficacy in the ADA figure; semaglutide, tirzepatide and insulin are very high."
     src: { page: 40, quote: "Glycemic Management: Choose approaches that provide the efficacy to achieve goals:\n  Metformin OR Agent(s) including COMBINATION therapy that provide adequate EFFICACY to achieve and maintain treatment goals\n  Consider avoidance of hypoglycemia a priority in high-risk individuals\nIn general, higher efficacy approaches have greater likelihood of achieving glycemic goals. Efficacy for glucose lowering:\n  Very High: Dulaglutide (high dose), Semaglutide, Tirzepatide; Insulin; Combination Oral, Combination Injectable (GLP-1 RA/Insulin)\n  High: GLP-1 RA (not listed above), Metformin, SGLT2i, Sulfonylurea, TZD\n  Intermediate: DPP-4i" }
     status: unverified
   - id: dm.L04.021
@@ -230,7 +251,17 @@ items:
       - "SGLT2 inhibitors give intermediate and liraglutide high weight loss (p40)."
       - "Semaglutide and tirzepatide give very high weight loss (p40). They would be the answer for the most weight loss."
       - "Dulaglutide and liraglutide give high weight loss (p40)."
-    objective: "Metformin and DPP-4 inhibitors are weight neutral; GLP-1 RAs and tirzepatide cause weight loss."
+    explanation:
+      - "The ADA figure rates each class for weight loss (p40):"
+      - table:
+          columns: ["Weight-loss efficacy", "Drugs"]
+          rows:
+            - ["Very high", "Semaglutide, tirzepatide"]
+            - ["High", "Dulaglutide, liraglutide"]
+            - ["Intermediate", "Other GLP-1 RAs, SGLT2i"]
+            - ["**Neutral**", "**DPP-4i, metformin**"]
+      - "When weight matters, the book asks for regimens with high-to-very-high dual glucose and weight efficacy (p40), which means GLP-1-based drugs. Metformin and DPP-4 inhibitors neither add nor remove much weight; insulin, sulfonylureas and TZDs (not in this list) tend to add it."
+    objective: "Metformin and DPP-4 inhibitors are weight neutral; GLP-1 RAs, tirzepatide and SGLT2 inhibitors cause weight loss."
     src: { page: 40, quote: "Achievement and Maintenance of Weight Management Goals:\n  Set individualized weight management goals\n  General lifestyle advice: medical nutrition therapy/eating patterns/physical activity\n  Intensive evidence-based structured weight management program\n  Consider medication for weight loss\n  Consider metabolic surgery\nWhen choosing glucose-lowering therapies:\n  Consider regimen with high-to-very-high dual glucose and weight efficacy\nEfficacy for weight loss:\n  Very High: Semaglutide, Tirzepatide\n  High: Dulaglutide, Liraglutide\n  Intermediate: GLP-1RA (not listed above), SGLT2i\n  Neutral: DPP-4i, Metformin" }
     status: unverified
   - id: dm.L04.022
@@ -306,7 +337,20 @@ items:
     stem: "A 57-year-old man with type 2 diabetes has BP 145/92 mmHg on repeated visits and urine ACR 120 mg/g. Which drug should be started first?"
     options: ["ACE inhibitor or angiotensin receptor blocker", "Calcium channel blocker such as amlodipine", "Thiazide or thiazide-like diuretic", "Beta-blocker such as bisoprolol", "Alpha-blocker such as doxazosin"]
     answer: 0
-    why: ["Correct. A BP of 145/92 needs one agent by both of the book's algorithms (p42: >140/90 and <160/100; p25: ≥130/80 and <150/90). With albuminuria (ACR ≥30 mg/g) that one agent must be an ACE inhibitor or ARB, which lowers intraglomerular pressure and protects the kidney (p42).", "A CCB is a first choice only when there is no albuminuria or CAD (p42); it would be right for the same BP with a normal ACR. It is added as the second drug when one agent fails.", "A thiazide is a first choice only without albuminuria or CAD (p42), or as a complementary second drug.", "Beta-blockers are used at any step only for a specific indication: heart failure, angina, post-MI, atrial fibrillation or pregnancy plans (p44). He has none.", "Alpha-blockers are a late add-on for resistant hypertension after three drugs and spironolactone (p43–44)."]
+    why:
+      - "Correct. A BP of 145/92 needs one agent by both of the book's algorithms (p42: >140/90 and <160/100; p25: ≥130/80 and <150/90). With albuminuria (ACR ≥30 mg/g) that one agent must be an ACE inhibitor or ARB, which lowers intraglomerular pressure and protects the kidney (p42)."
+      - "A CCB is a first choice only when there is no albuminuria or CAD (p42); it would be right for the same BP with a normal ACR. It is added as the second drug when one agent fails."
+      - "A thiazide is a first choice only without albuminuria or CAD (p42), or as a complementary second drug."
+      - "Beta-blockers are used at any step only for a specific indication: heart failure, angina, post-MI, atrial fibrillation or pregnancy plans (p44). He has none."
+      - "Alpha-blockers are a late add-on for resistant hypertension after three drugs and spironolactone (p43–44)."
+    explanation:
+      - "The diabetes BP algorithm chooses the number of drugs by the starting BP and the class by albuminuria or CAD (p42):"
+      - table:
+          columns: ["Initial BP", "No albuminuria or CAD", "Albuminuria or CAD"]
+          rows:
+            - ["**> 140/90 and < 160/100: one agent**", "ACEi or ARB, CCB, or diuretic", "**ACEi or ARB**"]
+            - ["≥ 160/100: two agents", "Two of ACEi/ARB, CCB, diuretic", "ACEi or ARB + CCB or diuretic"]
+      - "His 145/92 calls for one drug under this figure and under the ADA 2025 thresholds of Lecture 2 (p25). His ACR of 120 mg/g is albuminuria, so that one drug must block the RAS: it dilates the efferent arteriole, lowers intraglomerular pressure and reduces albumin leak, which a CCB or diuretic does not."
     objective: "In diabetes with albuminuria or CAD, the first antihypertensive must be an ACE inhibitor or ARB."
     src: { page: 42, quote: "Lifestyle management\n| Initial BP | Start | Albuminuria or CAD: No | Albuminuria or CAD: Yes |\n|---|---|---|---|\n| Initial BP >140/90 and <160/100 mmHg | Start one agent | Start one drug: ACEi or ARB, CCB, Diuretic | Start: ACEi or ARB |\n| Initial BP ≥160/100 mmHg | Start two agents | Start drug from 2 of 3 options: ACEi or ARB, CCB, Diuretic | Start: ACEi or ARB and CCB or Diuretic |\nAssess BP Control and Adverse Effects" }
     status: unverified
@@ -420,7 +464,9 @@ items:
       - "An ARB plus a CCB is a preferred initial combination (p43)."
       - "An ACE inhibitor plus a thiazide is a preferred initial combination (p43)."
       - "ARB plus CCB plus thiazide-like diuretic is the step 2 triple combination (p43). It would be the answer for BP uncontrolled on two drugs."
-    objective: "ACE inhibitor plus ARB (dual RAS blockade) is not recommended."
+    explanation:
+      - "The ESC/ESH drug strategy (p43–44) builds treatment on five classes: ACEi, ARB, β-blocker, CCB and diuretic. The preferred combinations pair **one RAS blocker** with a CCB or diuretic, stepping up to RAS blocker + CCB + thiazide, then spironolactone. The one combination the table rates **class III (not recommended)** is **two RAS blockers together**. ACEi plus ARB adds no cardiovascular benefit but raises the risk of hyperkalaemia, hypotension and acute kidney injury, because it removes the angiotensin-driven support of glomerular filtration twice over."
+    objective: "Dual RAS blockade (ACE inhibitor plus ARB) is not recommended; preferred combinations pair one RAS blocker with a CCB and/or diuretic."
     src: { page: 43, quote: "Drug treatment strategy for hypertension\n| Recommendations | Class | Level |\n|---|---|---|\n| Among all antihypertensive drugs, ACE inhibitors, ARBs, beta-blockers, CCBs, and diuretics (thiazides and thiazide-like drugs such as chlorthalidone and indapamide) have demonstrated effective reduction of BP and CV events in RCTs, and thus are indicated as the basis of antihypertensive treatment strategies. | I | A |\n| Combination treatment is recommended for most hypertensive patients as initial therapy. Preferred combinations should comprise a RAS blocker (either an ACE inhibitor or an ARB) with a CCB or diuretic. Other combinations of the five major classes can be used. | I | A |\n| It is recommended that beta-blockers are combined with any of the other major drug classes when there are specific clinical situations, e.g. angina, post-myocardial infarction, heart failure, or heart rate control. | I | A |\n| It is recommended to initiate an antihypertensive treatment with a two-drug combination, preferably in an SPC. Exceptions are frail older patients and those at low risk and with grade 1 hypertension (particularly if SBP is <150 mmHg). | I | B |\n| It is recommended that if BP is not controlled with a two-drug combination, treatment should be increased to a three-drug combination, usually a RAS blocker with a CCB and a thiazide/thiazide-like diuretic, preferably as an SPC. | I | A |\n| It is recommended that if BP is not controlled with a three-drug combination, treatment should be increased by the addition of spironolactone or, if not tolerated, other diuretics such as amiloride or higher doses of other diuretics, a beta-blocker, or an alpha-blocker. | I | B |\n| The combination of two RAS blockers is not recommended. | III | A |" }
     status: unverified
     tags: [high-yield]
@@ -513,7 +559,17 @@ items:
       - "Low risk is defined only by a calculated SCORE below 1% (p45); diabetes in this lecture is at least moderate risk."
       - "High risk needs diabetes duration of 10 years or more, or diabetes with an extra risk factor (p44–45). It would fit after 10 years of diabetes."
       - "Very high risk needs ASCVD, target organ damage, 3 or more major risk factors or severe CKD (p44–45)."
-    objective: "Type 2 diabetes under 50 with duration under 10 years and no risk factors is ESC moderate risk."
+    explanation:
+      - "The ESC risk categories place diabetes by age, duration, organ damage and risk factors (p44–45):"
+      - table:
+          columns: ["Category", "Diabetes criteria"]
+          rows:
+            - ["Very high", "Documented ASCVD, target organ damage, ≥3 major risk factors, early-onset type 1 > 20 years, eGFR < 30"]
+            - ["High", "Diabetes without target organ damage, duration ≥10 years (or with another risk factor)"]
+            - ["**Moderate**", "**Type 1 < 35 years or type 2 < 50 years, duration < 10 years, no other risk factors**"]
+            - ["Low", "Calculated SCORE < 1% (no diabetes criterion)"]
+      - "He is 44, with 4 years of type 2 diabetes, no risk factors and no organ damage, so he meets every clause of the moderate row. Youth and short duration are what keep him out of the high group."
+    objective: "Type 2 diabetes under 50 with duration under 10 years and no other risk factors is ESC moderate cardiovascular risk."
     src: { page: 45, quote: "Moderate risk T1DM <35 years or T2DM <50 years with DM duration <10 years, without other risk factors." }
     status: unverified
   - id: dm.L04.049
@@ -527,7 +583,10 @@ items:
       - "High risk is diabetes of 10 years or more without target organ damage plus a risk factor (p44). It would apply if he had no retinopathy."
       - "Moderate risk is young patients with short duration and no risk factors (p45)."
       - "Low risk is a SCORE below 1% (p45)."
-    objective: "Retinopathy is target organ damage, putting diabetes in the ESC/EASD very high risk category."
+    explanation:
+      - "ESC/EASD defines **very high** cardiovascular risk in diabetes as diabetes with **target organ damage** (proteinuria, eGFR < 30, left ventricular hypertrophy or **retinopathy**) or with ≥3 major risk factors (age, hypertension, dyslipidaemia, smoking, obesity) (p44). High risk is diabetes of ≥10 years without target organ damage plus another risk factor (p44)."
+      - "Retinopathy counts as target organ damage because it shows that diabetes has already injured small vessels, and that injury goes with damage in coronary and cerebral vessels. So even without CVD, his background retinopathy puts him in the very high category, with its stricter LDL goal."
+    objective: "Retinopathy, proteinuria, eGFR <30 or LVH is target organ damage and puts a person with diabetes in the ESC/EASD very high risk category."
     src: { page: 44, quote: "ESC/EASD: very high CV risk defined as DM with other target organ damage (proteinuria, eGFR < 30 mL/min/1.73 m2, left ventricular hypertrophy, or retinopathy) or ≥ 3 major risk factors (age, hypertension, dyslipidemia, smoking, obesity);" }
     status: unverified
     update:
@@ -646,7 +705,16 @@ items:
       - "Moderate intensity is for diabetes aged 40–75 without ASCVD or extra risk (p46). It would be the answer without his hypertension."
       - "Statins are used across ages 40–75 in diabetes (p46)."
       - "Statins are the first-choice lipid drug; ezetimibe is added if the target is not reached (p46)."
-    objective: "Diabetes aged 40–75 with risk factors: high-intensity statin, LDL down 50% and below 70 mg/dL."
+    explanation:
+      - "For primary prevention (no ASCVD), the book grades statin intensity by risk (p46–47):"
+      - table:
+          columns: ["Patient with diabetes", "Statin"]
+          rows:
+            - ["40–75 years, no ASCVD", "Moderate intensity + lifestyle"]
+            - ["**40–75 years, higher risk (≥1 ASCVD risk factor)**", "**High intensity: LDL ↓ ≥50% and < 70 mg/dL**"]
+            - ["> 75 years", "Moderate intensity may be started after discussion; continue if already on one"]
+      - "He is 52 with hypertension, an ASCVD risk factor, so he needs a high-intensity statin with both an LDL reduction of at least 50% and an LDL below 70 mg/dL. Ezetimibe or a PCSK9 inhibitor may be added if LDL stays ≥70 on the maximum tolerated statin (p47)."
+    objective: "Diabetes aged 40–75 with one or more ASCVD risk factors: high-intensity statin to lower LDL by ≥50% and below 70 mg/dL."
     src: { page: 46, quote: "Statin Treatment—Primary Prevention\n  10) For people with diabetes aged 40–75 years without ASCVD, use moderate-intensity statin therapy in addition to lifestyle therapy.\n  11) For people with diabetes aged 40–75 at higher cardiovascular risk, including those with one or more ASCVD risk factors, it is recommended to use high-intensity statin therapy to reduce LDL cholesterol by ≥50% of baseline and to target an LDL cholesterol goal of <70 mg/dL." }
     status: unverified
   - id: dm.L04.062
@@ -660,7 +728,15 @@ items:
       - "LDL 78 is above the secondary-prevention goal below 55 (p47). It would be acceptable for primary prevention, goal below 70."
       - "Lowering intensity moves away from the goal; ASCVD needs high intensity (p47)."
       - "Aspirin is indicated for secondary prevention (p49), but it does not treat the LDL gap."
-    objective: "In diabetes with ASCVD the LDL goal is below 55 mg/dL; add ezetimibe or a PCSK9 inhibitor if not reached."
+    explanation:
+      - "Secondary prevention in diabetes has stricter targets than primary prevention (p46–47):"
+      - table:
+          columns: ["Setting", "Statin", "LDL goal", "If goal missed"]
+          rows:
+            - ["Primary prevention, ≥1 risk factor", "High intensity", "< 70 mg/dL, ↓ ≥50%", "Ezetimibe or PCSK9i may be reasonable"]
+            - ["**Diabetes + ASCVD**", "**High intensity, any age**", "**< 55 mg/dL, ↓ ≥50%**", "**Add ezetimibe or PCSK9i (recommended)**"]
+      - "A prior MI is ASCVD. He is already on the maximum statin (atorvastatin 80 mg) and his LDL of 78 is above 55, so the next step is to add ezetimibe (blocks intestinal cholesterol absorption) or a PCSK9 inhibitor (raises hepatic LDL-receptor numbers), not to wait."
+    objective: "In diabetes with ASCVD the LDL goal is below 55 mg/dL; if it is not reached on the maximum tolerated statin, add ezetimibe or a PCSK9 inhibitor."
     src: { page: 47, quote: "Statin Treatment—Secondary Prevention\n  8) For people of all ages with diabetes and ASCVD, high-intensity statin therapy should be added to lifestyle therapy.\n  9) High-intensity statin therapy is recommended to target an LDL cholesterol reduction of ≥50% from baseline and an LDL cholesterol goal of <55 mg/dL\n  10) Addition of ezetimibe or a PCSK9 inhibitor is recommended if this goal is not achieved on maximum tolerated statin therapy." }
     status: unverified
     tags: [high-yield]
@@ -693,10 +769,18 @@ items:
     why:
       - "Correct. High-intensity statins are rosuvastatin 20–40 mg and atorvastatin 40–80 mg (p48)."
       - "Atorvastatin 10–20 mg is moderate intensity (p48)."
-      - "Simvastatin 40 mg is moderate intensity (p48)."
-      - "Pravastatin 80 mg is moderate intensity (p48)."
-      - "Rosuvastatin 5–10 mg is moderate intensity (p48)."
-    objective: "High-intensity statins are rosuvastatin 20–40 mg and atorvastatin 40–80 mg."
+      - "Simvastatin 20–40 mg is moderate intensity (p48); no simvastatin dose in the table reaches high intensity. Only atorvastatin and rosuvastatin do."
+      - "Pravastatin 40–80 mg is moderate intensity (p48), even at 80 mg; it would be chosen for drug interactions or past myalgia, not for intensity."
+      - "Rosuvastatin 5–10 mg is moderate intensity (p48); high intensity starts at 20 mg."
+    explanation:
+      - "Statin intensity is defined by the average LDL reduction of the daily dose (p48):"
+      - table:
+          columns: ["Intensity", "LDL lowering", "Regimens"]
+          rows:
+            - ["**High**", "**≥ 50%**", "**Atorvastatin 40–80 mg, rosuvastatin 20–40 mg**"]
+            - ["Moderate", "30–49%", "Atorvastatin 10–20, rosuvastatin 5–10, simvastatin 20–40, pravastatin 40–80, lovastatin 40, fluvastatin XL 80, pitavastatin 2–4 mg"]
+      - "Only atorvastatin and rosuvastatin can reach high intensity. Simvastatin and pravastatin stay moderate even at their top doses."
+    objective: "Only atorvastatin 40–80 mg and rosuvastatin 20–40 mg are high-intensity statins; simvastatin and pravastatin are moderate at every dose."
     src: { page: 48, quote: "| High-Intensity Statin Therapy | Moderate-Intensity Statin Therapy |\n|---|---|\n| Daily dose lowers LDL on average by ≥50% | Daily dose lowers LDL on average by approximately 30-49% |\n| Atorvastatin 40-80 mg, Rosuvastatin 20-40 mg | Atorvastatin 10-20 mg, Rosuvastatin 5-10 mg, Simvastatin 20-40 mg, Pravastatin 40-80 mg, Lovastatin 40 mg, Fluvastatin XL 80 mg, Fluvastatin 40 mg BID, Pitavastatin 2-4 mg |" }
     status: unverified
   - id: dm.L04.066
@@ -723,8 +807,18 @@ items:
       - "Correct. Simvastatin, lovastatin and atorvastatin are metabolised by CYP3A4 and are best avoided with strong CYP3A4 inhibitors such as clarithromycin (p48)."
       - "Pravastatin is not CYP3A4-dependent and is preferred here (p48)."
       - "Rosuvastatin is not CYP3A4-dependent and is preferred here (p48)."
-      - "CYP3A4 interactions matter for three statins (p48)."
-    objective: "Avoid simvastatin, lovastatin and atorvastatin with strong CYP3A4 inhibitors."
+      - "CYP3A4 interactions matter for simvastatin, lovastatin and atorvastatin (p48); ignoring them risks myopathy. The choice of statin does change with a strong inhibitor."
+    explanation:
+      - "The book's table matches the statin to the situation (p48):"
+      - table:
+          columns: ["Situation", "Choice"]
+          rows:
+            - ["High intensity needed", "Atorvastatin or rosuvastatin"]
+            - ["Previous myalgia", "Hydrophilic statin: rosuvastatin, pravastatin"]
+            - ["Adherence problems", "Long half-life: atorvastatin, rosuvastatin"]
+            - ["**CYP3A4 drug interactions**", "**Avoid simvastatin, lovastatin, atorvastatin; use pravastatin or rosuvastatin**"]
+      - "Clarithromycin strongly inhibits CYP3A4, the enzyme that clears simvastatin. Simvastatin levels then rise many-fold and the risk of myopathy and rhabdomyolysis rises with them, so it is the statin to avoid."
+    objective: "With strong CYP3A4 inhibitors (e.g. clarithromycin), avoid simvastatin, lovastatin and atorvastatin; use pravastatin or rosuvastatin."
     src: { page: 48, quote: "| Situation | Choice | Statins |\n|---|---|---|\n| Indication for High-Intensity Statin | Choose atorvastatin or rosuvastatin. | Atorvastatin 40-80 mg, Rosuvastatin 20-40 mg |\n| Previous Myalgias with Statin Therapy | Choose hydrophilic statin. | Rosuvastatin, Pravastatin |\n| Issues with Adherence | Choose long half-life statin. | Atorvastatin, Rosuvastatin |\n| CYP3A4 Drug Interactions | AVOID simvastatin, lovastatin, atorvastatin. | Pravastatin, Rosuvastatin |" }
     status: unverified
   - id: dm.L04.068
@@ -776,8 +870,17 @@ items:
       - "Correct. For patients over 70, aspirin for primary prevention has more risk than benefit, and anaemia raises bleeding risk, so it is generally not recommended (p49)."
       - "Aspirin 75–162 mg is routine for secondary prevention; in primary prevention it is only considered after shared decision-making, not given to all (p49)."
       - "Aspirin plus low-dose rivaroxaban is for stable coronary disease or PAD with low bleeding risk (p49)."
-      - "A1C does not decide aspirin use (p49)."
-    objective: "Aspirin for primary prevention is generally not recommended over age 70 or with high bleeding risk."
+      - "A1C does not decide aspirin use (p49); the decision weighs cardiovascular risk against bleeding risk, age and anaemia."
+    explanation:
+      - "Aspirin in diabetes depends on whether it is secondary or primary prevention (p49):"
+      - table:
+          columns: ["Setting", "Aspirin"]
+          rows:
+            - ["Secondary prevention (ASCVD)", "75–162 mg/day"]
+            - ["Primary prevention, age ≥50 + ≥1 major risk factor, not at increased bleeding risk", "May be considered after shared decision-making"]
+            - ["**Age > 70, or increased bleeding risk (older age, anaemia, renal disease)**", "**Risk greater than benefit; generally not recommended**"]
+      - "Aspirin's primary-prevention benefit is small and roughly matched by its bleeding risk. At 74 with anaemia, both of her features tip the balance toward harm, so aspirin is generally not recommended."
+    objective: "Aspirin for primary prevention is generally not recommended over age 70 or with increased bleeding risk such as anaemia."
     src: { page: 49, quote: "For patients over the age of 70 years (with or without diabetes), the balance appears to have greater risk than benefit." }
     status: unverified
     tags: [high-yield]
@@ -997,6 +1100,15 @@ items:
       - "The triple combination is step 2, for BP not controlled on two drugs (p44)."
       - "Spironolactone is step 3, for resistant hypertension not controlled on three drugs (p44)."
       - "Combining two RAS blockers is not recommended (class III) because it adds hyperkalaemia and kidney injury without benefit (p43)."
+    explanation:
+      - "The ESC/ESH pill strategy (p43–44):"
+      - table:
+          columns: ["Step", "Drugs"]
+          rows:
+            - ["Initial", "Two-drug single pill: ACEi or ARB + CCB or diuretic; **monotherapy in the very old (≥80), the frail, or low-risk grade 1 (SBP < 150)**"]
+            - ["Step 2", "Three-drug single pill: ACEi or ARB + CCB + diuretic"]
+            - ["Step 3 (resistant)", "Add spironolactone (or another diuretic, α- or β-blocker); consider specialist referral"]
+      - "She is both 83 and frail, the two exceptions to dual initial therapy. In such patients a rapid fall in BP from two drugs at once can cause orthostatic hypotension, falls and fractures, so treatment starts with one drug and is titrated slowly."
     objective: "ESC/ESH starts antihypertensive therapy with a two-drug single pill, except in the very old (≥80), the frail and low-risk grade 1 hypertension, who start on monotherapy."
     src: { page: 44, quote: "| Pills | Step | Drugs | Note |\n|---|---|---|---|\n| 1 Pill | Initial therapy: Dual combination | ACEi or ARB + CCB or diuretic | Consider monotherapy in low risk grade 1 hypertension (systolic BP <150mmHg), or in very old (≥80 years) or frailer patients |\n| 1 Pill | Step 2: Triple combination | ACEi or ARB + CCB + diuretic |  |\n| 2 Pills | Step 3: Triple combination + spironolactone or other drug | Resistant hypertension: Add spironolactone (25-50 mg o.d.) or other diuretic, alpha-blocker or beta-blocker | Consider referral to a specialist centre for further investigation |" }
     status: unverified
@@ -1017,6 +1129,9 @@ items:
       - "The lecture's dose range is 75–162 mg/day (p49); higher doses add bleeding without benefit."
       - "Warfarin is not part of the lecture's antiplatelet advice; it would be used for a separate indication such as a mechanical valve."
       - "The combination is aspirin plus low-dose rivaroxaban, not rivaroxaban instead of aspirin (p49)."
-    objective: "In diabetes with stable CAD and/or PAD and low bleeding risk, consider adding low-dose rivaroxaban to aspirin."
+    explanation:
+      - "The book's antiplatelet ladder for diabetes (p49): **aspirin 75–162 mg/day** as secondary prevention in anyone with ASCVD, and **aspirin plus low-dose rivaroxaban** to be considered for **stable coronary and/or peripheral artery disease with low bleeding risk**."
+      - "He has both stable coronary disease (old stent, stable angina) and PAD (claudication), has never bled and has normal kidneys, which makes his bleeding risk low. Low-dose rivaroxaban, a factor Xa inhibitor, adds protection against the thrombin-driven part of arterial thrombosis, so it is added to the aspirin, which continues."
+    objective: "In diabetes with stable CAD and/or PAD and low bleeding risk, consider adding low-dose rivaroxaban to aspirin 75–162 mg/day."
     src: { page: 49, quote: "Antiplatelet Agents\n6) Use aspirin therapy (75–162 mg/day) as a secondary prevention strategy in those with diabetes and a history of atherosclerotic cardiovascular disease.\n7) Combination therapy with aspirin plus low-dose rivaroxaban should be considered for patients with stable coronary and/or PAD and low bleeding risk." }
     status: unverified

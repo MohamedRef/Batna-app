@@ -75,7 +75,14 @@ pub struct Item {
 #[serde(untagged)]
 pub enum Explain {
     Para(String),
-    Table { table: ExplainTable },
+    Table(TableBlock),
+}
+
+/// `{ table: .. }` alone: a key beside `table` is refused, not dropped.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TableBlock {
+    pub table: ExplainTable,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -90,7 +97,7 @@ impl Explain {
     pub fn text(&self) -> String {
         match self {
             Self::Para(p) => p.clone(),
-            Self::Table { table } => table
+            Self::Table(TableBlock { table }) => table
                 .columns
                 .iter()
                 .chain(table.rows.iter().flatten())

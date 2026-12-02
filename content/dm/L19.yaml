@@ -128,10 +128,17 @@ items:
     options: [Cholesteryl ester, Phospholipid, Free cholesterol, Apolipoprotein B-100]
     answer: 0
     why:
-      - "Correct. A lipoprotein has a hydrophobic core rich in triglyceride and cholesteryl ester, wrapped in a hydrophilic envelope (p247). Esterified cholesterol is water-insoluble, so it travels inside."
-      - "Phospholipids form the hydrophilic envelope, with their polar heads facing the plasma."
-      - "Free (unesterified) cholesterol sits in the envelope with the phospholipids, not in the core."
-      - "Apolipoproteins sit on the surface, where they bind receptors and activate enzymes."
+      - "Correct. A lipoprotein has a hydrophobic core rich in triglyceride and cholesteryl ester, wrapped in a hydrophilic envelope (p246-247). Esterifying cholesterol to a fatty acid removes its one polar hydroxyl group, so cholesteryl ester is fully water-insoluble and travels inside."
+      - "Phospholipids form the hydrophilic envelope (p246), with their polar heads facing the plasma; they would be the answer for a surface component."
+      - "Free (unesterified) cholesterol sits in the envelope with the phospholipids (p246), its hydroxyl group at the surface; only after esterification does it move to the core."
+      - "Apolipoproteins sit on the surface, where they act as ligands for receptors and as enzyme activators or inhibitors (p247)."
+    explanation:
+      - "Lipoproteins are a **water-soluble way to transport hydrophobic lipids** (p246). Like an oil droplet in a detergent coat, they put the most water-insoluble lipids inside and the amphipathic ones outside:"
+      - table:
+          columns: ["Layer", "Contents (p246-247)"]
+          rows:
+            - ["Hydrophilic envelope", "Phospholipids, free cholesterol, apolipoproteins"]
+            - ["**Hydrophobic core**", "**Triglyceride and cholesteryl ester**"]
     objective: "The lipoprotein core holds triglyceride and cholesteryl ester; the envelope holds phospholipid, free cholesterol and apolipoproteins."
     src: { page: 247, quote: "Triglyceride and cholesteryl ester-rich hydrophobic core." }
     status: unverified
@@ -216,10 +223,19 @@ items:
     options: [LCAT, Lipoprotein lipase, ABCA1, SCARB1]
     answer: 0
     why:
-      - "Correct. LCAT esterifies the free cholesterol picked up by nascent HDL, so the particle fills with cholesteryl ester and matures into HDL3 and then HDL2 (p247 figure, steps 4 and 5)."
-      - "Lipoprotein lipase hydrolyses triglyceride in chylomicrons and VLDL; it is not part of HDL maturation."
-      - "ABCA1 is the transporter that hands free cholesterol from cells to ApoA-I; it does not esterify it."
-      - "SCARB1 is the liver receptor that takes up HDL cholesterol at the end of the pathway."
+      - "Correct. LCAT esterifies the free cholesterol picked up by nascent HDL, so the particle fills with cholesteryl ester and matures into HDL3 and then HDL2 (p247 figure). Cholesteryl ester moves into the core, which keeps the surface free to accept more cholesterol."
+      - "Lipoprotein lipase hydrolyses triglyceride in chylomicrons and VLDL so tissues can take up fatty acids; it would be the answer for a question on triglyceride clearance, not HDL maturation."
+      - "ABCA1 is the transporter that hands free cholesterol and phospholipid from cells to lipid-poor ApoA-I; it loads cholesterol but does not esterify it."
+      - "SCARB1 (scavenger receptor B1) is the liver receptor that takes up HDL cholesteryl ester at the end of the pathway."
+    explanation:
+      - "Reverse cholesterol transport carries excess cholesterol **from cells back to the liver** (p247 figure; HDL's job, p249). The steps:"
+      - table:
+          columns: ["Step", "Actor", "What happens"]
+          rows:
+            - ["1", "ABCA1 (and ABCG1) on macrophages", "Free cholesterol and phospholipid move out to ApoA-I, making nascent (discoidal) HDL"]
+            - ["2", "**LCAT**", "**Esterifies free cholesterol; cholesteryl ester fills the core, and the particle matures to HDL3, then HDL2**"]
+            - ["3", "SCARB1 on hepatocytes", "Liver takes up HDL cholesteryl ester for elimination"]
+      - "LCAT is the step that turns a flat disc into a spherical particle, because esterified cholesterol can only sit in a core."
     objective: "In reverse cholesterol transport, ABCA1 loads ApoA-I with cholesterol, LCAT esterifies it to mature HDL, and SCARB1 delivers it to the liver."
     src: { page: 247, quote: "Reverse cholesterol transfer" }
     status: unverified
@@ -295,7 +311,18 @@ items:
       - "IDL is denser (1.006-1.019) with only 25-40% triglyceride."
       - "LDL is smaller (20-25 nm) and carries only 4-6% triglyceride."
       - "HDL is the densest and smallest particle and carries ApoA-I."
-    objective: "VLDL is the liver's triglyceride-rich ApoB-100 particle; chylomicrons carry dietary fat with ApoB-48."
+    explanation:
+      - "The book's classification table sorts lipoproteins by density, which rises as triglyceride falls and protein rises (p248):"
+      - table:
+          columns: ["Particle", "Density (g/mL)", "Diameter (nm)", "TG (%)", "Major apo"]
+          rows:
+            - ["Chylomicron", "<0.95", "80-100", "90-95", "ApoB-48"]
+            - ["**VLDL**", "**0.95-1.006**", "**30-80**", "**50-65**", "**ApoB-100**"]
+            - ["IDL", "1.006-1.019", "25-30", "25-40", "ApoB-100"]
+            - ["LDL", "1.019-1.063", "20-25", "4-6", "ApoB-100"]
+            - ["HDL", "1.063-1.210", "8-13", "7", "ApoA-I"]
+      - "Every value in the stem fits the VLDL row. ApoB-100 separates the liver's VLDL from the gut's chylomicron (ApoB-48), and 50-65% triglyceride separates it from its remnants, IDL and LDL."
+    objective: "VLDL is the liver's triglyceride-rich ApoB-100 particle (density 0.95-1.006, 50-65% TG); chylomicrons carry dietary fat with ApoB-48."
     src: { page: 248, quote: "Classification of Plasma Lipoproteins" }
     status: unverified
   # ---------- p248: LDL ----------
@@ -434,11 +461,14 @@ items:
     options: ["Lipoprotein(a)", HDL subfractions, IDL, Chylomicron remnants]
     answer: 0
     why:
-      - "Correct. Lp(a) is an LDL particle with Apo(a), a protein resembling plasminogen, bound to its ApoB; it is atherogenic and pro-thrombotic, and the book says to consider it with a family history of premature CVD (p249)."
-      - "HDL is anti-atherogenic and has no plasminogen-like protein."
-      - "IDL is a VLDL remnant without Apo(a)."
-      - "Chylomicron remnants carry ApoB-48 and no Apo(a)."
-    objective: "Lp(a) is LDL with plasminogen-like Apo(a); it is atherogenic and pro-thrombotic and is checked with premature family CVD."
+      - "Correct. Lp(a) is an LDL particle with Apo(a), a protein resembling plasminogen, covalently bound to its ApoB; it is atherogenic and pro-thrombotic, and the book says to consider it in patients with a family history of premature CVD (p249). His father's MI at 44 with only a mildly raised LDL-C is that setting."
+      - "HDL is anti-atherogenic (p249) and has no plasminogen-like protein; HDL subfractions do not explain premature family CVD."
+      - "IDL is a VLDL remnant with ApoB-100 and no Apo(a)."
+      - "Chylomicron remnants carry ApoB-48 and no Apo(a); they would matter in a triglyceride disorder, not here."
+    explanation:
+      - "**Lp(a)** is an **LDL particle with Apo(a) covalently bound to its ApoB** (p249). It harms in two ways: like LDL it is small enough (<70 nm) to **cross the endothelium and be retained in the arterial wall**, and Apo(a) **resembles plasminogen**, binds its receptor and **promotes thrombosis** (p249)."
+      - "Its level is largely inherited and is not reflected in the LDL-C result, so a family with early heart attacks and an unremarkable LDL-C is the classic reason to measure it. Levels above 180 mg/dL carry a lifetime ASCVD risk similar to heterozygous FH, and the book advises measuring it at least once in life (p249)."
+    objective: "Lp(a) is LDL with plasminogen-like Apo(a); it is atherogenic and pro-thrombotic and is measured with premature family CVD."
     src: { page: 249, quote: "Lp(a) should be considered in selected patients with a family history of premature CVD." }
     status: unverified
   - id: dm.L19.043
@@ -456,6 +486,9 @@ items:
       - "This is true: Apo(a) covalently bound to the ApoB component is what defines Lp(a)."
       - "This is true: being under 70 nm, Lp(a) crosses the endothelium like LDL and is retained in the arterial wall."
       - "This is true: Apo(a) resembles plasminogen and binds its receptor, which makes Lp(a) pro-thrombotic."
+    explanation:
+      - "The book's four facts about Lp(a) (p249): it is an **LDL particle** (ApoB-100) with **Apo(a) covalently bound** to its ApoB; it is **<70 nm** and can cross the endothelium and be retained in the arterial wall like LDL; it **resembles plasminogen and binds the plasminogen receptor**, which promotes thrombosis; and very high levels (>180 mg/dL) give an ASCVD risk like heterozygous FH."
+      - "So three options restate the book, and the false one swaps the particle: **chylomicrons carry ApoB-48** and dietary triglyceride (p248), nothing to do with Lp(a)."
     objective: "Lp(a) is an LDL-sized ApoB-100 particle with covalent Apo(a); it enters the arterial wall and promotes thrombosis."
     src: { page: 249, quote: "2. Lipoprotein(a):\n  1. LDL particle with an Apo(a) moiety covalently bound to its ApoB component." }
     status: unverified
@@ -487,11 +520,13 @@ items:
     options: [A foam cell, A smooth muscle cell, An endothelial cell, A platelet aggregate]
     answer: 0
     why:
-      - "Correct. Retained ApoB lipoproteins in the arterial wall are modified and taken up by macrophages; the cholesteryl ester builds up and the macrophage becomes a foam cell, which may then undergo apoptosis (p250)."
-      - "The book's figure does not show macrophages turning into smooth muscle cells."
-      - "Endothelial cells line the lumen; macrophages do not become them."
-      - "Platelets are not part of the foam-cell step in the figure."
-    objective: "In atherogenesis, retained ApoB lipoproteins are taken up by macrophages, which fill with cholesteryl ester and become foam cells."
+      - "Correct. Retained ApoB lipoproteins in the arterial wall are modified and taken up by macrophages; cholesteryl ester builds up and the macrophage becomes a foam cell, which may then undergo apoptosis (p250 figure)."
+      - "The book's figure does not show macrophages turning into smooth muscle cells; smooth muscle cells migrate into a plaque separately."
+      - "Endothelial cells line the lumen; macrophages come from monocytes that cross them and do not become them."
+      - "Platelets act at the lumen, mainly when a plaque ruptures; they are not part of the foam-cell step."
+    explanation:
+      - "The **key initiating event** in atherosclerosis is **retention of LDL-C and other ApoB-containing lipoproteins in the arterial wall** (p250). The book's figure then follows them: retained particles are **modified** (for example oxidised); monocytes enter and **differentiate into macrophages**; macrophages take up the modified lipoproteins through scavenger receptors that, unlike the LDL receptor, are not switched off as cholesterol accumulates; **cholesteryl ester accumulates**, and the lipid-laden macrophage becomes a **foam cell**, which may die by apoptosis and enlarge the lipid core (p250)."
+    objective: "In atherogenesis, retained ApoB lipoproteins are modified and taken up by macrophages, which fill with cholesteryl ester and become foam cells."
     src: { page: 250, quote: "The key initiating event in atherogenesis is the retention of LDL-C and other cholesterol-rich Apo B-containing lipoproteins within the arterial wall" }
     status: unverified
   # ---------- p250-251: lab measurement ----------
@@ -559,7 +594,10 @@ items:
       - "290 adds HDL-C instead of subtracting it."
       - "90 subtracts both triglyceride and HDL-C; triglyceride is not part of the formula."
       - "Subtracting TG/5 as well is the Friedewald LDL estimate, not non-HDL-C."
-    objective: "Non-HDL-C = total cholesterol − HDL-C; triglyceride is not in the formula."
+    explanation:
+      - "**Non-HDL-C = total cholesterol − HDL-C** (p250): 240 − 50 = **190 mg/dL**. It is the cholesterol carried by **all atherogenic ApoB-containing lipoproteins**: LDL plus the triglyceride-rich VLDL and their remnants (p250)."
+      - "Because it uses only total and HDL cholesterol, which change little after a meal, it is valid on a non-fasting sample and needs no triglyceride value; the triglyceride in the stem is a distractor."
+    objective: "Non-HDL-C = total cholesterol − HDL-C; triglyceride is not in the formula, and it is valid non-fasting."
     src: { page: 250, quote: "Laboratory measurement of lipids and lipoproteins:\n  1. Total cholesterol (TC)\n  2. LDL-C\n  3. HDL-C\n  4. TG\n  5. Non-HDL-C= TC - HDL-C" }
     status: unverified
   - id: dm.L19.054
@@ -574,9 +612,12 @@ items:
     answer: 0
     why:
       - "Correct. A fasting lipid profile is recommended when triglycerides are above 400 mg/dL or there is a history of familial dyslipidemia (p251); his non-fasting TG of 520 qualifies."
-      - "Routine screening can be done on a non-fasting sample."
-      - "Follow-up on lipid therapy can be done non-fasting."
-      - "TG 160 mg/dL is under 400, and diabetes alone is not a reason to fast."
+      - "Routine screening can be done on a non-fasting sample (p251); fasting would be needed only if TG came back above 400 or familial dyslipidemia were known."
+      - "Follow-up on lipid therapy can be done non-fasting; a statin is not a reason to fast."
+      - "TG 160 mg/dL is under 400, and diabetes alone is not one of the book's two reasons to fast."
+    explanation:
+      - "The book's rule: **lipid testing can be done non-fasting**, except in two situations: **TG above 400 mg/dL** or a **history of familial dyslipidemia** (p251)."
+      - "After a meal, chylomicrons raise triglyceride; at high levels the calculated LDL-C becomes unreliable, so a fasting sample is needed to see the true baseline. His **non-fasting TG of 520** is the trigger."
     objective: "Lipids can be measured non-fasting, except when TG is above 400 mg/dL or there is familial dyslipidemia."
     src: { page: 251, quote: "Fasting lipid profile is recommended for individuals with TG > 400 mg/dL, or having a history of familial dyslipidemia" }
     status: unverified
@@ -687,11 +728,13 @@ items:
     options: [Very low-density lipoprotein, Intermediate density lipoprotein, Low-density lipoprotein, High-density lipoprotein]
     answer: 3
     why:
-      - "VLDL is an atherogenic ApoB-100 particle, part of non-HDL cholesterol."
-      - "IDL is an atherogenic VLDL remnant."
-      - "LDL is the main atherogenic particle, the \"bad\" cholesterol."
-      - "Correct. HDL is the \"good\" cholesterol: it prevents cholesterol building up in vessel walls and is associated with a reduced risk of CAD (p249)."
-    objective: "HDL is the \"good\" cholesterol because it removes cholesterol from the vessel wall and lowers CAD risk."
+      - "VLDL is an atherogenic ApoB-100 particle, counted in non-HDL cholesterol (p250); it is not called good."
+      - "IDL is an atherogenic VLDL remnant carrying ApoB-100."
+      - "LDL is the main atherogenic particle; the book calls its cholesterol the \"bad cholesterol\" (p248)."
+      - "Correct. HDL is the \"good\" cholesterol: it removes excess cholesterol from cells and takes it to the liver, which prevents accumulation in vessel walls and is associated with a reduced risk of CAD (p249)."
+    explanation:
+      - "The labels follow the direction of cholesterol flow. **LDL**, the most cholesterol-rich particle, delivers cholesterol to tissues and is retained in the arterial wall, so its cholesterol is **\"bad\"** (p248, p250). **HDL** carries cholesterol the other way, **from cells to the liver for elimination**, so it is **\"good\"** and linked to lower CAD risk (p249)."
+    objective: "HDL is the \"good\" cholesterol because it removes cholesterol from cells and the vessel wall and lowers CAD risk; LDL is the \"bad\" cholesterol."
     src: { page: 249, quote: "Known as \"good cholesterol\" as it prevents accumulation of cholesterol in blood vessels and is associated with a reduced risk of CAD." }
     status: unverified
     tags: [book-question]
@@ -706,10 +749,13 @@ items:
       - "VLDL is the precursor of chylomicrons."
     answer: 2
     why:
-      - "Lipoproteins are protein-lipid complexes (apolipoproteins plus lipids), not carbohydrate-lipid complexes."
-      - "Lipoproteins transport hydrophobic lipids in the blood, not proteins."
-      - "Correct. Chylomicrons carry exogenous (dietary) triglyceride from the intestine (p247)."
-      - "VLDL is made by the liver and is the precursor of IDL and LDL, not of chylomicrons."
+      - "Lipoproteins are protein-lipid complexes (apolipoproteins plus lipids, p246-247), not carbohydrate-lipid complexes."
+      - "Lipoproteins are a water-soluble way to transport hydrophobic lipids (p246), not proteins."
+      - "Correct. Chylomicrons are made in the intestine from dietary fat, so they carry exogenous triglyceride (90-95% of their mass) with ApoB-48 (p247-248)."
+      - "VLDL is made by the liver and is the precursor of IDL and LDL (p248); chylomicrons come from the gut, so VLDL cannot be their precursor."
+    explanation:
+      - "Lipid transport has two arms (p247-248): the **exogenous** pathway, in which **chylomicrons** carry **dietary triglyceride** from the gut (ApoB-48), and the **endogenous** pathway, in which the liver's **VLDL** carries hepatic triglyceride and, after losing it, becomes **IDL** and then **LDL** (ApoB-100)."
+      - "Each wrong option breaks a definition: lipoproteins are protein-lipid particles that carry lipids, and VLDL leads to LDL, not to chylomicrons."
     objective: "Chylomicrons carry dietary (exogenous) triglyceride; VLDL carries hepatic triglyceride and gives rise to IDL and LDL."
     src: { page: 247, quote: "Lipoprotein Metabolism" }
     status: unverified
@@ -725,7 +771,10 @@ items:
       - "Correct. Coronary artery disease is the classic premature atherosclerotic disease in dyslipidemia; the book gives no printed key, but it links HDL's benefit to a reduced risk of CAD (p249)."
       - "Peripheral arterial disease is another atherosclerotic outcome, but the book's lipid text points to CAD."
       - "Aortic aneurysm is not the lesion the book links to dyslipidemia."
-    objective: "Coronary artery disease is the atherosclerotic outcome the book links to dyslipidemia."
+    explanation:
+      - "The book prints this question without a key. The lecture links lipids to **coronary** disease: HDL is good because it is associated with a **reduced risk of CAD** (p249), and retention of ApoB lipoproteins in the arterial wall starts atherosclerosis (p250). CVD causes 46% of deaths in Egypt (p246)."
+      - "Coronary artery disease is the classic premature manifestation of dyslipidemia, as in familial hypercholesterolemia, where early myocardial infarction is the usual presentation; the lecture's Lp(a) section likewise ties premature CVD in the family to lipids (p249)."
+    objective: "Coronary artery disease is the commonest premature atherosclerotic outcome of dyslipidemia."
     src: { page: 249, quote: "Known as \"good cholesterol\" as it prevents accumulation of cholesterol in blood vessels and is associated with a reduced risk of CAD." }
     status: unverified
     tags: [book-question]
@@ -740,6 +789,9 @@ items:
       - "20% greatly underestimates what prevention can do."
       - "46% is the share of total deaths in Egypt due to CVD, not the preventable fraction."
       - "Most CVD is driven by modifiable risk factors, so it is largely preventable."
+    explanation:
+      - "The lecture's size-of-the-problem figures (p246): CVD causes **46% of all deaths in Egypt**, raised cholesterol affects **37%** of Egyptians, diabetes and obesity are increasing, and prevention works, so **at least 80% of CVD is preventable**."
+      - "Most CVD comes from modifiable risk factors (cholesterol, blood pressure, smoking, diabetes, obesity), which is why prevention can do so much. Keep the numbers apart: 46% is deaths, 37% is high cholesterol, 80% is the preventable share."
     objective: "Prevention can avoid at least 80% of cardiovascular disease; CVD causes 46% of deaths in Egypt."
     src: { page: 246, quote: "Cardiovascular diseases: Size of the problem:\n  1. CVD remains a leading cause of morbidity and mortality, despite improvements in outcomes for CVD.\n  2. Cardiovascular diseases account for 46% of total deaths in Egypt.\n  3. Prevalence of some risk factors, notably diabetes and obesity, is increasing.\n  4. Prevalence of elevated blood cholesterol levels in the Egyptian population is 37%\n  5. Prevention is effective in reducing the impact of CVD.\n  6. It is possible to prevent at least 80% of CVD." }
     status: unverified
@@ -755,6 +807,9 @@ items:
       - "VLDL is smaller (30-80 nm), 50-65% triglyceride, and carries ApoB-100."
       - "LDL is small (20-25 nm), cholesterol-rich, with ApoB-100."
       - "HDL is the smallest and densest particle, with ApoA-I."
+    explanation:
+      - "Lipoproteins are separated by density, and density rises as the share of light triglyceride falls (p248). The **chylomicron** is the extreme: the **largest (80-100 nm)**, **least dense (<0.95 g/mL)**, **90-95% triglyceride**, with **ApoB-48** (p248). Being lighter than plasma, it floats as a creamy layer when the sample stands."
+      - "Chylomicrons carry dietary fat and are normally cleared within hours of a meal, so they should not be present in a proper fasting sample: a creamy top layer means the sample was taken after eating, or a disorder of chylomicron clearance."
     objective: "Chylomicrons are the largest, least dense, most triglyceride-rich lipoproteins, with ApoB-48 as their major apolipoprotein."
     src: { page: 248, quote: "1. Classification of Plasma Lipoproteins:\n| | Density (g/mL) | Diameter (nm) | TGs (%) | Cholesteryl esters (%) | PLs (%) | Cholesterol (%) | Apolipoproteins Major | Others |\n| Chylomicrons | <0.95 | 80–100 | 90–95 | 2–4 | 2–6 | 1 | ApoB-48 | ApoA-I, A-II, A-IV, A-V |\n| VLDL | 0.95–1.006 | 30–80 | 50–65 | 8–14 | 12–16 | 4–7 | ApoB-100 | ApoA-I, C-II, C-III, E, A-V |\n| IDL | 1.006–1.019 | 25–30 | 25–40 | 20–35 | 16–24 | 7–11 | ApoB-100 | ApoC-II, C-III, E |\n| LDL | 1.019–1.063 | 20–25 | 4–6 | 34–35 | 22–26 | 6–15 | ApoB-100 | |\n| HDL | 1.063–1.210 | 8–13 | 7 | 10–20 | 55 | 5 | ApoA-I | ApoA-II, C-III, E, M |\n| Lp(a) | 1.006–1.125 | 25–30 | 4–8 | 35–46 | 17–24 | 6–9 | Apo(a) | ApoB-100 |" }
     status: unverified
@@ -769,6 +824,9 @@ items:
       - "Delivering cholesterol to tissues is the LDL role, which is atherogenic."
       - "HDL carries only 20-35% of plasma cholesterol; LDL carries the majority."
       - "Carrying dietary triglyceride from the gut is the chylomicron's job."
+    explanation:
+      - "HDL is the **smallest** lipoprotein, with **ApoA-I** as its major protein and a core of cholesteryl ester (p248-249). Its protective job is **reverse cholesterol transport**: it **removes excess cholesterol from body cells and carries it to the liver for elimination** (p249)."
+      - "That is the opposite of LDL, which carries most plasma cholesterol to the tissues and into the arterial wall; HDL carries only 20-35% of plasma cholesterol (p249)."
     objective: "HDL removes excess cholesterol from cells and carries it to the liver for elimination (reverse cholesterol transport)."
     src: { page: 249, quote: "Removes excess cholesterol from body cells and transports it to the liver for elimination." }
     status: unverified

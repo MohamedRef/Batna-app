@@ -241,6 +241,17 @@ pub const MMR: CalcSpec = CalcSpec {
     },
 };
 
+// What else could explain the figure (Gordis 2019; Basics of Research L02).
+const FREQ_DD: &[&str] = &[
+    "A different age structure: compare age-standardised, not crude, rates",
+    "Under-registration of births or deaths, or a misclassified cause",
+    "Small numbers: a few events swing the rate; give a confidence interval",
+];
+const DURATION_DD: &[&str] = &[
+    "P = I × D holds only in a steady state with a low prevalence",
+    "Cases moving in or out change the prevalence without changing the duration",
+];
+
 /// How to read each result. Sources as in the module comment.
 pub const GUIDES: &[(&str, Guide)] = &[
     (
@@ -251,7 +262,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Check that both are per the same population base before dividing (Gordis 2019)",
                 "A longer duration with the same incidence means more prevalence: survival without cure fills the tub (L02 slides 40–41)",
             ],
-            dd: &[],
+            dd: DURATION_DD,
         },
     ),
     (
@@ -261,7 +272,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "A crude rate mixes age structures: compare two populations only after age adjustment (CDC 2012)",
                 "Break it down by age, sex or cause to see who is dying and from what (L02 slides 55–58)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
     (
@@ -271,7 +282,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "The denominator is the whole population; deaths from the cause over all deaths is the PMR instead (L02 slides 53, 59)",
                 "Over the people who have the disease, it would be the case fatality rate (L02 slides 53, 60)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
     (
@@ -281,7 +292,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "The denominator is that age group's own midyear population (L02 slide 55)",
                 "The group with the most deaths is not always the one with the highest rate (L02 slide 56)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
     (
@@ -291,7 +302,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "The denominator is that sex's own midyear population (L02 slide 68)",
                 "Compare men and women by rates, never by raw death counts (L02 slides 21–22)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
     (
@@ -301,7 +312,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "It reflects care in late pregnancy and at birth (Park 2021)",
                 "Period I runs from 28 weeks of gestation to the 7th day after birth (L02 slide 66)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
     (
@@ -311,7 +322,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Per 100,000 live births, unlike infant and neonatal rates per 1,000 (L02 slides 63, 68)",
                 "The Sustainable Development Goal target is below 70 per 100,000 live births by 2030 (WHO 2023)",
             ],
-            dd: &[],
+            dd: FREQ_DD,
         },
     ),
 ];

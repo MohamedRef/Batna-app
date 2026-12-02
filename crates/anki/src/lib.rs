@@ -283,17 +283,16 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
             tags: tags.clone(),
             guid: guid_for(id),
         }],
-        Body::Mcq { stem, options: opts, answer, why } => {
+        Body::Mcq { stem, options: opts, answer, why, objective } => {
             let order = option_order(id, opts);
-            let why: String = order
-                .iter()
-                .enumerate()
-                .filter_map(|(shown, &i)| Some((shown, why.get(i)?)))
-                .map(|(shown, w)| format!(r#"<div class="why"><b>{}</b>: {}</div>"#, letter(shown), esc(w)))
-                .collect();
+            let why = why_lines(&order, why);
             vec![basic(
                 format!("{}<br><br>{}", esc(stem), options(opts, &order)),
-                format!("<b>{}</b><br>{why}", shown_letter(&order, *answer)),
+                format!(
+                    "<b>{}</b><br>{why}{}",
+                    shown_letter(&order, *answer),
+                    objective_html(objective.as_deref())
+                ),
                 "",
             )]
         }
@@ -339,7 +338,7 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
                         esc(&step.question),
                         options(&step.options, &order)
                     ),
-                    format!("{answer}{}", esc(&step.why)),
+                    format!("{answer}{}{}", esc(&step.why), why_lines(&order, &step.why_options)),
                     &format!("#s{n}"),
                 ));
             }
@@ -397,6 +396,31 @@ pub fn esc(s: &str) -> String {
         }
     }
     out
+}
+
+/// One `why` line per option, in the order the note shows them (UWorld
+/// style: why each option is right or wrong). Empty when there are none.
+fn why_lines(order: &[usize], why: &[String]) -> String {
+    order
+        .iter()
+        .enumerate()
+        .filter_map(|(shown, &i)| Some((shown, why.get(i)?)))
+        .map(|(shown, w)| {
+            format!(
+                r#"<div class="why"><b>{}</b>: {}</div>"#,
+                LETTERS.get(shown).map(|&b| b as char).unwrap_or('?'),
+                esc(w)
+            )
+        })
+        .collect()
+}
+
+/// An MCQ's educational objective after its why lines; empty when it has none.
+fn objective_html(objective: Option<&str>) -> String {
+    match objective.map(str::trim).filter(|o| !o.is_empty()) {
+        Some(o) => format!(r#"<div class="objective"><b>Educational objective:</b> {}</div>"#, esc(o)),
+        None => String::new(),
+    }
 }
 
 fn list(items: &[String]) -> String {
@@ -530,6 +554,47 @@ mod tests {
         assert_eq!(option_order("hb.L01.001", &s(&["a", "b", "c", "All of the above"])), [0, 1, 2, 3]);
         assert_eq!(option_order("hb.L01.001", &s(&["HPS", "PoPH", "Both", "Neither"])), [0, 1, 2, 3]);
         assert_eq!(option_order("hb.L01.001", &s(&["Above 30", "Above 10", "Above 20"])), [1, 2, 0]);
+    }
+
+    #[test]
+    fn the_back_carries_the_objective_and_a_case_step_s_why_per_option() {
+        let mut lec = fixture();
+        let mut mcq_id = String::new();
+        let mut case_id = String::new();
+        for item in &mut lec.items {
+            match &mut item.body {
+                Body::Mcq { objective, .. } if mcq_id.is_empty() => {
+                    *objective = Some("Child-Pugh C <10> means high risk.".into());
+                    mcq_id = item.id.clone();
+                }
+                Body::Case { steps, .. } if case_id.is_empty() => {
+                    let s = steps.iter_mut().find(|s| !s.options.is_empty()).unwrap();
+                    s.why_options = s.options.iter().map(|o| format!("Because of {o}.")).collect();
+                    case_id = item.id.clone();
+                }
+                _ => {}
+            }
+        }
+        let deck = build(std::slice::from_ref(&lec), &Options::default());
+        let back = |id: &str| deck.notes.iter().find(|n| n.fields[4] == id).unwrap().fields[1].clone();
+        let mcq = back(&mcq_id);
+        assert!(mcq.ends_with(r#"<div class="objective"><b>Educational objective:</b> Child-Pugh C &lt;10&gt; means high risk.</div>"#), "{mcq}");
+        let step = deck
+            .notes
+            .iter()
+            .filter(|n| n.fields[4].starts_with(&format!("{case_id}#s")))
+            .map(|n| n.fields[1].clone())
+            .find(|b| b.contains("Because of"))
+            .expect("a step with why lines");
+        assert!(step.contains(r#"<div class="why"><b>A</b>: Because of"#), "{step}");
+        // Without them the back stays as it was.
+        let plain = build(std::slice::from_ref(&fixture()), &Options::default());
+        assert!(
+            plain
+                .notes
+                .iter()
+                .all(|n| !n.fields[1].contains("objective") && !n.fields[1].contains("Because of"))
+        );
     }
 
     #[test]

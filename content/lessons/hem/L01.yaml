@@ -258,21 +258,21 @@ lessons:
           - **تحت (Granulocytes)**: من نفس الخلية الـ myeloid، **G-CSF** ← neutrophil، **IL-3** ← basophil، **IL-5** ← eosinophil.
 
           يعني الـ stem cell نفسها مش بتقرر لوحدها: كل خط بيتفتح بـ ==factor== معين، وده اللي هيتفصّل في جدول ص 6.
-      - kind: check
+      - kind: "check"
         page: 3
         quote: "Pluripotent stem cell → TPO, IL-11 → Megakaryocyte → Platelets"
-        question: "In the book's stem cell figure, which factors push the megakaryocyte line to platelets?"
+        question: "A child lacks thrombopoietin. In the book's stem cell figure, which line fails to mature?"
         options:
-          - "TPO and IL-11"
-          - "EPO"
-          - "G-CSF"
-          - "IL-5"
+          - "Megakaryocytes to platelets"
+          - "Red cells from the erythroid line"
+          - "Neutrophils from the myeloid line"
+          - "Eosinophils from the myeloid line"
         answer: 0
         why:
-          - "صح: thrombopoietin (TPO) واسمها نفسه فيه thrombo = platelets، ومعاها IL-11."
-          - "الـ EPO للخط الأحمر، الكلية بتطلبه لما الأكسجين يقل."
-          - "الـ G-CSF للـ neutrophils (G = granulocyte)."
-          - "الـ IL-5 هو الـ Eo-CSF بتاع الـ eosinophils."
+          - "صح: الـ TPO ومعاه IL-11 هما اللي بيزقّوا الـ megakaryocyte يطلّع platelets؛ من غيرهم الصفايح تقع."
+          - "الخط الأحمر بيمشي بالـ EPO، مش الـ TPO."
+          - "الـ neutrophils بتمشي بالـ G-CSF."
+          - "الـ eosinophils بتمشي بالـ IL-5 (Eo-CSF)."
       - kind: explain
         page: 4
         title: "B في الـ Bone marrow، T في الـ Thymus"
@@ -304,7 +304,7 @@ lessons:
       - "-blast صغير ونواته كبيرة، -cyte ناضج؛ الـ reticulocyte فقد نواته."
       - "الـ pluripotential stem cell: self-renewal + proliferation + differentiation لـ committed progenitors."
       - "B cells بتنضج في النخاع، T cells في الـ thymus؛ من غير thymus الـ T cells بس اللي تقع."
-    practice: [hem.L01.010, hem.L01.011, hem.L01.012, hem.L01.013, hem.L01.014, hem.L01.015, hem.L01.016, hem.L01.017, hem.L01.018, hem.L01.019, hem.L01.020, hem.L01.021, hem.L01.022]
+    practice: [hem.L01.010, hem.L01.011, hem.L01.012, hem.L01.013, hem.L01.014, hem.L01.015, hem.L01.016, hem.L01.017, hem.L01.018, hem.L01.019, hem.L01.020, hem.L01.021, hem.L01.022, hem.L01.059]
   # ------------------------------------------------------------------
   - id: hem.L01.lesson2
     title: "الـ CFU-GEMM والنخاع من جوّه"
@@ -406,7 +406,7 @@ lessons:
       - "كل CFU يطلّع colony من lineage واحد."
       - "Microenvironment = stromal cells + microvascular network؛ الـ stroma = reticular cells + collagen fibres + ECM (المرتبة)."
       - "CAM receptors بتخلي الـ stem cells المحقونة تلزق في النخاع؛ والخلية الناضجة بتفقد الـ CAMs فتطلع الدم."
-    practice: [hem.L01.023, hem.L01.024, hem.L01.025, hem.L01.026, hem.L01.027, hem.L01.028, hem.L01.029, hem.L01.030, hem.L01.031, hem.L01.032, hem.L01.033, hem.L01.034]
+    practice: [hem.L01.023, hem.L01.024, hem.L01.025, hem.L01.026, hem.L01.027, hem.L01.028, hem.L01.029, hem.L01.030, hem.L01.031, hem.L01.032, hem.L01.033, hem.L01.034, hem.L01.058]
   # ------------------------------------------------------------------
   - id: hem.L01.lesson3
     title: "الهرمونات اللي بتدير المصنع"
@@ -526,11 +526,13 @@ lessons:
             options: ["Too little erythropoietin from the failed kidneys", "Iron deficiency, with empty marrow iron stores", "Vitamin B12 deficiency, with a megaloblastic marrow", "Mechanical haemolysis of red cells in the dialysis circuit"]
             answer: 0
             why: "الكتاب: الـ **erythropoietin** بتفرزه **الكلية**. الكلية التالفة مش بتطلّع كفاية حتى مع الـ hypoxia، فالنخاع ما بيتزقش. الحديد طبيعي والـ anaemia normocytic، فمش نقص حديد ولا B12."
+            why_options: ["صح: الكلية التالفة مش بتفرز EPO كفاية، فالنخاع ما بيتزقش.", "الحديد طبيعي، ونقص الحديد بيعمل microcytic.", "الـ B12 بيعمل macrocytic، والأنيميا هنا normocytic.", "الـ haemolysis هتعلّي الـ retics والـ bilirubin، ومش هي السبب الأساسي في الكتاب."]
           - reveal: "Three months later he moves to a mountain town for work; his healthy brother goes with him."
             question: "What happens to the brother's haemoglobin at altitude?"
             options: ["It rises", "It falls", "It does not change"]
             answer: 0
             why: "الأكسجين في الجو قليل ← **renal hypoxia** ← الكلية السليمة تفرز EPO أكتر ← **CFU-E → pronormoblast** أسرع ← الـ Hb يعلى. ده نفس الـ loop اللي في الشكل، بس شغال صح."
+            why_options: ["صح: الـ hypoxia بتشغّل الكلية السليمة تفرز EPO أكتر، فالـ Hb يعلى.", "الـ hypoxia بتزوّد الإنتاج، مش بتقلّله.", "الكلية السليمة بتحس بالـ hypoxia وبترد."]
       - kind: aside
         tone: exam
         page: 7
@@ -557,7 +559,7 @@ lessons:
       - "EPO من الكلية، بيطلّعه الـ renal hypoxia، وبيسرّع CFU-E ← pronormoblast."
       - "الكلية التالفة = EPO قليل = anaemia normocytic؛ الارتفاع = hypoxia = EPO أكتر = Hb أعلى."
       - "Hb = 4 globins (2α + 2β في الكبار)، كل واحد فيه heme = porphyrin + Fe."
-    practice: [hem.L01.035, hem.L01.036, hem.L01.037, hem.L01.038, hem.L01.039, hem.L01.040, hem.L01.041, hem.L01.042, hem.L01.043, hem.L01.044, hem.L01.045, hem.L01.046, hem.L01.047, hem.L01.056]
+    practice: [hem.L01.035, hem.L01.036, hem.L01.037, hem.L01.038, hem.L01.039, hem.L01.040, hem.L01.041, hem.L01.042, hem.L01.043, hem.L01.044, hem.L01.045, hem.L01.046, hem.L01.047, hem.L01.056, hem.L01.057]
   # ------------------------------------------------------------------
   # Split from lesson3 on 2026-11-13 (#828). Three topics on purpose: three
   # short book headings on pp. 7-8, about a page each.
@@ -640,11 +642,13 @@ lessons:
             options: ["Extramedullary haematopoiesis", "Portal hypertension only", "Thymic hyperplasia", "Excess EPO"]
             answer: 0
             why: "الطحال والكبد رجعوا يعملوا دم لأن النخاع مش شغال، فكبروا."
+            why_options: ["صح: النخاع مش شغال، فالطحال والكبد رجعوا يعملوا دم وكبروا.", "الـ portal hypertension ما بتفسّرش الـ dry tap.", "الـ thymus مالوش دعوة بكبر الطحال والكبد.", "الـ EPO الزيادة بيعلّي الكرات الحمرا، مش بيكبّر الأعضاء كده."]
           - reveal: "The trephine biopsy shows marrow fibrosis."
             question: "Which of the book's two mechanisms is this?"
             options: ["Dysfunctional marrow", "Marrow unable to meet demand"]
             answer: 0
             why: "الـ **myelofibrosis** مثال الكتاب للنخاع الـ dysfunctional. الـ severe haemolysis هي مثال النخاع اللي مش ملاحق."
+            why_options: ["صح: الـ myelofibrosis مثال الكتاب للنخاع الـ dysfunctional.", "النخاع اللي مش ملاحق مثاله الـ severe haemolysis، والنخاع هنا متليّف."]
       - kind: reveal
         page: 7
         quote: "In certain abnormal circumstances, the spleen, liver and lymph nodes revert back to producing immature blood cells. In these cases, enlargement of the spleen and liver is frequently noted on physical examination. This situation suggests that undifferentiated primitive blood cells may be present in these areas and are able to proliferate if an appropriate stimulus is present."

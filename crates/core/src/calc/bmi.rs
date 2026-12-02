@@ -97,7 +97,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Diabetes screening still starts at 35 years for everyone.",
                 "Asian ancestry: screening starts at BMI 23, not 25.",
             ],
-            dd: &[],
+            dd: &[
+                "Central obesity with a normal BMI: measure the waist (metabolic syndrome, MASLD)",
+                "Hidden weight loss or oedema: a normal BMI can follow recent loss (cancer, diabetes, thyroid) or hide muscle loss under fluid (sarcopenia)",
+            ],
         },
     ),
     (

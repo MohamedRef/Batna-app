@@ -263,7 +263,9 @@ pub const OSMOLAL_GAP: CalcSpec = CalcSpec {
         num("measured_osm", "Measured osmolality", "mOsm/kg", 200.0, 500.0, 1.0)
             .normal_as(normals::OSMOLALITY),
         NA,
-        num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 2000.0, 1.0).normal_as(normals::GLUCOSE_MG_DL),
+        num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 2000.0, 1.0)
+            .normal_as(normals::GLUCOSE_MG_DL)
+            .hint("Random glucose; a fasting normal is 70–99 mg/dL."),
         num("bun_mg_dl", "BUN", "mg/dL", 1.0, 300.0, 0.1).normal_as(normals::BUN_MG_DL).hint("Urea ÷ 2.14."),
     ],
     source: "Book Nephrology Lecture 1, p. 20",
@@ -495,7 +497,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "A normal gap does not rule out a toxic alcohol taken hours ago, once it has turned into its acid (Kraut 2008)",
                 "So if one is suspected, go by the history and the anion gap: all but isopropanol raise it (p. 22)",
             ],
-            dd: &[],
+            dd: &[
+                "Late toxic alcohol poisoning: methanol or ethylene glycol already turned into acids (high anion gap, normal osmolal gap)",
+                "Other high anion gap acidosis: ketoacidosis, lactic acidosis, renal failure, salicylates (p. 22)",
+            ],
         },
     ),
 ];

@@ -85,6 +85,19 @@ pub fn checked(right: bool, letter: char) -> String {
     }
 }
 pub const NOT_FOUND: &str = "السؤال ده اتشال من المحتوى.";
+/// Over an answered question's explanation (wide windows).
+pub const EXPLANATION: &str = "الشرح";
+/// Over the one point the question teaches, after the why lines.
+pub const OBJECTIVE: &str = "الهدف التعليمي";
+/// Under a missed question: the cards that hold what it tested.
+pub const BEHIND: &str = "اللي ورا الغلطة";
+pub const FACT_NEW: &str = "جديد";
+pub const FACT_DUE: &str = "عليه الدور";
+pub const FACT_LEARNED: &str = "اتذاكر";
+/// «ذاكر ٣ كروت دلوقتي».
+pub fn behind_study(n: usize) -> String {
+    format!("ذاكر {} دلوقتي", super::count::count(n, &super::count::CARD))
+}
 
 pub const RESULT: &str = "النتيجة";
 pub const TOOK: &str = "الوقت";

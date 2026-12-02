@@ -46,10 +46,11 @@ items:
     options: ["An autoantigen", "An infection that cannot be cleared", "A harmless exogenous substance", "A drug hapten"]
     answer: 0
     why:
-      - "Correct: the book gives DNA in SLE as the example of an autoantigen."
-      - "TB is the book's example of an infection that cannot be cleared."
-      - "Pollen is the example of a normally harmless exogenous substance."
-      - "Drugs are not one of the book's three trigger groups on p52."
+      - "Correct. The book gives three situations that trigger hypersensitivity: an infection that cannot be cleared (TB), a normally harmless exogenous substance (pollen) and an autoantigen, with DNA in SLE as its example (p52). Her antibodies are against her own DNA."
+      - "An uncleared infection is the TB example (p52); it would fit chronic granulomatous lung disease."
+      - "A harmless exogenous substance is the pollen example (p52); it would fit hay fever."
+      - "Drug haptens are not one of the book's three trigger groups on p52."
+    objective: "Hypersensitivity is triggered by an uncleared infection (TB), a harmless exogenous substance (pollen) or an autoantigen (DNA in SLE)."
     src: { page: 52, quote: "Hypersensitivity can take place in response to:\n  An infection that cannot be cleared (TB).\n  A normally harmless exogenous substance (pollen).\n  An autoantigen (eg DNA in SLE)." }
     status: unverified
   - id: rheum.L03.005
@@ -122,10 +123,11 @@ items:
     options: ["Type IV", "Type I", "Type II", "Type III"]
     answer: 0
     why:
-      - "Correct: type IV is cell mediated (T cells and macrophages)."
-      - "Type I is mediated by IgE antibodies on mast cells."
-      - "Type II is mediated by IgG or IgM against cell surface or ECM antigens."
-      - "Type III is mediated by immune complexes of antigen with IgG or IgM."
+      - "Correct. In Coombs and Gell, types I, II and III are antibody mediated and type IV is cell mediated, by T cells and macrophages (p52–53)."
+      - "Type I is mediated by IgE on mast cells (p53)."
+      - "Type II is IgG or IgM against antigens on cell surfaces or matrix (p53)."
+      - "Type III is immune complexes of antigen with IgG or IgM (p53)."
+    objective: "Types I–III hypersensitivity are antibody mediated; type IV is cell (T cell and macrophage) mediated."
     src: { page: 52, quote: "Types I, II, and III are antibody mediated, type IV is cell mediated." }
     status: unverified
   - id: rheum.L03.014
@@ -135,10 +137,11 @@ items:
     options: ["Type III", "Type I", "Type II", "Type IV"]
     answer: 0
     why:
-      - "Correct: circulating immune complexes deposited in tissues (blood vessels) define type III."
-      - "Type I works through IgE on mast cells, not deposited complexes."
-      - "In type II, antibody binds antigen fixed on cells or matrix, not complexes from the blood."
-      - "Type IV is T cell and macrophage mediated, with no antibody."
+      - "Correct. Complexes formed in the circulation and deposited in vessel walls, then attracting neutrophils, define type III hypersensitivity (p53)."
+      - "Type I acts through IgE on mast cells, not deposited complexes (p53)."
+      - "In type II the antibody binds antigen fixed on a cell or matrix (p53); the complex forms in place, not in the blood."
+      - "Type IV is T cell and macrophage mediated, with no antibody (p53)."
+    objective: "Immune complexes formed in the blood and deposited in vessels, recruiting neutrophils, are type III hypersensitivity."
     src: { page: 53, quote: "Other antibodies may form immune complexes in the circulation and the complexes are subsequently deposited in tissues (blood vessels) and cause injury. Immune complex diseases are called type III hypersensitivity." }
     status: unverified
   # ---------- p54-57: type I mechanism and mediators ----------
@@ -149,6 +152,7 @@ items:
     back: Type I hypersensitivity.
     src: { page: 54, quote: "The most prevalent type of hypersensitivity disease." }
     status: unverified
+    tags: [high-yield]
   - id: rheum.L03.016
     kind: card
     topic: type1
@@ -187,6 +191,24 @@ items:
     topic: type1
     front: What triggers mast cell mediator release apart from allergen plus specific IgE (p54 figure)?
     back: Direct triggers, for example opiates, contrast media and vancomycin.
+    src: { page: 54, quote: "Mast cell mediator release\ntriggering mechanisms:\n  allergen + specific IgE\n  direct triggers (e.g. opiates, contrast media, vancomycin)\nmediators:\n  pre-formed granule mediators (5 min): histamine, heparin, tryptase\n  newly generated: arachidonic acid (5–30 min): leukotriene-D4, prostaglandin-D2\n  cytokines (hours): TNF-α, IL-4" }
+    status: unverified
+  - id: rheum.L03.106
+    kind: mcq
+    topic: type1
+    stem: "A 40-year-old man gets flushing, urticaria and hypotension during his first-ever infusion of IV vancomycin. He has never been exposed to it before. How were his mast cells most likely triggered?"
+    options:
+      - "Direct mast cell trigger, without IgE"
+      - "Allergen cross-linking specific IgE"
+      - "IgG immune complexes activating complement"
+      - "Sensitised T cells releasing cytokines"
+    answer: 0
+    why:
+      - "Correct. Besides allergen plus specific IgE, the book lists direct triggers of mast cell mediator release: opiates, contrast media and vancomycin (p54). With no prior exposure there could be no specific IgE, so this is a direct trigger."
+      - "IgE cross-linking needs a previous sensitising exposure (p55); it would fit a reaction on a second course of the drug."
+      - "Immune-complex reactions are type III and take days, as in serum sickness, not minutes."
+      - "T-cell mediated reactions are type IV and delayed by a day or more."
+    objective: "Opiates, contrast media and vancomycin can trigger mast cells directly, without IgE or prior sensitisation."
     src: { page: 54, quote: "Mast cell mediator release\ntriggering mechanisms:\n  allergen + specific IgE\n  direct triggers (e.g. opiates, contrast media, vancomycin)\nmediators:\n  pre-formed granule mediators (5 min): histamine, heparin, tryptase\n  newly generated: arachidonic acid (5–30 min): leukotriene-D4, prostaglandin-D2\n  cytokines (hours): TNF-α, IL-4" }
     status: unverified
   - id: rheum.L03.021
@@ -232,6 +254,24 @@ items:
     src: { page: 56, quote: "Activation of mast cells by IgE produced by plasma cells binds via Fc domain to receptors on mast cell -cross linking of these receptors by Ag causing influx of calcium ions and degranulation of mast cells." }
     status: unverified
     tags: [high-yield]
+  - id: rheum.L03.107
+    kind: mcq
+    topic: type1
+    stem: "In the effector stage of type I hypersensitivity, what does the allergen cross-link on the mast cell to cause calcium influx and degranulation?"
+    options:
+      - "IgE bound to high-affinity Fcε receptors"
+      - "IgG bound to Fcγ receptors on neutrophils"
+      - "C3b bound to complement receptor 1"
+      - "MHC class II bound to the T-cell receptor"
+    answer: 0
+    why:
+      - "Correct. IgE made by plasma cells binds by its Fc portion to high-affinity Fcε receptors on mast cells and basophils; on re-exposure the allergen cross-links these receptors, calcium flows in and the cell degranulates (p54, p56)."
+      - "IgG on Fcγ receptors of neutrophils is a type II/III effector route, not mast cell degranulation."
+      - "C3b on CR1 is opsonisation and immune-complex clearance by complement, not the type I trigger."
+      - "MHC class II with the T-cell receptor is antigen presentation during sensitisation (p55), not the effector trigger."
+    objective: "Type I reactions fire when allergen cross-links IgE already bound to Fcε receptors on mast cells, causing calcium influx and degranulation."
+    src: { page: 56, quote: "Activation of mast cells by IgE produced by plasma cells binds via Fc domain to receptors on mast cell -cross linking of these receptors by Ag causing influx of calcium ions and degranulation of mast cells." }
+    status: unverified
   - id: rheum.L03.027
     kind: table
     topic: mediators
@@ -262,6 +302,7 @@ items:
     blanks: [[0, 1], [2, 1], [4, 1]]
     src: { page: 56, quote: "Mast cell granule contents\n| Mediator | | Action |\n|---|---|---|\n| Primary | Histamine | Increased capillary permeability, vasodilation, smooth muscle contraction |\n| Primary | Serotonin | Increased capillary permeability, vasodilation, smooth muscle contraction, platelet aggregation |\n| Primary | Heparin | Anticoagulation, modulates tryptase |\n| Primary | Proteases: Tryptase | Activates complement (C3) |\n| Primary | Proteases: Chymase | Increased mucus secretion |\n| Primary | Eosinophil chemotactic factor | Chemotactic (cells move towards site of production) for eosinophils |\n| Primary | Neutrophil chemotactic factor | Chemotactic for neutrophils |\n| Primary | Acid hydrolases | Degradation of extracellular matrix |\n| Primary | Platelet-activating factor | Platelet aggregation and activation, increased capillary permeability, vasodilation, chemotactic for leukocytes, neutrophil activation |\n| Secondary | Leukotrienes (C4, D4, B4) | Vasodilation, smooth muscle contraction, mucus secretion, chemotactic for neutrophils |\n| Secondary | Prostaglandins (D2) | Vasodilation, smooth muscle contraction, chemotactic for neutrophils, potentiation of other mediators |\n| Secondary | Bradykinin | Increased capillary permeability, vasodilation, smooth muscle contraction, stimulation of pain nerve endings |\n| Secondary | Cytokines | Various |" }
     status: unverified
+    tags: [high-yield]
   - id: rheum.L03.029
     kind: card
     topic: mediators
@@ -288,7 +329,7 @@ items:
     blanks: [[0, 1], [1, 1], [2, 1], [2, 2]]
     src: { page: 56, quote: "Mast cell mediator release\ntriggering mechanisms:\n  allergen + specific IgE\n  direct triggers (e.g. opiates, contrast media, vancomycin)\nmediators:\n  pre-formed granule mediators (5 min): histamine, heparin, tryptase\n  newly generated: arachidonic acid (5–30 min): leukotriene-D4, prostaglandin-D2\n  cytokines (hours): TNF-α, IL-4" }
     status: unverified
-    tags: [numbers]
+    tags: [numbers, high-yield]
   - id: rheum.L03.032
     kind: mcq
     topic: mediators
@@ -296,10 +337,11 @@ items:
     options: ["Pre-formed granule mediators such as histamine", "Arachidonic acid products such as leukotriene D4", "Newly made cytokines such as TNF-α and IL-4", "IgG antibodies forming immune complexes"]
     answer: 0
     why:
-      - "Correct: pre-formed granule mediators (histamine, heparin, tryptase) act within about 5 minutes."
-      - "Arachidonic acid products are newly generated over 5-30 minutes."
-      - "Cytokines take hours and drive the late-phase reaction."
-      - "IgG is not a mast cell mediator."
+      - "Correct. Pre-formed granule mediators (histamine, heparin, tryptase) are released within about 5 minutes (p54, p56), so wheals appear almost at once."
+      - "Arachidonic acid products such as leukotriene D4 are newly generated over 5–30 minutes (p54)."
+      - "Cytokines such as TNF-α and IL-4 take hours and drive the late phase (p54)."
+      - "IgG is not a mast cell mediator; immune complexes are type III."
+    objective: "Mast cell mediators come in three waves: pre-formed granule mediators (~5 min), arachidonic acid products (5–30 min) and cytokines (hours)."
     src: { page: 56, quote: "Mast cell mediator release\ntriggering mechanisms:\n  allergen + specific IgE\n  direct triggers (e.g. opiates, contrast media, vancomycin)\nmediators:\n  pre-formed granule mediators (5 min): histamine, heparin, tryptase\n  newly generated: arachidonic acid (5–30 min): leukotriene-D4, prostaglandin-D2\n  cytokines (hours): TNF-α, IL-4" }
     status: unverified
   - id: rheum.L03.033
@@ -309,10 +351,11 @@ items:
     options: ["Tryptase", "Chymase", "Heparin", "Serotonin"]
     answer: 0
     why:
-      - "Correct: tryptase is the protease that activates complement (C3)."
-      - "Chymase increases mucus secretion."
-      - "Heparin is an anticoagulant that modulates tryptase."
-      - "Serotonin raises permeability and aggregates platelets; it is not a protease."
+      - "Correct. Tryptase is the pre-formed mast cell protease that activates complement C3 (p56); a raised serum tryptase supports mast cell activation."
+      - "Chymase increases mucus secretion (p56)."
+      - "Heparin is an anticoagulant that modulates tryptase (p56), not a protease."
+      - "Serotonin raises permeability and aggregates platelets but is not a protease."
+    objective: "Tryptase is the mast cell protease that activates C3; chymase increases mucus secretion."
     src: { page: 56, quote: "Mast cell granule contents\n| Mediator | | Action |\n|---|---|---|\n| Primary | Histamine | Increased capillary permeability, vasodilation, smooth muscle contraction |\n| Primary | Serotonin | Increased capillary permeability, vasodilation, smooth muscle contraction, platelet aggregation |\n| Primary | Heparin | Anticoagulation, modulates tryptase |\n| Primary | Proteases: Tryptase | Activates complement (C3) |\n| Primary | Proteases: Chymase | Increased mucus secretion |\n| Primary | Eosinophil chemotactic factor | Chemotactic (cells move towards site of production) for eosinophils |\n| Primary | Neutrophil chemotactic factor | Chemotactic for neutrophils |\n| Primary | Acid hydrolases | Degradation of extracellular matrix |\n| Primary | Platelet-activating factor | Platelet aggregation and activation, increased capillary permeability, vasodilation, chemotactic for leukocytes, neutrophil activation |\n| Secondary | Leukotrienes (C4, D4, B4) | Vasodilation, smooth muscle contraction, mucus secretion, chemotactic for neutrophils |\n| Secondary | Prostaglandins (D2) | Vasodilation, smooth muscle contraction, chemotactic for neutrophils, potentiation of other mediators |\n| Secondary | Bradykinin | Increased capillary permeability, vasodilation, smooth muscle contraction, stimulation of pain nerve endings |\n| Secondary | Cytokines | Various |" }
     status: unverified
   - id: rheum.L03.034
@@ -322,10 +365,11 @@ items:
     options: ["Directly, without IgE", "IgE cross-linking after sensitization", "Immune complex deposition", "Th1 macrophage activation"]
     answer: 0
     why:
-      - "Correct: opiates, contrast media and vancomycin are direct triggers of mast cell mediator release."
-      - "IgE cross-linking needs prior sensitization, which he lacks."
-      - "Immune complexes are type III and take days."
-      - "Macrophage activation is type IV and takes 24-72 hours."
+      - "Correct. Opiates, contrast media and vancomycin trigger mast cell mediator release directly, without IgE (p54, p56), so it can happen on first exposure."
+      - "IgE cross-linking needs prior sensitisation (p55), which he lacks."
+      - "Immune-complex disease is type III and takes days."
+      - "Macrophage activation by Th1 cells is type IV and takes 24–72 hours."
+    objective: "Contrast media, opiates and vancomycin can activate mast cells directly, without IgE or prior exposure."
     src: { page: 56, quote: "Mast cell mediator release\ntriggering mechanisms:\n  allergen + specific IgE\n  direct triggers (e.g. opiates, contrast media, vancomycin)\nmediators:\n  pre-formed granule mediators (5 min): histamine, heparin, tryptase\n  newly generated: arachidonic acid (5–30 min): leukotriene-D4, prostaglandin-D2\n  cytokines (hours): TNF-α, IL-4" }
     status: unverified
   - id: rheum.L03.035
@@ -343,10 +387,11 @@ items:
     options: ["Cytokines causing inflammation (late-phase reaction)", "A second release of preformed histamine from mast cells", "Immune complexes fixing complement in the airway wall", "CD8 T cell cytolysis of the airway epithelial cells"]
     answer: 0
     why:
-      - "Correct: mast cell cytokines drive inflammation, the late-phase reaction."
-      - "Histamine and lipid mediators give the immediate vascular and smooth muscle response."
-      - "Immune complexes are type III, not a type I late phase."
-      - "CD8 cytolysis is a type IV mechanism."
+      - "Correct. Mast cell cytokines (hours) cause inflammation, the late-phase reaction (p56–57), which explains wheeze returning hours after the immediate response."
+      - "Pre-formed histamine and lipid mediators give the immediate vascular and smooth muscle response (p56), not the later wave."
+      - "Immune complexes are type III, not the late phase of a type I reaction."
+      - "CD8 T cell killing is a type IV mechanism."
+    objective: "The late-phase reaction of type I hypersensitivity, hours later, is driven by mast cell cytokines causing inflammation."
     src: { page: 57, quote: "IgE-coated resting mast cell (IgE, FcεRI, Allergen) → Antigen-activated mast cell (Antigen–cross-linked IgE/FcεRI):\n  Histamine/lipid mediators → Vascular/smooth muscle response: immediate reaction\n  Cytokines → Inflammation: late-phase reaction" }
     status: unverified
   - id: rheum.L03.037
@@ -362,6 +407,7 @@ items:
     blanks: [[0, 1], [1, 1], [2, 1], [3, 1]]
     src: { page: 58, quote: "Figure: mediators of the activated mast cell (or basophil) and the eosinophil\n| Cell | Mediator | Effect |\n|---|---|---|\n| Activated mast cell (or basophil) | Biogenic amines (e.g., histamines); Lipid mediators (e.g., PAF, PGD2, LTC4) | Vascular leak; Broncho-constriction; Intestinal hypermotility |\n| | Cytokines (e.g., TNF); Lipid mediators (e.g., PAF, PGD2, LTC4) | Inflammation |\n| | Enzymes (e.g., tryptase) | Tissue damage |\n| Eosinophil | Cationic granule proteins (e.g., major basic protein, eosinophil cationic protein) | Killing of parasites and host cells |\n| | Enzymes (e.g., eosinophil peroxidase) | Tissue damage |" }
     status: unverified
+    tags: [high-yield]
   - id: rheum.L03.038
     kind: card
     topic: mediators
@@ -440,10 +486,11 @@ items:
     options: ["Adrenaline immediately", "Oral antihistamine and observe", "Skin prick test", "Oral prednisolone"]
     answer: 0
     why:
-      - "Correct: anaphylaxis with bronchiolar constriction is lethal; give adrenaline immediately."
-      - "Antihistamines are too slow and too weak to reverse shock."
-      - "Allergy testing identifies the allergen later; it does not treat the reaction."
+      - "Correct. Anaphylaxis can kill within minutes, and bronchiolar constriction with shock is reversed by adrenaline given immediately (p59)."
+      - "Antihistamines are too slow and too weak to reverse shock and stridor; they come after adrenaline."
+      - "Skin prick testing identifies the allergen later; it does not treat the reaction."
       - "Steroids act over hours and do not reverse shock."
+    objective: "Anaphylaxis with airway compromise or shock is treated first with immediate adrenaline."
     src: { page: 59, quote: "Constriction of the bronchioles- lethal--Give adrenaline immediately." }
     status: unverified
   - id: rheum.L03.048
@@ -453,10 +500,11 @@ items:
     options: ["Type I", "Type II", "Type III", "Type IV"]
     answer: 0
     why:
-      - "Correct: rapid reaction on re-exposure after sensitization, with urticaria, is IgE-mediated type I (food allergy, seafood)."
-      - "Type II destroys cells carrying antigen, such as red cells; it does not cause urticaria in minutes."
-      - "Type III immune complex disease, like serum sickness, takes days."
-      - "Type IV reactions take 24-72 hours."
+      - "Correct. A rapid reaction on re-exposure after an earlier sensitising exposure, with urticaria and angioedema, is IgE-mediated type I hypersensitivity; seafood is a classic trigger (p58–59)."
+      - "Type II destroys cells carrying antigen, such as red cells (p61); it does not cause urticaria in minutes."
+      - "Type III, such as serum sickness, takes days (p65)."
+      - "Type IV takes 24–72 hours (p66)."
+    objective: "Urticaria and angioedema within minutes of re-exposure to a food allergen is IgE-mediated type I hypersensitivity."
     src: { page: 58, quote: "Localized Atopy: specific target tissue such as the skin or bronchial passages:\n  Hay fever (allergic rhinitis).\n  Asthma.\n  Urticaria.\n  Atopic dermatitis (eczema).\n  Food allergies." }
     status: unverified
   # ---------- p59-60: diagnosis and therapy ----------
@@ -488,23 +536,29 @@ items:
     options: ["RAST", "RIST", "Complement C3 and C4", "ESR"]
     answer: 0
     why:
-      - "Correct: RAST uses a panel of purified allergens to identify the allergen binding her IgE."
-      - "RIST measures total IgE only and cannot name the allergen."
-      - "Complement levels fall in type III disease, not in allergic rhinitis."
+      - "Correct. RAST tests the patient's IgE against a panel of purified allergens, so it identifies which allergen she reacts to (p60)."
+      - "RIST measures total IgE only and cannot name the allergen (p59–60)."
+      - "Complement falls in type III disease, not allergic rhinitis."
       - "ESR is non-specific."
+    objective: "RAST identifies the specific allergen; RIST measures total IgE."
     src: { page: 60, quote: "The RAST(radioallergosorbent test) uses these purified allergens in a panel to screen serum samples from the pt and identify the allergen by binding to circulating IgE." }
     status: unverified
   - id: rheum.L03.053
     kind: mcq
     topic: type1-tx
     stem: "A 30-year-old Egyptian farmer has a very high total serum IgE on RIST but no allergic symptoms. Which differential does the book name for a raised total IgE?"
-    options: ["Helminth worm infection", "Multiple myeloma", "Hepatitis C", "Iron deficiency"]
+    options:
+      - "Helminth worm infection"
+      - "Multiple myeloma of plasma cells"
+      - "Chronic hepatitis C infection"
+      - "Iron deficiency anaemia"
     answer: 0
     why:
-      - "Correct: the book's differential for high total IgE is helminth worm infection and Hodgkin's lymphoma."
-      - "Myeloma is a monoclonal plasma cell disorder, not the book's IgE differential."
-      - "Hepatitis C is not listed for raised IgE."
+      - "Correct. The book's differential for a raised total IgE on RIST is helminth (worm) infection and Hodgkin's lymphoma (p59), which matters in an Egyptian farmer without allergy."
+      - "Myeloma is a monoclonal plasma cell disorder, not the book's differential for raised IgE."
+      - "Hepatitis C is not listed as a cause of raised IgE."
       - "Iron deficiency is not a cause of raised IgE."
+    objective: "A raised total IgE without allergy suggests helminth infection (or Hodgkin's lymphoma)."
     src: { page: 59, quote: "Allergy testing= identify allergen.\n  Blood sample for RIST (radioimmunosorbent test).\n  The serum of patient is analyzed for the presence of total circulating IgE antibodies.\n  DD: helminth worm infections, Hodgkins lymphoma." }
     status: unverified
   - id: rheum.L03.054
@@ -569,10 +623,11 @@ items:
     options: ["Omalizumab", "Montelukast", "Cromoglycate", "Salbutamol"]
     answer: 0
     why:
-      - "Correct: omalizumab selectively binds circulating IgE."
-      - "Montelukast blocks leukotrienes, not IgE."
-      - "Cromones stabilise mast cells; they do not bind IgE."
+      - "Correct. Omalizumab selectively binds circulating IgE, so less IgE reaches FcεRI on mast cells (p60)."
+      - "Montelukast blocks leukotriene receptors, not IgE."
+      - "Cromoglycate stabilises mast cells; it does not bind IgE."
       - "Salbutamol is a bronchodilator."
+    objective: "Omalizumab binds circulating IgE and interferes with IgE/FcεRI signalling in severe allergic asthma."
     src: { page: 60, quote: "Interference with IgE/Fc-8 R1 signalling:omalizumab that selectively binds to circulating IgE." }
     status: unverified
   - id: rheum.L03.062
@@ -582,10 +637,11 @@ items:
     options: ["Hyposensitization", "Deviation of T cells to Th1 with IL-12", "Gene therapy", "Anti-allergy vaccine"]
     answer: 0
     why:
-      - "Correct: hyposensitization is SC injections of ever-increasing purified allergen every week or month for years."
-      - "Th2 to Th1 deviation is a different, cytokine-based strategy."
+      - "Correct. Hyposensitisation is subcutaneous injection of ever-increasing doses of purified allergen, weekly then monthly, for years (p60)."
+      - "Deviating T cells from Th2 to Th1 with cytokines is a separate, newer strategy in the book's list."
       - "Gene therapy is listed as a separate future approach."
-      - "Anti-allergy vaccines are listed separately from classic hyposensitization."
+      - "Anti-allergy vaccines are listed separately from classic hyposensitisation."
+    objective: "Hyposensitisation (allergen immunotherapy) is repeated subcutaneous injection of increasing allergen doses over years."
     src: { page: 60, quote: "Hyposensitization: SC injections of ever increasing amounts of purified allergen every week or month for several years." }
     status: unverified
   # ---------- p61-63: type II ----------
@@ -662,10 +718,11 @@ items:
     options: ["They stimulate the receptor without ligand", "They block the receptor", "They form immune complexes in the glomeruli", "They activate macrophages through Th1 cells"]
     answer: 0
     why:
-      - "Correct: in Graves disease stimulating antibodies to the TSH receptor drive thyroid hormone release, a type II reaction without cell injury."
-      - "Blocking antibodies are the myasthenia gravis pattern."
-      - "Immune complex deposition is type III."
-      - "Macrophage activation by T cells is type IV."
+      - "Correct. In Graves disease stimulating antibodies against the TSH receptor drive thyroid hormone release without TSH (p63): type II hypersensitivity without cell injury."
+      - "Blocking receptor antibodies are the myasthenia gravis pattern (p63)."
+      - "Immune-complex deposition in glomeruli is type III."
+      - "T-cell activation of macrophages is type IV."
+    objective: "Graves disease is type II hypersensitivity in which antibodies stimulate the TSH receptor."
     src: { page: 63, quote: "Several disease are caused by antibody directed against cell surface receptors which can stimulate or block the receptor. In Graves disease stimulating antibodies are directed against the receptor for TSH.\n  In myasthenia gravis blocking antibodies are directed against the Ach receptor." }
     status: unverified
   - id: rheum.L03.072
@@ -675,10 +732,11 @@ items:
     options: ["Blocking antibodies against the ACh receptor", "Stimulating antibodies against the TSH receptor", "IgE cross-linked on mast cells by an antigen", "CD8 T cell killing of the muscle fibres"]
     answer: 0
     why:
-      - "Correct: in myasthenia gravis blocking antibodies are directed against the ACh receptor."
-      - "Stimulating TSH receptor antibodies cause Graves disease."
+      - "Correct. In myasthenia gravis blocking antibodies are directed against the acetylcholine receptor (p63), so acetylcholine cannot signal and weakness is fatigable."
+      - "Stimulating TSH receptor antibodies cause Graves disease (p63)."
       - "IgE on mast cells is type I."
-      - "CD8 cytolysis is type IV and is not the book's mechanism for myasthenia."
+      - "CD8 T-cell killing is type IV and is not the book's myasthenia mechanism."
+    objective: "Myasthenia gravis is type II hypersensitivity with blocking antibodies against the acetylcholine receptor."
     src: { page: 63, quote: "Several disease are caused by antibody directed against cell surface receptors which can stimulate or block the receptor. In Graves disease stimulating antibodies are directed against the receptor for TSH.\n  In myasthenia gravis blocking antibodies are directed against the Ach receptor." }
     status: unverified
   - id: rheum.L03.073
@@ -687,15 +745,16 @@ items:
     stem: "Minutes after a unit of blood is started, a patient develops fever, loin pain and dark urine; the unit was ABO incompatible. Which mechanism destroys the red cells?"
     options:
       - "IgM/IgG binding red cell antigens and activating complement (type II)"
-      - "IgE on mast cells releasing histamine (type I)"
-      - "Circulating immune complexes deposited in vessels (type III)"
-      - "Sensitized Th cells releasing cytokines (type IV)"
+      - "IgE on mast cells releasing histamine into the circulation (type I)"
+      - "Circulating immune complexes deposited in the vessel walls (type III)"
+      - "Sensitised T helper cells releasing cytokines in the tissues (type IV)"
     answer: 0
     why:
-      - "Correct: incompatible transfusion is a type II reaction in which complement is activated and cells are destroyed."
-      - "Type I gives urticaria and bronchospasm, not haemolysis."
-      - "Type III complexes form from soluble antigen, not cell surface antigen."
-      - "Type IV takes 24-72 hours."
+      - "Correct. ABO-incompatible transfusion is the book's example of type II in which complement is activated and cells are destroyed (p63); pre-formed antibodies lyse the donor red cells within minutes."
+      - "Type I gives urticaria, bronchospasm and shock, not haemolysis with dark urine."
+      - "Type III complexes form from soluble antigen, not from antigen fixed on red cells."
+      - "Type IV takes 24–72 hours."
+    objective: "ABO-incompatible transfusion is type II hypersensitivity: antibody to red cell antigens activates complement and lyses the cells."
     src: { page: 63, quote: "Examples of type II reactions in which complement is activated and cells are destroyed:\n  Incompatible blood transfusions, haemolytic disease of the newborn, autoimmune haemolytic anaemia." }
     status: unverified
   - id: rheum.L03.074
@@ -705,10 +764,11 @@ items:
     options: ["ADCC", "Classical complement lysis", "Opsonization and phagocytosis", "Delayed-type hypersensitivity"]
     answer: 0
     why:
-      - "Correct: antibody-dependent cell-mediated cytotoxicity is done by NK cells."
-      - "Classical complement lysis needs complement, which is absent here."
-      - "Opsonization leads to engulfment by phagocytes, not NK killing."
-      - "DTH is T cell and macrophage mediated with no antibody."
+      - "Correct. Antibody-dependent cell-mediated cytotoxicity is killing of IgG-coated cells by NK cells binding the Fc portion (p61–62), with no complement."
+      - "Classical complement lysis needs complement, which is absent here (p62)."
+      - "Opsonisation leads to engulfment by phagocytes, not NK killing (p62)."
+      - "Delayed-type hypersensitivity is T cell and macrophage mediated with no antibody."
+    objective: "ADCC is NK cell killing of IgG-coated target cells through Fc receptors, without complement."
     src: { page: 61, quote: "Type II HS occurs when antibody specific for cell surface antigen is produced. Cell destruction can then result via:\n* Phagocytosis.\n* Complement activation.\n* Antibody dependent cell-mediated cytotoxicity.\nThe immune mechanisms of type II HS reactions. Antibody bound to cells.\nResults in cell death via: 1) complement 2) phagocytes 3) NK cells antibody.\nDependent cell mediated cytotoxicity-ADCC." }
     status: unverified
   # ---------- p63-65: type III ----------
@@ -785,10 +845,11 @@ items:
     options: ["Arthus reaction (localized type III)", "Serum sickness (systemic type III)", "Tuberculin reaction (delayed type IV)", "Urticaria (immediate type I)"]
     answer: 0
     why:
-      - "Correct: localized type III with complexes deposited where antibody and antigen first meet is the Arthus reaction."
-      - "Serum sickness is systemic, with circulating complexes and fever, arthritis and GN."
-      - "Type IV skin reactions take 24-72 hours and are T cell mediated."
-      - "Urticaria develops within minutes and is IgE-mediated."
+      - "Correct. A localised type III reaction, with complexes deposited at the site where antigen and antibody first meet, peaking over hours, is the Arthus reaction (p65)."
+      - "Serum sickness is the systemic type III reaction, with circulating complexes, fever, arthritis and GN (p65)."
+      - "Tuberculin-type reactions are type IV, T cell mediated and take 24–72 hours (p66)."
+      - "Urticaria is IgE mediated and develops within minutes."
+    objective: "The Arthus reaction is localised type III hypersensitivity at the injection site; serum sickness is systemic type III."
     src: { page: 65, quote: "Localized Type III HS: ICs involved are deposited only where antibody and antigen first encounter one another the ICs do not circulate systemically. Only local tissue damage characterized by pain, redness and swelling = Arthus reaction." }
     status: unverified
   - id: rheum.L03.085
@@ -798,23 +859,29 @@ items:
     options: ["Serum sickness", "Anaphylaxis", "Arthus reaction", "Contact dermatitis"]
     answer: 0
     why:
-      - "Correct: serum sickness, the prototypical systemic type III, follows large doses of anti-tetanus antitoxin with fever, rash, arthritis and GN."
+      - "Correct. Serum sickness, the prototypical systemic type III reaction, follows large doses of foreign antiserum such as anti-tetanus antitoxin, with fever, rash, arthritis and GN after about 1–2 weeks (p65)."
       - "Anaphylaxis comes within minutes, with shock and bronchospasm."
-      - "The Arthus reaction is localized to the injection site."
+      - "The Arthus reaction is confined to the injection site (p65)."
       - "Contact dermatitis is a type IV skin reaction."
+    objective: "Fever, rash, arthritis and proteinuria 1–2 weeks after foreign antiserum is serum sickness (systemic type III)."
     src: { page: 65, quote: "Pts given large quantities of anti-tetanus anti-toxins." }
     status: unverified
   - id: rheum.L03.086
     kind: mcq
     topic: type3
     stem: "Why do circulating immune complexes favour the renal glomeruli and joints?"
-    options: ["Narrow vessels and turbulent flow trap large complexes there", "These tissues have the most mast cells", "These tissues have the most CD8 T cells", "IgE receptors are concentrated there"]
+    options:
+      - "Narrow vessels and turbulent flow trap complexes there"
+      - "These tissues contain the largest numbers of mast cells"
+      - "These tissues contain the largest numbers of cytotoxic CD8 T cells"
+      - "IgE receptors are concentrated on cells in these tissues"
     answer: 0
     why:
-      - "Correct: deposition occurs where vessels are narrow or flow changes direction, trapping large complexes."
-      - "Mast cells are the type I effector, not the reason for complex deposition."
+      - "Correct. Complexes deposit where vessels are narrow or flow is turbulent and changes direction, trapping large complexes, as in glomeruli and joints (p65)."
+      - "Mast cells are the type I effector, not the reason complexes deposit."
       - "CD8 T cells are a type IV mechanism."
-      - "IgE receptors are on mast cells and basophils and are not involved in type III."
+      - "IgE receptors are on mast cells and basophils and play no part in type III."
+    objective: "Immune complexes deposit where vessels are narrow and flow is turbulent: glomeruli, joints and arteries."
     src: { page: 65, quote: "Systemic type III HS occurs in those parts of the body that tend to trap large ICs circulating in the blood. Occurs often in site where the local blood vessels have a narrow diameter, or where there is circulatory turbulence due to change in the direction of blood flow at that site." }
     status: unverified
   # ---------- p65-66: type IV ----------
@@ -883,10 +950,11 @@ items:
       - "Type III (immune complex)"
     answer: 0
     why:
-      - "Correct: M. tuberculosis antigens induce a type IV reaction 24-72 hours after exposure."
+      - "Correct. M. tuberculosis antigens induce a type IV reaction 24–72 hours after exposure of a sensitised person (p66), seen as induration at 48–72 hours."
       - "Type I reactions appear within minutes."
       - "Type II destroys antibody-coated cells and does not give delayed induration."
-      - "Type III Arthus reactions peak within hours, not 2-3 days."
+      - "Type III Arthus reactions peak within hours, not 2–3 days (p65)."
+    objective: "The tuberculin skin test is a type IV (delayed-type) reaction read at 48–72 hours."
     src: { page: 66, quote: "Examples of antigens that induce type IV reaction intracellular pathogens such as M. TB and Leishmania." }
     status: unverified
   - id: rheum.L03.095
@@ -896,10 +964,11 @@ items:
     options: ["Macrophages", "CD4 T cells", "Neutrophils", "Eosinophils"]
     answer: 0
     why:
-      - "Correct: macrophages account for 95% of the cells involved."
-      - "CD4 Th cells start the reaction but are a small minority."
+      - "Correct. Macrophages account for about 95% of the cells in a type IV reaction (p65–66); sensitised CD4 Th cells start it but are few."
+      - "CD4 Th cells start the reaction but are a small minority of the cells (p66)."
       - "Neutrophils are the effectors of type III."
-      - "Eosinophils belong to the type I late phase."
+      - "Eosinophils belong to the late phase of type I."
+    objective: "In type IV reactions about 95% of the cells are macrophages, recruited by a small number of sensitised CD4 T cells."
     src: { page: 65, quote: "Upon first contact with antigen a subset of CD4 Th cells is activated and clonally expands this takes 1-2 wks. Upon subsequent encounter with the same antigen sensitized Th cells secrete cytokines.These at tract and activate macrophages which account for 95% of cells involved." }
     status: unverified
   - id: rheum.L03.096
@@ -915,6 +984,7 @@ items:
     blanks: [[0, 2], [1, 2], [2, 2], [3, 1]]
     src: { page: 65, quote: "Is immunopathological damage occurring 24-72 hours after exposure of a sensitized individual to an antigen." }
     status: unverified
+    tags: [high-yield]
   - id: rheum.L03.097
     kind: essay
     topic: type1
@@ -948,19 +1018,39 @@ items:
         options: ["Type I", "Type II", "Type III", "Type IV"]
         answer: 0
         why: "Penicillin is one of the commonest anaphylaxis sensitizations; onset in minutes means IgE-mediated type I."
+        why_options:
+          - "Right: penicillin is a common anaphylaxis sensitiser, and onset within minutes means IgE-mediated type I (p59)."
+          - "Type II destroys antibody-coated cells such as red cells."
+          - "Type III takes days."
+          - "Type IV takes 24–72 hours."
       - question: What is the first drug?
         options: ["Adrenaline immediately", "IV hydrocortisone alone", "Oral cetirizine", "Montelukast"]
         answer: 0
         why: "Bronchiolar constriction is lethal: give adrenaline immediately."
+        why_options:
+          - "Right: bronchiolar constriction and shock can kill in minutes; give adrenaline immediately (p59)."
+          - "Hydrocortisone alone is too slow to reverse shock."
+          - "Oral cetirizine is too slow and too weak."
+          - "Montelukast blocks leukotrienes and does not reverse shock."
       - question: Why is her blood pressure low?
         options: ["Mediators cause rapid dilatation of blood vessels throughout the body", "Haemolysis of red cells by complement lowers the circulating volume", "Immune complexes in the glomeruli cause sudden loss of salt and water", "Macrophage granulomas in the vessel walls obstruct the blood flow"]
         answer: 0
         why: "Mast cells and basophils release mediators and vasodilators into the circulation."
+        why_options:
+          - "Right: mast cells and basophils release vasodilators into the circulation, dilating vessels throughout the body (p59)."
+          - "Complement haemolysis is type II and does not cause this vasodilation."
+          - "Glomerular complexes are type III and take days."
+          - "Granulomas are type IV and chronic."
       - reveal: "She recovers. Later a blood test shows a high serum tryptase."
         question: What does tryptase do?
         options: ["Activates complement (C3)", "Increases mucus secretion", "Anticoagulation", "Stimulates pain nerve endings"]
         answer: 0
         why: "Tryptase is a preformed mast cell protease that activates C3; chymase increases mucus."
+        why_options:
+          - "Right: tryptase is a pre-formed mast cell protease that activates C3 (p56)."
+          - "Increasing mucus secretion is chymase (p56)."
+          - "Anticoagulation is heparin's role (p56)."
+          - "Stimulating pain endings is not tryptase's book role."
     src: { page: 59, quote: "Anaphylactic shock is most frequently observed in individuals sensitized to insect stings, peanuts, seafood or penicillin." }
     status: unverified
   - id: rheum.L03.100
@@ -972,14 +1062,33 @@ items:
         options: ["Type II", "Type I", "Type III", "Type IV"]
         answer: 0
         why: "Haemolytic disease of the newborn is a type II reaction in which complement is activated and cells are destroyed."
+        why_options:
+          - "Right: haemolytic disease of the newborn is type II, with complement activation and cell destruction (p63)."
+          - "Type I is IgE on mast cells."
+          - "Type III is circulating complexes deposited in vessels."
+          - "Type IV is T cell mediated."
       - question: Which mechanisms can destroy the coated cells?
         options: ["Complement, phagocytosis and ADCC", "IgE cross-linking on mast cells", "Neutrophils at deposited complexes", "Granuloma formation"]
         answer: 0
         why: "Type II cell death is via complement, phagocytes (opsonization) and NK cells (ADCC)."
+        why_options:
+          - "Right: type II cells die by complement, phagocytosis (opsonisation) and ADCC by NK cells (p61–62)."
+          - "IgE cross-linking is type I."
+          - "Neutrophils at deposited complexes is type III."
+          - "Granulomas are type IV."
       - question: Which other condition shares this mechanism?
-        options: ["Autoimmune haemolytic anaemia", "Serum sickness", "Tuberculin reaction", "Hay fever"]
+        options:
+          - "Autoimmune haemolytic anaemia"
+          - "Serum sickness after antitoxin"
+          - "Tuberculin skin reaction at 48 h"
+          - "Seasonal hay fever (rhinitis)"
         answer: 0
         why: "Incompatible transfusion, HDN and autoimmune haemolytic anaemia are the book's complement-lysis type II examples."
+        why_options:
+          - "Right: incompatible transfusion, HDN and autoimmune haemolytic anaemia are the book's complement-lysis type II examples (p63)."
+          - "Serum sickness is systemic type III (p65)."
+          - "The tuberculin reaction is type IV (p66)."
+          - "Hay fever is localised type I (p58)."
     src: { page: 63, quote: "Examples of type II reactions in which complement is activated and cells are destroyed:\n  Incompatible blood transfusions, haemolytic disease of the newborn, autoimmune haemolytic anaemia." }
     status: unverified
   - id: rheum.L03.101
@@ -991,18 +1100,33 @@ items:
         options: ["Type III", "Type I", "Type II", "Type IV"]
         answer: 0
         why: "Drug antigen two weeks earlier, vasculitis (purpura), arthritis and GN with low complement is systemic type III (serum sickness-like)."
+        why_options:
+          - "Right: a drug antigen two weeks earlier with purpura, arthritis and GN and low complement is systemic type III (p65)."
+          - "Type I would come within minutes."
+          - "Type II attacks cell surface antigens, such as red cells."
+          - "Type IV does not consume complement or cause immune-complex vasculitis."
       - question: Why is her complement low?
         options: ["Deposited immune complexes activate and consume complement", "IgE consumes complement", "T cells secrete complement", "Mast cell heparin destroys it"]
         answer: 0
         why: "Complement- and Fc receptor-mediated recruitment of neutrophils at deposited complexes consumes complement."
+        why_options:
+          - "Right: complement- and Fc-receptor-mediated recruitment of neutrophils at deposited complexes consumes complement (p65)."
+          - "IgE does not consume complement."
+          - "T cells do not secrete complement; the liver makes most of it."
+          - "Heparin does not destroy complement."
       - question: Which trio of organs is classically involved?
         options: ["Joints, arteries and renal glomeruli", "Skin, lungs and gut only", "Thyroid, muscle and nerve", "Liver, spleen and marrow"]
         answer: 0
         why: "Joints, arteries and glomeruli trap complexes: vasculitis + arthritis + nephritis."
+        why_options:
+          - "Right: joints, arteries and glomeruli trap complexes, giving arthritis, vasculitis and nephritis (p65)."
+          - "Skin can be involved but this trio is not the classic one."
+          - "Thyroid, muscle and nerve are not the classic type III sites."
+          - "Liver, spleen and marrow clear complexes rather than trap them."
     src: { page: 65, quote: "Clinical sign: fever, weakness, rash and swelling, arthritic pain and GN." }
     update: { text: "The book prints no key. A drug antigen, a delay of 1 to 2 weeks, fever, rash, arthritis and low complement is serum sickness, the classic immune-complex (type III) reaction.", ref: "Coombs and Gell classification, 1963" }
     status: unverified
-    tags: [book-question, no-key]
+    tags: [book-question, no-key, high-yield]
   - id: rheum.L03.102
     kind: case
     topic: type4
@@ -1012,14 +1136,29 @@ items:
         options: ["Type IV", "Type I", "Type II", "Type III"]
         answer: 0
         why: "M. tuberculosis is the book's example of an antigen inducing type IV, ending in granuloma formation."
+        why_options:
+          - "Right: M. tuberculosis is the book's example of an antigen inducing type IV, ending in granuloma (p66)."
+          - "Type I is IgE-mediated and immediate."
+          - "Type II is antibody against cell surface antigen."
+          - "Type III is immune complexes."
       - question: Which cell starts the reaction?
         options: ["CD4 Th cells sensitized to the antigen", "Mast cells coated with specific IgE", "Natural killer cells of innate immunity", "Neutrophils drawn in by complement"]
         answer: 0
         why: "Sensitized CD4 Th cells secrete cytokines that attract and activate macrophages."
+        why_options:
+          - "Right: sensitised CD4 Th cells secrete cytokines that attract and activate macrophages (p66)."
+          - "IgE-coated mast cells start type I reactions."
+          - "NK cells mediate ADCC in type II."
+          - "Neutrophils drawn by complement are type III effectors."
       - question: How long after re-exposure does a type IV reaction appear?
         options: ["24-72 hours", "5 minutes", "5-30 minutes", "1-3 weeks"]
         answer: 0
         why: "Type IV damage occurs 24-72 hours after exposure of a sensitized individual."
+        why_options:
+          - "Right: type IV damage appears 24–72 hours after exposure of a sensitised person (p66)."
+          - "5 minutes is the pre-formed mediator phase of type I."
+          - "5–30 minutes is the arachidonic acid phase of type I."
+          - "1–3 weeks is the delay of serum sickness (type III)."
     src: { page: 66, quote: "Examples of antigens that induce type IV reaction intracellular pathogens such as M. TB and Leishmania." }
     status: unverified
   # ---------- book questions p67 ----------
@@ -1030,14 +1169,15 @@ items:
     options: ["Type III hypersensitivity", "Type I hypersensitivity", "Type II hypersensitivity", "Type IV hypersensitivity"]
     answer: 0
     why:
-      - "Correct: drug antigen, delay of days, vasculitis, arthritis and GN with low complement is immune complex (type III) disease."
+      - "Correct (no book key; see update). A drug antigen, a delay of about 2 weeks, fever, palpable purpura, arthritis, dark urine (GN) and low complement is immune-complex disease, type III (p65)."
       - "Type I reactions come within minutes with urticaria, bronchospasm and shock."
-      - "Type II targets cell surface antigens, for example haemolysis, not purpura with low complement and nephritis."
-      - "Type IV is T cell mediated, does not consume complement and causes no immune complex vasculitis."
+      - "Type II targets cell surface antigens, for example haemolysis, and does not give purpura with low complement and nephritis."
+      - "Type IV is T cell mediated, does not consume complement and causes no immune-complex vasculitis."
+    objective: "Fever, rash, arthritis and nephritis with low complement 1–2 weeks after a drug is serum-sickness-like type III hypersensitivity."
     src: { page: 65, quote: "Often combination of = Vasculitis + arthritis and nephritis." }
     update: { text: "The book prints no key. A drug antigen, a delay of 1 to 2 weeks, fever, rash, arthritis and low complement is serum sickness, the classic immune-complex (type III) reaction.", ref: "Coombs and Gell classification, 1963" }
     status: unverified
-    tags: [book-question, no-key]
+    tags: [book-question, no-key, high-yield]
   - id: rheum.L03.104
     kind: mcq
     topic: type3
@@ -1045,14 +1185,15 @@ items:
     options: ["Drug allergy", "Acute phase of hypersensitivity pneumonitis", "Drug-induced vasculitis", "Serum sickness"]
     answer: 0
     why:
-      - "Correct: drug allergy in the usual sense (for example penicillin anaphylaxis) is IgE-mediated type I."
-      - "The acute phase of hypersensitivity pneumonitis is an immune complex (type III) reaction to inhaled antigen."
-      - "Drug-induced vasculitis is immune complex disease from a drug antigen."
-      - "Serum sickness is the prototypical systemic type III reaction."
+      - "Correct (no book key; see update). Drug allergy in the usual sense, such as penicillin anaphylaxis or urticaria, is IgE-mediated type I, so it does not belong to type III, whose systemic prototype is serum sickness (p65)."
+      - "The acute phase of hypersensitivity pneumonitis is an immune-complex reaction to inhaled antigen, type III (p65)."
+      - "Drug-induced vasculitis is immune-complex disease from a drug antigen, type III."
+      - "Serum sickness is the prototypical systemic type III reaction (p65)."
+    objective: "Serum sickness, the Arthus reaction, drug-induced vasculitis and acute hypersensitivity pneumonitis are type III; ordinary drug allergy is type I."
     src: { page: 65, quote: "Serum sickness is the prototypical systemic type III HS." }
     update: { text: "The book prints no key. Drug allergy in the usual sense (penicillin anaphylaxis, urticaria) is IgE-mediated type I; serum sickness, Arthus reaction and immune-complex vasculitis are type III.", ref: "Coombs and Gell classification, 1963" }
     status: unverified
-    tags: [book-question, no-key]
+    tags: [book-question, no-key, high-yield]
   # ---------- #1154: recognition items on the book's pictures ----------
   - id: rheum.L03.105
     kind: card

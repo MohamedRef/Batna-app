@@ -10,8 +10,9 @@
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, normals, num, show};
 
 const NA: super::Field = num("na_meq_l", "Sodium", "mEq/L", 90.0, 200.0, 1.0).normal_as(normals::SODIUM);
-const GLUCOSE: super::Field =
-    num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 3000.0, 1.0).normal_as(normals::GLUCOSE_MG_DL);
+const GLUCOSE: super::Field = num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 3000.0, 1.0)
+    .normal_as(normals::GLUCOSE_MG_DL)
+    .hint("Random glucose; a fasting normal is 70–99 mg/dL.");
 
 pub const CORRECTED_NA: CalcSpec = CalcSpec {
     id: "corrected_sodium",
@@ -60,7 +61,20 @@ fn corrected_sodium(i: &Inputs) -> Result<Outcome, CalcError> {
             Part::new("Measured Na", na),
             Part::new("+ 0.016 × (glucose − 100)", (add * 10.0).round() / 10.0),
         ],
-        notes: Vec::new(),
+        // Hillier et al., Am J Med 1999: 2.4 mEq/L per 100 mg/dL, above all
+        // when glucose is over 400 (the JBDS uses it).
+        notes: if glucose > 400.0 {
+            let hillier = ((na + 0.024 * (glucose - 100.0)) * 10.0).round() / 10.0;
+            vec![format!(
+                "Glucose above 400: Hillier 1999 corrects by 2.4 mEq/L per 100 mg/dL, giving {} mEq/L; the \
+                 book uses Katz's 1.6 (p. 189).",
+                show(hillier, 1)
+            )]
+        } else {
+            vec!["Hillier 1999 corrects by 2.4 mEq/L per 100 mg/dL, mainly when glucose is above 400; the book \
+                  uses Katz's 1.6 (p. 189)."
+                .to_owned()]
+        },
     })
 }
 

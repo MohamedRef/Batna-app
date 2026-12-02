@@ -440,6 +440,7 @@ mod tests {
                     options: vec!["Paracentesis".into(), "CT".into()],
                     answer: Some(0),
                     why: "".into(),
+                    why_options: vec![],
                 },
                 CaseStep {
                     reveal: None,
@@ -447,6 +448,7 @@ mod tests {
                     options: vec![],
                     answer: None,
                     why: "".into(),
+                    why_options: vec![],
                 },
             ],
         }

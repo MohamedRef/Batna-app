@@ -29,7 +29,9 @@ pub const SPEC: CalcSpec = CalcSpec {
     fields: &[
         choice("encephalopathy", "Encephalopathy", HE),
         choice("ascites", "Ascites", ASCITES),
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
         num("albumin_g_dl", "Albumin", "g/dL", 0.5, 6.0, 0.1).normal_as(normals::ALBUMIN_G_DL),
         num("pt_prolonged_s", "Prothrombin time, seconds prolonged", "s", 0.0, 60.0, 0.5)
             .optional()
@@ -137,7 +139,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Vaccinate against hepatitis A and B, pneumococcus, and influenza every year (p. 15)",
                 "Diet: 35–40 kcal/kg and protein 1.2–1.5 g/kg a day (p. 15)",
             ],
-            dd: &[],
+            dd: &[
+                "Find the cause of the cirrhosis: hepatitis B and C, alcohol, MASLD, autoimmune hepatitis, PBC or PSC, Wilson disease, haemochromatosis, alpha-1 antitrypsin, Budd-Chiari or cardiac congestion",
+                "A low albumin or long PT from outside the liver: nephrotic syndrome, malnutrition, vitamin K deficiency or warfarin (Lecture 8, p. 140)",
+            ],
         },
     ),
     (

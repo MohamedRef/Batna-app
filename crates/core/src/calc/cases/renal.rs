@@ -291,5 +291,49 @@ pub fn tables() -> Vec<Table> {
             .score(90.0, 1e-9)
             .edge("FDA 2024: below 15 kidney failure", ins![age_years: 80, weight_kg: 60, creatinine_mg_dl: 5.0, sex: "male"], "cockcroft_gault.failure")
             .score(10.0, 1e-9),
+        Table::new("kfre", &["kfre.low", "kfre.refer", "kfre.mdt", "kfre.plan_krt"])
+            .paper(
+                "Tangri 2016 formula: man 60, eGFR 30, ACR 300 mg/g → 5-year 20.9%, 2-year 5.9%",
+                ins![age_years: 60, sex: "male", egfr: 30, acr_mg_g: 300],
+                "kfre.refer",
+            )
+            .score(20.86, 0.05)
+            .noted("2-year risk 5.9%")
+            .paper("woman 50, eGFR 55, ACR 30 → 5-year 0.5%", ins![age_years: 50, sex: "female", egfr: 55, acr_mg_g: 30], "kfre.low")
+            .paper("man 60, eGFR 24, ACR 300 → 2-year 11.1%", ins![age_years: 60, sex: "male", egfr: 24, acr_mg_g: 300], "kfre.mdt")
+            .cut(
+                "eGFR 11 / 10: 2-year 39.4% / 42.9% (≥ 40% plan access)",
+                ins![age_years: 60, sex: "male", acr_mg_g: 300],
+                "egfr",
+                (11.0, "kfre.mdt"),
+                (10.0, "kfre.plan_krt"),
+            ),
+        Table::new("kt_v_pd", &["kt_v_pd.low", "kt_v_pd.minimum", "kt_v_pd.target"])
+            .paper(
+                "Watson V 40.02 L (man 50, 175 cm, 70 kg); D/P 0.9 × 10 L × 7 / V = 1.574",
+                ins![dialysate_urea: 54, plasma_urea: 60, drained_l: 10, sex: "male", age_years: 50, height_cm: 175, weight_kg: 70],
+                "kt_v_pd.low",
+            )
+            .score(1.574, 0.001)
+            .paper(
+                "plus residual urine 600/60 × 0.5 L × 7 / V = 0.875: 2.449",
+                ins![dialysate_urea: 54, plasma_urea: 60, drained_l: 10, urine_urea: 600, urine_l: 0.5, sex: "male", age_years: 50, height_cm: 175, weight_kg: 70],
+                "kt_v_pd.target",
+            )
+            .score(2.449, 0.002)
+            .cut(
+                "10.7 / 10.8 L drained: 1.68 / 1.70 (ISPD minimum 1.7)",
+                ins![dialysate_urea: 54, plasma_urea: 60, sex: "male", age_years: 50, height_cm: 175, weight_kg: 70],
+                "drained_l",
+                (10.7, "kt_v_pd.low"),
+                (10.8, "kt_v_pd.minimum"),
+            )
+            .cut(
+                "12.6 / 12.8 L drained: 1.98 / 2.02 (book aim 2)",
+                ins![dialysate_urea: 54, plasma_urea: 60, sex: "male", age_years: 50, height_cm: 175, weight_kg: 70],
+                "drained_l",
+                (12.6, "kt_v_pd.minimum"),
+                (12.8, "kt_v_pd.target"),
+            ),
     ]
 }

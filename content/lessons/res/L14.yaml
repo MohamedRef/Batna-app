@@ -458,18 +458,18 @@ lessons:
       | Total | 100 | 900 | 1,000 |
       Sensitivity = 80/100 = 80%
       Specificity = 800/900 = 89%
-    question: In the slide's table (a 80, b 100, c 20, d 800), what is the specificity?
+    question: "A new table: a 30, b 17, c 10, d 153 (210 people). What is the specificity?"
     options:
-    - 800/900 = 89%
-    - 800/820 = 97.6%
-    - 80/100 = 80%
-    - 880/1000 = 88%
+    - "153/170 = 90%"
+    - "153/163 = 93.9%"
+    - "30/40 = 75%"
+    - "183/210 = 87.1%"
     answer: 0
     why:
-    - 'صح: من عمود الـ no disease (900)، الـ negatives الصح 800.'
-    - 'ده الـ NPV: قسمت على صف الـ negatives بدل عمود الأصحاء.'
-    - دي الـ sensitivity.
-    - دي الـ accuracy (a+d)/n.
+    - "صح: من عمود الـ no disease (b + d = 170)، الـ negatives الصح 153."
+    - "ده الـ NPV: قسمت على صف الـ negatives (c + d) بدل عمود الأصحاء."
+    - "دي الـ sensitivity: a ÷ (a + c)."
+    - "دي الـ accuracy: (a + d) ÷ n."
   - kind: aside
     page: 15
     quote: |-
@@ -525,8 +525,7 @@ lessons:
   - Sensitivity بتمنع الـ false negatives، specificity بتمنع الـ false positives.
   - 'الاتنين بيتحسبوا بالعمود: Se = a/(a+c)، Sp = d/(b+d).'
   - SpPin و SnNout.
-  practice: [res.L14.015, res.L14.016, res.L14.017, res.L14.018, res.L14.019, res.L14.020, res.L14.021, res.L14.022, res.L14.023,
-    res.L14.024, res.L14.025, res.L14.026, res.L14.027, res.L14.028, res.L14.029, res.L14.030, res.L14.031, res.L14.032, res.L14.033]
+  practice: [res.L14.015, res.L14.016, res.L14.017, res.L14.018, res.L14.019, res.L14.020, res.L14.021, res.L14.022, res.L14.023, res.L14.024, res.L14.025, res.L14.026, res.L14.027, res.L14.028, res.L14.029, res.L14.030, res.L14.031, res.L14.032, res.L14.033, res.L14.066, res.L14.067, res.L14.068]
 - id: res.L14.lesson3
   title: 'الـ PPV والـ NPV: أقلق قد إيه من النتيجة؟'
   hook: عيانة جاتلك بـ screening positive وخايفة. تقولها إيه؟ الإجابة مش الـ sensitivity.
@@ -766,6 +765,27 @@ lessons:
     - الـ PPV بيتغير مع الـ prevalence؛ اللي ثابت هو الـ Se والـ Sp.
     - بالعكس، المرض أندر فالـ PPV أقل.
     - طول ما الـ sensitivity فوق صفر، فيه true positives.
+  - kind: case
+    page: 18
+    quote: "Positive predictive value (PPV) = a/(a+b)\n(proportion of test positives who are true positive)\nNegative predictive value (NPV) = d/(c+d)\n(proportion of test negatives who are true negative)"
+    stem: "فحص سريع للـ HCV اتجرّب على 1,000 متبرع بالدم قدّام الـ PCR (gold standard): 45 مصاب طلعوا positive و5 مصابين طلعوا negative؛ و95 سليم طلعوا positive و855 سليم طلعوا negative."
+    steps:
+    - question: "What is the sensitivity?"
+      options: ["90% (45/50)", "32% (45/140)", "95% (45 + 855 of 1,000)", "10% (5/50)"]
+      answer: 0
+      why: "الـ sensitivity من المصابين فعلًا: 45 ÷ (45 + 5) = 90%."
+    - question: "A donor tests positive. How likely is he to have HCV (PPV)?"
+      options: ["32% (45/140)", "90% (45/50)", "90% (855/950)", "5% (50/1,000)"]
+      answer: 0
+      why: "الـ PPV من الـ positives: 45 ÷ (45 + 95) = 32%. الـ test كويس بس الـ prevalence واطية (5%)، فأغلب الـ positives كاذبين."
+    - question: "What should happen to a donor who tests positive?"
+      options:
+      - "Confirm with the gold standard (PCR) before telling him he is infected"
+      - "Tell him he has hepatitis C, since the test is 90% sensitive"
+      - "Ignore the result, because two thirds of positives are false"
+      - "Repeat the same rapid test until it turns negative"
+      answer: 0
+      why: "الـ screening بيفرز بس؛ الـ positive لازم يتأكد بـ diagnostic test، خصوصًا والـ PPV 32% بس."
   - kind: try
     page: null
     quote: null
@@ -775,8 +795,7 @@ lessons:
   - Prevalence = (a+c)/n و accuracy = (a+d)/n.
   - الـ prevalence بترفع الـ PPV وتنزّل الـ NPV، والـ Se والـ Sp ثابتين.
   - معادلة السلايد 25 بتنقل الـ PPV والـ NPV لـ population تانية.
-  practice: [res.L14.034, res.L14.035, res.L14.036, res.L14.037, res.L14.038, res.L14.039, res.L14.040, res.L14.041, res.L14.042,
-    res.L14.043, res.L14.044, res.L14.045, res.L14.046, res.L14.047, res.L14.048]
+  practice: [res.L14.034, res.L14.035, res.L14.036, res.L14.037, res.L14.038, res.L14.039, res.L14.040, res.L14.041, res.L14.042, res.L14.043, res.L14.044, res.L14.045, res.L14.046, res.L14.047, res.L14.048, res.L14.069]
 - id: res.L14.lesson4
   title: تحط الـ cut-off فين؟
   hook: 'تحرّك الخط يمين، تكسب specificity وتخسر sensitivity. السؤال: أنهي غلطة أغلى؟'
@@ -1034,18 +1053,18 @@ lessons:
     quote: |-
       true positive fraction (sensitivity)
       false positive fraction (1-specificity)
-    question: 'On an ROC curve, the x-axis is:'
+    question: "A test has specificity 90% at one cut-off. Where is that cut-off plotted on the ROC x-axis?"
     options:
-    - 1 − specificity
-    - Specificity
-    - Sensitivity
-    - Prevalence
+    - "At 0.10 (1 − specificity)"
+    - "At 0.90 (the specificity)"
+    - "At the sensitivity value"
+    - "At the disease prevalence"
     answer: 0
     why:
-    - 'صح: الـ false positive fraction = 1 − specificity.'
-    - 'فخ مشهور: مش الـ specificity نفسها، ده المكمّل بتاعها.'
-    - الـ sensitivity على الـ y-axis.
-    - الـ prevalence مش على الـ ROC أصلًا.
+    - "صح: الـ x-axis = false positive fraction = 1 − 0.90 = 0.10."
+    - "فخ: مش الـ specificity نفسها، المكمّل بتاعها."
+    - "الـ sensitivity على الـ y-axis."
+    - "الـ prevalence مش على الـ ROC."
   - kind: reveal
     page: 27
     quote: random guessing

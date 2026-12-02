@@ -97,7 +97,17 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         meaning: meaning.to_owned(),
         page: Some(309),
         parts,
-        notes: Vec::new(),
+        // Laursen et al., Gastroenterology 2015 (and ESGE 2021): from 7 the
+        // need for endoscopic treatment or transfusion climbs steeply.
+        notes: if total >= 7.0 {
+            vec![
+                "7 or more: high risk of needing endoscopic treatment, transfusion or surgery (Laursen 2015): \
+                 urgent endoscopy after resuscitation."
+                    .to_owned(),
+            ]
+        } else {
+            Vec::new()
+        },
     })
 }
 
@@ -121,7 +131,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Admit and resuscitate with saline or Ringer's lactate; ICU for haematemesis, shock, persistent instability, serious illness or advanced liver disease (p. 302)",
                 "Transfuse below Hb 7 g/dL to 7–9; with cardiovascular disease below 8, to 10 (p. 303)",
                 "PPI: 80 mg IV, then 8 mg/h (or 40 mg every 12 h) (p. 304)",
-                "Endoscopy within 24 h; within 12 h if bleeding actively or varices are suspected (p. 305)",
+                "Endoscopy within 24 h; within 12 h if bleeding actively or varices are suspected (p. 305); a score of 7 or more predicts the need for endoscopic treatment (Laursen 2015)",
                 "Suspected varices: terlipressin, somatostatin or octreotide, plus ceftriaxone 1 g a day for up to 7 days (p. 306)",
                 "Hold warfarin (vitamin K and PCC if unstable) and DOACs; keep aspirin given for secondary prevention (pp. 303–304)",
             ],

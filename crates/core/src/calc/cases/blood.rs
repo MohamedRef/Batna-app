@@ -114,5 +114,41 @@ pub fn tables() -> Vec<Table> {
             .edge("3 majors + LDH", ins![bm_megakaryocytes_fibrosis: true, not_other_myeloid: true, clonal: true, ldh_high: true], "who_pmf.met")
             .edge("2 majors + all minors", ins![bm_megakaryocytes_fibrosis: true, not_other_myeloid: true, anaemia: true, leukocytosis: true, splenomegaly: true, ldh_high: true, leukoerythroblastosis: true], "who_pmf.not_met")
             .edge("3 majors + anaemia", ins![bm_megakaryocytes_fibrosis: true, not_other_myeloid: true, clonal: true, anaemia: true], "who_pmf.met"),
+        Table::new("r_iss", &["r_iss.1", "r_iss.2", "r_iss.3"])
+            .paper(
+                "Palumbo 2015: β2M 2.5 mg/L, albumin 4.0, normal LDH, standard-risk FISH → stage I",
+                ins![beta2m_mg_l: 2.5, albumin_g_dl: 4.0],
+                "r_iss.1",
+            )
+            .paper(
+                "Palumbo 2015: β2M 7 mg/L with del(17p) → stage III",
+                ins![beta2m_mg_l: 7.0, albumin_g_dl: 3.0, high_risk_cytogenetics: true],
+                "r_iss.3",
+            )
+            .paper("ISS III without a high LDH or high-risk FISH → stage II", ins![beta2m_mg_l: 7.0, albumin_g_dl: 3.0], "r_iss.2")
+            .cut(
+                "β2M 5.4 / 5.5 mg/L with a high LDH (ISS III ≥ 5.5)",
+                ins![albumin_g_dl: 3.0, ldh_high: true],
+                "beta2m_mg_l",
+                (5.4, "r_iss.2"),
+                (5.5, "r_iss.3"),
+            )
+            .cut("albumin 3.4 / 3.5 g/dL with β2M 3.0 (ISS I ≥ 3.5)", ins![beta2m_mg_l: 3.0], "albumin_g_dl", (3.4, "r_iss.2"), (3.5, "r_iss.1")),
+        Table::new("dipss", &["dipss.low", "dipss.int1", "dipss.int2", "dipss.high"])
+            .paper(
+                "Passamonti 2010: every factor, Hb < 10 counting 2 → 6, high",
+                ins![age_years: 70, wbc_10e9_l: 30, hb_g_dl: 9.0, blasts_pct: 2, constitutional: true],
+                "dipss.high",
+            )
+            .score(6.0, 0.0)
+            .paper("none → 0, low", ins![age_years: 50, wbc_10e9_l: 8, hb_g_dl: 13.0, blasts_pct: 0], "dipss.low")
+            .paper(
+                "Hb 9 with symptoms → 3, intermediate-2; DIPSS-plus adds transfusion need",
+                ins![age_years: 50, wbc_10e9_l: 8, hb_g_dl: 9.0, blasts_pct: 0, constitutional: true, transfusion: true],
+                "dipss.int2",
+            )
+            .noted("DIPSS-plus (Gangat 2011): 3 points")
+            .cut("Hb 10.0 / 9.9 g/dL (< 10 scores 2)", ins![age_years: 50, wbc_10e9_l: 8, blasts_pct: 0], "hb_g_dl", (10.0, "dipss.low"), (9.9, "dipss.int1"))
+            .cut("age 65 / 66 (> 65 scores 1) with Hb 9 and symptoms", ins![wbc_10e9_l: 8, hb_g_dl: 9.0, blasts_pct: 0, constitutional: true], "age_years", (65.0, "dipss.int2"), (66.0, "dipss.int2")),
     ]
 }

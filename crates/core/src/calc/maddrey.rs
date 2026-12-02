@@ -15,7 +15,9 @@ pub const SPEC: CalcSpec = CalcSpec {
     fields: &[
         num("pt_s", "Prothrombin time (patient)", "s", 5.0, 120.0, 0.1).normal_as(normals::PT_S),
         num("pt_control_s", "Prothrombin time (control)", "s", 5.0, 30.0, 0.1).hint("Often 12–13 s."),
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
     ],
     source: "Maddrey 1978, Carithers 1989; AASLD 2019",
     compute,
@@ -65,7 +67,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
             next: &[
                 "Prednisolone 40 mg a day for 28 days if there is no contraindication: active infection, GI bleeding, AKI, pancreatitis (AASLD 2019; book p. 196)",
                 "Screen for infection first: blood, urine and ascitic cultures, chest X-ray (EASL 2018)",
-                "Lille score at day 4–7: 0.45 or more is no response, so stop the steroid (Louvet 2007)",
+                "Lille score at day 4–7 (the Lille calculator): 0.45 or more is no response, so stop the steroid (Louvet 2007)",
                 "Abstinence and nutrition: 35–40 kcal/kg and protein 1.2–1.5 g/kg a day (pp. 15, 196)",
                 "Non-responders: ask a transplant centre about early transplant (EASL 2018)",
             ],

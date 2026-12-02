@@ -25,7 +25,8 @@ pub const EGFR: CalcSpec = CalcSpec {
     area: Area::Renal,
     fields: &[
         num("creatinine_mg_dl", "Serum creatinine", "mg/dL", 0.1, 25.0, 0.01)
-            .normal_as(normals::CREATININE_MG_DL),
+            .normal_as(normals::CREATININE_MG_DL)
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
         num("age_years", "Age", "years", 18.0, 120.0, 1.0),
         choice("sex", "Sex", SEX),
     ],
@@ -195,6 +196,12 @@ const ALBUMINURIA_DD: &[&str] = &[
     "A transient rise with exercise, fever, urinary infection, menstruation or haematuria (Table 17, p. 30): repeat it",
 ];
 
+const HIGH_GFR_DD: &[&str] = &[
+    "Normal kidneys: no CKD without a marker of damage (albuminuria, abnormal sediment or imaging) for 3 months (p. 24)",
+    "Early diabetic kidney disease: glomerular hyperfiltration keeps the eGFR high; the ACR shows it",
+    "Overestimated eGFR with low muscle mass (cirrhosis, amputation, wasting): check cystatin C",
+];
+
 pub const GUIDES: &[(&str, Guide)] = &[
     (
         "ckd_epi_2021.g1",
@@ -202,7 +209,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
             next: &[
                 "Check the ACR and the urine: CKD at this eGFR needs a marker of kidney damage for more than 3 months (p. 24)",
             ],
-            dd: &[],
+            dd: HIGH_GFR_DD,
         },
     ),
     (
@@ -212,7 +219,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Check the ACR and the urine: CKD needs a marker of kidney damage for more than 3 months (p. 24)",
                 "Over 65, a mild fall can be age alone: the book's CKD threshold is below 45 over 65 years (p. 29)",
             ],
-            dd: &[],
+            dd: HIGH_GFR_DD,
         },
     ),
     (
@@ -263,7 +270,13 @@ pub const GUIDES: &[(&str, Guide)] = &[
     ),
     (
         "kdigo_ckd.low",
-        Guide { next: &["Screen once a year if at risk (diabetes, hypertension) (p. 32)"], dd: &[] },
+        Guide {
+            next: &["Screen once a year if at risk (diabetes, hypertension) (p. 32)"],
+            dd: &[
+                "Early diabetic kidney disease with glomerular hyperfiltration: the eGFR is high before it falls",
+                "A creatinine-based eGFR overestimates GFR with low muscle mass (cirrhosis, wasting): confirm with cystatin C",
+            ],
+        },
     ),
     (
         "kdigo_ckd.moderate",

@@ -3,10 +3,19 @@
 //! Source: the book, Lecture 9, p. 167–168. SBP: ascitic PMN ≥ 250/mm³ with
 //! or without a positive culture. Variants: culture-positive neutrocytic
 //! ascites, culture-negative neutrocytic ascites, and bacterascites (PMN
-//! < 250/mm³ with a single organism). Secondary peritonitis is suspected with
-//! total protein > 1.5 g/dL, PMN > 5,000/mm³, a polymicrobial culture, glucose
-//! < 50 mg/dL, or ascitic LDH above serum LDH. (The book prints "50 mg/l";
-//! Runyon's criterion is 50 mg/dL; see medstudy/book-issues.md.)
+//! < 250/mm³ with a single organism). The book lists the pointers to
+//! secondary peritonitis: total protein > 1.5 g/dL, PMN > 5,000/mm³, a
+//! polymicrobial culture, glucose < 50 mg/dL, ascitic LDH above serum LDH.
+//! (The book prints "50 mg/l"; Runyon's criterion is 50 mg/dL; see
+//! medstudy/book-issues.md.)
+//!
+//! The book's list comes from Runyon's criteria (Akriviadis & Runyon,
+//! Gastroenterology 1990), which need **two of three**: protein > 1 g/dL,
+//! glucose < 50 mg/dL, LDH above the serum upper limit of normal. One of them
+//! alone is common in plain SBP, so calling secondary peritonitis on it
+//! would send an ordinary SBP to CT and surgery. So the band follows Runyon
+//! (2 of 3, or a polymicrobial culture, or PMN > 5,000), and a note gives
+//! the book's wording.
 
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, choice, flag, num};
 
@@ -27,9 +36,10 @@ pub const SPEC: CalcSpec = CalcSpec {
         choice("culture", "Ascitic culture", CULTURE),
         num("protein_g_dl", "Ascitic total protein", "g/dL", 0.0, 8.0, 0.1).optional(),
         num("glucose_mg_dl", "Ascitic glucose", "mg/dL", 0.0, 500.0, 1.0).optional(),
-        flag("ldh_above_serum", "Ascitic LDH above serum LDH"),
+        flag("ldh_above_serum", "Ascitic LDH above the serum upper limit of normal")
+            .hint("Runyon: above the serum ULN; the book prints above serum LDH."),
     ],
-    source: "Book Lecture 9, p. 167–168",
+    source: "Book Lecture 9, p. 167–168; Akriviadis & Runyon 1990 (secondary peritonitis: 2 of 3 criteria)",
     compute,
 };
 
@@ -40,20 +50,23 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
 
     let protein = i.opt_num("protein_g_dl")?;
     let glucose = i.opt_num("glucose_mg_dl")?;
-    let secondary = [
-        Part::met("Total protein > 1.5 g/dL", protein.is_some_and(|p| p > 1.5)),
-        Part::met("PMN > 5,000/mm³", pmn > 5000.0),
-        Part::met("Polymicrobial culture", culture == "polymicrobial"),
+    // Runyon's three criteria: two are needed.
+    let runyon = [
+        Part::met("Total protein > 1 g/dL (Runyon; book > 1.5)", protein.is_some_and(|p| p > 1.0)),
         Part::met("Glucose < 50 mg/dL", glucose.is_some_and(|g| g < 50.0)),
-        Part::met("Ascitic LDH > serum LDH", i.get_flag("ldh_above_serum")?),
+        Part::met("Ascitic LDH > serum ULN (book: > serum LDH)", i.get_flag("ldh_above_serum")?),
     ];
-    let secondary_hits = secondary.iter().filter(|p| p.points > 0.0).count();
+    let runyon_hits = runyon.iter().filter(|p| p.points > 0.0).count();
+    let many_pmn = pmn > 5000.0;
+    let polymicrobial = culture == "polymicrobial";
 
-    let (band, label, meaning) = if neutrocytic && secondary_hits > 0 {
+    let (band, label, meaning) = if neutrocytic && (runyon_hits >= 2 || polymicrobial || many_pmn) {
         (
             "ascitic.secondary",
             "Suspect secondary peritonitis",
-            "Neutrocytic ascites with features of secondary bacterial peritonitis: look for a surgically treatable source (abscess, perforation).",
+            "Neutrocytic ascites with features of secondary bacterial peritonitis (2 of Runyon's 3 criteria, a \
+             polymicrobial culture or PMN above 5,000): look for a surgically treatable source (abscess, \
+             perforation).",
         )
     } else if neutrocytic && culture == "monomicrobial" {
         (
@@ -92,8 +105,27 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     // The PMN cut-off is on p. 167; the variants and secondary peritonitis
     // are defined on p. 168.
     let page = if matches!(band, "ascitic.sbp" | "ascitic.no_sbp") { 167 } else { 168 };
+    let mut notes = Vec::new();
+    if neutrocytic && band != "ascitic.secondary" && runyon_hits == 1 {
+        notes.push(
+            "One of Runyon's three criteria only: not enough for secondary peritonitis (it needs 2 of 3). Treat \
+             as SBP; if the patient is not improving or the PMN has not fallen by 25% at 48 h, CT for a \
+             surgical source."
+                .to_owned(),
+        );
+    }
+    if runyon_hits > 0 {
+        notes.push(
+            "The book (p. 168) prints protein > 1.5 g/dL and LDH above serum LDH, each as a single pointer; \
+             Runyon's criteria are protein > 1 g/dL, glucose < 50 mg/dL and LDH above the serum upper limit of \
+             normal, 2 of 3 needed."
+                .to_owned(),
+        );
+    }
     let mut parts = vec![Part::met("PMN ≥ 250/mm³", neutrocytic)];
-    parts.extend(secondary);
+    parts.extend(runyon);
+    parts.push(Part::met("PMN > 5,000/mm³", many_pmn));
+    parts.push(Part::met("Polymicrobial culture", polymicrobial));
     Ok(Outcome {
         score: Some(pmn),
         display: format!("{pmn:.0}/mm³"),
@@ -102,7 +134,7 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         meaning: meaning.to_owned(),
         page: Some(page),
         parts,
-        notes: Vec::new(),
+        notes,
     })
 }
 
@@ -209,7 +241,7 @@ const ALBUMIN: &str =
     "Albumin 1.5 g/kg at diagnosis and 1 g/kg on day 3, above all with AKI or jaundice (p. 169)";
 const REPEAT_TAP: &str = "Tap again at 48 h: a PMN fall of more than 25% is a response; if not, broaden cover and look for secondary peritonitis (p. 169)";
 const AFTER_SBP: &str = "After recovery: norfloxacin 400 mg or ciprofloxacin 500 mg a day as secondary prophylaxis, and consider transplant (pp. 169–170)";
-const SECONDARY: &str = "Secondary bacterial peritonitis: protein above 1.5 g/dL, PMN above 5,000, several organisms, glucose below 50 mg/dL, LDH above serum (p. 168)";
+const SECONDARY: &str = "Secondary bacterial peritonitis: 2 of Runyon's 3 (protein above 1 g/dL, glucose below 50 mg/dL, LDH above the serum upper limit), several organisms or PMN above 5,000; the book lists protein above 1.5 and LDH above serum (p. 168)";
 const NEGATIVE_CULTURE: &str = "If the culture stays negative: TB peritonitis, peritoneal carcinomatosis, fungal peritonitis (pp. 168, 170)";
 
 #[cfg(test)]
@@ -245,5 +277,26 @@ mod tests {
         .unwrap();
         assert_eq!(o.band, "ascitic.secondary");
         assert_eq!(o.parts.iter().filter(|p| p.points > 0.0).count(), 3);
+    }
+
+    // Review 2026-12-01: one Runyon criterion (protein 1.6 g/dL) is plain
+    // SBP with a note, not secondary peritonitis.
+    #[test]
+    fn one_runyon_criterion_is_not_enough() {
+        let o = compute(
+            &Inputs::new().num("pmn_per_mm3", 900.0).choice("culture", "negative").num("protein_g_dl", 1.6),
+        )
+        .unwrap();
+        assert_eq!(o.band, "ascitic.sbp_culture_negative");
+        assert!(o.notes[0].contains("2 of 3"));
+        let o = compute(
+            &Inputs::new()
+                .num("pmn_per_mm3", 900.0)
+                .choice("culture", "negative")
+                .num("protein_g_dl", 1.2)
+                .flag("ldh_above_serum", true),
+        )
+        .unwrap();
+        assert_eq!(o.band, "ascitic.secondary");
     }
 }

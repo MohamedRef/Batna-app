@@ -238,6 +238,8 @@ lessons:
           - { key: "T", text: "Turned pro-coagulant platelets" }
           - { key: "P", text: "Pre-existing vascular disease" }
         hook: "خمس أسباب للتجلط في الـ PV: الدم **تقيل**، الصفائح **كتير** و**شرسة**، والوعاء **أصلًا تعبان**."
+        remind:
+          - "hem.L10.023"
       - kind: explain
         page: 159
         title: "باقي العلامات، وكل واحدة ليه"
@@ -470,20 +472,24 @@ lessons:
       - kind: check
         page: 161
         quote: "Serum erythropoietin is low/subnormal in PRV , while normal/high in 2ry erythrocytosis."
-        question: "Hb 19 g/dL. Which result best separates PV from secondary erythrocytosis?"
-        options: ["Low serum EPO", "Raised red cell mass", "Raised hematocrit", "Normal MCV"]
-        answer: 0
-        why:
-          - "صح: الـ EPO واطي في الـ PV وعالي أو normal في الـ secondary."
-          - "الـ red cell mass عالي في الاتنين."
-          - "الـ Hct عالي في الاتنين."
-          - "الـ MCV ما بيفرقش."
         lecturer:
           - tone: tip
             text: |
               من شرح د. علام: افتكر الـ PV بجملة ==full blood, full bone marrow==: الـ CBC فيها التلات خطوط عاليين (pancytosis)، والنخاع hypercellular.
               قارنها بالـ **aplastic anaemia**: empty blood، empty marrow (hypocellular). وبالـ **hypersplenism**: empty blood، full marrow، لأن الطحال بياكل والنخاع بيعوّض (مش في الكتاب).
               والـ **ESR** في الـ PV بيبقى واطي جدًا، قريب من الصفر، من كترة الكرات (مش في الكتاب).
+        question: "A 55-year-old 2 years after a renal transplant has Hb 18.9 g/dL, normal SaO2 and a high serum EPO. What does the EPO tell you?"
+        options:
+          - "Points to secondary erythrocytosis"
+          - "Points to polycythaemia vera"
+          - "Proves apparent (relative) polycythaemia"
+          - "Is useless in erythrocytosis"
+        answer: 0
+        why:
+          - "صح: الـ EPO normal أو عالي في الـ secondary (هنا post renal transplant)، وواطي في الـ PV."
+          - "الـ PV الـ EPO فيه واطي."
+          - "الـ apparent بتتعرف بالـ red cell volume الطبيعي، مش بالـ EPO."
+          - "بالعكس، هو أحسن تحليل يفرق PV من الـ secondary."
       - kind: try
         items: [hem.L10.040, hem.L10.041, hem.L10.044, hem.L10.045, hem.L10.046]
     recap:
@@ -699,7 +705,7 @@ lessons:
       - "WHO 2016: Hb >16.5/16.0 أو Hct >49/48%، panmyelosis، JAK2؛ minor EPO واطي. 3 أو 2 + minor."
       - "Masked PV هو سبب تنزيل الـ threshold."
       - "Algorithm: JAK2 + EPO. JAK2+ EPO واطي = PV. JAK2− EPO واطي = exon 12 ونخاع، وإلا EPOR. EPO عالي = secondary."
-    practice: [hem.L10.050, hem.L10.054, hem.L10.055, hem.L10.056, hem.L10.057, hem.L10.058, hem.L10.059, hem.L10.060, hem.L10.061, hem.L10.062, hem.L10.063, hem.L10.064, hem.L10.065, hem.L10.128]
+    practice: [hem.L10.050, hem.L10.054, hem.L10.055, hem.L10.056, hem.L10.057, hem.L10.058, hem.L10.059, hem.L10.060, hem.L10.061, hem.L10.062, hem.L10.063, hem.L10.064, hem.L10.065, hem.L10.128, hem.L10.133]
   # ------------------------------------------------------------------
   # Split from lesson4 on 2026-11-13 (#828): lesson4 keeps the goal, risk,
   # venesection, hydroxyurea, IFN and 32P (pp164-166); the rest moved to lesson7.
@@ -921,13 +927,17 @@ lessons:
       - kind: check
         page: 168
         quote: "Recommendations for management of patients with PV\n  1. Venesection to maintain hematocrit < 0.45\n  2. Low-dose aspirin (unless contraindicated) a\n  3. Manage reversible thrombotic risk factors aggressively (e.g., smoking, hypertension, hypercholesterolemia, obesity)\n  4. Consider cytoreduction if\n    (i) Patient intolerant of venesection\n    (ii) Thrombocytosis develops\n    (iii) Symptomatic or progressive splenomegaly\n  5. Choice of cytoreductive therapy:\n    (i) < 40 years – interferon-α b\n    (ii) > 40 years – hydroxyurea ,c\na. Avoid aspirin while platelet count > 1500 x 10⁹/L.\nb. Anagrelide plus venesection may be useful in patients intolerant of or resistant to hydroxyurea and interferon.\nc. Consider 32P or intermittent use of busulfan if patient is elderly and outpatient attendance is impractical."
-        question: "45-year-old, JAK2+ PV, Hct 0.58, no thrombosis or risk factors. Plan?"
-        options: ["Venesection to Hct <0.45 + aspirin", "Hydroxyurea to keep Hct <0.45 + aspirin", "Radioactive phosphorus (32P) + aspirin", "Observation only, with a repeat Hct"]
+        question: "A 36-year-old woman, JAK2+ PV, Hct 0.52, smoker, no thrombosis. Plan?"
+        options:
+          - "Venesection to Hct <0.45, aspirin, stop smoking"
+          - "Hydroxyurea to keep Hct <0.45 + aspirin"
+          - "Radioactive phosphorus (32P) + aspirin"
+          - "Observation only, with a repeat Hct"
         answer: 0
         why:
-          - "صح: low risk = phlebotomy + aspirin + CV risk control."
-          - "الـ cytoreduction للـ high risk أو الـ indications."
-          - "الـ 32P leukemogenic ومش تحت 65."
+          - "صح: venesection لـ Hct أقل من 0.45، aspirin، وعالج الـ risk factors بقوة (السجاير)."
+          - "الـ cytoreduction ليها indications معينة مش موجودة هنا."
+          - "الـ 32P للكبار اللي ما يقدروش ييجوا، وleukemogenic."
           - "لازم تنزّل الـ Hct علشان التجلط."
       - kind: explain
         page: 168
@@ -951,14 +961,18 @@ lessons:
       - kind: check
         page: 168
         quote: "Recommendations for management of patients with PV\n  1. Venesection to maintain hematocrit < 0.45\n  2. Low-dose aspirin (unless contraindicated) a\n  3. Manage reversible thrombotic risk factors aggressively (e.g., smoking, hypertension, hypercholesterolemia, obesity)\n  4. Consider cytoreduction if\n    (i) Patient intolerant of venesection\n    (ii) Thrombocytosis develops\n    (iii) Symptomatic or progressive splenomegaly\n  5. Choice of cytoreductive therapy:\n    (i) < 40 years – interferon-α b\n    (ii) > 40 years – hydroxyurea ,c\na. Avoid aspirin while platelet count > 1500 x 10⁹/L.\nb. Anagrelide plus venesection may be useful in patients intolerant of or resistant to hydroxyurea and interferon.\nc. Consider 32P or intermittent use of busulfan if patient is elderly and outpatient attendance is impractical."
-        question: "PV patient on aspirin; platelets now 1,700 × 10⁹/L. What about aspirin?"
-        options: ["Hold it while platelets >1500", "Double the dose while >1500", "Continue it unchanged at the same dose", "Add clopidogrel to the aspirin"]
+        question: "A 68-year-old with PV develops thrombocytosis and needs cytoreduction; he attends clinic reliably. The book's choice?"
+        options:
+          - "Hydroxyurea"
+          - "Interferon-α"
+          - "Radioactive phosphorus (32P)"
+          - "Anagrelide alone, without venesection"
         answer: 0
         why:
-          - "صح: الكتاب بيقول ابعد عن الـ aspirin فوق 1500."
-          - "هيزوّد النزيف."
-          - "الكتاب صريح إنك توقفه."
-          - "dual antiplatelet أخطر."
+          - "صح: فوق 40 سنة الكتاب بيختار hydroxyurea، والـ thrombocytosis من دواعي الـ cytoreduction."
+          - "الـ interferon-α للي تحت 40."
+          - "الـ 32P للكبير اللي ما يقدرش ييجي العيادة، وهو بييجي بانتظام."
+          - "الـ anagrelide مع الـ venesection بس للي ما استحملش أو ما استجابش للـ hydroxyurea والـ interferon."
       - kind: figure
         page: 168
         quote: "5. Choice of cytoreductive therapy:\n    (i) < 40 years – interferon-α b\n    (ii) > 40 years – hydroxyurea ,c\na. Avoid aspirin while platelet count > 1500 x 10⁹/L.\nb. Anagrelide plus venesection may be useful in patients intolerant of or resistant to hydroxyurea and interferon.\nc. Consider 32P or intermittent use of busulfan if patient is elderly and outpatient attendance is impractical."
@@ -987,6 +1001,65 @@ lessons:
             <text x="165" y="217" text-anchor="middle" class="t-sm">Elderly, cannot attend clinic</text>
             <text x="165" y="234" text-anchor="middle" class="t-sm t-b">32P or intermittent busulfan</text>
           </svg>
+      - kind: "case"
+        page: 168
+        quote: "Criteria for risk stratification in patients with PV and risk-adapted therapy\n| Risk category | Risk variables | Therapy |\n| Low | Age <60 years old; and no thrombosis history | Phlebotomy and correction of CV risk factors, and aspirin |\n| High | Age ≥60 years old and/or thrombosis history | Cytoreduction, and correction of CV risk factors, and aspirin*, plus/minus phlebotomy† |"
+        stem: "A 52-year-old man has headaches, itching after a warm shower and a ruddy face. Hb 19.4 g/dL, Hct 0.58, platelets 520 × 10⁹/L; the spleen is palpable. SaO2 is 97%. He has never had a thrombosis."
+        steps:
+          - question: "Which two tests come first?"
+            options:
+              - "BCR-ABL and LAP score"
+              - "JAK2 V617F and serum EPO"
+              - "Hb electrophoresis and ferritin"
+              - "Chest CT and a sleep study"
+            answer: 1
+            why: "الـ algorithm بيبدأ بالـ JAK2 V617F والـ serum EPO."
+            why_options:
+              - "الـ BCR-ABL والـ LAP للـ CML؛ مشكلته الأساسية red cell mass عالي."
+              - "صح: الـ algorithm بتاع الكتاب بيبدأ بالـ JAK2 V617F والـ serum EPO."
+              - "دول بيدوّروا على Hb variant أو نقص حديد، مش سبب الـ Hb العالي."
+              - "دول بيدوّروا على hypoxia، والـ SaO2 بتاعه 97% أصلًا ضدها."
+            reveal: "JAK2 V617F is positive and serum EPO is subnormal."
+          - question: "How is his risk classified?"
+            options:
+              - "Low risk"
+              - "High risk, because Hb is over 18.5"
+              - "High risk, because the spleen is palpable"
+              - "Intermediate risk"
+            answer: 0
+            why: "تحت 60 ومفيش جلطة قبل كده = low risk."
+            why_options:
+              - "صح: تحت 60 ومفيش جلطة قبل كده = low risk."
+              - "رقم الـ Hb مش جزء من تقسيم الـ risk في الـ PV."
+              - "الطحال علامة تشخيص، مش criterion للـ risk."
+              - "تقسيم الـ PV في الكتاب low و high بس."
+          - question: "Which plan fits the book for him now?"
+            options:
+              - "Venesection to Hct <0.45 plus aspirin"
+              - "Hydroxyurea plus aspirin from the first day"
+              - "Radioactive phosphorus (32P)"
+              - "Allogeneic stem-cell transplant from a donor"
+            answer: 0
+            why: "الـ low risk: phlebotomy لحد Hct <0.45 + low-dose aspirin + التحكم في الـ CV risk factors."
+            why_options:
+              - "صح: الـ low risk بياخد phlebotomy لحد Hct <0.45 و low-dose aspirin والتحكم في الـ CV risk factors."
+              - "الـ cytoreduction للـ high risk، أو اللي مش مستحمل الفصد، أو thrombocytosis، أو طحال بيكبر."
+              - "الـ 32P بيزوّد الـ AML جامد ومش بيتدي تحت 65."
+              - "الكتاب بيقول الـ BMT is not advocated في الـ stable PV."
+            reveal: "Eighteen months later, at 54, he cannot tolerate venesection and his spleen is growing."
+          - question: "Which cytoreductive drug does the book choose at his age?"
+            options:
+              - "Interferon-alpha"
+              - "Hydroxyurea"
+              - "Busulfan"
+              - "Radioactive phosphorus (32P)"
+            answer: 1
+            why: "الكتاب: IFN تحت 40، hydroxyurea فوق 40."
+            why_options:
+              - "الـ interferon اختيار تحت 40 وفي الحمل."
+              - "صح: الكتاب بيختار hydroxyurea فوق 40 و interferon تحت 40."
+              - "الـ busulfan المتقطع للكبير اللي مش قادر ييجي العيادة."
+              - "الـ 32P للكبار بس بسبب خطر الـ leukemia."
       - kind: try
         items: [hem.L10.067, hem.L10.082, hem.L10.084, hem.L10.085, hem.L10.086]
     recap:
@@ -1305,14 +1378,18 @@ lessons:
       - kind: check
         page: 175
         quote: "Secondary polycythemia algorithm\n  Acquired\n    Hypoxia-driven: Cardiac or pulmonary disease; High altitude habitat; Smoking/CO poisoning; Sleep apnea/hypoventilation; Renal artery stenosis\n    Oxygen-independent: Drugs (androgens, Erythropoietin); Post renal transplant; Malignant tumors; Other tumors (hyperparathyroidism)\n  Congenital: Check serum erythropoietin (Epo)\n    Epo decreased → EPOR mutation\n    Epo normal or increased → Check p50\n      p50 decreased: 1. High oxygen-affinity hemoglobinopathy; 2. 2,3-BPG deficiency\n      p50 normal: 1. VHL mutation (Epo usually high); 2. PHD2/HIF2α mutations (Epo normal or elevated)"
-        question: "Healthy 25-year-old, father affected, normal SaO2, EPO high, P50 low. Cause?"
-        options: ["High-affinity hemoglobin", "EPOR mutation", "Polycythemia vera", "Chuvash polycythemia"]
+        question: "A 22-year-old with familial erythrocytosis has a LOW serum EPO, normal SaO2 and no JAK2 mutation. Cause per the algorithm?"
+        options:
+          - "EPOR mutation"
+          - "High-affinity hemoglobin"
+          - "VHL mutation"
+          - "Hypoxia from sleep apnoea"
         answer: 0
         why:
-          - "صح: dominant + EPO عالي + P50 واطي."
-          - "الـ EPOR mutation الـ EPO فيه واطي."
-          - "الـ PV الـ EPO واطي."
-          - "الـ Chuvash recessive والـ P50 طبيعي."
+          - "صح: congenital مع EPO واطي = EPO receptor mutation."
+          - "الـ high-affinity Hb الـ EPO فيه normal أو عالي والـ P50 واطي."
+          - "الـ VHL الـ EPO فيه عالي غالبًا."
+          - "الـ hypoxia بتعلّي الـ EPO، والـ SaO2 طبيعي."
       - kind: try
         items: [hem.L10.104, hem.L10.107, hem.L10.110, hem.L10.113, hem.L10.115]
     recap:

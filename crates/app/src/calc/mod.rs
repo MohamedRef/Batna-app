@@ -212,6 +212,11 @@ pub fn CalcForm(id: &'static str, initial: Inputs) -> Element {
     }
 }
 
+/// The first citation of a calculator's source line ("Maddrey 1978").
+fn paper(source: &str) -> &str {
+    source.split([';', ',', '(']).next().unwrap_or(source).trim()
+}
+
 fn is_blank(v: &CalcValue) -> bool {
     matches!(v, CalcValue::Text(s) if s.trim().is_empty())
 }
@@ -405,6 +410,7 @@ fn error_text(spec: &CalcSpec, e: &CalcError) -> (&'static str, String) {
 #[component]
 pub fn OutcomeCard(id: &'static str, outcome: Outcome, #[props(default = true)] headline: bool) -> Element {
     let source = calc::spec(id).map_or("", |s| s.source);
+    let research = calc::spec(id).is_some_and(|s| s.area == Area::Research);
     let explain = if headline { "" } else { " calc-explain" };
     rsx! {
         crate::ui::Card {
@@ -455,7 +461,9 @@ pub fn OutcomeCard(id: &'static str, outcome: Outcome, #[props(default = true)] 
                 }
                 if !guide.dd.is_empty() {
                     div { class: "calc-guide calc-dd",
-                        h2 { class: "calc-result-head", {tx::DD} }
+                        // A research number has no diagnosis: its "differential"
+                        // is what else could explain it (chance, bias…).
+                        h2 { class: "calc-result-head", if research { {tx::DD_RESEARCH} } else { {tx::DD} } }
                         ul { dir: "ltr",
                             for line in guide.dd.iter() {
                                 li { key: "{line}", "{line}" }
@@ -468,6 +476,15 @@ pub fn OutcomeCard(id: &'static str, outcome: Outcome, #[props(default = true)] 
             // book's own words for the cut-offs, in that lecture's book.
             p { class: "small muted calc-source",
                 span { {tx::SOURCE} ": " bdi { "{source}" } }
+                // Not in the book (Maddrey, Lille…): the original paper
+                // stands where the page chip would.
+                if outcome.page.is_none() {
+                    span { class: "chip calc-paper",
+                        {tx::NOT_IN_BOOK}
+                        " "
+                        bdi { dir: "ltr", {paper(source)} }
+                    }
+                }
                 if let Some(page) = outcome.page {
                     {
                         let quote = quotes().find(id, page);
@@ -581,6 +598,29 @@ mod tests {
             "add a GUIDES entry (next steps and DD, with their sources) for:\n{}",
             missing.join("\n")
         );
+    }
+
+    #[test]
+    fn paper_names_the_first_citation() {
+        assert_eq!(paper("Maddrey 1978, Carithers 1989; AASLD 2019"), "Maddrey 1978");
+        assert_eq!(paper("Forrest 2005 (Gut)"), "Forrest 2005");
+        assert_eq!(paper("Louvet 2007 (Lille model); Mathurin 2011"), "Louvet 2007");
+    }
+
+    // Review 2026-12-01 (#11): a clinical result has a next step and a DD.
+    #[test]
+    fn every_clinical_result_has_a_differential() {
+        let mut missing = Vec::new();
+        for spec in calc::all().iter().filter(|s| s.area != Area::Research) {
+            for (band, _) in reached(spec) {
+                let ok = calc::guide(band).is_some_and(|g| !g.next.is_empty() && !g.dd.is_empty());
+                let line = format!("{} {band}", spec.id);
+                if !ok && !missing.contains(&line) {
+                    missing.push(line);
+                }
+            }
+        }
+        assert!(missing.is_empty(), "give these a next step and a differential:\n{}", missing.join("\n"));
     }
 
     #[test]

@@ -132,7 +132,7 @@ lessons:
       - "الـ lipolysis بتقف بشوية insulin، فالـ HHS كيتوناته قليلة."
       - "DKA: شباب 18-44، T1D، mortality <1%. HHS: 45-64، mortality 5-20%."
       - "الـ HHS أخطر لأن مريضه أكبر وبيوصل متأخر وأنشف."
-    practice: [dm.L15.001, dm.L15.002, dm.L15.003, dm.L15.004, dm.L15.005, dm.L15.012]
+    practice: [dm.L15.001, dm.L15.002, dm.L15.003, dm.L15.004, dm.L15.005, dm.L15.012, dm.L15.076, dm.L15.077, dm.L15.078]
   # ------------------------------------------------------------------
   - id: dm.L15.lesson5
     title: "إيه اللي بيفجّرها، وشكلها إيه؟"
@@ -314,8 +314,106 @@ lessons:
       - "DKA في T2DM: look under the sheets، السبب غالبًا تقيل."
       - "HHS: infection، عطش ضعيف في الكبار، تأخير (20% مش عارفين إن عندهم سكر)."
       - "Acetone breath = ketonemia؛ Kussmaul و GIT = acidosis."
-    practice: [dm.L15.006, dm.L15.007, dm.L15.008, dm.L15.009, dm.L15.010, dm.L15.011, dm.L15.013]
+    practice: [dm.L15.006, dm.L15.007, dm.L15.008, dm.L15.009, dm.L15.010, dm.L15.011, dm.L15.013, dm.L15.079]
   # ------------------------------------------------------------------
+  - id: dm.L15.lesson6
+    title: "السكر في المستشفى وقبل العملية (مش في الكتاب)"
+    hook: "العيان داخل بـ pneumonia وسكره 260 على sliding scale. هتسيبه كده؟"
+    minutes: 8
+    pages: [186, 186]
+    topics: [inpatient]
+    goals:
+      - "تعرف إمتى تبدأ إنسولين في المستشفى والـ target"
+      - "تفرّق الـ basal-bolus عن الـ sliding scale لوحده"
+      - "تجهّز مريض سكر للعملية وتعالج سكر الـ steroids"
+    status: unverified
+    steps:
+      - kind: explain
+        page: 186
+        quote: "Precipitating Factors of DKA:\n1. Stressful conditions\n2. Infections (most common, 30-40%)\n3. Others such as: Trauma, surgery, CV events and drugs."
+        title: "الـ stress بيعلّي السكر"
+        text: |
+          الكتاب بيقولك إن الـ ==stress== والـ infection والـ surgery بيفجّروا الـ DKA. نفس الهرمونات (cortisol، catecholamines) بتعلّي سكر أي مريض داخل المستشفى حتى من غير أزمة.
+
+          الكتاب ما بيشرحش السكر في المستشفى ولا قبل العملية، بس ده سؤال essay مشهور ("diabetic patient undergoing surgery"). الدرس ده **مش في الكتاب** (ADA 2025)، وفي الامتحان اكتبه كإضافة.
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 16"
+        text: |
+          **في العنبر** (مش في الكتاب):
+
+          - ابدأ insulin لو السكر ==≥180 mg/dL== مرتين.
+          - الـ target لأغلب المرضى ==140-180 mg/dL==. أوطى من كده بيزوّد الـ hypo من غير فايدة.
+          - بياكل ← **basal + prandial + correction**. أكله قليل ← **basal + correction**.
+          - الـ **sliding scale لوحده** مش مستحب: بيجري ورا السكر بعد ما يعلى.
+          - أغلب الأقراص بتقف عند الدخول، واطلب A1C لو مفيش واحد من 3 شهور.
+      - kind: figure
+        title: "الـ target في المستشفى (مش في الكتاب)"
+        alt: "A vertical glucose scale: below 70 is hypoglycemia, 70 to 140 is the zone to avoid chasing, 140 to 180 is the inpatient target band, and 180 or above starts insulin."
+        caption: "السلّم ده بيلخّص الأرقام: تحت 70 = hypo راجع الخطة، ==140-180== هو المكان اللي عايزه فيه، و 180 أو أكتر مرتين = ابدأ insulin. مش لازم تنزّله تحت 140 في عيان عادي."
+        svg: |
+          <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="10" width="120" height="50" rx="6" class="fg-bad"/>
+            <text x="150" y="40" class="t-sm">≥180: start insulin</text>
+            <rect x="20" y="62" width="120" height="50" rx="6" class="fg-good"/>
+            <text x="150" y="92" class="t-sm t-b">140-180: target</text>
+            <rect x="20" y="114" width="120" height="50" rx="6" class="fg-box"/>
+            <text x="150" y="144" class="t-sm">70-140: no need to chase</text>
+            <rect x="20" y="166" width="120" height="44" rx="6" class="fg-acc"/>
+            <text x="150" y="193" class="t-sm">&lt;70: review regimen</text>
+            <text x="80" y="40" text-anchor="middle" class="t-b">180+</text>
+            <text x="80" y="92" text-anchor="middle" class="t-b">140-180</text>
+            <text x="80" y="144" text-anchor="middle" class="t-b">70-140</text>
+            <text x="80" y="193" text-anchor="middle" class="t-b">&lt;70</text>
+          </svg>
+      - kind: check
+        question: "An inpatient with type 2 DM eats well; glucose runs 240-290 mg/dL on correction insulin alone. Best change?"
+        options:
+          - "Add scheduled basal and mealtime insulin, aiming at 140-180"
+          - "Raise only the correction scale, aiming at 80-110 mg/dL"
+          - "Stop insulin and give a double dose of his home sulfonylurea"
+          - "Leave things as they are until the day he is discharged home"
+        answer: 0
+        why:
+          - "صح: بياكل يبقى basal + prandial + correction، والـ target 140-180 (ADA 2025، مش في الكتاب)."
+          - "الـ sliding scale لوحده هو المشكلة، و 80-110 target واطي بيعمل hypo."
+          - "الـ sulfonylurea في عيان حاد أكله متغير بيعمل hypo طويل."
+          - "السكر ده مرتفع على طول ومحتاج خطة دلوقتي."
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 16"
+        text: |
+          **قبل العملية** (مش في الكتاب):
+
+          - **Metformin**: يقف ==يوم العملية==.
+          - **SGLT2 inhibitors**: تقف ==3-4 أيام قبلها== (خطر euglycemic DKA، وده سبب من أسبابه في الدرس اللي بعده).
+          - **Basal analogue**: حوالي 75-80% من الجرعة، أو نص جرعة الـ NPH.
+          - الـ target حوالي العملية 100-180 mg/dL، و IV insulin infusion في العمليات الكبيرة أو الـ ICU.
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 16"
+        text: |
+          **سكر الـ steroids** (مش في الكتاب): الـ prednisolone الصبح بيعلّي السكر ==بعد الضهر وبالليل== والصايم قريب من الطبيعي.
+
+          الحل: **NPH مع جرعة الـ steroid الصبح** (بداية شائعة حوالي 0.1 units/kg لكل 10 mg prednisolone، لحد 0.4 units/kg)، وتقلّها مع تقليل الـ steroid عشان ما يجيش hypo.
+      - kind: check
+        question: "A patient on empagliflozin is booked for a hernia repair next Monday. When should the drug stop?"
+        options:
+          - "3-4 days before, to avoid euglycemic DKA around surgery"
+          - "On the morning of surgery, with the other morning tablets"
+          - "It never needs stopping, because it causes no hypoglycemia"
+          - "Two weeks before, and restart only after full wound healing"
+        answer: 0
+        why:
+          - "صح: الـ SGLT2i بيعمل euglycemic DKA مع الصيام والـ stress، فيقف 3-4 أيام قبل (ADA 2025)."
+          - "مفعوله بيستمر؛ إيقافه الصبح متأخر."
+          - "المشكلة مش الـ hypo، المشكلة الـ ketoacidosis بسكر شبه طبيعي."
+          - "أطول من اللازم؛ بيرجع لما ياكل ويشرب كويس."
+      - kind: try
+        items: [dm.L15.070, dm.L15.071, dm.L15.072, dm.L15.073]
+    recap:
+      - "المستشفى: ابدأ insulin عند ≥180، والـ target 140-180."
+      - "Basal + prandial + correction؛ الـ sliding scale لوحده لأ."
+      - "قبل العملية: metformin يوم العملية، SGLT2i قبلها 3-4 أيام، basal 75-80%."
+      - "Steroids الصبح: NPH مع الجرعة."
+    practice: [dm.L15.070, dm.L15.071, dm.L15.072, dm.L15.073, dm.L15.074, dm.L15.075]
   - id: dm.L15.lesson2
     title: "D و K و A: اقرا الأرقام"
     hook: "تلات حروف بتشخص الـ DKA، وتلات أرقام بتقولك يروح الوارد ولا العناية."
@@ -465,6 +563,9 @@ lessons:
           - "ده المقاس من غير تصحيح."
           - "نسيت تحسب من 100: الفرق 500 مش 250."
           - "ده تصحيح أكبر من اللازم."
+      - kind: update
+        ref: "Hillier et al., Am J Med 1999; JBDS-IP management of DKA in adults 2023"
+        text: "الكتاب بيستخدم ==1.6== (Katz). مراجع كتير بتفضّل ==2.4== لكل 100 mg/dL (Hillier)، خصوصًا لما السكر فوق 400، فالصوديوم المصحح بيطلع أعلى. في الامتحان: 1.6 بتاعة الكتاب."
       - kind: explain
         page: 189
         quote: "Patients with low normal or low serum K have severe total-body K deficiency."
@@ -481,7 +582,7 @@ lessons:
       - "EuDKA: <200؛ insulin في الطريق، صيام، حمل، SGLT2."
       - "HHS: ≥600، osmolality >300، BOHB <3، pH ≥7.3 و HCO3 ≥15."
       - "Na: زوّد 1.6 لكل 100 فوق 100. K واطي في الأول = نقص شديد."
-    practice: [dm.L15.014, dm.L15.015, dm.L15.016, dm.L15.017, dm.L15.018, dm.L15.019, dm.L15.020, dm.L15.021, dm.L15.022, dm.L15.023, dm.L15.024, dm.L15.025, dm.L15.026, dm.L15.027, dm.L15.064, dm.L15.065]
+    practice: [dm.L15.014, dm.L15.015, dm.L15.016, dm.L15.017, dm.L15.018, dm.L15.019, dm.L15.020, dm.L15.021, dm.L15.022, dm.L15.023, dm.L15.024, dm.L15.025, dm.L15.026, dm.L15.027, dm.L15.064, dm.L15.065, dm.L15.067, dm.L15.068, dm.L15.069, dm.L15.080, dm.L15.082]
   # ------------------------------------------------------------------
   - id: dm.L15.lesson3
     title: "مية، إنسولين، بوتاسيوم"
@@ -664,7 +765,7 @@ lessons:
       - "K <3.5 = لا إنسولين. 3.5-5 = 10-20 في اللتر. >5 = لا K."
       - "Bicarbonate: overshoot، hypokalemia، cerebral edema، CSF acidosis."
       - "HHS: LMWH طول الإقامة."
-    practice: [dm.L15.028, dm.L15.029, dm.L15.030, dm.L15.031, dm.L15.032, dm.L15.033, dm.L15.034, dm.L15.035, dm.L15.036, dm.L15.037, dm.L15.038, dm.L15.039, dm.L15.040, dm.L15.041, dm.L15.042, dm.L15.043, dm.L15.044, dm.L15.045, dm.L15.061, dm.L15.062, dm.L15.066]
+    practice: [dm.L15.028, dm.L15.029, dm.L15.030, dm.L15.031, dm.L15.032, dm.L15.033, dm.L15.034, dm.L15.035, dm.L15.036, dm.L15.037, dm.L15.038, dm.L15.039, dm.L15.040, dm.L15.041, dm.L15.042, dm.L15.043, dm.L15.044, dm.L15.045, dm.L15.061, dm.L15.062, dm.L15.066, dm.L15.081]
   # ------------------------------------------------------------------
   - id: dm.L15.lesson4
     title: "خلصنا؟ والمضاعفات"

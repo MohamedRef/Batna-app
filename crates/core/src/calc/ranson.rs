@@ -20,7 +20,9 @@ pub const SPEC: CalcSpec = CalcSpec {
         flag("gallstone", "Gallstone pancreatitis"),
         num("age_years", "Age", "years", 0.0, 110.0, 1.0),
         num("wbc_per_mm3", "White cells", "/mm³", 0.0, 100000.0, 100.0).normal_as(normals::WBC_PER_MM3),
-        num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 1500.0, 1.0).normal_as(normals::GLUCOSE_MG_DL),
+        num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 1500.0, 1.0)
+            .normal_as(normals::GLUCOSE_MG_DL)
+            .hint("Random glucose; a fasting normal is 70–99 mg/dL."),
         num("ldh_iu_l", "LDH", "IU/L", 10.0, 10000.0, 1.0).normal_as(normals::LDH_U_L),
         num("ast_iu_l", "AST", "IU/L", 1.0, 10000.0, 1.0).normal_as(normals::AST_U_L),
         num("hct_fall_points", "Haematocrit fall in 48 h", "points", 0.0, 40.0, 1.0).optional(),

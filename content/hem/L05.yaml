@@ -15,6 +15,9 @@ topics:
   - { id: dic, title: "Disseminated intravascular coagulation" }
   - { id: other-acquired, title: "Coagulation inhibitors and miscellaneous causes" }
   - { id: aps, title: "Antiphospholipid syndrome" }
+  - { id: vwd, title: "Von Willebrand disease (off-book supplement)" }
+  - { id: hit, title: "Heparin-induced thrombocytopenia (off-book supplement)" }
+  - { id: thrombophilia, title: "Inherited thrombophilia (off-book supplement)" }
 items:
   # ---------- p70-71: physiology and cascade ----------
   - id: hem.L05.001
@@ -215,11 +218,12 @@ items:
       - Liver disease
     answer: 0
     why:
-      - "Correct: an isolated long APTT points to hemophilia or Christmas disease (p73)."
-      - "Warfarin prolongs the PT first."
-      - "DIC prolongs PT, APTT and TT with low platelets."
-      - "Heparin prolongs the thrombin time."
-      - "Liver disease prolongs the PT."
+      - "Correct. In the lecture's screening table, a long APTT alone with normal PT and TT means a deficiency of factor VIII or IX, as in haemophilia or Christmas disease (p73). A boy bleeding for hours after extraction fits."
+      - "Warfarin lowers factors II, VII, IX and X and prolongs the PT first. It would fit a long PT or INR."
+      - "DIC prolongs PT, APTT and TT together and lowers the platelet count. It would fit a sick patient with oozing and low platelets."
+      - "Heparin inhibits thrombin and prolongs the thrombin time as well as the APTT. It would fit an inpatient on an infusion."
+      - "Liver disease lowers many factors and prolongs the PT. It would fit a patient with cirrhosis."
+    objective: "An isolated prolonged APTT with normal PT, thrombin time and platelets points to haemophilia A or B (intrinsic pathway factor deficiency)."
     src: { page: 73, quote: "Screening tests used in the diagnosis of coagulation disorders" }
     status: unverified
   - id: hem.L05.022
@@ -234,11 +238,12 @@ items:
       - Inherited factor XIII deficiency
     answer: 0
     why:
-      - "Correct: the thrombin time is prolonged by inhibition of thrombin by heparin (p73)."
-      - "Factor VII deficiency prolongs the PT only."
-      - "Factor VIII deficiency prolongs the APTT, not the TT."
-      - "Vitamin K deficiency prolongs PT and APTT, not the TT."
-      - "None of the screening tests in the table detect XIII deficiency."
+      - "Correct. The thrombin time measures fibrinogen-to-fibrin conversion by added thrombin, and the table notes it is prolonged by heparin's inhibition of thrombin (p73). Fibrinogen is normal, so the drug is the cause."
+      - "Factor VII deficiency prolongs only the PT. It would fit an isolated long PT."
+      - "Factor VIII deficiency prolongs the APTT but leaves the TT normal."
+      - "Vitamin K deficiency prolongs the PT and APTT, not the TT."
+      - "Factor XIII deficiency is not detected by any of the routine screening tests. It would present with delayed bleeding and normal screens."
+    objective: "Heparin prolongs the thrombin time by inhibiting thrombin; a long TT with normal fibrinogen in a heparinised patient is a drug effect."
     src: { page: 73, quote: "Screening tests used in the diagnosis of coagulation disorders" }
     status: unverified
   # ---------- p73-74: deficiencies ----------
@@ -354,6 +359,9 @@ items:
     src: { page: 76, quote: "3. Treatment consists of I.V injection of factor VIII in a concentrated form to maintain plasma factor VIII activity between 5 and 100% according to the severity of injury or extent of surgical procedure." }
     status: unverified
     tags: [numbers]
+    update:
+      text: "Regular prophylaxis (not only on demand) is now standard for severe hemophilia; emicizumab, a bispecific antibody mimicking Activated factor VIII (FVIIIa), is used weekly to monthly, with or without inhibitors."
+      ref: "WFH Guidelines for the Management of Hemophilia, 3rd ed. 2020"
   - id: hem.L05.035
     kind: card
     topic: hemophilia
@@ -389,11 +397,12 @@ items:
       - Heparin
     answer: 0
     why:
-      - "Correct: in mild hemophilia (5–25%) desmopressin releases FVIII from endothelial cells (p76)."
-      - "Vitamin K corrects II, VII, IX and X, not VIII."
-      - "Cryoprecipitate is for urgent cases when concentrate is unavailable (lecture 6)."
-      - "Platelets are normal in hemophilia."
-      - "Heparin would worsen bleeding."
+      - "Correct. FVIII 12% is mild haemophilia, and the lecture gives desmopressin as an alternative way to raise factor VIII in mild haemophiliacs (p76). It releases stored FVIII from endothelial cells."
+      - "Vitamin K corrects factors II, VII, IX and X. It does not affect factor VIII."
+      - "Cryoprecipitate contains FVIII but is kept for urgent cases when concentrate is not available; it is not the lecture's alternative here."
+      - "Platelets are normal in haemophilia, so platelet transfusion does not help."
+      - "Heparin is an anticoagulant and would worsen bleeding."
+    objective: "In mild haemophilia A (FVIII 5–25%), desmopressin raises the plasma factor VIII level by releasing it from endothelial cells, an alternative to concentrate."
     src: { page: 76, quote: "4. Desmopressin provides an alternative means of increasing the plasma factor VIII level in mild haemophilics. It induces a release of F VIII from endothelial cells." }
     status: unverified
   - id: hem.L05.039
@@ -408,11 +417,12 @@ items:
       - Joint bleeds are rare in hemophilia
     answer: 0
     why:
-      - "Correct: VIII activity below 1% means severe bleeds after trivial trauma (p74)."
-      - "VWF and VWF Ag are normal in hemophilia A (p74)."
-      - "It is X-linked: transmitted by females (his mother), not his father."
-      - "Treatment is factor VIII concentrate (p76)."
-      - "Bleeding into synovial joints is the first of the common bleeds (p74)."
+      - "Correct. FVIII 0.5% is severe disease, and the lecture says activity below 1% causes severe bleeds after trivial trauma (p74). A haemarthrosis after a minor sport injury with an affected maternal uncle fits."
+      - "VWF antigen is normal in haemophilia A. A low VWF antigen would point to von Willebrand disease."
+      - "Haemophilia is X-linked, carried by females: his mother is the carrier. A father passes his Y chromosome to a son."
+      - "Vitamin K does not affect factor VIII. Bleeds are treated with factor VIII concentrate."
+      - "Bleeding into synovial joints is the first and commonest bleed in haemophilia."
+    objective: "Factor VIII activity below 1% is severe haemophilia A, with bleeds after trivial trauma; it is X-linked and joint bleeds are the commonest problem."
     src: { page: 74, quote: "VIII activity < 1% - sever bleeds after trival trauma." }
     status: unverified
   - id: hem.L05.040
@@ -427,11 +437,12 @@ items:
       - Factor VIII gene moved to the short arm
     answer: 0
     why:
-      - "Correct: FVIII inhibitors develop in 5–10% of patients (p75); lecture 6 lists rFVIIa for high inhibitor levels."
-      - "Vitamin K deficiency does not cause FVIII resistance."
-      - "Hemophilia B is a different inherited defect."
-      - "Desmopressin is for mild disease and is not the issue."
-      - "The gene does not move; this is nonsense."
+      - "Correct. A severe haemophiliac who stops responding to usual FVIII doses has most likely developed FVIII antibodies, which the lecture says occur in 5–10% (p75). High-titre inhibitors are bypassed with rFVIIa."
+      - "Vitamin K deficiency lowers factors II, VII, IX and X. It does not make factor VIII ineffective."
+      - "Haemophilia B is a separate inherited factor IX defect; a patient cannot switch from A to B."
+      - "Desmopressin is for mild disease and does not cause thrombocytopenia here."
+      - "The factor VIII gene is on the X chromosome and does not move. This option has no basis."
+    objective: "Factor VIII inhibitors (antibodies) develop in 5–10% of haemophilia A patients and cause loss of response to usual doses of factor VIII."
     src: { page: 75, quote: "Complication\n  1. Arthritis, secondary to repeated haemorrhages\n  2. Peripheral nerve compression and pseudotumour.\n  3. FVIII antibodies/inhibitors in 5-10% of patients.\n  4. Chronic liver disease, related to previous exposure to hepatitis B or C.\n  5. Acquired immunodeficiency syndrome (AIDS) – due to retroviral contamination of FVIII in the early 1980s." }
     status: unverified
   # ---------- p76-77: vitamin K ----------
@@ -533,11 +544,12 @@ items:
       - Heparin
     answer: 0
     why:
-      - "Correct: biliary obstruction impairs vitamin K absorption; vitamin K (and FFP if bleeding) treats it (p76–77)."
-      - "Desmopressin raises FVIII, which is not the problem."
-      - "There is no thrombocytopenia here."
-      - "FVIII is not vitamin K-dependent."
-      - "Heparin would worsen bleeding."
+      - "Correct. Obstructive jaundice with pale stools stops bile salts reaching the gut, so fat-soluble vitamin K is not absorbed (p76). Parenteral vitamin K bypasses the gut and corrects the INR; FFP is added if she bleeds (p77)."
+      - "Desmopressin raises factor VIII and VWF, which are not low here."
+      - "There is no thrombocytopenia, so platelets will not correct the INR."
+      - "Factor VIII is not vitamin K dependent and is not the problem."
+      - "Heparin is an anticoagulant and would make bleeding worse."
+    objective: "Biliary obstruction impairs vitamin K absorption and lowers factors II, VII, IX and X; parenteral vitamin K corrects it, with FFP if bleeding."
     src: { page: 76, quote: "Aetiology\n  1- Impaired absorption due to:\n    a. Biliary obstruction.\n    b. Pancreatic disease.\n    c. Steatorahea of other causes." }
     status: unverified
   - id: hem.L05.052
@@ -552,11 +564,12 @@ items:
       - Factor V is vitamin K-dependent, so it needs a longer course of vitamin K
     answer: 0
     why:
-      - "Correct: in liver disease synthesis itself fails; vitamin K alone may be relatively ineffective (p78), and V and fibrinogen are low too (p77)."
-      - "Hemophilia B is inherited and prolongs only the APTT."
-      - "A higher dose would not fix failed synthesis."
-      - "A FVIII inhibitor prolongs the APTT."
-      - "Factor V is not vitamin K-dependent; only II, VII, IX and X are."
+      - "Correct. Cirrhosis impairs synthesis itself, so giving the vitamin does not help much (p78). A low factor V, which is not vitamin K dependent, shows the liver cannot make proteins (p77)."
+      - "Haemophilia B is an inherited factor IX deficiency with an isolated long APTT and a normal PT."
+      - "A higher dose of vitamin K does not fix a liver that cannot make the factors; vitamin K does not block them."
+      - "A factor VIII inhibitor prolongs the APTT and is not caused by cirrhosis."
+      - "Factor V is not vitamin K dependent; only II, VII, IX and X are. More vitamin K will not raise it."
+    objective: "In liver disease the clotting factors are not synthesised, so vitamin K alone may be relatively ineffective; factor V and fibrinogen are also low, and FFP may be needed."
     src: { page: 78, quote: "Vitamin K (which alone may be relatively ineffective)± fresh frozen plasma." }
     status: unverified
   # ---------- p78-80: DIC ----------
@@ -660,11 +673,12 @@ items:
       - "Give tranexamic acid and nothing else until the bleeding stops and the fibrinogen recovers"
     answer: 0
     why:
-      - "Correct: DIC treatment is the underlying disease plus support and replacement (FFP, cryo, platelets) (p80)."
-      - "Heparin use is controversial (p80), not the first step in bleeding DIC."
-      - "Desmopressin raises FVIII and VWF; it does not treat consumption."
-      - "Vitamin K does not replace consumed fibrinogen or platelets."
-      - "The lecture does not list antifibrinolytics for DIC."
+      - "Correct. Oozing, low platelets, prolonged PT and APTT, low fibrinogen, high D-dimer and schistocytes after abruption are DIC (p79). Treatment is the underlying cause (delivery and resuscitation) plus replacement with FFP, cryoprecipitate and platelets (p80)."
+      - "The lecture says heparin use remains controversial; it is not the first step in a bleeding patient."
+      - "Desmopressin releases FVIII and VWF but does not replace consumed fibrinogen and platelets."
+      - "Vitamin K does not replace consumed fibrinogen or platelets, and waiting is dangerous."
+      - "The lecture does not list antifibrinolytics for DIC; blocking fibrinolysis can worsen thrombosis."
+    objective: "DIC is treated by removing the trigger and supporting the patient, with FFP, cryoprecipitate and platelets for bleeding; heparin remains controversial."
     src: { page: 80, quote: "Treatment of DIC\n  1. Treatment of the underlying disease e.g. antibiotics in septicemia.\n  2. General supportive measure e.g. treatment of hypoxia and shock.\n  3. Treatment of haemorrhage with:\n    a. Fresh blood\n    b. Fresh plasma, fresh frozen plasma and caryoprecipitate to replace clotting F.\n    c. Platelet concentrates.\n  4-Heparin; its use remains controversal" }
     status: unverified
   - id: hem.L05.062
@@ -679,13 +693,17 @@ items:
       - "Raised factor VIII with a high platelet count"
     answer: 0
     why:
-      - "Correct: consumption gives thrombocytopenia, fragments, low fibrinogen and FDPs/D-dimers (p79)."
-      - "A long PT is shared with liver disease and warfarin."
-      - "An isolated long APTT suggests hemophilia."
-      - "DIC prolongs the thrombin time and raises D-dimers (p73, p79)."
-      - "The lecture does not use factor VIII to diagnose DIC, and DIC lowers platelets."
+      - "Correct. Consumption of platelets and fibrinogen, fragments on the film and FDPs and D-dimers mark DIC (p79). Liver disease and vitamin K deficiency prolong the PT but do not consume platelets or raise D-dimers this way. Newer practice adds the ISTH overt DIC score (≥5 = overt DIC)."
+      - "A long PT with normal platelets is shared by liver disease and warfarin or vitamin K deficiency."
+      - "An isolated long APTT with normal fibrinogen points to haemophilia."
+      - "DIC prolongs the thrombin time and raises D-dimers; normal values argue against it."
+      - "Factor VIII is not used to diagnose DIC in the lecture, and DIC lowers platelets."
+    objective: "DIC is separated from liver disease and vitamin K deficiency by consumption: low platelets, red cell fragments, low fibrinogen and raised FDPs and D-dimers."
     src: { page: 79, quote: "Diagnosis\n  1. Thrombocytopenia.\n  2. Blood: film-red cell fragments and schistocytes.\n  3. Bleeding, prothombin time, APTT, and thrombin T prolonged.\n  4. Fibrinogen level-decreased, fibrin degredation products (FDP) and D-dimers presents.\nThe degree of consumption coagulopathy varies." }
     status: unverified
+    update:
+      text: "Scoring systems help: the International Society on Thrombosis and Haemostasis (ISTH) overt disseminated intravascular coagulation (DIC) score (platelets, D-dimer/FDP, prothrombin time (PT) prolongation, fibrinogen; ≥5 = overt DIC)."
+      ref: "ISTH DIC scoring, reaffirmed in ISTH guidance 2013"
   - id: hem.L05.063
     kind: cloze
     topic: dic
@@ -803,6 +821,9 @@ items:
     back: Some with arterial or small-vessel thrombosis (lacunar infarcts on magnetic resonance imaging (MRI)), to prevent recurrent cerebral thrombosis.
     src: { page: 82, quote: "However, two subsequent prospective randomized studies both indicated that a lower target INR of 2–3 is effective in preventing recurrent thrombosis in the majority of patients. There is less certainty for those with arterial thrombosis as the number of patients was smaller; clinical observation suggests that there is a significant subpopulation of APS with small-vessel thrombosis, some evident as lacunar infarcts on magnetic resonance imaging, who appear to require a target INR of 3–4 to prevent recurrent cerebral thrombosis." }
     status: unverified
+    update:
+      text: "DOACs (especially rivaroxaban) should be avoided in triple-positive antiphospholipid syndrome (APS) and in APS with arterial events; warfarin stays first choice."
+      ref: "EULAR recommendations for APS in adults 2019"
   - id: hem.L05.076
     kind: card
     topic: aps
@@ -843,11 +864,12 @@ items:
       - "A Doppler showing DVT, since thrombosis is required"
     answer: 0
     why:
-      - "Correct: lab tests must be positive on two occasions 12 weeks apart, since transient antibodies occur in infection (p81)."
-      - "One positive test during infection is not enough."
-      - "Three consecutive losses before 10 weeks already meet the clinical criterion."
-      - "ANA is not an APS criterion."
+      - "Correct. Three consecutive losses before 10 weeks meet the clinical criterion, but one positive lupus anticoagulant during a viral illness may be transient (p81). The test must be positive again at least 12 weeks later."
+      - "One positive test during infection does not meet the laboratory criterion; it must persist."
+      - "Three consecutive unexplained miscarriages before 10 weeks already meet the clinical criterion."
+      - "ANA is not an APS criterion; APS can be primary without lupus."
       - "A pregnancy criterion is enough; thrombosis is not required."
+    objective: "APS needs at least one clinical criterion plus a laboratory criterion positive on two occasions at least 12 weeks apart, because transient antibodies occur with infection."
     src: { page: 81, quote: "Diagnostic criteria in APS\n  Clinical criteria∗\n    Thrombosis: arterial, venous or microvascular thrombosis in any tissue or organ\n  Laboratory criteria∗\n    Antiphospholipid antibody\n    IgG or IgM anticardiolipin antibodies at moderate or high concentration†; IgG or IgM anti-β2-GPI >99th percentile and/or\n    Lupus anticoagulant\n  Pregnancy complications\n    Unexplained death of morphologically normal fetus at or beyond 10 weeks of gestation\n    Three or more unexplained consecutive miscarriages before 10 weeks\n    One or more premature births of a morphologically normal fetus before 34 weeks of gestation due to pre-eclampsia, eclampsia or severe placental insufficiency\n∗ There must be at least one clinical and at least one laboratory criterion present. The laboratory test must be consistently positive on at least two occasions 12 weeks apart as transient antibodies may occur, for example in infection. Such antibodies are not usually associated with clinical events." }
     status: unverified
   - id: hem.L05.081
@@ -862,11 +884,12 @@ items:
       - Gestational diabetes needing insulin in two pregnancies
     answer: 0
     why:
-      - "Correct: premature birth of a normal fetus before 34 weeks from pre-eclampsia counts (p81)."
-      - "It needs three or more consecutive miscarriages before 10 weeks."
-      - "36 weeks is beyond the 34-week limit."
-      - "One early miscarriage is not enough."
-      - "Gestational diabetes is not a criterion."
+      - "Correct. Premature birth of a normal baby before 34 weeks because of severe pre-eclampsia meets a pregnancy criterion (p81). Thirty-one weeks is within the limit."
+      - "Two early miscarriages are not enough; three or more consecutive losses before 10 weeks are needed."
+      - "Thirty-six weeks is beyond the 34-week limit."
+      - "A single early miscarriage is common and does not count."
+      - "Gestational diabetes is not an APS criterion."
+    objective: "APS pregnancy criteria: fetal death at or after 10 weeks, three or more consecutive miscarriages before 10 weeks, or premature birth before 34 weeks from pre-eclampsia, eclampsia or placental insufficiency."
     src: { page: 81, quote: "Diagnostic criteria in APS\n  Clinical criteria∗\n    Thrombosis: arterial, venous or microvascular thrombosis in any tissue or organ\n  Laboratory criteria∗\n    Antiphospholipid antibody\n    IgG or IgM anticardiolipin antibodies at moderate or high concentration†; IgG or IgM anti-β2-GPI >99th percentile and/or\n    Lupus anticoagulant\n  Pregnancy complications\n    Unexplained death of morphologically normal fetus at or beyond 10 weeks of gestation\n    Three or more unexplained consecutive miscarriages before 10 weeks\n    One or more premature births of a morphologically normal fetus before 34 weeks of gestation due to pre-eclampsia, eclampsia or severe placental insufficiency\n∗ There must be at least one clinical and at least one laboratory criterion present. The laboratory test must be consistently positive on at least two occasions 12 weeks apart as transient antibodies may occur, for example in infection. Such antibodies are not usually associated with clinical events." }
     status: unverified
   - id: hem.L05.082
@@ -881,11 +904,12 @@ items:
       - Rituximab
     answer: 0
     why:
-      - "Correct: indefinite anticoagulation; two randomized studies showed INR 2–3 works for most (p82)."
-      - "The lecture says indefinite, not time-limited."
-      - "Immunosuppression is not indicated in primary APS (p82)."
-      - "Aspirin alone is not the lecture's treatment for venous thrombosis."
-      - "Rituximab is for catastrophic APS."
+      - "Correct. After an APS thrombosis the lecture advises indefinite anticoagulation, and two randomised studies showed that a target INR of 2–3 prevents recurrence in most patients (p82). Current guidance keeps warfarin first and avoids DOACs, especially rivaroxaban, in triple-positive or arterial APS."
+      - "The lecture says anticoagulation is indefinite because recurrence is high when it stops."
+      - "Immunosuppression is not indicated in primary APS."
+      - "Aspirin alone does not prevent recurrent venous thrombosis in APS."
+      - "Rituximab is reserved for catastrophic APS."
+    objective: "Thrombotic primary APS needs indefinite oral anticoagulation; for most patients warfarin with a target INR of 2–3 is enough."
     src: { page: 82, quote: "However, two subsequent prospective randomized studies both indicated that a lower target INR of 2–3 is effective in preventing recurrent thrombosis in the majority of patients. There is less certainty for those with arterial thrombosis as the number of patients was smaller; clinical observation suggests that there is a significant subpopulation of APS with small-vessel thrombosis, some evident as lacunar infarcts on magnetic resonance imaging, who appear to require a target INR of 3–4 to prevent recurrent cerebral thrombosis." }
     status: unverified
     update:
@@ -902,20 +926,40 @@ items:
         options: ["Hemophilia A or B", "Liver disease", "DIC", "Heparin therapy"]
         answer: 0
         why: "An isolated long activated partial thromboplastin time (APTT) = hemophilia or Christmas disease (p73). Liver disease prolongs the prothrombin time (PT). Disseminated intravascular coagulation (DIC) prolongs everything with low platelets. Heparin prolongs the TT."
+        why_options:
+          - "Correct: an isolated long APTT with normal PT and TT points to haemophilia A or B."
+          - "Liver disease prolongs the PT."
+          - "DIC prolongs all tests and lowers platelets."
+          - "Heparin prolongs the thrombin time."
       - reveal: "FVIII:C 3%. VWF antigen normal."
         question: Diagnosis and severity?
         options: ["Moderate hemophilia A", "Severe hemophilia A", "Mild hemophilia A", "Von Willebrand disease"]
         answer: 0
         why: "VIII 1–5% = moderate to severe post-traumatic bleeds (p74). Below 1% is severe; 5–25% is mild. Normal von Willebrand factor (VWF) Ag excludes von Willebrand disease (VWD)."
+        why_options:
+          - "Correct: FVIII 1–5% is moderate haemophilia A, and a normal VWF antigen excludes von Willebrand disease."
+          - "Severe haemophilia is below 1%."
+          - "Mild haemophilia is 5–25%."
+          - "A normal VWF antigen argues against von Willebrand disease."
       - question: How should his knee bleed be treated?
         options: ["IV factor VIII concentrate at the earliest sign", "Desmopressin infusion only, even for a severe joint bleed", "Vitamin K by slow IV injection, repeated the next day", "Rest and ice only, and wait to see if the joint settles"]
         answer: 0
         why: "Give factor VIII at the earliest sign of bleeding (p75–76). Desmopressin is for mild hemophilia. Vitamin K does not affect VIII."
+        why_options:
+          - "Correct: factor VIII concentrate is given at the earliest sign of bleeding."
+          - "Desmopressin is for mild haemophilia and is not enough at 3%."
+          - "Vitamin K does not affect factor VIII."
+          - "Waiting lets the joint fill with blood and damages it."
       - reveal: "Years later his bleeds stop responding to usual doses."
         question: What has probably happened?
         options: ["FVIII inhibitors developed", "He outgrew the disease", "He developed vitamin K deficiency", "The gene mutated to factor IX"]
         answer: 0
         why: "Factor VIII (FVIII) antibodies/inhibitors appear in 5–10% (p75). Lecture 6 gives Recombinant activated factor VII (rFVIIa) for high inhibitor levels."
+        why_options:
+          - "Correct: FVIII inhibitors appear in 5–10% and block the infused factor."
+          - "Haemophilia is lifelong."
+          - "Vitamin K deficiency does not cause resistance to FVIII."
+          - "The gene does not change to factor IX."
     src: { page: 74, quote: "VIII activity 1-5% - moderate to sever post-traumatic bleeds." }
     status: unverified
   - id: hem.L05.084
@@ -928,17 +972,35 @@ items:
         options: [DIC, Vitamin K deficiency, Liver disease, Hemophilia B]
         answer: 0
         why: "Thrombocytopenia, fragments, prolonged PT/APTT/TT, low fibrinogen and D-dimers = DIC (p79); gram-negative septicemia is a classic trigger (p78)."
+        why_options:
+          - "Correct: low platelets, fragments, prolonged PT, APTT and TT, low fibrinogen and high D-dimer in sepsis are DIC."
+          - "Vitamin K deficiency prolongs the PT but does not consume platelets or fibrinogen."
+          - "Liver disease does not explain sudden consumption after sepsis."
+          - "Haemophilia B prolongs only the APTT."
       - question: What is the first treatment priority?
         options: ["Antibiotics and treatment of shock", "Full-dose heparin infusion before anything else", "Desmopressin to raise factor VIII", "Vitamin K alone and observe"]
         answer: 0
         why: "Treat the underlying disease (antibiotics in septicemia) and support (hypoxia, shock) first (p80). Heparin is controversial."
+        why_options:
+          - "Correct: treat the cause and support the patient first: antibiotics and treatment of shock."
+          - "Heparin is controversial and not the first step in a bleeding patient."
+          - "Desmopressin does not replace consumed factors."
+          - "Vitamin K alone does not replace fibrinogen or platelets."
       - reveal: "He is still bleeding with fibrinogen 70 mg/dL and platelets 30,000/mm³."
         question: Which replacement fits?
         options: ["FFP, cryoprecipitate and platelet concentrates", "Factor IX concentrate with slow IV vitamin K", "Albumin infusion with large-volume crystalloid", "Recombinant factor XIII concentrate with IV desmopressin"]
         answer: 0
         why: "Bleeding DIC is treated with fresh blood, plasma, fresh frozen plasma (FFP), cryoprecipitate and platelets (p80)."
+        why_options:
+          - "Correct: bleeding DIC needs FFP, cryoprecipitate for fibrinogen, and platelet concentrates."
+          - "Factor IX alone does not replace fibrinogen or platelets."
+          - "Albumin and crystalloid add no clotting factors."
+          - "Factor XIII and desmopressin do not replace what is consumed."
     src: { page: 79, quote: "Diagnosis\n  1. Thrombocytopenia.\n  2. Blood: film-red cell fragments and schistocytes.\n  3. Bleeding, prothombin time, APTT, and thrombin T prolonged.\n  4. Fibrinogen level-decreased, fibrin degredation products (FDP) and D-dimers presents.\nThe degree of consumption coagulopathy varies." }
     status: unverified
+    update:
+      text: "Scoring systems help: the International Society on Thrombosis and Haemostasis (ISTH) overt disseminated intravascular coagulation (DIC) score (platelets, D-dimer/FDP, prothrombin time (PT) prolongation, fibrinogen; ≥5 = overt DIC)."
+      ref: "ISTH DIC scoring, reaffirmed in ISTH guidance 2013"
   - id: hem.L05.085
     kind: case
     topic: aps
@@ -949,15 +1011,30 @@ items:
         options: ["Yes: clinical and lab criteria, persistently positive", "No: she needs three consecutive early miscarriages first", "No: she also needs a positive lupus anticoagulant test", "No: anticardiolipin antibody is not one of the criteria"]
         answer: 0
         why: "At least one clinical (thrombosis, fetal death ≥10 weeks) and one lab criterion positive twice 12 weeks apart (p81). One lab test is enough."
+        why_options:
+          - "Correct: a thrombosis and a fetal death after 10 weeks are clinical criteria, and a persistently high anticardiolipin meets the lab criterion."
+          - "Fetal death at or beyond 10 weeks already counts."
+          - "One positive lab test, persistent at 12 weeks, is enough."
+          - "Anticardiolipin IgG or IgM at moderate or high level is a criterion."
       - question: Long-term treatment?
         options: ["Indefinite oral anticoagulation", "Prednisolone immunosuppression", "Low-dose aspirin for 3 months", "No treatment until the next event"]
         answer: 0
         why: "Thrombotic antiphospholipid syndrome (APS): indefinite oral anticoagulation, international normalised ratio (INR) 2–3 in most (p82). Immunosuppression is not indicated in primary APS."
+        why_options:
+          - "Correct: thrombotic APS needs indefinite oral anticoagulation, INR 2–3 in most."
+          - "Immunosuppression is not indicated in primary APS."
+          - "Short aspirin does not prevent recurrent thrombosis."
+          - "Recurrence is high, so waiting is unsafe."
       - reveal: "Two years later she is pregnant."
         question: What does the lecture recommend?
         options: ["Empirical LMWH plus low-dose aspirin", "Warfarin throughout pregnancy, target INR 2–3", "No treatment unless she thromboses again", "Rituximab infusions each trimester"]
         answer: 0
         why: "Low-molecular-weight heparin (LMWH) plus low-dose aspirin raises live births from 30% to 70–80% (p82–83). Warfarin is not used through pregnancy. Rituximab is for catastrophic APS."
+        why_options:
+          - "Correct: LMWH plus low-dose aspirin raises live births from about 30% to 70–80%."
+          - "Warfarin is not used through pregnancy."
+          - "Pregnancy in APS needs treatment."
+          - "Rituximab is for catastrophic APS."
     src: { page: 81, quote: "Diagnostic criteria in APS\n  Clinical criteria∗\n    Thrombosis: arterial, venous or microvascular thrombosis in any tissue or organ\n  Laboratory criteria∗\n    Antiphospholipid antibody\n    IgG or IgM anticardiolipin antibodies at moderate or high concentration†; IgG or IgM anti-β2-GPI >99th percentile and/or\n    Lupus anticoagulant\n  Pregnancy complications\n    Unexplained death of morphologically normal fetus at or beyond 10 weeks of gestation\n    Three or more unexplained consecutive miscarriages before 10 weeks\n    One or more premature births of a morphologically normal fetus before 34 weeks of gestation due to pre-eclampsia, eclampsia or severe placental insufficiency\n∗ There must be at least one clinical and at least one laboratory criterion present. The laboratory test must be consistently positive on at least two occasions 12 weeks apart as transient antibodies may occur, for example in infection. Such antibodies are not usually associated with clinical events." }
     status: unverified
   # ---------- end-of-lecture questions (p83) ----------
@@ -1033,4 +1110,296 @@ items:
     front: "A boy with a lifelong bleeding tendency and a prolonged APTT presents with this knee. What does the photo show, and what is the most likely diagnosis?"
     back: "A large haemarthrosis of the right knee in haemophilia A. Repeated joint bleeds lead to arthritis."
     src: { page: 75, quote: "Fig.: Large haemarthrosis in right knee of boy with haemophilia A.\nComplication\n1. Arthritis, secondary to repeated haemorrhages" }
+    status: unverified
+  # ---------- added in critique fix round 2026-12-01 ----------
+  - id: hem.L05.092
+    kind: card
+    topic: vwd
+    front: "The book names von Willebrand disease among the commonest congenital coagulation deficiencies (p73). How common is it, how is it inherited, and how does it bleed? (off-book)"
+    back: "The most common inherited bleeding disorder. Usually autosomal dominant (type 3 is recessive), so both sexes are affected. It bleeds from skin and mucosa: easy bruising, epistaxis, menorrhagia, bleeding after dental extraction or surgery; joint bleeds only in severe type 3. (مش في الكتاب: see the update)"
+    src: { page: 73, quote: "I. Congenital Hereditary deficincies of each of the coagulation factor have been recorded, the most common of them are.\n  1. Haemophilia A.\n  2. Von Willbroad disease.\n  3. Christmas disease.\n  4. Fibrinogen abnormalities" }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: VWD is the most common inherited bleeding disorder (low VWF in up to about 1%, symptomatic in about 1 in 1,000), usually autosomal dominant (type 3 recessive), with mucocutaneous bleeding. Type 1 (partial quantitative, about 75%), type 2 (qualitative: 2A, 2B, 2M, 2N), type 3 (virtually absent VWF). Tests: VWF antigen, VWF platelet-binding activity and FVIII; activity/antigen ratio < 0.7 suggests type 2; VWF < 0.30 IU/mL confirms VWD, and 0.30–0.50 with abnormal bleeding counts as type 1."
+      ref: "ASH ISTH NHF WFH guidelines on the diagnosis of von Willebrand disease 2021"
+  - id: hem.L05.093
+    kind: card
+    topic: vwd
+    front: "Von Willebrand disease (p73 list): what are its types, and which tests diagnose it? (off-book)"
+    back: "Type 1: partial lack of VWF (about 75%). Type 2: abnormal VWF (2A, 2B, 2M, 2N). Type 3: VWF virtually absent. Tests: platelet count and PT normal, APTT normal or long (low FVIII); low VWF antigen and VWF activity, low FVIII; an activity/antigen ratio below 0.7 points to type 2. (مش في الكتاب: see the update)"
+    src: { page: 73, quote: "I. Congenital Hereditary deficincies of each of the coagulation factor have been recorded, the most common of them are.\n  1. Haemophilia A.\n  2. Von Willbroad disease.\n  3. Christmas disease.\n  4. Fibrinogen abnormalities" }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: VWD is the most common inherited bleeding disorder (low VWF in up to about 1%, symptomatic in about 1 in 1,000), usually autosomal dominant (type 3 recessive), with mucocutaneous bleeding. Type 1 (partial quantitative, about 75%), type 2 (qualitative: 2A, 2B, 2M, 2N), type 3 (virtually absent VWF). Tests: VWF antigen, VWF platelet-binding activity and FVIII; activity/antigen ratio < 0.7 suggests type 2; VWF < 0.30 IU/mL confirms VWD, and 0.30–0.50 with abnormal bleeding counts as type 1."
+      ref: "ASH ISTH NHF WFH guidelines on the diagnosis of von Willebrand disease 2021"
+  - id: hem.L05.094
+    kind: card
+    topic: vwd
+    front: "Von Willebrand disease (p73 list): how is it treated before a dental extraction or surgery? (off-book)"
+    back: "Type 1: desmopressin (DDAVP), after a test dose shows a rise; tranexamic acid as an adjunct. Type 3, most type 2, major surgery or no DDAVP response: a VWF-containing concentrate. Cryoprecipitate only when no concentrate is available (book p92). (مش في الكتاب: see the update)"
+    src: { page: 73, quote: "I. Congenital Hereditary deficincies of each of the coagulation factor have been recorded, the most common of them are.\n  1. Haemophilia A.\n  2. Von Willbroad disease.\n  3. Christmas disease.\n  4. Fibrinogen abnormalities" }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: desmopressin (DDAVP) 0.3 µg/kg releases stored VWF and FVIII and suits most type 1 (test it first; avoid in type 2B); VWF-containing concentrates (plasma-derived VWF/FVIII or recombinant VWF) for type 3, most type 2, major surgery or no DDAVP response; tranexamic acid as an adjunct and for menorrhagia with hormonal therapy. Cryoprecipitate only when no concentrate is available, as the book says (p92)."
+      ref: "ASH ISTH NHF WFH guidelines on the management of von Willebrand disease 2021"
+  - id: hem.L05.095
+    kind: mcq
+    topic: vwd
+    stem: "A 19-year-old woman has heavy periods since menarche, frequent nosebleeds and prolonged bleeding after a tooth extraction. Her mother bruises easily. Platelets 260 × 10⁹/L, PT normal, APTT slightly prolonged, factor VIII 38%, VWF antigen 0.25 IU/mL. What is the most likely diagnosis? (off-book topic; the book lists it on p73)"
+    options:
+      - "Von Willebrand disease"
+      - "Haemophilia A (factor VIII deficiency)"
+      - "Christmas disease (factor IX deficiency)"
+      - "Vitamin K deficiency"
+      - "Disseminated intravascular coagulation"
+    answer: 0
+    why:
+      - "Correct. Mucocutaneous bleeding (menorrhagia, epistaxis, dental bleeding) in a woman with an affected mother fits an autosomal dominant platelet-type bleeding disorder, and a low VWF antigen with a mildly low factor VIII and long APTT confirms von Willebrand disease. The book lists it among the commonest congenital deficiencies (p73); the diagnostic cut-off (VWF below 0.30 IU/mL) is in the update."
+      - "Haemophilia A is X-linked, so it affects males, and bleeds into joints and muscles; the book says VWF and VWF antigen are normal in it (p74). It would be the answer for a boy with haemarthroses and a very low factor VIII with normal VWF."
+      - "Christmas disease is X-linked factor IX deficiency with a haemophilia-type bleeding pattern. It would fit a male with joint bleeds and a low factor IX."
+      - "Vitamin K deficiency prolongs the PT first (factor VII has the shortest half-life). It would fit malabsorption or warfarin use with a long PT, not a lifelong family bleeding history."
+      - "DIC is acquired, with low platelets, long PT and APTT and high D-dimer in a sick patient. It would fit sepsis or obstetric catastrophe, not a lifelong mucosal bleeding history."
+    objective: "Lifelong mucocutaneous bleeding with an affected parent, normal platelets and PT, a mildly long APTT and low VWF antigen is von Willebrand disease, the commonest inherited bleeding disorder."
+    src: { page: 73, quote: "I. Congenital Hereditary deficincies of each of the coagulation factor have been recorded, the most common of them are.\n  1. Haemophilia A.\n  2. Von Willbroad disease.\n  3. Christmas disease.\n  4. Fibrinogen abnormalities" }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: VWD is the most common inherited bleeding disorder (low VWF in up to about 1%, symptomatic in about 1 in 1,000), usually autosomal dominant (type 3 recessive), with mucocutaneous bleeding. Type 1 (partial quantitative, about 75%), type 2 (qualitative: 2A, 2B, 2M, 2N), type 3 (virtually absent VWF). Tests: VWF antigen, VWF platelet-binding activity and FVIII; activity/antigen ratio < 0.7 suggests type 2; VWF < 0.30 IU/mL confirms VWD, and 0.30–0.50 with abnormal bleeding counts as type 1."
+      ref: "ASH ISTH NHF WFH guidelines on the diagnosis of von Willebrand disease 2021"
+  - id: hem.L05.096
+    kind: card
+    topic: hit
+    front: "The book says heparin markedly potentiates antithrombin III (p72). What is heparin-induced thrombocytopenia (HIT): mechanism, timing and main danger? (off-book)"
+    back: "IgG antibodies against platelet factor 4 (PF4)–heparin complexes activate platelets. The count falls by more than 50%, 5–10 days after heparin starts (sooner after recent heparin). The danger is thrombosis (venous or arterial), not bleeding. Commoner with unfractionated heparin than LMWH. (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: HIT is caused by IgG antibodies against platelet factor 4–heparin complexes that activate platelets. The platelet count falls by more than 50% (nadir rarely below 20 × 10⁹/L) 5–10 days after starting heparin (within 24 hours if heparin was given in the previous 30 days); it causes venous or arterial thrombosis, not bleeding, and is commoner with unfractionated heparin than LMWH. Estimate pre-test probability with the 4Ts score (Thrombocytopenia, Timing, Thrombosis, oTher causes): 0–3 low (no testing), 4–5 intermediate, 6–8 high, then test with a PF4–heparin immunoassay and a functional assay."
+      ref: "ASH guidelines for heparin-induced thrombocytopenia 2018"
+  - id: hem.L05.097
+    kind: card
+    topic: hit
+    front: "Heparin and antithrombin III (p72): what are the 4Ts of suspected HIT, and what does a low score mean? (off-book)"
+    back: "Thrombocytopenia (size of the fall), Timing (day 5–10), Thrombosis (new clot or skin necrosis), oTher causes (none more likely). Each scores 0–2: 0–3 = low probability (HIT unlikely, no testing needed); 4–8 = intermediate or high, so stop heparin and test for anti-PF4 antibodies. (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: HIT is caused by IgG antibodies against platelet factor 4–heparin complexes that activate platelets. The platelet count falls by more than 50% (nadir rarely below 20 × 10⁹/L) 5–10 days after starting heparin (within 24 hours if heparin was given in the previous 30 days); it causes venous or arterial thrombosis, not bleeding, and is commoner with unfractionated heparin than LMWH. Estimate pre-test probability with the 4Ts score (Thrombocytopenia, Timing, Thrombosis, oTher causes): 0–3 low (no testing), 4–5 intermediate, 6–8 high, then test with a PF4–heparin immunoassay and a functional assay."
+      ref: "ASH guidelines for heparin-induced thrombocytopenia 2018"
+  - id: hem.L05.098
+    kind: card
+    topic: hit
+    front: "Heparin and antithrombin III (p72): how is suspected HIT managed? (off-book)"
+    back: "Stop all heparin, LMWH included, and start a non-heparin anticoagulant at treatment dose (argatroban, bivalirudin, fondaparinux or a DOAC). No warfarin until platelets recover; no platelet transfusion unless bleeding. (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: if HIT is suspected (intermediate or high 4Ts), stop all heparin (including LMWH and flushes) and start a therapeutic-dose non-heparin anticoagulant: argatroban, bivalirudin, fondaparinux or a DOAC. Do not start warfarin until platelets recover (at least 150 × 10⁹/L; reverse it with vitamin K if already started), avoid platelet transfusion unless bleeding, and anticoagulate about 3 months when there is thrombosis."
+      ref: "ASH guidelines for heparin-induced thrombocytopenia 2018"
+  - id: hem.L05.099
+    kind: mcq
+    topic: hit
+    stem: "A 66-year-old woman is on unfractionated heparin prophylaxis after a hip replacement. On day 7 her platelets are 95 × 10⁹/L (260 × 10⁹/L before surgery) and her left calf is swollen; Doppler shows a DVT. She has no other cause for thrombocytopenia. What is the best next step? (off-book topic; the book links heparin to antithrombin III on p72)"
+    options:
+      - "Stop heparin and start a non-heparin anticoagulant such as argatroban"
+      - "Switch the unfractionated heparin to full-dose enoxaparin"
+      - "Transfuse platelets, then continue the heparin"
+      - "Stop heparin and start warfarin alone at a loading dose"
+      - "Continue heparin and repeat the platelet count in 48 hours"
+    answer: 0
+    why:
+      - "Correct. A fall of more than 50% on day 5–10 of heparin with a new thrombosis and no other cause gives a high 4Ts score, so HIT is likely: the antibody activates platelets and causes clots, not bleeding. All heparin must stop and a therapeutic non-heparin anticoagulant must start at once, before the antibody test returns (see the update; heparin itself is in the book only as the potentiator of antithrombin III, p72)."
+      - "LMWH cross-reacts with the anti-PF4–heparin antibodies, so switching to enoxaparin keeps the trigger. Enoxaparin would be right only for a DVT with no suspicion of HIT."
+      - "Platelet transfusion can feed the thrombosis in HIT and is given only for serious bleeding. It would be the answer for bleeding from an immune or consumptive thrombocytopenia, not a clotting one."
+      - "Warfarin alone drops protein C first and can cause venous limb gangrene in acute HIT; it starts only after platelets recover, overlapping a non-heparin agent. Warfarin alone would suit a stable patient after recovery, not now."
+      - "Waiting while heparin continues lets the thrombotic process advance; a high-probability score demands stopping heparin now. Observation fits only a low 4Ts score with another clear cause."
+    objective: "Suspected HIT (a fall of more than 50% on day 5–10 of heparin, with thrombosis) means stopping all heparin, LMWH included, and starting a therapeutic non-heparin anticoagulant such as argatroban, with no warfarin or platelets yet."
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: if HIT is suspected (intermediate or high 4Ts), stop all heparin (including LMWH and flushes) and start a therapeutic-dose non-heparin anticoagulant: argatroban, bivalirudin, fondaparinux or a DOAC. Do not start warfarin until platelets recover (at least 150 × 10⁹/L; reverse it with vitamin K if already started), avoid platelet transfusion unless bleeding, and anticoagulate about 3 months when there is thrombosis."
+      ref: "ASH guidelines for heparin-induced thrombocytopenia 2018"
+  - id: hem.L05.100
+    kind: card
+    topic: thrombophilia
+    front: "The book lists antithrombin III, protein C and protein S as natural inhibitors (p72). Which inherited thrombophilias come from this system, and which is the commonest? (off-book)"
+    back: "Factor V Leiden (the commonest; factor V resists inactivation by activated protein C, the book's protein C pathway), prothrombin G20210A, and deficiencies of antithrombin, protein C and protein S (rarer but more thrombogenic). APS (p80) is the important acquired one. (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: the inherited thrombophilias are factor V Leiden (the commonest in white populations: factor V resists inactivation by activated protein C), the prothrombin G20210A mutation, and deficiencies of antithrombin, protein C and protein S (rarer but stronger). Test selectively (unprovoked VTE at a young age with a strong family history, thrombosis at unusual sites), never during acute thrombosis or on anticoagulants: antithrombin falls with acute clot and heparin, protein C and S fall on warfarin, and DOACs disturb clotting-based assays."
+      ref: "BSH guideline on testing for heritable thrombophilia 2022; ASH guideline on thrombophilia testing 2023"
+  - id: hem.L05.101
+    kind: card
+    topic: thrombophilia
+    front: "Natural inhibitors (p72): when should you NOT send a thrombophilia screen, and why? (off-book)"
+    back: "Not during an acute thrombosis or on anticoagulants: antithrombin falls with acute clot and with heparin, proteins C and S fall on warfarin, and DOACs disturb clotting-based tests. Not routinely after a provoked VTE; test selectively (young unprovoked VTE with strong family history, unusual sites). (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: the inherited thrombophilias are factor V Leiden (the commonest in white populations: factor V resists inactivation by activated protein C), the prothrombin G20210A mutation, and deficiencies of antithrombin, protein C and protein S (rarer but stronger). Test selectively (unprovoked VTE at a young age with a strong family history, thrombosis at unusual sites), never during acute thrombosis or on anticoagulants: antithrombin falls with acute clot and heparin, protein C and S fall on warfarin, and DOACs disturb clotting-based assays."
+      ref: "BSH guideline on testing for heritable thrombophilia 2022; ASH guideline on thrombophilia testing 2023"
+  - id: hem.L05.102
+    kind: card
+    topic: thrombophilia
+    front: "Protein C is vitamin K dependent (p72). Why can warfarin started alone cause skin necrosis in protein C deficiency? (off-book)"
+    back: "Protein C has a short half-life, so it falls before factors II, IX and X; a short hypercoagulable phase follows and clots the skin vessels. Start warfarin under heparin cover, with no loading dose. (مش في الكتاب: see the update)"
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: protein C has a short half-life, so starting warfarin alone drops protein C before factors II, IX and X; in protein C deficiency this transient hypercoagulable state can cause warfarin-induced skin necrosis. Start warfarin under heparin cover, without a loading dose."
+      ref: "ACCP antithrombotic therapy guideline 2012; BSH guideline on testing for heritable thrombophilia 2022"
+  - id: hem.L05.103
+    kind: mcq
+    topic: thrombophilia
+    stem: "A 27-year-old woman has an unprovoked DVT. Her brother had a PE at 30. Months later, off anticoagulants, her activated protein C resistance test is abnormal; antithrombin, protein C and protein S levels are normal and antiphospholipid antibodies are negative. Which defect is most likely? (off-book topic; the book's protein C pathway is on p72)"
+    options:
+      - "Factor V Leiden mutation"
+      - "Antithrombin III deficiency"
+      - "Protein C deficiency"
+      - "Antiphospholipid syndrome"
+      - "Protein S deficiency"
+    answer: 0
+    why:
+      - "Correct. The book says activated protein C, helped by protein S, inactivates factors V and VIII (p72). In factor V Leiden the mutant factor V resists that cleavage, so the APC resistance test is abnormal while the inhibitor levels are normal; it is the commonest inherited thrombophilia (see the update)."
+      - "Antithrombin deficiency gives a low antithrombin level and heparin resistance, not APC resistance. It would be the answer if antithrombin activity were low when tested off heparin and after the acute clot."
+      - "Protein C deficiency shows a low protein C level and can cause warfarin skin necrosis. It would be the answer with a low protein C measured off warfarin."
+      - "APS is acquired and needs persistently positive antiphospholipid antibodies 12 weeks apart (p81); hers are negative. It would be the answer with recurrent pregnancy loss or a positive lupus anticoagulant."
+      - "Protein S deficiency shows a low free protein S level. It would be the answer if protein S were low off warfarin and outside pregnancy."
+    objective: "An abnormal activated protein C resistance test with normal antithrombin, protein C and protein S points to factor V Leiden, the commonest inherited thrombophilia."
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: the inherited thrombophilias are factor V Leiden (the commonest in white populations: factor V resists inactivation by activated protein C), the prothrombin G20210A mutation, and deficiencies of antithrombin, protein C and protein S (rarer but stronger). Test selectively (unprovoked VTE at a young age with a strong family history, thrombosis at unusual sites), never during acute thrombosis or on anticoagulants: antithrombin falls with acute clot and heparin, protein C and S fall on warfarin, and DOACs disturb clotting-based assays."
+      ref: "BSH guideline on testing for heritable thrombophilia 2022; ASH guideline on thrombophilia testing 2023"
+  - id: hem.L05.104
+    kind: mcq
+    topic: cascade
+    stem: "A man crushes his hand; tissue is torn and bleeds. In the lecture's coagulation figure, which event starts the extrinsic pathway in his wound?"
+    options:
+      - "Factor III (tissue thromboplastin) entering the blood"
+      - "Collagen activating factor XII on contact"
+      - "Thrombin activating factor XIII to cross-link fibrin"
+      - "Plasmin digesting fibrinogen and the factors V and VIII"
+      - "Thrombin–thrombomodulin activating protein C"
+    answer: 0
+    why:
+      - "Correct. The extrinsic pathway is named so because it starts when factor III (tissue thromboplastin), a substance not found in the blood, enters the vascular system (p71). Tissue factor with active VII then activates X."
+      - "Collagen or other activators acting on factor XII start the intrinsic pathway. That would be the answer for contact activation, for example on a foreign surface."
+      - "Thrombin activating XIII is the last step, clot stabilisation, not the start of a pathway. It would be the answer for cross-linking fibrin."
+      - "Plasmin digesting fibrinogen, fibrin, V and VIII is fibrinolysis (p72). It would be the answer for clot breakdown."
+      - "The thrombin–thrombomodulin complex activates protein C, a natural inhibitor that switches coagulation off (p72). It would be the answer for how thrombin limits its own generation."
+    objective: "The extrinsic pathway starts when factor III (tissue thromboplastin), which is not found in blood, enters the circulation from damaged tissue."
+    src: { page: 71, quote: "\"The term \"\"externsic is used because this pathway is intiated where factor III (tissue thromboplastin), a substance not found in the blood enters the vascular system.\"" }
+    status: unverified
+  - id: hem.L05.105
+    kind: mcq
+    topic: cascade
+    stem: "In the lecture's figure (Coagulation & Clot Stabilization), thrombin has several jobs. Which factor does it activate to make cross-linked, stable fibrin?"
+    options:
+      - "Factor XIII"
+      - "Factor XII"
+      - "Factor IX"
+      - "Factor III (tissue factor)"
+      - "Factor II (prothrombin)"
+    answer: 0
+    why:
+      - "Correct. In the figure thrombin feeds back to the intrinsic pathway and to factor VII, and activates factor XIII, which cross-links fibrin to stabilise the clot (p71)."
+      - "Factor XII is the first factor of the intrinsic pathway, activated by collagen or other surfaces. It would be the answer for what starts contact activation."
+      - "Factor IX is activated by active XI (and by tissue factor with VII) and then, with VIII, activates X. It would be the answer for the step before X in the intrinsic pathway."
+      - "Factor III is tissue thromboplastin, which enters from outside the blood to start the extrinsic pathway. It would be the answer for the starter of the extrinsic pathway."
+      - "Prothrombin (II) is what active X with V turns into thrombin; thrombin does not activate it. It would be the answer for the substrate of the prothrombinase step."
+    objective: "Thrombin converts fibrinogen to fibrin and activates factor XIII, which cross-links fibrin to stabilise the clot."
+    src: { page: 71, quote: "Hemostasis: Coagulation & Clot Stabilization" }
+    status: unverified
+  - id: hem.L05.106
+    kind: mcq
+    topic: inhibitors
+    stem: "A patient with a pulmonary embolism is started on intravenous unfractionated heparin. Which natural coagulation inhibitor does heparin act through, according to the lecture?"
+    options:
+      - "Antithrombin III"
+      - "Protein C"
+      - "Protein S"
+      - "Tissue factor pathway inhibitor"
+      - "Thrombomodulin"
+    answer: 0
+    why:
+      - "Correct. The book calls antithrombin III the most potent natural inhibitor: it inactivates serine proteases by combining with them, and heparin potentiates its action markedly (p72). So heparin works only through antithrombin."
+      - "Protein C is activated by the thrombin–thrombomodulin complex and inactivates V and VIII; heparin does not act through it. It would be the answer for the vitamin K-dependent inhibitor that warfarin lowers."
+      - "Protein S is the cofactor that helps activated protein C. It would be the answer for the helper of activated protein C."
+      - "TFPI inhibits factors Xa, VIIa and tissue factor and limits the main in vivo pathway. It would be the answer for the inhibitor that switches off the extrinsic start."
+      - "Thrombomodulin is the endothelial receptor that binds thrombin to activate protein C. It would be the answer for how thrombin starts the protein C pathway."
+    objective: "Antithrombin III is the most potent natural anticoagulant; it inactivates serine proteases, and heparin markedly potentiates it."
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+  - id: hem.L05.107
+    kind: mcq
+    topic: inhibitors
+    stem: "Thrombin binds thrombomodulin on intact endothelium next to a wound. The complex activates a vitamin K-dependent protease that, with its cofactor, stops further thrombin generation. Which factors does that protease inactivate?"
+    options:
+      - "Factors V and VIII"
+      - "Factors Xa and VIIa with tissue factor"
+      - "Factors IX and XI"
+      - "Factors II and X"
+      - "Factors XII and XIII"
+    answer: 0
+    why:
+      - "Correct. The thrombin–thrombomodulin complex activates protein C, and activated protein C with the help of protein S inactivates factors V and VIII, preventing more thrombin synthesis (p72). V and VIII are the cofactors of the two key steps, so removing them stops the cascade."
+      - "Factors Xa and VIIa with tissue factor are the targets of tissue factor pathway inhibitor. That would be the answer for TFPI, found in plasma and platelets."
+      - "IX and XI are intrinsic pathway serine proteases, inactivated mainly by antithrombin. They would fit a question on antithrombin's targets."
+      - "Thrombin (II) and Xa are classic targets of antithrombin, which heparin potentiates. They would be the answer for heparin's mechanism."
+      - "XII starts the intrinsic pathway and XIII stabilises fibrin; neither is a protein C target. They would fit questions on contact activation or clot stabilisation."
+    objective: "Activated protein C, with protein S as cofactor, inactivates factors V and VIII; TFPI blocks Xa, VIIa and tissue factor, and antithrombin inactivates serine proteases."
+    src: { page: 72, quote: "Coagulation factor inhibitors\n  1. Tissue factor pathway inhibitors which is present in the plasma and platelet and accumulation at the site of injury caused by local platelet activation. It inhibits factors Xa and VIIa and tissue factor to limit the main in vivo pathway.\n  2. Antithrombin III, most potent. It inactivate seriene proteases by combining with them. Heparin potentiates its action markedly.\n  3. Protein C and protein S\n  4. Thrombin binds to an endothelial surface receptor thrombomodulin. The resulting complex activate the vitamin K dependent serine protease C with the help of PS they inactivate V and VIII preventing thrombin synthesis." }
+    status: unverified
+  - id: hem.L05.108
+    kind: mcq
+    topic: fibrinolysis
+    stem: "A patient with an acute ischaemic stroke is given a drug that copies the body's main physiological route of plasminogen activation. Which natural route is that, according to the lecture?"
+    options:
+      - "Release of tPA from the endothelium"
+      - "Release of thrombin from activated platelets"
+      - "Conversion of fibrinogen to fibrin by thrombin"
+      - "Activation of factor XIII on the fibrin clot"
+      - "Binding of antithrombin III to plasmin"
+    answer: 0
+    why:
+      - "Correct. The book says plasminogen is converted to plasmin by activators, and the most important route follows the release of tPA from the endothelium; tPA is a serine protease that binds fibrin (p72). Binding to fibrin keeps the lysis at the clot."
+      - "Thrombin is generated in coagulation, not released from platelets, and it makes fibrin rather than dissolving it. It would be the answer for the enzyme that converts fibrinogen."
+      - "Fibrinogen to fibrin is clot formation, the opposite of fibrinolysis. It would be the answer for the last step of coagulation."
+      - "Factor XIII cross-links fibrin and makes the clot harder to lyse. It would be the answer for clot stabilisation."
+      - "Antithrombin III inactivates serine proteases of coagulation; it is not the route that activates plasminogen. It would be the answer for heparin's mechanism."
+    objective: "The most important route of plasminogen activation is release of tissue plasminogen activator (tPA) from the endothelium; tPA binds fibrin."
+    src: { page: 72, quote: "(Like coagulation) is a normal haemostatic response to vascular injury. Plasminogen is a β globulin proenzyme in the blood and tissue fluid, is converted to the plasmin by activators. either from the vessel wall or from the tissue. The most important route follows the release of tPA (Tissue plasminogen activator) from endothelium." }
+    status: unverified
+  - id: hem.L05.109
+    kind: mcq
+    topic: fibrinolysis
+    stem: "Activated protein C is best known as an anticoagulant. What does the lecture say it does to fibrinolysis?"
+    options:
+      - "It stimulates fibrinolysis by destroying tPA inhibitors"
+      - "It inhibits fibrinolysis by binding and holding plasminogen"
+      - "It converts plasminogen directly into plasmin"
+      - "It digests fibrin itself in place of plasmin"
+      - "It has no effect on fibrinolysis at all"
+    answer: 0
+    why:
+      - "Correct. The book states that activated protein C stimulates fibrinolysis by destroying tPA inhibitors (p72). So the same protein both stops thrombin generation (by inactivating V and VIII) and helps clear the clot."
+      - "Activated protein C favours fibrinolysis; it does not bind plasminogen to block it. Inhibition of fibrinolysis would describe the tPA inhibitors that it destroys."
+      - "Direct conversion of plasminogen to plasmin is the job of activators such as tPA from the endothelium. It would be the answer for tPA."
+      - "Digesting fibrin is plasmin's job: plasmin digests fibrinogen, fibrin, factor V and factor VIII. It would be the answer for plasmin."
+      - "The lecture gives activated protein C a definite pro-fibrinolytic role. 'No effect' would apply to a factor outside the fibrinolytic system."
+    objective: "Activated protein C, besides inactivating factors V and VIII, stimulates fibrinolysis by destroying tPA inhibitors."
+    src: { page: 72, quote: "Activated protein C stimulates fibrinolysis by destroying tPA inhibitors." }
     status: unverified

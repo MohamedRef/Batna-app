@@ -4,8 +4,10 @@
 //! treatment). Preserved liver function is Child-Pugh A, or B up to 7 points
 //! without ascites. Stages A and B need performance status 0; vascular
 //! invasion or extrahepatic spread with PS ≤ 2 is C; PS > 2 or impaired liver
-//! function is D. The 2022 BCLC update (Reig et al., J Hepatol 2022) differs:
-//! a single nodule of any size is stage A and stage B has three subgroups.
+//! function is D. The book prints the older BCLC stage A (single ≤ 5 cm, or
+//! up to 3 nodules ≤ 3 cm) and calls B "multifocal", so it places no single
+//! nodule above 5 cm; BCLC 2018 (EASL) and 2022 (Reig et al., J Hepatol 2022)
+//! call it stage A, and so does this calculator, with a note.
 
 use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, flag, num};
 
@@ -22,7 +24,7 @@ pub const SPEC: CalcSpec = CalcSpec {
         flag("vascular_invasion", "Macrovascular invasion"),
         flag("extrahepatic", "Extrahepatic spread"),
     ],
-    source: "Book Lecture 18, p. 362 and 364–373 (BCLC 2018)",
+    source: "Book Lecture 18, p. 362 (the older BCLC stages) and 364–373; Reig 2022 (BCLC 2022) for a single nodule > 5 cm",
     compute,
 };
 
@@ -38,6 +40,9 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     let preserved = cp <= 6.0 || (cp <= 7.0 && !ascites);
     let very_early = nodules <= 1.0 && largest <= 2.0;
     let early = (nodules <= 1.0 && largest <= 5.0) || (nodules <= 3.0 && largest <= 3.0);
+    // A single nodule over 5 cm: not in the book's table (B is "multifocal");
+    // BCLC 2018 and 2022 stage it A.
+    let single_large = nodules <= 1.0 && largest > 5.0;
 
     let (band, label, meaning, page) = if !preserved || ps > 2.0 {
         (
@@ -60,7 +65,7 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
             "First line: resection or thermal ablation; transplant if not a resection candidate.",
             364,
         )
-    } else if early {
+    } else if early || single_large {
         (
             "bclc.a",
             "Stage A: early",
@@ -82,9 +87,17 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
             Part::met("Preserved liver function", preserved),
             Part::new("Performance status", ps),
             Part::met("Vascular invasion or extrahepatic spread", invasion || spread),
-            Part::met("Within early-stage tumour limits", early),
+            Part::met("Within early-stage tumour limits", early || single_large),
         ],
-        notes: vec!["BCLC 2022 differs: a single nodule of any size is stage A.".to_owned()],
+        notes: if single_large && band == "bclc.a" {
+            vec![
+                "The book's table does not place a single nodule over 5 cm (its stage B is multifocal HCC, \
+                 p. 362); BCLC 2018 and 2022 call it stage A: resection if liver function allows."
+                    .to_owned(),
+            ]
+        } else {
+            Vec::new()
+        },
     })
 }
 
@@ -124,7 +137,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Downstaging into Milan criteria with AFP below 1000 can open the way to transplant (p. 368)",
                 "Median survival with TACE 19–20 months (p. 374)",
             ],
-            dd: &[],
+            dd: &[PVT, OTHER_TUMOUR],
         },
     ),
     (
@@ -136,7 +149,11 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Second line: a tyrosine kinase inhibitor or immunotherapy; TARE with limited portal vein invasion (pp. 372–373)",
                 "Median survival about 10.7 months (p. 374)",
             ],
-            dd: &[],
+            dd: &[
+                PVT,
+                OTHER_TUMOUR,
+                "Performance status lowered by something reversible (sepsis, bleeding, encephalopathy): restage once it is treated",
+            ],
         },
     ),
     (
@@ -146,10 +163,17 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Palliative and hospice care (p. 373)",
                 "Transplant only for selected Child-Pugh C patients with performance status 0–1 and HCC within Milan criteria (p. 373)",
             ],
-            dd: &[],
+            dd: &[
+                "A reversible cause of the decompensation (infection, bleeding, alcohol, drugs, portal vein thrombosis): treat it and restage",
+                OTHER_TUMOUR,
+            ],
         },
     ),
 ];
+
+const PVT: &str = "Portal vein thrombosis: bland clot (no enhancement, anticoagulate) or tumour thrombus (enhancing, \
+                   expands the vein; stage C)";
+const OTHER_TUMOUR: &str = "Intrahepatic cholangiocarcinoma or mixed HCC-cholangiocarcinoma, or metastases: biopsy when imaging is atypical (p. 361)";
 
 const CONFIRM_HCC: &[&str] = &[
     "Biopsy when imaging is indeterminate, without cirrhosis, or if metastasis or cholangiocarcinoma is possible (p. 361)",
@@ -178,7 +202,11 @@ mod tests {
         assert_eq!(stage(base().num("nodules", 3.0).num("largest_cm", 3.0)), "bclc.a");
         assert_eq!(stage(base().num("nodules", 4.0).num("largest_cm", 2.0)), "bclc.b");
         assert_eq!(stage(base().num("nodules", 2.0).num("largest_cm", 4.0)), "bclc.b");
-        assert_eq!(stage(base().num("largest_cm", 6.0)), "bclc.b");
+        // A single nodule over 5 cm is stage A (BCLC 2018/2022), with a note.
+        let big = compute(&base().num("largest_cm", 6.0)).unwrap();
+        assert_eq!(big.band, "bclc.a");
+        assert_eq!(big.notes.len(), 1);
+        assert!(compute(&base()).unwrap().notes.is_empty());
         assert_eq!(stage(base().flag("vascular_invasion", true)), "bclc.c");
         assert_eq!(stage(base().num("performance_status", 1.0)), "bclc.c");
         assert_eq!(stage(base().num("performance_status", 3.0)), "bclc.d");

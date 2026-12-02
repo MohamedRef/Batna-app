@@ -27,7 +27,8 @@ pub const SPEC: CalcSpec = CalcSpec {
         flag("urine_ketones", "Urine ketones 2+ or more"),
         num("glucose_mg_dl", "Glucose", "mg/dL", 10.0, 3000.0, 1.0)
             .normal_as(normals::GLUCOSE_MG_DL)
-            .optional(),
+            .optional()
+            .hint("Random glucose; a fasting normal is 70–99 mg/dL."),
         flag("known_diabetes", "Known diabetes"),
         choice("mental", "Mental status", MENTAL),
     ],

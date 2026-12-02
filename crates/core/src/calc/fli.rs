@@ -60,7 +60,16 @@ const DD: &str = "Causes of steatosis: MASLD (metabolic), alcohol, HCV genotype 
                   steroids, tamoxifen), Wilson disease, hypothyroidism, starvation or parenteral nutrition.";
 
 pub const GUIDES: &[(&str, Guide)] = &[
-    ("fli.low", Guide { next: &["Fatty liver unlikely; look elsewhere if enzymes are raised."], dd: &[] }),
+    (
+        "fli.low",
+        Guide {
+            next: &["Fatty liver unlikely; look elsewhere if enzymes are raised."],
+            dd: &[
+                "Raised enzymes without steatosis: viral hepatitis, alcohol, drugs, autoimmune hepatitis, Wilson disease, coeliac disease, muscle injury (AST)",
+                "Lean MASLD: fatty liver can occur with a normal BMI and waist; ultrasound if the metabolic risk is high",
+            ],
+        },
+    ),
     ("fli.mid", Guide { next: &["Ultrasound to confirm or exclude steatosis."], dd: &[DD] }),
     (
         "fli.high",

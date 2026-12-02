@@ -56,8 +56,9 @@ pub const UREA_MMOL_L: Normal = r(2.5, 6.4);
 /// Urea itself, as Egyptian labs report it: NBME's urea nitrogen 7–18
 /// mg/dL × 2.14 (urea weighs 60, its two nitrogens 28).
 pub const UREA_MG_DL: Normal = r(15.0, 38.5);
-/// NBME.
-pub const CREATININE_MG_DL: Normal = r(0.6, 1.2);
+/// NBME 0.6–1.2 for men; women run lower (about 0.5–1.1), so the box
+/// takes the women's range once the sex is picked.
+pub const CREATININE_MG_DL: Normal = sexes((0.6, 1.2), (0.5, 1.1));
 /// KDIGO 2024 CKD guideline: G1 is 90 and above ("normal or high").
 pub const EGFR: Normal = r(90.0, f64::INFINITY);
 /// KDIGO 2024 CKD guideline: A1, below 30 mg/g ("normal to mildly

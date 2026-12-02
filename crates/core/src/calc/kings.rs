@@ -32,11 +32,13 @@ pub const SPEC: CalcSpec = CalcSpec {
             .optional(),
         num("creatinine_mg_dl", "Creatinine", "mg/dL", 0.1, 20.0, 0.1)
             .normal_as(normals::CREATININE_MG_DL)
-            .optional(),
+            .optional()
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
         num("he_stage", "Encephalopathy stage", "", 0.0, 4.0, 1.0).optional(),
         num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 60.0, 0.1)
             .normal_as(normals::BILIRUBIN_MG_DL)
-            .optional(),
+            .optional()
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
         num("age_years", "Age", "years", 0.0, 110.0, 1.0).optional(),
         num("jaundice_to_he_days", "Days from jaundice to encephalopathy", "days", 0.0, 180.0, 1.0)
             .optional(),
@@ -51,14 +53,32 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         i.get_choice("cause", &["acetaminophen", "wilson_budd_chiari", "indeterminate_or_drug", "other"])?;
     let inr = i.get_num("inr")?;
     let mut parts = Vec::new();
+    let mut notes = Vec::new();
     let meets = match cause {
         "wilson_budd_chiari" => {
             parts.push(Part::met("Wilson disease or Budd-Chiari presenting as ALF", true));
             true
         }
         "acetaminophen" => {
-            let ph = i.opt_num("ph")?.is_some_and(|v| v < 7.3) && i.get_flag("over_24h")?;
+            let low_ph = i.opt_num("ph")?.is_some_and(|v| v < 7.3);
+            let late = i.get_flag("over_24h")?;
+            let ph = low_ph && late;
+            if low_ph && !late {
+                notes.push(
+                    "pH < 7.3 counts only after resuscitation and more than 24 h after ingestion (p. 187): tick \
+                     \"More than 24 h since ingestion\" if so. An early acidosis may be from the drug itself and \
+                     correct with fluids."
+                        .to_owned(),
+                );
+            }
             let lactate = i.opt_num("lactate_mmol_l")?.is_some_and(|v| v > 3.0);
+            if i.opt_num("lactate_mmol_l")?.is_some() {
+                notes.push(
+                    "Bernal 2002: lactate > 3.5 mmol/L at 4 h, or > 3.0 after fluid resuscitation (12 h); the book \
+                     prints > 3."
+                        .to_owned(),
+                );
+            }
             let triad = inr > 6.5
                 && i.opt_num("creatinine_mg_dl")?.is_some_and(|v| v > 3.4)
                 && i.opt_num("he_stage")?.is_some_and(|v| v >= 3.0);
@@ -108,7 +128,7 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
         meaning: meaning.to_owned(),
         page: Some(187),
         parts,
-        notes: Vec::new(),
+        notes,
     })
 }
 
@@ -150,7 +170,9 @@ mod tests {
         let i = Inputs::new().choice("cause", "acetaminophen").num("inr", 3.0);
         assert_eq!(compute(&i.clone().num("ph", 7.2).flag("over_24h", true)).unwrap().band, "kings.met");
         // pH before 24 h does not count.
-        assert_eq!(compute(&i.clone().num("ph", 7.2)).unwrap().band, "kings.not_met");
+        let early = compute(&i.clone().num("ph", 7.2)).unwrap();
+        assert_eq!(early.band, "kings.not_met");
+        assert!(early.notes[0].contains("tick"), "a pH < 7.3 without the 24 h tick warns");
         assert_eq!(compute(&i.clone().num("lactate_mmol_l", 3.5)).unwrap().band, "kings.met");
         let triad = Inputs::new()
             .choice("cause", "acetaminophen")

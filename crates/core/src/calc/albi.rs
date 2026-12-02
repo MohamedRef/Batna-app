@@ -12,7 +12,9 @@ pub const SPEC: CalcSpec = CalcSpec {
     name: "ALBI grade",
     area: Area::Tumour,
     fields: &[
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
         num("albumin_g_dl", "Albumin", "g/dL", 0.5, 6.0, 0.1).normal_as(normals::ALBUMIN_G_DL),
     ],
     source: "Johnson 2015; book Lecture 18, p. 363",

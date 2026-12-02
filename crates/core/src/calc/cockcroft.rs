@@ -22,7 +22,8 @@ pub const SPEC: CalcSpec = CalcSpec {
         num("age_years", "Age", "years", 18.0, 120.0, 1.0),
         num("weight_kg", "Weight", "kg", 20.0, 300.0, 0.1),
         num("creatinine_mg_dl", "Serum creatinine", "mg/dL", 0.1, 20.0, 0.01)
-            .normal_as(normals::CREATININE_MG_DL),
+            .normal_as(normals::CREATININE_MG_DL)
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
         choice("sex", "Sex", SEX),
     ],
     source: "Book Geriatrics Lecture 2, p. 30; Lecture 3, p. 42",

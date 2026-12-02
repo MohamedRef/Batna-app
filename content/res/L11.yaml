@@ -42,6 +42,24 @@ items:
       made of study units; how we define the population and its unit depends on the problem and the study objectives.
     src: { page: 5, quote: "The study population has to be clearly defined. Apart from persons, a study population may consist of villages, institutions, records, etc.\nEach study population consists of STUDY UNITS. The way we define our study population and our study unit depends on the problem we want to investigate and on the objectives of the study." }
     status: unverified
+  - id: res.L11.092
+    kind: mcq
+    topic: population
+    stem: "To estimate the caesarean section rate in a governorate, a researcher samples delivery records from its hospitals and reviews each record. What is the study unit?"
+    options:
+      - "Each delivery record"
+      - "Each hospital in the governorate"
+      - "Each obstetrician who signed the records"
+      - "The governorate's whole population"
+    answer: 0
+    why:
+      - "Correct. A study population can be made of records, not only persons, and it consists of study units: the unit is the thing on which the measurement (caesarean or not) is made, here each delivery record. How the unit is defined follows from the study objective (slide 5)."
+      - "Wrong: hospitals are where the records are kept; they would be the study units if the question were about hospitals (for example each hospital's caesarean policy), or the clusters in a cluster sample."
+      - "Wrong: the doctors are not measured; they would be the unit only in a study of obstetricians' practice."
+      - "Wrong: the governorate's population is the setting; the study measures deliveries, not every resident."
+    objective: "A study population may consist of records, villages or institutions as well as persons; the study unit is the element on which each measurement is made."
+    src: { page: 5, quote: "The study population has to be clearly defined. Apart from persons, a study population may consist of villages, institutions, records, etc.\nEach study population consists of STUDY UNITS. The way we define our study population and our study unit depends on the problem we want to investigate and on the objectives of the study." }
+    status: unverified
   - id: res.L11.004
     kind: table
     topic: population
@@ -86,10 +104,11 @@ items:
       - Statistical tests need fewer subjects to be valid, so a small sample is more precise
     answer: 0
     why:
-      - Fewer subjects means measurements and quality can be controlled better.
-      - Selection bias is the main disadvantage of sampling, not something it removes.
-      - Small subgroups can be missed by a simple random sample; that is why stratified sampling exists.
-      - Too few subjects weakens a test; the sample must be large enough for a fair analysis.
+      - "Correct. Slide 9 gives this as the reason a sample can be more accurate than a census: with fewer subjects the researcher can train the data collectors, supervise them and check the measurements, so non-sampling (measurement) errors fall. A whole-population study spreads the same staff and money over everyone and quality drops (slide 9)."
+      - "Wrong: selection bias is the main risk of sampling, not something sampling removes; a census of the whole population cannot have selection bias at all. This would be true only of a census, never of a sample."
+      - "Wrong: a simple random sample can miss a small subgroup by chance, which is exactly why stratified sampling exists. A sample keeps every subgroup in proportion only if it is stratified with proportional allocation."
+      - "Wrong: too few subjects weakens a statistical test (lower power); precision rises with sample size, not falls. The sample must be large enough for a fair analysis, which is why sample size is calculated."
+    objective: "A sample can be more accurate than a census because a smaller number of subjects allows better control of data quality."
     src: { page: 9, quote: "Advantages:\n  a smaller number of subjects\n  more time efficient\n  less costly\n  potentially more accurate (since it is more feasible to maintain control over a smaller number of subjects).\nDisadvantages:\n  Potential bias in the selection of subjects, which may decrease the ability to generalize the results beyond the subjects actually studied" }
     status: unverified
   - id: res.L11.008
@@ -199,10 +218,11 @@ items:
       - "A population scattered over a whole country, in towns and villages far apart"
     answer: 0
     why:
-      - "Slide 21: applicable for small, homogeneous, readily available populations, and a sampling frame is essential."
-      - A large heterogeneous population with known strata calls for stratified sampling.
-      - Without a list there is no sampling frame, which simple random sampling needs.
-      - A scattered population is cheaper to reach by cluster or multistage sampling.
+      - "Correct. Slide 21 says simple random sampling is applicable to small, homogeneous and readily available populations, and that a sampling frame (a full list) is essential, because every unit must be numbered before the random draw (slide 21)."
+      - "Wrong: a large heterogeneous population with known subgroup proportions is the setting for stratified sampling, which samples every stratum so none is missed."
+      - "Wrong: with no list of members there is no sampling frame, and simple random sampling cannot be done; this would point to cluster or non-probability sampling."
+      - "Wrong: a population scattered over a whole country is cheaper to reach by cluster or multistage sampling, which first picks areas and then units within them."
+    objective: "Simple random sampling suits a small, homogeneous, readily available population and always needs a sampling frame."
     src: { page: 21, quote: "Applicable for small, homogenous and readily available populations\nA sampling frame is essential\nMethods of Simple random sampling:\n  Lottery method (Ideal bowel technique)\n  Tables of random numbers\n  Computer software." }
     status: unverified
   - id: res.L11.018
@@ -224,14 +244,29 @@ items:
         options: ["100/1200 (1 in 12)", "1200/100", "100/1100", "1/100"]
         answer: 0
         why: Sampling fraction = sample size / study population = 100/1200.
+        why_options:
+          - "Right: sampling fraction = n/N = 100/1200, i.e. 1 in 12."
+          - "Wrong: 1200/100 is the sampling interval K, the inverse of the fraction."
+          - "Wrong: there is no reason to subtract 100 from the population; the denominator is N = 1200."
+          - "Wrong: 1/100 uses the sample size alone and ignores the population."
       - question: What is the sampling interval?
         options: ["12", "100", "1/12", "1200"]
         answer: 0
         why: Interval K = population / sample = 1200 / 100 = 12.
+        why_options:
+          - "Right: K = N/n = 1200/100 = 12."
+          - "Wrong: 100 is the sample size, not the interval."
+          - "Wrong: 1/12 is the sampling fraction, not the interval."
+          - "Wrong: 1200 is the population size."
       - question: The random start, picked blindly from papers numbered 1-12, is 6. Which students are selected?
         options: ["6, 18, 30, 42 ... until 100 are selected", "6, 12, 18, 24 ... until 100 are selected", "1, 13, 25, 37 ... until 100 are selected", "Every 6th student on the list until 100 are selected"]
         answer: 0
         why: Start at 6 and add the interval 12 each time.
+        why_options:
+          - "Right: start at the random number 6 and add K = 12 each time."
+          - "Wrong: this adds 6, the random start, instead of the interval 12."
+          - "Wrong: this uses the right interval but starts at 1 instead of the drawn number 6."
+          - "Wrong: this uses 6 as the interval; the random start only sets the first student."
     src: { page: 24, quote: "The sampling interval is, therefore, 12. The number of the first student to be included in the sample is chosen randomly, for example by blindly picking one out of twelve pieces of paper, numbered 1- 12.\nif number 6 is picked, then every twelfth student will be included in the sample, starting with student number 6, until 100 students are selected: then numbers selected would be 6, 18, 30, 42, etc." }
     status: unverified
     tags: [high-yield, numbers]
@@ -249,13 +284,14 @@ items:
     stem: >-
       From a list of N = 100, a systematic sample of n = 20 is wanted. The random number chosen from 1-5 is 4. Which
       units are taken?
-    options: ["4, 9, 14, 19 ... (every 5th from 4)", "4, 8, 12, 16 ...", "1, 6, 11, 16 ...", "5, 10, 15, 20 ..."]
+    options: ["4, 9, 14, 19 ... (every 5th from 4)", "4, 8, 12, 16 ... (every 4th from 4)", "1, 6, 11, 16 ... (every 5th from 1)", "5, 10, 15, 20 ... (every 5th from 5)"]
     answer: 0
     why:
-      - N/n = 100/20 = 5, so start at 4 and take every 5th unit.
-      - That uses an interval of 4, the random start, not N/n.
-      - That starts at 1, not at the chosen number 4.
-      - That ignores the random start and so is not random at all.
+      - "Correct. The sampling interval is K = N/n = 100/20 = 5. The random start (4) is chosen from 1 to K, and each next unit adds K: 4, 9, 14, 19 and so on until 20 units are taken (slide 25)."
+      - "Wrong: this uses the random start (4) as the interval. The interval is always N/n = 5; the random number only sets where you begin."
+      - "Wrong: this uses the right interval of 5 but begins at 1 instead of the randomly chosen number 4. It would be right only if the random draw had given 1."
+      - "Wrong: starting at the interval itself (5) ignores the random start, so the first unit is not chosen at random. It would be right only if the draw had given 5."
+    objective: "In systematic sampling, interval K = N/n; start at a random number between 1 and K and add K each time."
     src: { page: 25, quote: "Systematic Random Sampling\nN = 100\nwant n = 20\nN/n = 5\nselect a random number from 1-5: chose 4\nstart with #4 and take every 5th unit" }
     status: unverified
     tags: [numbers]
@@ -283,10 +319,11 @@ items:
       - "Systematic sampling cannot use a random start, so the first day is always chosen by hand"
     answer: 0
     why:
-      - If that weekday is market day, attendance is biased; the interval coincides with the weekly cycle.
-      - It does need a sampling frame (slide 22).
-      - The interval sets which days are picked, not an excessive size.
-      - A random start is the ideal way to begin a systematic sample.
+      - "Correct. An interval of 7 days lands every study day on the same weekday, so the sample follows the weekly cycle. Slide 27 warns that if the interval matches a periodic (systematic) variation in the population, such as market day, the systematic sample is biased (slide 27)."
+      - "Wrong: systematic sampling does need a sampling frame (slide 22); the days of the year form that list. The problem here is the interval, not a missing list."
+      - "Wrong: the interval decides which days are picked, and 52 days is not an excessive size. Size is set by the sample-size calculation, not by the systematic method."
+      - "Wrong: a systematic sample should begin with a random start between 1 and K; the method allows and expects it. A fixed hand-picked start would be a flaw, but it is not the one described."
+    objective: "Systematic sampling is biased when the sampling interval coincides with a periodic variation in the population (e.g. a weekly cycle)."
     src: { page: 27, quote: "Systematic sampling is usually less time consuming and easier to perform than simple random sampling. However, there is a risk of bias, as the sampling interval may coincide with a systematic variation in the sampling frame.\nFor instance, if we want to select a random sample of days on which to count clinic attendance, systematic sampling with a sampling interval of 7 days would be inappropriate, as all study days would fall on the same day of the week, which might, for example, be market day." }
     status: unverified
   - id: res.L11.024
@@ -326,10 +363,20 @@ items:
         options: ["60 females and 140 males", "100 females and 100 males", "30 females and 70 males", "300 females and 700 males"]
         answer: 0
         why: Each stratum keeps its share of the population, 30% and 70% of 200 = 60 and 140.
+        why_options:
+          - "Right: proportional allocation keeps the 30:70 split, 60 females and 140 males."
+          - "Wrong: 100 + 100 is equal (disproportional) allocation, the next step's answer."
+          - "Wrong: 30 and 70 are the percentages, not the numbers in a sample of 200."
+          - "Wrong: 300 and 700 are the whole population strata, not the sample."
       - question: With disproportional (equal) allocation, how many of each?
         options: ["100 females and 100 males", "60 females and 140 males", "150 females and 50 males", "200 females and 200 males"]
         answer: 0
         why: Equal allocation takes the same number from each stratum, 100 + 100 = 200.
+        why_options:
+          - "Right: equal allocation takes 100 from each stratum."
+          - "Wrong: 60 and 140 is proportional allocation."
+          - "Wrong: 150 and 50 favours females arbitrarily; equal means the same number from each."
+          - "Wrong: 200 + 200 = 400 exceeds the sample of 200."
       - question: In the equal-allocation sample, what must the analysis do?
         options:
           - Weight the data so males get proportionally more weight, because females are overrepresented
@@ -338,6 +385,11 @@ items:
           - "Report the results of the females only, since their stratum was sampled far more completely"
         answer: 0
         why: Each female had a much higher chance of selection, so weighting restores the population's proportions.
+        why_options:
+          - "Right: females were oversampled, so weighting restores the population's 30:70 proportions."
+          - "Wrong: random selection within strata does not undo the unequal sampling fractions between strata."
+          - "Wrong: discarding data wastes subjects; weighting is the correct fix."
+          - "Wrong: the study is about all staff; reporting one stratum loses the aim."
     src: { page: 34, quote: "This approach creates an adequate sample size, but it presents problems for data analysis because the characteristics of one group (in this case, the females) will be overrepresented in the sample.\nFortunately, this effect can be controlled by weighting the data so the males receive a proportionally larger mathematical representation in the analysis of scores than the females." }
     status: unverified
     tags: [high-yield, numbers]
@@ -350,10 +402,11 @@ items:
     options: ["60", "30", "100", "140"]
     answer: 0
     why:
-      - 30% of 200 = 60 females (and 140 males).
-      - 30 is the percentage, not the number.
-      - 100 is equal (disproportional) allocation.
-      - 140 is the number of males.
+      - "Correct. Proportional allocation keeps each stratum's share of the population: females are 30% of 1000, so they take 30% of the 200 places, 0.30 × 200 = 60, and males take 140 (slide 35)."
+      - "Wrong: 30 is the percentage of females in the population, not the number selected. Multiply the share by the sample size (0.30 × 200)."
+      - "Wrong: 100 would be equal (disproportional) allocation, which takes the same number from each stratum; the stem says in proportion to each category."
+      - "Wrong: 140 is the number of males (70% of 200). It answers the other stratum."
+    objective: "With proportional allocation, each stratum's sample = its population share × total sample size."
     src: { page: 35, quote: "Calculating proportional weights involves determining the probability that any one male or female will be selected.\nFor example, In a population of 1000, sample of 200 is to be drawn based on the proportion of each category in the study population(30% females and 70% mares). Means that I will select randomly 60 females and 140 males." }
     status: unverified
     tags: [numbers]
@@ -463,10 +516,11 @@ items:
     options: [Cluster sampling, Quota sampling, Systematic sampling, Snowball sampling]
     answer: 0
     why:
-      - "Slide 45 lists the 30-cluster immunization survey as a typical use of cluster sampling."
-      - Quota sampling fills a quota per category without random selection.
-      - Systematic sampling picks every Kth unit from a full list.
-      - Snowball sampling follows referrals from key informants.
+      - "Correct. The units chosen are clusters (30 villages or areas) and a set number of children is studied in each, so the whole design rests on selecting groups, not individuals. Slide 45 names the 30-cluster immunization coverage survey as a typical use of cluster sampling (slide 45)."
+      - "Wrong: quota sampling fills a set number per category (for example so many males and females) with no random selection of groups. It would fit if interviewers simply filled quotas of children by sex or age."
+      - "Wrong: systematic sampling takes every Kth unit from one full list of children; here groups are picked first. It would fit if children were taken at a fixed interval from a register."
+      - "Wrong: snowball sampling follows referrals from one informant to the next, used for hidden groups. It would fit if each mother pointed the researcher to the next family."
+    objective: "Selecting groups (clusters) and studying a set number in each, as in the WHO 30-cluster immunization survey, is cluster sampling."
     src: { page: 45, quote: "Determining proportion of undernourished five year olds in a village.\nInvestigating nutritional status of preschool children.\nSelecting maternity records for the study of previous abortions or duration of postnatal stay.\nIn estimation of immunization coverage in a province, data on seven children aged 12-23 months in 30 clusters are used to determine proportion of fully immunized children in the province." }
     status: unverified
   - id: res.L11.039
@@ -528,10 +582,11 @@ items:
     options: [Simple random sampling, Cluster random sampling, Systematic random sampling, Stratified random sampling]
     answer: 3
     why:
-      - Simple random sampling picks from the whole list without sub-groups.
-      - Cluster sampling picks some whole groups at random, not some people from every group.
-      - Systematic sampling takes every Kth unit from a list.
-      - Sub-groups (strata) with random selection from each one is stratified random sampling (slide 30); the lecturer gave this answer in the video.
+      - "Wrong: simple random sampling draws from the whole list with no sub-groups. It would be the answer if the people were picked at random from one list without dividing them first."
+      - "Wrong: cluster sampling picks some whole groups at random and studies them, so groups not drawn give nobody. It would fit if only some sub-groups were selected."
+      - "Wrong: systematic sampling takes every Kth unit from an ordered list. It would fit if the stem described a fixed interval."
+      - "Correct. Dividing the population into sub-groups (strata) and then selecting at random from each one is stratified random sampling. Slide 30 defines it this way, and the lecturer gave this key in the video (slide 30)."
+    objective: "Dividing the population into strata and selecting randomly from every stratum is stratified random sampling."
     src: { page: 91, quote: "In a study, people are separated into certain sub-groups and then some are selected randomly from each of these sub-groups. What type of sampling is being done?\n  (a) Simple random sampling\n  (b) Cluster random sampling\n  (c) Systematic random sampling\n  (d) Stratified random sampling" }
     status: unverified
     tags: [book-question, high-yield, lecturer]
@@ -542,10 +597,11 @@ items:
     options: [Simple random, Systematic random, Stratified random, Cluster testing]
     answer: 3
     why:
-      - Simple random sampling is a probability method used in surveys.
-      - Systematic random sampling is a probability method used in surveys.
-      - Stratified random sampling is a probability method used in surveys.
-      - "\"Cluster testing\" is not a sampling technique; the method is cluster sampling."
+      - "Wrong here: simple random sampling is a probability method used in community surveys, so it is not the exception."
+      - "Wrong here: systematic random sampling is a probability method used in community surveys, so it is not the exception."
+      - "Wrong here: stratified random sampling is a probability method used in community surveys, so it is not the exception."
+      - "Correct. The lecture's probability methods are simple random, systematic, stratified, cluster and multistage sampling (slide 46). \"Cluster testing\" is not a sampling technique; the real name is cluster sampling, so this option is the odd one out."
+    objective: "The probability sampling methods for community surveys are simple random, systematic, stratified, cluster and multistage sampling."
     src: { page: 92, quote: "Following are the sampling techniques used to conduct community health surveys, except:\n  (a) Simple random\n  (b) Systematic random\n  (c) Stratified random\n  (d) Cluster testing" }
     status: unverified
     tags: [book-question]
@@ -556,10 +612,11 @@ items:
     options: [Heterogeneous data, Homogeneous data, Both, None]
     answer: 0
     why:
-      - Stratified sampling suits a large non-homogeneous population, made homogeneous inside each stratum (slide 37).
-      - Simple random sampling is the one for small homogeneous populations (slide 21).
-      - Stratifying a homogeneous population gains nothing.
-      - It has a clear use, a heterogeneous population.
+      - "Correct. Stratified sampling is used for a large, non-homogeneous (heterogeneous) population: dividing it into strata makes each stratum homogeneous and ensures every subgroup is represented (slide 37)."
+      - "Wrong: homogeneous data suit simple random sampling (slide 21); stratifying a population that is already uniform gains nothing."
+      - "Wrong: stratification is chosen because the population is heterogeneous; for homogeneous data it adds work without benefit, so 'both' is wrong."
+      - "Wrong: stratified sampling has a clear use, the heterogeneous population, so 'none' is wrong."
+    objective: "Stratified sampling is ideal for heterogeneous populations; simple random sampling for small homogeneous ones."
     src: { page: 93, quote: "Stratified sampling is ideal for: [Recent Question 2012]\n  (a) Heterogenous data\n  (b) Homogenous data\n  (c) Both\n  (d) None" }
     status: unverified
     tags: [book-question]
@@ -574,10 +631,11 @@ items:
       - Makes the sample represent a corresponding stratum of the universe
     answer: 1
     why:
-      - It is not defined by the number of possible samples.
-      - Everyone has an equal chance of being picked, like a lottery (slide 17).
-      - Picking at regular intervals is systematic sampling.
-      - Representing each stratum is stratified sampling.
+      - "Wrong: simple random sampling is not defined by producing the fewest possible samples; it is defined by equal chances of selection."
+      - "Correct. In simple random sampling every unit has an equal chance of being selected, like drawing lottery numbers from the sampling frame (slide 17)."
+      - "Wrong: picking every 5th or 10th unit at a regular interval is systematic sampling (slide 22)."
+      - "Wrong: making the sample represent each stratum of the population is the aim of stratified sampling (slide 30)."
+    objective: "Simple random sampling gives every unit in the sampling frame an equal chance of selection."
     src: { page: 94, quote: "Simple random sampling:\n  a. Provides least number of possible samples\n  b. Equal chance to each for collection of certain number for a sample\n  c. Picking every 5th or 10th at regular intervals\n  d. Sample represent, a corresponding strata of universe" }
     status: unverified
     tags: [book-question]
@@ -602,10 +660,11 @@ items:
     options: [Convenience sampling, Simple random sampling, Cluster sampling, Quota sampling]
     answer: 0
     why:
-      - Those who happen to be available that day are interviewed; it is convenient and gives a useful first impression.
-      - No random selection from a list of villagers is made.
-      - No group of villages was selected at random.
-      - No quota was set per category.
+      - "Correct. The researcher interviews whoever happens to attend on one day: subjects are chosen because they are available, with no random selection. Slide 53 gives this MCH-clinic example of convenience sampling; it is quick and gives a first impression but may not represent all villagers (slide 53)."
+      - "Wrong: simple random sampling would need a list of villagers and a random draw from it; here no draw is made."
+      - "Wrong: cluster sampling would pick some villages or areas at random and study them; no group was selected at random here."
+      - "Wrong: quota sampling would set a number per category (for example 20 men and 20 women) before interviewing; no quota was set."
+    objective: "Interviewing whoever is available at one place and time is convenience sampling, which may be unrepresentative."
     src: { page: 53, quote: "A researcher wants to study the attitudes of villagers towards family planning services provided by a MCH clinic.\nHe decides to interview all adult patients who visit the out patient clinic during one particular day.\nThis is more convenient than taking a random sample of people in the village, and it gives a useful first impression." }
     status: unverified
     tags: [high-yield]
@@ -659,10 +718,11 @@ items:
     options: [Consecutive sampling, Convenience sampling, Quota sampling, Snowball sampling]
     answer: 0
     why:
-      - Every available subject is taken, so it represents the population well in a reasonable time (slide 57).
-      - Plain convenience sampling may be quite unrepresentative.
-      - Quota sampling has no random selection and is threatened by selection bias.
-      - Snowball sampling finds key informants; it is not built to represent a population.
+      - "Correct. Consecutive sampling takes every subject who meets the criteria over a period until the sample is complete. Slide 57 calls it the best of the non-probability techniques because it represents the population well in a reasonable time (slide 57)."
+      - "Wrong: plain convenience sampling may be quite unrepresentative, since only those easy to reach are taken; it is the weakest choice, not the best."
+      - "Wrong: quota sampling has no sampling frame and no random selection and is threatened by selection bias (slide 62)."
+      - "Wrong: snowball sampling is for finding hard-to-reach informants through referrals; it is not built to represent a population."
+    objective: "Consecutive sampling is the best non-probability technique: every eligible subject is taken until the sample is complete."
     src: { page: 57, quote: "is a strict version of convenience sampling where every available subject is selected, i.e., the complete accessible population is studied.\nThis is the best choice of the non-probability sampling techniques since by studying everybody available, a good representation of the overall population is possible in a reasonable period of time." }
     status: unverified
   - id: res.L11.054
@@ -709,10 +769,11 @@ items:
     options: [Snowball (chain) sampling, Quota sampling, Stratified sampling, Consecutive sampling]
     answer: 0
     why:
-      - The slide's example of following up a discovery with more interviews, the snowball approach (slides 59-60).
-      - No quota per category was set beforehand.
-      - There was no sampling frame or random selection.
-      - The researcher chose informants on purpose, not every available subject.
+      - "Correct. The researcher followed up an early finding by interviewing more people of the same kind, adding informants as the study went on. Slides 59-60 give this AIDS-orphans example of snowball (chain) sampling in exploratory qualitative work (slides 59-60)."
+      - "Wrong: quota sampling sets numbers per category before the study starts; here the extra interviews came from a discovery made during it."
+      - "Wrong: stratified sampling needs a sampling frame and random selection within strata; neither is used here."
+      - "Wrong: consecutive sampling takes every available eligible subject; here the researcher chose informants on purpose to explore a finding."
+    objective: "Following up an exploratory finding by adding further informants of that kind is the lecture's example of snowball (chain) sampling."
     src: { page: 60, quote: "For example, in an exploratory study on coping behaviour among AIDS orphans, it seemed that child-headed households managed by girls survived better than those managed by boys. The researcher then interviewed more adolescent boys and girls heading households, to see whether this gender difference in the ability to cope was real, and how it could be explained.\nThis sampling technique is especially valuable when the researcher is new to the study site, and also important for identifying individuals who have rich information but are difficult to reach." }
     status: unverified
   - id: res.L11.058
@@ -776,10 +837,11 @@ items:
     options: [The primary endpoint, The secondary endpoint needing the largest sample, The average of all endpoints, The easiest endpoint to measure]
     answer: 0
     why:
-      - The calculation rests on the primary endpoint, the main objective of the study (slide 65).
-      - Secondary endpoints do not drive the calculation.
-      - Endpoints are not averaged.
-      - Ease of measurement does not decide it.
+      - "Correct. Slide 65 says the sample size calculation should be based on the primary endpoint, the main objective of the study, because the study is designed to answer that question with adequate power (slide 65)."
+      - "Wrong: secondary endpoints do not drive the calculation, even the one needing most subjects; they are reported with whatever power the primary-based sample gives."
+      - "Wrong: endpoints are not averaged; the calculation uses one endpoint, the primary."
+      - "Wrong: ease of measurement does not decide which endpoint powers the study; the main objective does."
+    objective: "Sample size is calculated for the primary endpoint (the study's main objective)."
     src: { page: 65, quote: "Researchers sometimes plan for primary and secondary objectives and therefore, have primary and secondary endpoints for their studies. Sample size calculation procedure should be based on the primary endpoint (the main objective of the study)." }
     status: unverified
   - id: res.L11.063
@@ -862,10 +924,11 @@ items:
       - Data with a higher SD
     answer: 0
     why:
-      - A bigger difference is easier to detect, so fewer subjects are needed; a small effect size needs more (slide 70).
-      - A higher power needs a bigger sample.
-      - A smaller significance level needs a bigger sample.
-      - A high SD needs a bigger sample.
+      - "Correct. A bigger expected difference is easier to detect, so fewer subjects are needed. Slide 70 lists the four things that increase the sample: higher power, smaller alpha, higher SD and a smaller effect size; a larger effect size is the reverse of the last one (slide 70)."
+      - "Wrong: raising power from 80% to 90% increases the sample size (slide 70); power would be the answer if the question asked what enlarges the sample."
+      - "Wrong: a smaller significance level (alpha 1%) increases the sample size (slide 70)."
+      - "Wrong: data with a higher SD are noisier and need a bigger sample to detect the same difference (slide 70)."
+    objective: "Sample size rises with higher power, smaller alpha, larger SD and smaller effect size; a larger effect size reduces it."
     src: { page: 70, quote: "A higher power is chosen\nA smaller significance level is chosen (Alpha)\nThe data have a high SD.\nA small effect size is expected (Difference between means or proportions)" }
     status: unverified
     tags: [high-yield]
@@ -900,10 +963,11 @@ items:
     options: ["50%", "5%", "95%", "Skip the survey until a pilot is done"]
     answer: 0
     why:
-      - With no previous data, use 50% (slide 72); p(1 - p) is largest at 50%, giving the safest, largest sample.
-      - 5% is the usual alpha, not a default prevalence.
-      - 95% is the confidence level.
-      - A pilot or expert opinion can help, but 50% is the slide's default when nothing is known.
+      - "Correct. Slide 72 says that when there are no previous data on the prevalence, use an expected prevalence of 50%. The product p(1 − p) is largest at 50%, so this gives the largest, safest sample (slide 72)."
+      - "Wrong: 5% is the usual alpha (accepted margin of error), not a default prevalence."
+      - "Wrong: 95% is the confidence level, which the slide says is always 95%; it is not a prevalence."
+      - "Wrong: a pilot study or expert opinion can supply an estimate, but the slide's rule when nothing is known is to use 50%, not to delay the survey."
+    objective: "When the expected prevalence is unknown, use 50% in the survey sample-size calculation."
     src: { page: 72, quote: "Requirements:\n  1. The population size\n  2. The expected prevalence from previous studies or pilot study or expert opinion (If no previous data from research use 50% expected prevalence)\n  3. Accepted margin of error (Alpha)\n  4. Confidence level (always 95%)" }
     status: unverified
     tags: [high-yield]
@@ -919,6 +983,15 @@ items:
     src: { page: 75, quote: "Population survey or descriptive study\nFor simple random sampling, leave design effect and clusters equal to 1.\nPopulation size: 100000\nExpected frequency: 30%\nAcceptable Margin of Error: 5%\nDesign effect: 1.0\nClusters: 1\n| Confidence Level | Cluster Size | Total Sample |\n|---|---|---|\n| 80% | 138 | 138 |\n| 95% | 322 | 322 |\n| 99% | 554 | 554 |\n| 99.9% | 901 | 901 |\n| 99.99% | 1256 | 1256 |" }
     status: unverified
     tags: [numbers, high-yield]
+  - id: res.L11.091
+    kind: card
+    topic: calculation
+    front: "How can the StatCalc population-survey sample size (population 100,000, expected frequency 30%, margin of error 5%, 95% confidence) be checked by hand?"
+    back: "n₀ = Z² × p(1 − p) / d² = 1.96² × 0.30 × 0.70 / 0.05² = 3.8416 × 0.21 / 0.0025 ≈ 322.7. The finite-population correction n = n₀ / (1 + (n₀ − 1)/N) with N = 100,000 gives about 321.7, rounded up to 322: exactly StatCalc's figure (res.L11.073)."
+    src: { page: 75, quote: "Population survey or descriptive study\nFor simple random sampling, leave design effect and clusters equal to 1.\nPopulation size: 100000\nExpected frequency: 30%\nAcceptable Margin of Error: 5%\nDesign effect: 1.0\nClusters: 1\n| Confidence Level | Cluster Size | Total Sample |\n|---|---|---|\n| 80% | 138 | 138 |\n| 95% | 322 | 322 |\n| 99% | 554 | 554 |\n| 99.9% | 901 | 901 |\n| 99.99% | 1256 | 1256 |" }
+    update: { text: "Beyond the slides: the lecture uses Epi Info StatCalc only. The hand formula for estimating a proportion is n₀ = Z²p(1 − p)/d², with the finite-population correction for a known population size; Egyptian MSc papers sometimes ask for it.", ref: "Lwanga and Lemeshow, Sample size determination in health studies, WHO 1991" }
+    status: unverified
+    tags: [numbers]
   - id: res.L11.074
     kind: calc
     topic: calculation
@@ -940,10 +1013,11 @@ items:
     options: ["It rises from 322 to 888", "It falls from 888 to 322", "It stays 322", "It rises from 322 to 554"]
     answer: 0
     why:
-      - A narrower margin needs a bigger sample; n goes with 1/d², so 322 becomes 888.
-      - A smaller margin never needs fewer people.
-      - The margin of error is in the formula's denominator, so n must change.
-      - 554 is the 99% confidence row with a 5% margin.
+      - "Correct. The sample size varies with 1/d² (d = margin of error), so narrowing d from 5% to 3% multiplies n by about (5/3)² ≈ 2.8: 322 becomes 888 in the slide's StatCalc output (slides 75-76)."
+      - "Wrong: a smaller margin of error always needs more people, never fewer; this reverses the direction."
+      - "Wrong: the margin of error sits in the denominator of the formula, so n must change when it changes."
+      - "Wrong: 554 is the 99% confidence row with a 5% margin in the slide's table; it changes the confidence level, not the margin."
+    objective: "Narrowing the margin of error raises the sample size sharply (n ∝ 1/d²): 322 at ±5% becomes 888 at ±3%."
     src: { page: 76, quote: "Population survey or descriptive study\nFor simple random sampling, leave design effect and clusters equal to 1.\nPopulation size: 100000\nExpected frequency: 30%\nAcceptable Margin of Error: 3%\nDesign effect: 1.0\nClusters: 1\n| Confidence Level | Cluster Size | Total Sample |\n|---|---|---|\n| 80% | 382 | 382 |\n| 90% | 627 | 627 |\n| 95% | 888 | 888 |\n| 97% | 1087 | 1087 |\n| 99% | 1525 | 1525 |\n| 99.9% | 2464 | 2464 |\n| 99.99% | 3413 | 3413 |" }
     status: unverified
     tags: [numbers]
@@ -1013,10 +1087,11 @@ items:
     options: [Cohort or cross-sectional, Population survey, Unmatched case-control, Population binomial]
     answer: 0
     why:
-      - "\"Cohort or cross-sectional\" takes the % outcome in the unexposed and exposed groups (slides 84-85)."
-      - Population survey is for a prevalence (descriptive) study.
-      - Unmatched case-control takes the % exposure in controls and cases.
-      - Population binomial compares one proportion with a standard.
+      - "Correct. An unmatched cohort compares exposed with non-exposed people and needs the % outcome in each group, which is what the StatCalc 'Cohort or cross-sectional' module asks for (slides 84-85)."
+      - "Wrong: 'Population survey' estimates a single prevalence in a descriptive study; it has no exposed and unexposed groups."
+      - "Wrong: 'Unmatched case-control' starts from cases and controls and asks for the % exposure in each; it fits a case-control design."
+      - "Wrong: 'Population binomial' compares one proportion with a standard value, not two cohort groups."
+    objective: "In Epi Info StatCalc, an unmatched cohort uses the 'Cohort or cross-sectional' module (% outcome in exposed and unexposed)."
     src: { page: 84, quote: "StatCalc\n  POPULATION SURVEY\n  COHORT OR CROSS-SECTIONAL\n  UNMATCHED CASE-CONTROL\n  CHI SQUARE FOR TREND\n  TABLES (2 x 2 x N)\n  POISSON (RARE EVENT VS. STD)\n  POPULATION BINOMIAL (PROPORTION VS. STD.)\n  MATCHED PAIR CASE CONTROL STUDY" }
     status: unverified
   - id: res.L11.081
@@ -1072,11 +1147,12 @@ items:
     options: [Quota sampling, Convenience sampling, Probability sampling, Snowball sampling, Judgmental sampling]
     answer: 2
     why:
-      - Quota sampling fills a set number per category with no random selection.
-      - Convenience sampling takes whoever is easiest to reach, so chances are not equal.
-      - "Probability sampling: every unit has an equal, or at least a known, chance of being included (slide 15)."
-      - Snowball sampling follows referrals from one informant to the next.
-      - Judgmental (purposive) sampling picks informants on purpose.
+      - "Wrong: quota sampling fills a set number per category without random selection, so chances are not equal or known."
+      - "Wrong: convenience sampling takes whoever is easiest to reach, so some members have no chance of selection."
+      - "Correct. In probability sampling every unit has an equal, or at least a known, chance of being included, because selection is random (slide 15)."
+      - "Wrong: snowball sampling follows referrals from one informant to the next, so chances depend on who knows whom."
+      - "Wrong: judgmental (purposive) sampling picks informants on purpose for their knowledge; chance plays no part."
+    objective: "Probability sampling gives each population member an equal (or known) chance of selection."
     src: { page: 15, quote: "Each unit of the sample is chosen on the basis of chance.\nAll units of the study population should have an equal, or at least a known chance of being included in the sample.\nThat guarantee requires subjects to be selected at random, or that randomization be employed." }
     status: unverified
     tags: [revision]
@@ -1087,11 +1163,12 @@ items:
     options: [Simple random sampling, Systematic sampling, Stratified sampling, Cluster sampling, All of the above]
     answer: 4
     why:
-      - Simple random sampling is probability sampling, but so are the others.
-      - Systematic sampling is probability sampling, but so are the others.
-      - Stratified sampling is probability sampling, but so are the others.
-      - Cluster sampling is probability sampling, but so are the others.
-      - All four sit under probability sampling in the lecture's chart (with multistage); quota, snowball, purposive and convenience are non-probability.
+      - "Wrong as a single answer: simple random sampling is a probability method, but so are the other three listed, so the complete answer is 'All of the above'."
+      - "Wrong as a single answer: systematic sampling is a probability method, but so are the others listed."
+      - "Wrong as a single answer: stratified sampling is a probability method, but so are the others listed."
+      - "Wrong as a single answer: cluster sampling is a probability method, but so are the others listed."
+      - "Correct. The lecture's chart puts simple random, systematic, stratified, cluster and multistage sampling under probability sampling, so all four options qualify; quota, snowball, purposive and convenience are the non-probability methods (slide 46)."
+    objective: "Simple random, systematic, stratified, cluster and multistage sampling are all probability methods."
     src: { page: 46, quote: "Sampling\n  Probability: Simple random; Systematic; Stratified random; Cluster; Multi-stage\n  Non-probability: Quota; Purposive; Snowball; Self-selection; Convenience" }
     status: unverified
     tags: [revision]
@@ -1104,10 +1181,11 @@ items:
     options: [Convenience sampling, Quota sampling, Simple random sampling, Judgmental sampling]
     answer: 2
     why:
-      - A convenience sample may be quite unrepresentative, and the distortion cannot be adjusted for (slides 54-55).
-      - Quota sampling has no sampling frame and no random selection, so it is threatened by selection bias (slide 62).
-      - Simple random sampling is a probability method that gives every unit an equal chance, so the results can be generalized.
-      - Judgmental sampling picks informants on purpose, for in-depth qualitative insight.
+      - "Wrong: a convenience sample may be quite unrepresentative and its distortion cannot be adjusted for (slides 54-55), so it cannot support generalization."
+      - "Wrong: quota sampling has no sampling frame and no random selection, so it is threatened by selection bias (slide 62)."
+      - "Correct. To generalize from the sample to the whole study population the sample must be representative, which needs a probability method. Simple random sampling gives every unit an equal chance of selection, so its results can be generalized (slide 15)."
+      - "Wrong: judgmental sampling picks informants on purpose for in-depth qualitative insight, not for generalizing measurements."
+    objective: "To generalize measured findings to the population, use a probability (e.g. simple random) sample."
     src: { page: 15, quote: "Each unit of the sample is chosen on the basis of chance.\nAll units of the study population should have an equal, or at least a known chance of being included in the sample.\nThat guarantee requires subjects to be selected at random, or that randomization be employed." }
     status: unverified
     tags: [revision]
@@ -1118,11 +1196,12 @@ items:
     options: [Sample size, Sampling error, Sampling ratio, Sampling frame, Sampling procedure]
     answer: 3
     why:
-      - Sample size is how many units you take.
-      - Sampling error is chance difference between the sample and the population.
-      - The sampling ratio (fraction) is n/N, a number, not a list.
-      - "The sampling frame: the portion of the population the sample is selected from, usually a list (slide 16)."
-      - The sampling procedure is the method of selecting from the frame.
+      - "Wrong: sample size is how many units you take, a number, not the list you take them from."
+      - "Wrong: sampling error is the chance difference between a sample estimate and the population value."
+      - "Wrong: the sampling ratio (fraction) is n/N, a number, not a list."
+      - "Correct. The sampling frame is the list of all units of the study population from which the sample is selected, for example a clinic's patient register (slide 16)."
+      - "Wrong: the sampling procedure is the method used to select from the frame (random, systematic and so on)."
+    objective: "The sampling frame is the list of all study population units from which the sample is drawn."
     src: { page: 16, quote: "The portion of the population from which a sample is to be selected.\nUsually defined by geographical listings, maps, directories, membership, hospital admission list or other kinds of lists." }
     status: unverified
     tags: [revision]
@@ -1133,10 +1212,11 @@ items:
     options: [Stratified sampling, Cluster sampling, Systematic sampling, Multistage sampling]
     answer: 1
     why:
-      - Stratified sampling takes individuals at random from every stratum.
-      - Selecting groups of study units (clusters) instead of individual units is cluster sampling (slide 39).
-      - Systematic sampling picks individuals at a fixed interval from a list.
-      - Multistage sampling chains several stages; the definition given here is cluster sampling.
+      - "Wrong: stratified sampling selects individuals at random from every stratum; it would fit if individuals, not groups, were picked from each subgroup."
+      - "Correct. Selecting groups of study units (clusters such as villages, schools or households) instead of individual units is cluster sampling (slide 39)."
+      - "Wrong: systematic sampling picks individuals at a fixed interval from a list."
+      - "Wrong: multistage sampling chains several stages (for example districts, then villages, then households); the stem describes one step of selecting groups, the definition of cluster sampling."
+    objective: "Selecting groups of study units rather than individuals is cluster sampling."
     src: { page: 39, quote: "However, when a list of groupings of study units is available (e.g., villages or schools) or can be easily compiled, a number of these groupings can be randomly selected.\nThe selection of groups of study units (clusters) instead of the selection of study units individually is called CLUSTER SAMPLING." }
     status: unverified
     tags: [revision, high-yield]
@@ -1147,11 +1227,12 @@ items:
     options: [Systematic sampling, Paired sampling, Simple random sampling, Stratified sampling, Cluster sampling]
     answer: 4
     why:
-      - Systematic sampling picks individuals at regular intervals from a list.
-      - Paired sampling is not one of the lecture's sampling methods.
-      - Simple random sampling picks individuals, each with an equal chance.
-      - Stratified sampling picks some individuals from every subgroup.
-      - Random groups (households) with all their members included is one-stage cluster sampling (slide 44).
+      - "Wrong: systematic sampling picks individuals at a regular interval from a list."
+      - "Wrong: 'paired sampling' is not one of the lecture's sampling methods."
+      - "Wrong: simple random sampling picks individuals, each with an equal chance, not whole households."
+      - "Wrong: stratified sampling picks some individuals from every subgroup; here only some households are chosen."
+      - "Correct. The household is the cluster: households are chosen at random and every member of each chosen household is studied, which is one-stage cluster sampling (slide 44)."
+    objective: "Randomly selecting households and including all their members is one-stage cluster sampling."
     src: { page: 44, quote: "Two types of cluster sampling methods.\nOne-stage sampling. All of the elements within selected clusters are included in the sample.\nTwo-stage sampling. A subset of elements within selected clusters are randomly selected for inclusion in the sample." }
     status: unverified
     tags: [revision]

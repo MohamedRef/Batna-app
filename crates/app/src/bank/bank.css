@@ -250,19 +250,25 @@ bdi.bank-scope { font-family: var(--font-latin); }
 
 /* ---------- desk: explanation pane (≥840px) ---------- */
 .q-explain { gap: var(--sp-3); }
-.q-why-list { display: none; list-style: none; margin: 0; padding: 0; flex-direction: column; gap: var(--sp-2); font-family: var(--font-latin); font-size: var(--fs-sm); line-height: 1.5; }
-.q-why-list li { display: flex; gap: var(--sp-2); align-items: flex-start; color: var(--muted); }
-.q-why-list .q-letter { inline-size: 1.5rem; block-size: 1.5rem; font-size: 0.75rem; }
-.q-why-mark { flex: none; font-family: var(--font); font-weight: 700; }
-.q-why-list li[data-state="right"] .q-why-mark { color: var(--good); }
-.q-why-list li[data-state="wrong"] .q-why-mark { color: var(--bad); }
-.q-why-list li[data-state="right"] { color: var(--text); }
-.q-why-list li[data-state="right"] .q-letter { background: var(--good); color: var(--glass-solid, var(--surface)); }
-.q-why-list li[data-state="wrong"] .q-letter { background: var(--bad); color: var(--glass-solid, var(--surface)); }
+.q-explain-head { display: none; margin: 0; font-size: var(--fs-md); font-weight: 700; }
+/* The why lines are study_ui's (EXPLANATION_CSS). On phones each sits under
+   its option instead, so the list shows from 840px. */
+.q-explain .q-why-list { display: none; }
 @media (min-width: 840px) {
-  .q-why-list { display: flex; }
+  .q-explain .q-why-list { display: flex; }
+  .q-explain-head { display: block; }
   .desk-split .q-why { display: none; }
 }
+/* After a miss: the cards that hold what it tested. */
+.q-behind { display: flex; flex-direction: column; gap: var(--sp-2); margin-block-start: var(--sp-3);
+  padding-block-start: var(--sp-3); border-block-start: 1px solid var(--line); }
+.q-behind .label { margin: 0; }
+.q-behind-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.q-behind-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-control, var(--radius)); background: var(--soft); }
+.q-behind-text { min-inline-size: 0; overflow-wrap: anywhere; font-size: var(--fs-sm); text-align: start; }
+.q-behind-list .chip { flex: none; }
+.q-behind > .btn { align-self: flex-start; min-block-size: var(--target); }
 
 /* ---------- submit confirm (the shared .sheet) ---------- */
 .sheet.bank-confirm .start-row .btn { flex: 1 1 10rem; }

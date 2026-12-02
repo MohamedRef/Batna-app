@@ -201,7 +201,7 @@ lessons:
       - "Hyperuricemia: > 7 mg/dl رجالة، > 6 ستات. أغلبها idiopathic."
       - "Production ↑: HGPRT، PRPP، G6Pase؛ hemolysis، polycythemia، leukemia، lymphoma، cytotoxics، cancer، psoriasis (purines أكتر)."
       - "Excretion ↓: renal disease، lead؛ salicylates، L-dopa، thiazides، acidosis، nephrogenic DI، MetS."
-    practice: [dm.L18.001, dm.L18.002, dm.L18.003, dm.L18.004, dm.L18.005, dm.L18.006, dm.L18.007, dm.L18.008, dm.L18.009, dm.L18.010, dm.L18.011, dm.L18.012, dm.L18.013, dm.L18.092, dm.L18.093]
+    practice: [dm.L18.001, dm.L18.002, dm.L18.003, dm.L18.004, dm.L18.005, dm.L18.006, dm.L18.007, dm.L18.008, dm.L18.009, dm.L18.010, dm.L18.011, dm.L18.012, dm.L18.013, dm.L18.092, dm.L18.093, dm.L18.103, dm.L18.104]
   # ------------------------------------------------------------------
   # Split on 2026-11-13 (#828): lesson2 keeps presentations and the acute
   # attack; pathogenesis and acute treatment moved to lesson5.
@@ -361,7 +361,7 @@ lessons:
       - "Peak 40–45 في الرجالة وبعد سن اليأس في الستات. 20% بس من الـ hyperuricemia بيعملوا gout."
       - "90% monoarticular، 50% podagra. Triggers: trauma، surgery، infection، alcohol، أكل، exercise، برد."
       - "بعد الهجمة: intercritical، وبعدين هجمات أكتر أو chronic gouty arthritis أو ولا حاجة."
-    practice: [dm.L18.014, dm.L18.015, dm.L18.016, dm.L18.017, dm.L18.018, dm.L18.019, dm.L18.020, dm.L18.021, dm.L18.022, dm.L18.023, dm.L18.024, dm.L18.026, dm.L18.094]
+    practice: [dm.L18.014, dm.L18.015, dm.L18.016, dm.L18.017, dm.L18.018, dm.L18.019, dm.L18.020, dm.L18.021, dm.L18.022, dm.L18.023, dm.L18.024, dm.L18.026, dm.L18.094, dm.L18.105, dm.L18.106, dm.L18.107]
   # ------------------------------------------------------------------
   # Split from lesson2 on 2026-11-13 (#828): pathogenesis and acute treatment.
   - id: dm.L18.lesson5
@@ -478,6 +478,9 @@ lessons:
           3. **Colchicine**
           4. **Steroids**
           5. في حالات مختارة: ==interleukin inhibitors== (**canakinumab**، **rilonacept**)
+      - kind: update
+        ref: "ACR Guideline for the Management of Gout 2020; EULAR 2016"
+        text: "جرعة الـ colchicine (مش في الكتاب، الكتاب بيكتب اسمه بس): ابدأ بدري، خلال 12-24 ساعة. ==1 mg وبعد ساعة 0.5 mg==، وبعدين 0.5 mg مرة أو مرتين في اليوم لحد ما الهجمة تهدى. الـ low-dose شغال زي الـ high-dose وإسهال أقل بكتير، والجرعة كل ساعة لحد الإسهال اتلغت. قلّلها في الـ CKD وبلاش مع الـ clarithromycin. والـ NSAID والـ colchicine والـ steroids كلهم first-line بنفس الدرجة."
       - kind: explain
         page: 236
         title: "كل علاج بيضرب فين؟"
@@ -495,7 +498,7 @@ lessons:
       - "Tophus يتكسر ← IgM ← leukocytes ← LTB4 (colchicine) ← IL-1β ← التهاب."
       - "العلاج: rest، NSAID، colchicine، steroids، IL-1 inhibitors (canakinumab، rilonacept)."
       - "أي تغيير مفاجئ في الـ uric acid (طلوع أو نزول) ممكن يكسر tophus ويعمل هجمة."
-    practice: [dm.L18.025, dm.L18.027, dm.L18.028, dm.L18.029, dm.L18.030, dm.L18.031, dm.L18.032, dm.L18.033]
+    practice: [dm.L18.025, dm.L18.027, dm.L18.028, dm.L18.029, dm.L18.030, dm.L18.031, dm.L18.032, dm.L18.033, dm.L18.096, dm.L18.102, dm.L18.108]
   # ------------------------------------------------------------------
   # Split on 2026-11-13 (#828): lesson3 keeps the target, general measures and
   # drug groups; allopurinol and febuxostat moved to lesson6.
@@ -503,7 +506,7 @@ lessons:
     title: "ننزّل الـ uric acid تحت 6: الهدف والمجموعات"
     hook: "الهدف رقم واحد: أقل من 6. أكل ومية وراجع الأدوية، وبعدين أربع مجموعات أدوية كل واحدة بتشتغل في حتة."
     minutes: 9
-    pages: [237, 239]
+    pages: [237, 238]
     topics: [chronic-tx]
     goals:
       - "تحفظ الهدف والـ general measures وليه كل واحد"
@@ -579,17 +582,29 @@ lessons:
           أول **selective uric acid reabsorption inhibitor (SURI)** (selective uric acid reabsorption inhibitor). بيمنع ==urate transporter 1 (URAT1)== (اللي بيرجّع الـ uric acid من الكلية) و **organic anion transporter 4 (OAT4)** (مرتبط بالـ diuretic-induced hyperuricemia).
           - **200 mg** ولازم **مع xanthine oxidase inhibitor**، للي ما وصلش الهدف عليه لوحده.
           - لوحده أو بجرعة أعلى = **serum creatinine ↑**.
+      - kind: figure
+        page: 237
+        quote: "It acts by inhibiting the urate transporter, URAT1, which is primarily responsible for reabsorbing uric acid in the kidneys. It also inhibits organic anion transporter 4 (OAT4), a uric acid transporter associated with diuretic-induced hyperuricemia."
+        title: "الـ uricosurics بيقفلوا باب الرجوع"
+        alt: "Kidney tubule sketch: urate filtered into the tubular lumen; URAT1 and OAT4 on the tubular cell carry urate back into blood; uricosurics and lesinurad block these transporters so more urate stays in the urine."
+        caption: "الـ urate بيتفلتر في الـ tubule، والـ ==URAT1== (ومعاه الـ OAT4 اللي بيشتغل مع الـ diuretics) بيرجّعه للدم. الـ uricosurics والـ lesinurad بيقفلوا الباب ده، فالـ urate يفضل في البول ويطلع. عشان كده لازم **مية كتير** وأحيانًا alkalinizer: البول بيبقى مليان urate وممكن يعمل حصوة."
+        svg: |
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="L18u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fg-head"/></marker></defs>
+            <rect x="10" y="20" width="300" height="40" rx="6" class="fg-box"/>
+            <text x="160" y="45" text-anchor="middle" class="t-sm">Tubular lumen (urine side): filtered urate</text>
+            <rect x="10" y="80" width="300" height="40" rx="6" class="fg-acc"/>
+            <text x="160" y="105" text-anchor="middle" class="t-sm">Tubular cell: URAT1, OAT4</text>
+            <rect x="10" y="140" width="300" height="40" rx="6" class="fg-box"/>
+            <text x="160" y="165" text-anchor="middle" class="t-sm">Blood: urate reabsorbed</text>
+            <line x1="90" y1="60" x2="90" y2="138" class="fg-arrow" marker-end="url(#L18u)"/>
+            <text x="100" y="74" class="t-sm t-bad">blocked by uricosurics, lesinurad</text>
+          </svg>
       - kind: update
         page: 237
         quote: "Lesinurad (Zurampic) is the first selective uric acid reabsorption inhibitor (SURI) approved by the FDA. It acts by inhibiting the urate transporter, URAT1, which is primarily responsible for reabsorbing uric acid in the kidneys. It also inhibits organic anion transporter 4 (OAT4), a uric acid transporter associated with diuretic-induced hyperuricemia."
         text: "الـ lesinurad اتسحب من السوق الأمريكي سنة 2019 لأسباب تجارية من الشركة."
         ref: "Ironwood Pharmaceuticals market withdrawal, 2019"
-      - kind: figure
-        page: 239
-        title: "الأدوية بتشتغل فين؟ (شكل الكتاب)"
-        image: { file: dm/L18-purine-drugs.webp, book: true }
-        alt: "The book's slide of purine nucleotide catabolism: purines to hypoxanthine to xanthine to uric acid to allantoin; xanthine oxidase inhibitors (allopurinol, oxipurinol, febuxostat) block both XO steps; uric oxidase (rasburicase, PEG-uricase) converts uric acid to allantoin."
-        caption: "الـ **xanthine oxidase (XO) inhibitors** بيقفلوا خطوتين (hypoxanthine → xanthine → uric acid). الـ **uricase** بيحوّل الـ uric acid لـ **allantoin**، إنزيم الإنسان فقده في التطور."
       - kind: check
         page: 237
         quote: "Revise drugs"
@@ -674,6 +689,12 @@ lessons:
           الدرس: الـ 300 مش سقف، اللي يحدد هو التحليل.
 
           ليه الجرعة 300 مش كفاية؟ في الخطوة اللي فاتت: الـ 300 بتفشل في نص الناس، فالتحليل هو اللي بيحدد.
+      - kind: figure
+        page: 239
+        title: "الأدوية بتشتغل فين؟ (شكل الكتاب)"
+        image: { file: dm/L18-purine-drugs.webp, book: true }
+        alt: "The book's slide of purine nucleotide catabolism: purines to hypoxanthine to xanthine to uric acid to allantoin; xanthine oxidase inhibitors (allopurinol, oxipurinol, febuxostat) block both XO steps; uric oxidase (rasburicase, PEG-uricase) converts uric acid to allantoin."
+        caption: "الـ **xanthine oxidase (XO) inhibitors** بيقفلوا خطوتين (hypoxanthine → xanthine → uric acid). الـ **uricase** بيحوّل الـ uric acid لـ **allantoin**، إنزيم الإنسان فقده في التطور."
       - kind: reveal
         page: 238
         quote: "Although doses of 100-800 mg/day were approved, the most common dose of 300 mg/ day failed to achieve a serum urate level of < 6 mg/ dl in 50% of cases"
@@ -699,6 +720,9 @@ lessons:
           - **Renal impairment**: الـ allopurinol بيخرج من الكلية، فلو الكلية ضعيفة بيتراكم.
 
           والـ ==interactions== كلها نفس الفكرة: الـ allopurinol بيقفل إنزيم بيكسّر أدوية تانية (azathioprine، 6-MP، theophylline)، فمستواها بيعلى وتعمل toxicity؛ أو دوا تاني بيغيّر مستوى الـ allopurinol نفسه (salicylates الجرعة الكبيرة، phenytoin).
+      - kind: update
+        ref: "ACR Guideline for the Management of Gout 2020"
+        text: "الكتاب بيقول الـ allopurinol ممكن ==يعمل هجمة==. الحل (مش في الكتاب): **flare prophylaxis** بـ colchicine 0.5-1 mg/day (أو NSAID أو prednisone جرعة صغيرة) لمدة ==3-6 شهور==، وابدأ الـ allopurinol بـ 100 mg أو أقل وزوّد كل كام أسبوع لحد urate أقل من 6. والـ ACR 2020 بيسمح يبدأ الـ ULT **وسط الهجمة** مع علاج الالتهاب، واللي واخده أصلًا ما يوقفهوش في الهجمة."
       - kind: match
         page: 239
         quote: "Allopurinol drug interactions:\n  1. Azathioprine and 6-mercaptopurine are metabolized by XO\n  2. Large doses of salicylates increase oxpurinol excretion and reduce the allopurinol effect\n  3. Phenytoin reduces hepatic oxidation of allopurinol\n  4. Theophylline: allopurinol reduces the metabolism of theophylline and induces its toxicity"
@@ -788,7 +812,7 @@ lessons:
       - "Interactions: azathioprine/6-MP، salicylates، phenytoin، theophylline، ampicillin."
       - "Hypersensitivity syndrome 20% fatality."
       - "Febuxostat 40 ← 80 بعد أسبوعين، من غير تعديل في الـ mild-moderate CKD، وأحسن من الـ allopurinol هناك."
-    practice: [dm.L18.042, dm.L18.043, dm.L18.044, dm.L18.045, dm.L18.046, dm.L18.047, dm.L18.048, dm.L18.049, dm.L18.050, dm.L18.051, dm.L18.052, dm.L18.053, dm.L18.054, dm.L18.055, dm.L18.056, dm.L18.057, dm.L18.058, dm.L18.059, dm.L18.090]
+    practice: [dm.L18.042, dm.L18.043, dm.L18.044, dm.L18.045, dm.L18.046, dm.L18.047, dm.L18.048, dm.L18.049, dm.L18.050, dm.L18.051, dm.L18.052, dm.L18.053, dm.L18.054, dm.L18.055, dm.L18.056, dm.L18.057, dm.L18.058, dm.L18.059, dm.L18.090, dm.L18.097, dm.L18.100]
   # ------------------------------------------------------------------
   # Split on 2026-11-13 (#828): lesson4 keeps urate oxidase and the strategy;
   # tophi and the kidney moved to lesson7, investigations to lesson8.
@@ -887,6 +911,12 @@ lessons:
           7. **Rasburicase**: لحالات حادة مختارة.
 
           يعني كل خطوة للي فشل أو ما استحملش اللي قبلها.
+      - kind: update
+        ref: "ACR Guideline for the Management of Gout 2020"
+        text: |
+          **إمتى تبدأ ULT؟** (مش في الكتاب): ==tophus واحد==، أو damage في الـ X-ray، أو ==هجمتين أو أكتر في السنة==. فكّر فيه بعد أكتر من هجمة، أو أول هجمة مع CKD stage 3 أو أكتر، أو urate فوق 9، أو حصوات.
+
+          والسلّم الحديث مختلف شوية عن الكتاب: الـ **allopurinol أول اختيار للكل حتى في الـ CKD** (يبدأ بجرعة صغيرة ويتزوّد)، والـ febuxostat بديل مش اختيار الكلى. Treat to target أقل من 6 وكمّل على طول. في الامتحان: سلّم الكتاب.
       - kind: check
         page: 242
         quote: "Drugs with uricosuric action: losartan, fenofibrate, amlodipine"
@@ -923,7 +953,7 @@ lessons:
       - "Rasburicase: Aspergillus urate oxidase، IV، يمنع hyperuricemia الـ chemotherapy (الـ allopurinol هناك بيعمل xanthinuria)."
       - "Pegloticase: للـ 3% الـ refractory، 8 mg IV كل أسبوعين أو شهريًا؛ flares و infusion reactions."
       - "الترتيب: non-drug ← losartan/fenofibrate/amlodipine ← allopurinol ← febuxostat (CKD) ← add uricosuric ← pegloticase؛ rasburicase للحاد."
-    practice: [dm.L18.060, dm.L18.061, dm.L18.062, dm.L18.063, dm.L18.064, dm.L18.065, dm.L18.066, dm.L18.067, dm.L18.068, dm.L18.069, dm.L18.091]
+    practice: [dm.L18.060, dm.L18.061, dm.L18.062, dm.L18.063, dm.L18.064, dm.L18.065, dm.L18.066, dm.L18.067, dm.L18.068, dm.L18.069, dm.L18.091, dm.L18.098, dm.L18.099, dm.L18.101]
   # ------------------------------------------------------------------
   # Split from lesson4 on 2026-11-13 (#828): tophi, nephropathy and stones.
   - id: dm.L18.lesson7
@@ -1055,7 +1085,7 @@ lessons:
       - "Tophi: ودن وصوابع (أبرد أماكن)، painless، chalky، punched-out بـ overhanging margins."
       - "Urate nephropathy = medulla، GFR محفوظ. Uric acid nephropathy = سدة tubules، ARF، tumor lysis."
       - "حصوات: 20%، pure uric acid، radiolucent؛ IVP في الكتاب؛ nucleus لـ calcium oxalate."
-    practice: [dm.L18.070, dm.L18.071, dm.L18.072, dm.L18.073, dm.L18.074, dm.L18.075, dm.L18.076, dm.L18.077, dm.L18.078, dm.L18.079, dm.L18.080, dm.L18.081, dm.L18.082, dm.L18.083, dm.L18.084, dm.L18.085]
+    practice: [dm.L18.070, dm.L18.071, dm.L18.072, dm.L18.073, dm.L18.074, dm.L18.075, dm.L18.076, dm.L18.077, dm.L18.078, dm.L18.079, dm.L18.080, dm.L18.081, dm.L18.082, dm.L18.083, dm.L18.084, dm.L18.085, dm.L18.109, dm.L18.110]
   # ------------------------------------------------------------------
   # Split from lesson4 on 2026-11-13 (#828): investigations and differential.
   - id: dm.L18.lesson8

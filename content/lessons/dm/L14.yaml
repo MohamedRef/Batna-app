@@ -93,6 +93,9 @@ lessons:
       - kind: update
         ref: "ADA Standards of Care 2025, section 6"
         text: "الـ American Diabetes Association (ADA) بيقسم بالرقم: level 1 أقل من 70، level 2 أقل من 54، و level 3 حدث شديد محتاج مساعدة. في الامتحان: درجات الكتاب."
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 6"
+        text: "العلاج بالأرقام (مش في الكتاب): لو صاحي وبيبلع ← ==15-20 g glucose== سريع، قيس تاني بعد 15 دقيقة وكرّر لو لسه واطي، وبعدين وجبة أو snack. لو مش بيبلع في البيت ← **glucagon** 1 mg IM/SC أو 3 mg intranasal من أهله. وفي المستشفى ← **IV dextrose**. التفاصيل في آخر درس في المحاضرة. في الامتحان: درجات الكتاب، وزوّد ده."
       - kind: check
         page: 179
         quote: "Grade II: Moderate needs help to reach the glucose."
@@ -173,8 +176,140 @@ lessons:
       - "Grade I يلحق نفسه، II محتاج مساعدة، III مستشفى."
       - "Fasting: primary (insulin زيادة) و secondary (مدافعين أو مصنع ناقص: غدد، كبد، كلى). Postprandial: early و late."
       - "الأعراض الـ adrenergic = جرس الـ epinephrine؛ الـ neuroglycopenia = المخ جعان."
-    practice: [dm.L14.001, dm.L14.002, dm.L14.003, dm.L14.004, dm.L14.005, dm.L14.006, dm.L14.007, dm.L14.008, dm.L14.009, dm.L14.010, dm.L14.011]
+    practice: [dm.L14.001, dm.L14.002, dm.L14.003, dm.L14.004, dm.L14.005, dm.L14.006, dm.L14.007, dm.L14.008, dm.L14.009, dm.L14.010, dm.L14.011, dm.L14.056, dm.L14.057]
   # ------------------------------------------------------------------
+  - id: dm.L14.lesson4
+    title: "هبوط السكر عند مريض السكر: العلاج والمواقف الخاصة (مش في الكتاب)"
+    hook: "الكتاب بيقولك الدرجات بس. الامتحان بيسألك تعمل إيه، وإمتى يفطر في رمضان، وليه السكر الصبح عالي."
+    minutes: 9
+    pages: [179, 179]
+    topics: [dm-hypo]
+    goals:
+      - "تعالج hypo عند مريض صاحي وعند مريض فاقد الوعي"
+      - "تفرّق Somogyi عن dawn phenomenon بقياس الساعة 3"
+      - "تعرف قواعد الفطار في رمضان والـ lipohypertrophy"
+    status: unverified
+    steps:
+      - kind: explain
+        page: 179
+        quote: "Grade III: Severe, go to the hospital to receive glucose infusion and glucagon."
+        title: "الكتاب وقف عند الدرجات"
+        text: |
+          الكتاب بيدّيك ==3 درجات== حسب مين اللي بيعالج: انت (I)، حد جنبك (II)، المستشفى بـ glucose infusion و glucagon (III).
+
+          الدرس ده كله **مش في الكتاب** (ADA 2025 وإرشادات رمضان 2021)، بس هو أسئلة امتحان كلاسيك: تعالج إزاي، Somogyi ولا dawn، رمضان، والـ lipohypertrophy. في الامتحان: اكتب الكتاب الأول وبعدين الإضافة.
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 6"
+        text: |
+          **صاحي وبيبلع** (مش في الكتاب): ==15-20 g glucose== سريع (أقراص glucose، عصير، مشروب بسكر)، قيس بعد **15 دقيقة**، كرّر لو لسه تحت 70، ولما يتظبط وجبة أو snack.
+
+          ليه glucose مش chocolate؟ الدهون بتبطّأ الامتصاص، والبروتين ما بيرفعش السكر بسرعة.
+
+          **مش بيبلع** في البيت: ==glucagon== 1 mg IM/SC أو 3 mg intranasal، ويتكتب لكل واحد على insulin. **في المستشفى**: IV dextrose. وما تحطش عصير في بق واحد فاقد الوعي: aspiration.
+      - kind: figure
+        title: "الـ 15-15 rule (مش في الكتاب)"
+        alt: "Flow chart: glucose below 70; if able to swallow, 15-20 g glucose then recheck at 15 minutes and repeat if still below 70, then a snack; if unable to swallow, glucagon at home or IV dextrose in hospital."
+        caption: "الطريق بيتقسم على سؤال واحد: ==بيبلع ولا لأ؟== لو أيوه: 15-20 g، استنى 15 دقيقة، قيس، وكرّر لحد ما يعدّي 70، وبعدين snack عشان ما يرجعش. لو لأ: glucagon في البيت أو IV dextrose في المستشفى، وده بالظبط الـ Grade III في الكتاب."
+        svg: |
+          <svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="L14r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fg-head"/></marker></defs>
+            <rect x="95" y="8" width="140" height="34" rx="8" class="fg-ink"/>
+            <text x="165" y="30" text-anchor="middle" class="t-b">Glucose &lt;70</text>
+            <line x1="140" y1="42" x2="85" y2="70" class="fg-arrow" marker-end="url(#L14r)"/>
+            <line x1="190" y1="42" x2="245" y2="70" class="fg-arrow" marker-end="url(#L14r)"/>
+            <rect x="8" y="72" width="150" height="54" rx="8" class="fg-good"/>
+            <text x="83" y="94" text-anchor="middle" class="t-sm t-b">Can swallow</text>
+            <text x="83" y="114" text-anchor="middle" class="t-sm">15-20 g glucose</text>
+            <rect x="172" y="72" width="150" height="54" rx="8" class="fg-bad"/>
+            <text x="247" y="94" text-anchor="middle" class="t-sm t-b">Cannot swallow</text>
+            <text x="247" y="114" text-anchor="middle" class="t-sm">Glucagon / IV dextrose</text>
+            <line x1="83" y1="126" x2="83" y2="150" class="fg-arrow" marker-end="url(#L14r)"/>
+            <rect x="8" y="152" width="150" height="40" rx="8" class="fg-acc"/>
+            <text x="83" y="177" text-anchor="middle" class="t-sm">Recheck at 15 min</text>
+            <line x1="83" y1="192" x2="83" y2="208" class="fg-arrow" marker-end="url(#L14r)"/>
+            <rect x="8" y="210" width="150" height="34" rx="8" class="fg-box"/>
+            <text x="83" y="232" text-anchor="middle" class="t-sm">≥70: meal or snack</text>
+            <text x="166" y="177" class="t-sm t-mut">&lt;70: repeat</text>
+          </svg>
+      - kind: check
+        question: "A 70-year-old on insulin is drowsy but swallows on command; glucose is 52 mg/dL. Which first step is right?"
+        options:
+          - "15-20 g of glucose by mouth, then a recheck after 15 minutes"
+          - "A slice of cheese and a glass of milk, then a recheck after 2 hours"
+          - "His evening insulin brought forward, so the next value is not high"
+          - "No treatment, since the book's definition needs GI symptoms as well"
+        answer: 0
+        why:
+          - "صح: بيبلع، يبقى glucose بالبق وقياس بعد 15 دقيقة (ADA 2025، مش في الكتاب)."
+          - "البروتين والدهون بطيئين؛ دول snack بعد ما السكر يتصلح."
+          - "الإنسولين هو اللي موقّع السكر؛ زيادته غلط قاتل."
+          - "الكتاب بيقول adrenergic **أو** GIT، والنعاس ده neuroglycopenia؛ عالجه."
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 6"
+        text: |
+          **Hypoglycemia unawareness** عند مريض السكر (مش في الكتاب): الـ hypo المتكرر بيطفّي جرس الإنذار الـ adrenergic. العلاج: ==امنع أي hypo لكام أسبوع== (ارفع الـ targets) فالإحساس يرجع جزئيًا، و CGM بـ alarms.
+
+          الأسباب الشائعة: insulin أو sulfonylurea (خصوصًا glibenclamide طويل المفعول)، وجبة اتأخرت، رياضة، alcohol، و CKD. والـ sulfonylurea hypo ممكن يرجع لساعات، فخليه تحت الملاحظة.
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, sections 6 and 9; Williams Textbook of Endocrinology, 15th edition, 2024"
+        text: |
+          **السكر الصايم عالي: Somogyi ولا dawn؟** (مش في الكتاب) قيس الساعة ==3 الفجر==:
+
+          - **واطي** ← **Somogyi**: hypo بالليل وبعدين rebound من الـ counter-regulatory hormones (نفس الخمسة اللي في الكتاب). العلاج: ==قلّل== إنسولين المسا أو snack قبل النوم.
+          - **طبيعي أو عالي** ← **dawn phenomenon**: الـ GH والـ cortisol بيعلوا قرب الفجر. العلاج: زوّد الـ basal أو أخّر الـ NPH لوقت النوم.
+
+          دراسات الـ CGM بتقول الـ rebound الحقيقي قليل، بس المقارنة دي سؤال امتحان كلاسيك.
+      - kind: check
+        question: "Fasting glucose is 230 mg/dL every morning; his 3 am glucose is 160 mg/dL with no night symptoms. He takes NPH before supper. Which change fits?"
+        options:
+          - "Move the NPH to bedtime or raise the basal dose a little"
+          - "Cut the supper NPH by a fifth to stop a night-time rebound"
+          - "Add a large bedtime snack so the 3 am value stays up higher"
+          - "Stop all evening insulin and add a morning sulfonylurea dose"
+        answer: 0
+        why:
+          - "صح: الساعة 3 مش واطية، يبقى dawn phenomenon، والحل basal أكتر أو أتأخر (مش في الكتاب)."
+          - "تقليل الإنسولين ده علاج الـ Somogyi، والـ 3 am هنا 160 مش واطي."
+          - "الـ snack بيتعمل لو فيه hypo بالليل؛ هنا هيعلّي السكر أكتر."
+          - "وقف الإنسولين المسا هيعلّي السكر الصايم أكتر."
+      - kind: update
+        ref: "International Diabetes Federation, Diabetes and Ramadan Practical Guidelines 2021"
+        text: |
+          **رمضان** (مش في الكتاب، بس سؤال مصري أكيد):
+
+          - الـ risk score: ==low 0-3، moderate 3.5-6، high أكتر من 6==. الـ high (hypo شديد أو DKA قريب، unawareness، حمل، CKD متقدم، T1DM مش مظبوط) ينصح ما يصومش.
+          - **يفطر فورًا** لو السكر ==أقل من 70 أو أكتر من 300== أو أعراض hypo أو مرض حاد.
+          - الأدوية: metformin نفس الجرعة (الأكبر على الفطار)، بلاش glibenclamide (gliclazide أحسن) والجرعة على الفطار، والـ basal insulin ينقص حوالي 15-30% وياخده على الفطار.
+      - kind: update
+        ref: "ADA Standards of Care in Diabetes 2025, section 9; Forum for Injection Technique recommendations 2016"
+        text: |
+          **Lipohypertrophy** (مش في الكتاب): ورم طري "مطاطي" من الدهون في مكان الحقن المتكرر. الإنسولين منه بيتمص ==بشكل عشوائي== فالسكر يتأرجح وتيجي hypo من غير سبب.
+
+          افحص أماكن الحقن كل زيارة، غيّر الأماكن، إبرة جديدة كل مرة. ولما ينقل لجلد سليم الامتصاص بيتحسن، فـ ==ممكن الجرعة تقل== عشان ما يجيلوش hypo.
+      - kind: case
+        stem: "A 55-year-old with type 2 DM on basal insulin and glibenclamide plans to fast Ramadan. Last month his wife found him confused and sweaty at night."
+        steps:
+          - question: "Before Ramadan, what is his fasting risk?"
+            options: ["High: recent severe hypoglycemia, advise him not to fast", "Low: type 2 diabetes on tablets is always safe for fasting", "Moderate: he may fast with no change to any of his drugs", "Not assessable until he has had his first week of fasting"]
+            answer: 0
+            why: "Hypo شديد قريب يحطه high risk في إرشادات رمضان 2021، والنصيحة ما يصومش (مش في الكتاب)."
+          - reveal: "He insists on fasting. On day 3 at noon his meter reads 61 mg/dL and he is shaky."
+            question: "What now?"
+            options: ["Break the fast and take 15-20 g of glucose", "Keep fasting and lie down until the sunset meal", "Keep fasting and halve tonight's glibenclamide dose", "Keep fasting unless the meter falls below 54 mg/dL"]
+            answer: 0
+            why: "أقل من 70 بأعراض: يفطر فورًا ويعالج بالـ 15-15 (إرشادات رمضان 2021 و ADA 2025)."
+          - question: "Which drug change makes the rest of his Ramadan safer?"
+            options: ["Gliclazide for glibenclamide, basal insulin cut 15-30%", "Double his basal insulin and give it at the pre-dawn meal", "Add a second long-acting sulfonylurea at the sunset meal", "Keep both drugs the same but take them at noon instead"]
+            answer: 0
+            why: "الـ glibenclamide طويل وبيعمل hypo، والـ basal يقل 15-30% وياخده على الفطار (إرشادات رمضان 2021)."
+      - kind: try
+        items: [dm.L14.044, dm.L14.050, dm.L14.052, dm.L14.054]
+    recap:
+      - "صاحي: 15-20 g وقياس بعد 15 دقيقة. مش بيبلع: glucagon أو IV dextrose."
+      - "3 الفجر واطي = Somogyi (قلّل)، طبيعي/عالي = dawn (زوّد أو أخّر الـ basal)."
+      - "رمضان: يفطر تحت 70 أو فوق 300، والـ high risk ما يصومش."
+      - "Lipohypertrophy: امتصاص عشوائي؛ غيّر المكان وخد بالك من الـ hypo."
+    practice: [dm.L14.044, dm.L14.045, dm.L14.046, dm.L14.047, dm.L14.048, dm.L14.049, dm.L14.050, dm.L14.051, dm.L14.052, dm.L14.053, dm.L14.054, dm.L14.055]
   - id: dm.L14.lesson2
     title: "بعد الأكل، بعد الكاس، وبالحقنة"
     hook: "تلات أنواع hypoglycemia ملهاش علاقة بورم: معدة مستعجلة، كبد سكران، وحقنة متخبية."

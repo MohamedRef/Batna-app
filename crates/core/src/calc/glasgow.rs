@@ -19,7 +19,9 @@ pub const SPEC: CalcSpec = CalcSpec {
             .normal_as(normals::UREA_MMOL_L)
             .hint("Urea in mg/dL ÷ 6 = mmol/L."),
         num("inr", "INR or PT ratio", "", 0.5, 15.0, 0.1).normal_as(normals::INR),
-        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1).normal_as(normals::BILIRUBIN_MG_DL),
+        num("bilirubin_mg_dl", "Bilirubin", "mg/dL", 0.1, 50.0, 0.1)
+            .normal_as(normals::BILIRUBIN_MG_DL)
+            .hint("µmol/L ÷ 17.1 = mg/dL."),
     ],
     source: "Forrest 2005 (Gut)",
     compute,
@@ -88,7 +90,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
             next: &[
                 "With a Maddrey DF of 32 or more, prednisolone 40 mg a day for 28 days improved survival (Forrest 2007)",
                 "Screen for infection and GI bleeding before the steroid (EASL 2018)",
-                "Lille score at day 4–7: 0.45 or more is no response, so stop the steroid (Louvet 2007)",
+                "Lille score at day 4–7 (the Lille calculator): 0.45 or more is no response, so stop the steroid (Louvet 2007)",
                 "Abstinence and nutrition support (p. 196)",
             ],
             dd: super::maddrey::AH_DD,

@@ -290,3 +290,37 @@ fn every_edge_pair_crosses_its_cut_off() {
         }
     }
 }
+
+// Review 2026-12-01 (#11): every clinical result states what it means, the
+// next step and the differential. Each table lists every band its
+// calculator gives, so this covers every reachable band.
+#[test]
+fn every_clinical_band_has_a_next_step_and_a_differential() {
+    let mut problems = Vec::new();
+    for t in tables() {
+        let spec = super::spec(t.calc).expect("known calculator");
+        if spec.area == super::Area::Research {
+            continue;
+        }
+        for band in t.bands {
+            match super::guide(band) {
+                None => problems.push(format!("{band}: no guide")),
+                Some(g) => {
+                    if g.next.is_empty() {
+                        problems.push(format!("{band}: no next step"));
+                    }
+                    if g.dd.is_empty() {
+                        problems.push(format!("{band}: no differential"));
+                    }
+                }
+            }
+        }
+        for c in &t.cases {
+            let o = run(t.calc, c);
+            if o.meaning.trim().is_empty() {
+                problems.push(format!("{} [{}]: no meaning", t.calc, c.note));
+            }
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}

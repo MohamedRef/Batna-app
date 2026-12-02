@@ -59,14 +59,13 @@ items:
   - id: hem.L12.006
     kind: table
     topic: cytogenetics
-    title: Recurring cytogenetic lesions in lymphoma (p190-191)
+    title: "Recurring cytogenetic lesions in lymphoma (p191; Burkitt t(8;14) is on p190)"
     columns: [Lymphoma, Lesion, Effect]
     rows:
-      - [Burkitt, "t(8;14) (75%)", "c-MYC up: proliferation, failed apoptosis"]
       - [Follicular, "t(14;18)", "BCL-2 expression: failed apoptosis"]
       - [Mantle cell, "t(11;14)", "BCL-1 (cyclin D1): proliferation"]
       - [Large cell, "BCL-6 expression", "-"]
-    blanks: [[0, 1], [1, 1], [2, 1], [1, 2], [2, 2], [3, 1]]
+    blanks: [[0, 1], [1, 1], [0, 2], [1, 2], [2, 1]]
     src: { page: 191, quote: "Follicular Lymphoma: t (14;18) → BCL-2 expression leading to failure of apoptosis.\nMantle cell Lymphoma: t (11;14)→ BCL-1 (Cyclin D 1) expression→ cellular proliferation.\nLarge cell Lymphoma: characterized by the expression of BCL-6." }
     status: unverified
     tags: [high-yield]
@@ -711,11 +710,12 @@ items:
     options: [Mantle cell lymphoma, Follicular lymphoma, Burkitt lymphoma, Diffuse large B-cell lymphoma, Hodgkin lymphoma]
     answer: 0
     why:
-      - "Correct: t(11;14) drives BCL-1 (cyclin D1) and proliferation."
-      - "Follicular is t(14;18) with BCL-2."
-      - "Burkitt is t(8;14) with c-MYC."
-      - "Large cell lymphoma is characterised by BCL-6."
-      - "Hodgkin is defined by RS cells, not a translocation."
+      - "Correct. t(11;14) with cyclin D1 is the hallmark of mantle cell lymphoma, and the book links it to BCL-1 expression and proliferation (p191)."
+      - "Follicular lymphoma has t(14;18) with BCL-2 and failure of apoptosis."
+      - "Burkitt lymphoma has t(8;14) with c-MYC."
+      - "Large cell lymphoma is marked by BCL-6."
+      - "Hodgkin lymphoma is defined by Reed–Sternberg cells, not a translocation."
+    objective: "Mantle cell lymphoma carries t(11;14), which drives BCL-1 (cyclin D1) expression and cell proliferation."
     src: { page: 191, quote: "Mantle cell Lymphoma: t (11;14)→ BCL-1 (Cyclin D 1) expression→ cellular proliferation." }
     status: unverified
     tags: [high-yield]
@@ -726,10 +726,11 @@ items:
     options: [BCL-2, c-MYC, Cyclin D1, BCL-6]
     answer: 0
     why:
-      - "Correct: t(14;18) gives BCL-2 expression and failure of apoptosis."
-      - "c-MYC (Burkitt) drives proliferation as well as failed apoptosis."
-      - "Cyclin D1 (mantle cell) drives proliferation."
+      - "Correct. The book says t(14;18) leads to BCL-2 expression and failure of apoptosis (p191). The cells accumulate slowly because they do not die, not because they divide fast."
+      - "c-MYC drives proliferation in Burkitt lymphoma, as well as failed apoptosis."
+      - "Cyclin D1 drives proliferation in mantle cell lymphoma."
       - "BCL-6 marks large cell lymphoma."
+    objective: "In follicular lymphoma, t(14;18) causes constant BCL-2 expression, so the tumour cells fail to undergo apoptosis."
     src: { page: 191, quote: "Follicular Lymphoma: t (14;18) → BCL-2 expression leading to failure of apoptosis." }
     status: unverified
   - id: hem.L12.081
@@ -739,11 +740,12 @@ items:
     options: [IIIB, IIB, IIIA, IVB, IIA]
     answer: 0
     why:
-      - "Correct: nodes on both sides of the diaphragm = III; night sweats = B."
-      - "II is one side of the diaphragm only."
+      - "Correct. Cervical and mediastinal nodes above and inguinal nodes below the diaphragm make stage III, and drenching night sweats make it B (p193)."
+      - "Stage II is nodes on one side of the diaphragm only."
       - "Night sweats make it B, not A."
-      - "IV needs extralymphatic sites like marrow or liver."
-      - "Wrong on both counts."
+      - "Stage IV needs extralymphatic disease such as marrow or liver."
+      - "It is wrong on both stage and symptoms."
+    objective: "Ann Arbor stage III is nodes on both sides of the diaphragm; B means fever, night sweats or more than 10% weight loss in 6 months."
     src: { page: 193, quote: "Ann Arbor staging classification:\n  Stage III: Involvement of lymph node groups on both sides of the diaphragm.\n  Stage IV: Involvement of extralymphatic sites e.g. bone marrow or liver." }
     status: unverified
     tags: [high-yield]
@@ -754,10 +756,11 @@ items:
     options: [Pruritus, Night sweats, Fever, Weight loss of 10% in 6 months]
     answer: 0
     why:
-      - "Correct: pruritus is a constitutional symptom of Hodgkin but not a B symptom."
-      - "A B symptom."
-      - "A B symptom."
-      - "A B symptom (10% in the past 6 months)."
+      - "Correct. Pruritus is a symptom of Hodgkin lymphoma but is not one of the three B symptoms in the book (p193)."
+      - "Night sweats are a B symptom."
+      - "Fever is a B symptom."
+      - "Weight loss of 10% in the past 6 months is a B symptom."
+    objective: "B symptoms are only fever, night sweats and weight loss over 10% in 6 months; pruritus and fatigue do not count."
     src: { page: 193, quote: "Patients are said to be stage (A) if they have no systemic symptoms, or stage (B) in the presence of any one of; night sweats, fever or weight loss (10% in past 6 months)." }
     status: unverified
   - id: hem.L12.083
@@ -767,10 +770,11 @@ items:
     options: [Classic Hodgkin lymphoma, Diffuse large B-cell lymphoma, Follicular lymphoma, Burkitt lymphoma]
     answer: 0
     why:
-      - "Correct: Reed-Sternberg cells stain with CD30 and CD15 and usually lack B-cell antigens."
-      - "DLBCL cells are large B cells, so CD20 positive."
-      - "Follicular cells are small cleaved B cells, CD20 positive."
-      - "Burkitt is a B-cell (CD20+) lymphoma with t(8;14)."
+      - "Correct. Large binucleate owl-eye cells that are CD30 and CD15 positive and CD20 negative are Reed–Sternberg cells, the basis of classic Hodgkin lymphoma (p194)."
+      - "DLBCL cells are large B cells and express CD20."
+      - "Follicular cells are small cleaved B cells that express CD20."
+      - "Burkitt is a CD20-positive B-cell lymphoma with t(8;14)."
+    objective: "Reed–Sternberg cells of classic Hodgkin lymphoma stain with CD30 and CD15 and usually lack B-cell antigens such as CD20."
     src: { page: 194, quote: "It is made by histological examination of an excised lymph- node. RS-cell is central to the diagnosis of the four classic types and RS- cells are also part of the malignant clone. These cells stain with CD 30 and CD 15 but are usually negative for B-cell antigen expression. Besides, inflammatory cells consist of lymphocytes, neutrophils, eosinophils, plasma cells and variable fibrosis." }
     status: unverified
     tags: [high-yield]
@@ -781,10 +785,11 @@ items:
     options: [Nodular sclerosis, Mixed cellularity, Lymphocyte predominance, Lymphocyte depletion]
     answer: 0
     why:
-      - "Correct: lacunar RS variants, fibrosis around nodules, young adults, the only type commoner in women, mediastinal nodes."
-      - "Mixed cellularity has more RS cells in a rich inflammatory infiltrate, no lacunar cells or nodular fibrosis."
+      - "Correct. Lacunar RS variants and fibrous bands around nodules in a young woman with a mediastinal mass are nodular sclerosis (p195)."
+      - "Mixed cellularity has more RS cells in a rich inflammatory infiltrate, without lacunar cells or nodular fibrosis."
       - "Lymphocyte predominance has rare RS cells and many lymphocytes."
       - "Lymphocyte depletion has numerous RS cells and few lymphocytes."
+    objective: "Nodular sclerosis Hodgkin lymphoma shows lacunar RS cells with fibrosis around nodules, affects young adults, is the only type commoner in women and often involves the mediastinum."
     src: { page: 195, quote: "Histopathologic / Clinical Features of Classic Hodgkin's Disease\n| Subtype | Frequency | Features |\n| Lymphocyte predominance | 10% | Younger patients; Rare RS cells; Many lymphocytes; Usually stage 1 or 2 |\n| Nodular sclerosis | +50% | Young adults, only type more common in women, presence of Lacunar RS variants, fibrosis surrounding nodules. |\n| Mixed cellularity | +30% | More abundant RS, richer infiltrate of inflammatory cells |\n| Lymphocyte depletion | Uncommon | Numerous RS-cells, decreased lymphocyte percentage, atypical cells |" }
     status: unverified
     tags: [high-yield]
@@ -795,10 +800,11 @@ items:
     options: [Cervical, Axillary, Inguinal, Mediastinal]
     answer: 0
     why:
-      - "Correct: 60-70%."
-      - "10-15%."
-      - "6-12%."
-      - "6-11% (nodular sclerosis)."
+      - "Correct. The book gives cervical node involvement in 60–70% (p196)."
+      - "Axillary nodes are involved in 10–15%."
+      - "Inguinal nodes are involved in 6–12%."
+      - "Mediastinal nodes are involved in 6–11%, a feature of nodular sclerosis."
+    objective: "In Hodgkin lymphoma the cervical nodes are involved most often (60–70%), then axillary (10–15%), inguinal (6–12%) and mediastinal (6–11%)."
     src: { page: 196, quote: "- Cervical nodes; are involved in 60 – 70 %" }
     status: unverified
   - id: hem.L12.086
@@ -808,11 +814,12 @@ items:
     options: [Six to eight courses of ABVD, Extended-field radiotherapy alone, Three courses of ABVD plus localized radiotherapy, CHOP plus rituximab, Chlorambucil]
     answer: 0
     why:
-      - "Correct: advanced disease (IIB-IV) gets 6-8 courses of ABVD."
-      - "Radiotherapy alone is for early disease (IA/IIA)."
-      - "That is also for early disease."
-      - "R-CHOP is for DLBCL."
-      - "Chlorambucil is for follicular lymphoma."
+      - "Correct. Stage IIIB is advanced disease, which the book treats with six to eight courses of ABVD (p198)."
+      - "Radiotherapy alone is for early disease (IA, IIA)."
+      - "Three ABVD courses with local radiotherapy is also for early disease."
+      - "R-CHOP is the treatment of DLBCL."
+      - "Chlorambucil is a follicular lymphoma drug."
+    objective: "Advanced Hodgkin lymphoma (stage IIB to IV) is treated with six to eight courses of ABVD; early disease (IA, IIA) gets radiotherapy or 3 ABVD plus local radiotherapy."
     src: { page: 198, quote: "Advanced disease (Stage IIB-IV)\nTreated with six to eight courses of combination chemotherapy (ABVD)" }
     status: unverified
     tags: [high-yield]
@@ -823,10 +830,11 @@ items:
     options: ["Helicobacter pylori", "HTLV-1 (a retrovirus)", "HHV-8 (KSHV)", "EBV (Epstein-Barr)"]
     answer: 0
     why:
-      - "Correct: H. pylori is linked to MALT lymphoma."
+      - "Correct. A gastric lymphoma that regresses with eradication therapy is MALT lymphoma, and the book lists H. pylori among the microbial causes of NHL (p199)."
       - "HTLV-1 causes adult T-cell leukaemia/lymphoma."
       - "HHV-8 causes primary effusion lymphoma."
-      - "EBV is linked to post-transplant lymphoproliferative disorder (and Burkitt, Hodgkin)."
+      - "EBV is linked to post-transplant lymphoproliferative disorder, Burkitt and Hodgkin."
+    objective: "Helicobacter pylori is linked to gastric MALT lymphoma, which may regress after eradication therapy."
     src: { page: 199, quote: "Predisposing etiological factors in the development of Non-Hodgkin's Lymphoma\nPrimary congenital immunodeficiency syndromes\n  Ataxia-telangiectasia\n  Wiskott-Aldrich\n  Common variable immunodeficiency\n  x-linked lympho-proliferative\nSecondary therapy-induced immunodeficiency\n  Organ transplantation\n  Immuno-suppressive therapy\nAutoimmune disorders\n  Rheumatoid\n  Sjogren's syndrome\n  Hashimoto's thyroditis\nMicrobial agents\n  HIV\n  EBV (PTLD)\n  HTLV-1 (ATL / L)\n  HHV-8 (PEL)\n  Helicobacter pylori (MALT)\nEnvironmental factors\n  Pesticides\n  Benzene\n  Herbicides\n  Chemotherapy\n  Radiation\n  Fertilizers\nPLTD =post-transplantation lymphoproliferative disorder\nATLL =Adult T-cell Leukaemia / Lymphoma\nPEL=Primary effusion Lymphoma\nHHV-8= Human herpesvirus -8\nMALT=Mucosa-associated lymphoid tissue" }
     status: unverified
   - id: hem.L12.088
@@ -836,10 +844,11 @@ items:
     options: ["EBV, post-transplant lymphoproliferative disorder", "HHV-8, primary effusion lymphoma of body cavities", "HTLV-1, adult T-cell leukaemia/lymphoma (ATLL)", "H. pylori, gastric MALT lymphoma of the stomach"]
     answer: 0
     why:
-      - "Correct: therapy-induced immunodeficiency plus EBV gives PTLD."
-      - "PEL presents as effusions, mainly in HIV."
-      - "ATLL is HTLV-1 related, not transplant-related."
-      - "MALT is gastric and H. pylori-related."
+      - "Correct. A transplant recipient on immunosuppression with a fast-growing node mass most likely has EBV-driven PTLD; the book lists therapy-induced immunodeficiency and microbial agents as NHL causes (p199)."
+      - "Primary effusion lymphoma presents as body-cavity effusions, mainly in HIV."
+      - "ATLL is related to HTLV-1, not transplantation."
+      - "MALT lymphoma is gastric and related to H. pylori."
+    objective: "Therapy-induced immunodeficiency after transplantation, with EBV, causes post-transplant lymphoproliferative disorder."
     src: { page: 199, quote: "Predisposing etiological factors in the development of Non-Hodgkin's Lymphoma\nPrimary congenital immunodeficiency syndromes\n  Ataxia-telangiectasia\n  Wiskott-Aldrich\n  Common variable immunodeficiency\n  x-linked lympho-proliferative\nSecondary therapy-induced immunodeficiency\n  Organ transplantation\n  Immuno-suppressive therapy\nAutoimmune disorders\n  Rheumatoid\n  Sjogren's syndrome\n  Hashimoto's thyroditis\nMicrobial agents\n  HIV\n  EBV (PTLD)\n  HTLV-1 (ATL / L)\n  HHV-8 (PEL)\n  Helicobacter pylori (MALT)\nEnvironmental factors\n  Pesticides\n  Benzene\n  Herbicides\n  Chemotherapy\n  Radiation\n  Fertilizers\nPLTD =post-transplantation lymphoproliferative disorder\nATLL =Adult T-cell Leukaemia / Lymphoma\nPEL=Primary effusion Lymphoma\nHHV-8= Human herpesvirus -8\nMALT=Mucosa-associated lymphoid tissue" }
     status: unverified
   - id: hem.L12.089
@@ -849,11 +858,12 @@ items:
     options: [Burkitt lymphoma, Follicular lymphoma, Mantle cell lymphoma, Marginal zone lymphoma, Small lymphocytic lymphoma]
     answer: 0
     why:
-      - "Correct: lymphoblastic and Burkitt are highly aggressive."
-      - "Indolent."
-      - "Aggressive, with DLBCL."
-      - "Indolent."
-      - "Indolent."
+      - "Correct. The book's WHO slide places Burkitt lymphoma with lymphoblastic lymphoma among the highly aggressive B-cell lymphomas (p202)."
+      - "Follicular lymphoma is indolent."
+      - "Mantle cell lymphoma is aggressive, grouped with DLBCL."
+      - "Marginal zone lymphoma is indolent."
+      - "Small lymphocytic lymphoma is indolent."
+    objective: "In the WHO NHL slide, lymphoblastic and Burkitt lymphoma are highly aggressive; DLBCL and mantle cell are aggressive; follicular, small lymphocytic and marginal zone are indolent."
     src: { page: 202, quote: "Classification of NHL (WHO)\nB-cell Lymphoma (85 %)\n  Indolent NHL: small Lymphocyte Lymphoma, Follicular Lymphoma, Marginal Zone B-cell Lymphoma (MALT-Type, Splenic, Nodal)\n  Aggressive NHL: Diffuse Large B-cell Lymphoma, Mantle Cell Lymphoma\n  Highly Aggressive NHL: Lymphoblastic Lymphoma, Burkitt's Lymphoma\nT-cell Lymphoma (15%)" }
     status: unverified
   - id: hem.L12.090
@@ -863,10 +873,11 @@ items:
     options: ["Mycosis fungoides, Sézary syndrome or ATLL", "Follicular lymphoma (cleaved cells)", "Marginal zone lymphoma (monocytoid cells)", "Mantle cell lymphoma (irregular nuclei)"]
     answer: 0
     why:
-      - "Correct: convoluted nuclei are the T-cell lymphomas listed."
-      - "Follicular cells are cleaved."
+      - "Correct. The book's nuclear contour table lists convoluted nuclei for mycosis fungoides, Sézary syndrome and ATLL (p200)."
+      - "Follicular lymphoma cells are cleaved."
       - "Marginal zone cells are monocytoid."
       - "Mantle cell nuclei are irregular."
+    objective: "Convoluted nuclei are seen in T-cell lymphomas: mycosis fungoides, Sézary syndrome and adult T-cell leukaemia/lymphoma."
     src: { page: 200, quote: "3- Nuclear contour:\n| Nuclear contour | Lymphoma |\n| Round | Small lymphocytic lymphoma; Burkitt's lymphoma; Large cell lymphoma |\n| Irregular | Mantle cell lymphoma |\n| Cleaved | Follicular lymphoma |\n| Convoluted | Mycosis fungoides; Sezary syndrome; Adult T cell leukemic lymphoma |\n| Monocytoid | Marginal zone B cell lymphoma |" }
     status: unverified
   - id: hem.L12.091
@@ -876,10 +887,11 @@ items:
     options: [Skin or GI involvement, Contiguous centripetal nodal spread, Usually localized disease, Mediastinal mass in a young woman]
     answer: 0
     why:
-      - "Correct: GIT and skin involvement are common in NHL and extremely rare in Hodgkin."
-      - "Centripetal (axial) spread is Hodgkin."
-      - "Hodgkin is usually localized; NHL rarely is."
-      - "Mediastinal disease is common in Hodgkin (nodular sclerosis)."
+      - "Correct. GIT and skin involvement are common in NHL and extremely rare in Hodgkin lymphoma (p204)."
+      - "Contiguous centripetal (axial) spread is typical of Hodgkin."
+      - "Hodgkin is usually localised; NHL rarely is."
+      - "A mediastinal mass in a young woman suggests nodular sclerosis Hodgkin."
+    objective: "NHL often involves the GI tract, skin and marrow and spreads centrifugally; Hodgkin is mainly nodal, centripetal and usually localised."
     src: { page: 204, quote: "Comparison of Non-Hodgkin's Lymphoma and Hodgkin's Lymphoma (continued)\n| Feature | NHL | Hodgkin's Lymphoma |\n| Bone marrow involvement | Frequent | Uncommon |\n| Mediastinal involvement | Uncommon except in Lymphoblastic and mediastinal Large B-cell Lymphoma | Common |\n| GIT involvement | Common | Extremely rare |\n| Skin involvement | Common | Extremely rare |\n| CNS involvement | Occasional | Extremely rare |" }
     status: unverified
     tags: [high-yield]
@@ -890,10 +902,11 @@ items:
     options: [Transformation to an aggressive diffuse lymphoma, Hypercalcaemia from bone resorption by the tumour, Spinal cord compression from lytic lesions, Hyperviscosity from a high IgM paraprotein level]
     answer: 0
     why:
-      - "Correct: follicular lymphoma may suddenly transform to an aggressive diffuse tumour."
-      - "A myeloma complication, not follicular lymphoma."
-      - "Myeloma, not follicular lymphoma."
-      - "Paraprotein disorders, not follicular lymphoma."
+      - "Correct. Years of painless nodes with a nodular pattern of BCL-2-positive small cleaved cells is follicular lymphoma, and the book warns of sudden transformation to an aggressive diffuse tumour (p204)."
+      - "Hypercalcaemia from bone resorption is a myeloma complication."
+      - "Cord compression from lytic lesions is a myeloma complication."
+      - "IgM hyperviscosity belongs to Waldenström macroglobulinaemia."
+    objective: "Follicular lymphoma has a benign course for years, but it may suddenly transform into an aggressive diffuse lymphoma, sometimes with a leukaemic phase."
     src: { page: 204, quote: "The majority of patients will have stage III or IV disease. However, sudden transformation may occur to aggressive diffuse tumours which are sometimes associated with a leukemic phase." }
     status: unverified
   - id: hem.L12.093
@@ -903,13 +916,17 @@ items:
     options: [CHOP plus rituximab, ABVD plus rituximab, CVP plus rituximab, Fludarabine and cyclophosphamide]
     answer: 0
     why:
-      - "Correct: CHOP is the gold standard and rituximab (anti-CD20) improves survival; every 3 weeks for 6-8 courses."
-      - "ABVD is for Hodgkin lymphoma."
+      - "Correct. The book calls CHOP the gold standard and says rituximab added to it improves survival (p206). Pola-R-CHP is now an option for intermediate- to high-risk DLBCL after POLARIX, but the book's answer is R-CHOP."
+      - "ABVD is the Hodgkin lymphoma regimen."
       - "CVP is a follicular lymphoma regimen."
-      - "A follicular lymphoma option."
+      - "Fludarabine with cyclophosphamide is a follicular lymphoma option."
+    objective: "CHOP is the gold standard for diffuse large B-cell lymphoma, and adding rituximab (anti-CD20) improves survival; it is given every 3 weeks for 6–8 courses."
     src: { page: 206, quote: "Recently, the addition of CD20 antibody (Rituximab) to CHOP has improved survival rates. The treatment is administered every 3 weeks for a total of six or eight courses." }
     status: unverified
     tags: [high-yield]
+    update:
+      text: "Pola-R-CHP (polatuzumab vedotin replacing vincristine) is an option for previously untreated intermediate- to high-risk Diffuse large B-cell lymphoma (DLBCL) after the POLARIX trial. The book's answer is R-CHOP."
+      ref: "NCCN Guidelines B-cell lymphomas 2024"
   - id: hem.L12.094
     kind: mcq
     topic: workup
@@ -917,10 +934,11 @@ items:
     options: [CD20, CD30, CD15, CD3]
     answer: 0
     why:
-      - "Correct: CD20 is exclusive to B cells; rituximab is anti-CD20."
-      - "CD30 marks RS cells."
-      - "CD15 marks RS cells."
+      - "Correct. The book says CD20 is exclusively expressed on B cells (p192), and rituximab is the anti-CD20 antibody used in B-cell lymphomas."
+      - "CD30 marks Reed–Sternberg cells."
+      - "CD15 also marks Reed–Sternberg cells."
       - "CD3 is a T-cell marker."
+    objective: "CD20 is expressed exclusively on B cells and is the target of rituximab; CD19, CD22 and CD79 are other B-cell markers."
     src: { page: 192, quote: "The CD 20 is one such molecule exclusively expressed on B-cells. Besides, CD 19, CD 22 and CD 79 are other examples of B-cell expressed molecules identified by antibody binding, by flow-cytometry method." }
     status: unverified
   - id: hem.L12.095
@@ -930,11 +948,12 @@ items:
     options: ["3q27 translocation with BCL-6 overexpression", "A high serum LDH at the time of diagnosis", "Advanced (stage III–IV) disease at diagnosis", "Extranodal disease at two or more sites", "Older age, over 60 years, at the diagnosis"]
     answer: 0
     why:
-      - "Correct: the book says these cases have a relatively good prognosis."
-      - "High LDH worsens prognosis (IPI)."
+      - "Correct. The book says DLBCL cases with a 3q27 translocation and BCL-6 overexpression have a relatively good prognosis (p205)."
+      - "A high LDH worsens prognosis in the IPI."
       - "Advanced stage worsens prognosis."
       - "Extranodal disease worsens prognosis."
       - "Increasing age worsens prognosis."
+    objective: "DLBCL with a 3q27 translocation and BCL-6 overexpression has a relatively good prognosis; high LDH, advanced stage, extranodal disease and older age worsen it."
     src: { page: 205, quote: "It is a rapidly progressive lymphadenopathy (high–grade Lymphoma). It is aggressive but potentially curable. Histologically, the disorder is characterized by the presence of Large cells of B-cell origin (centroblasts or immunoblasts). Cases associated with 3q27 translocation showing BCL-6 over expression, have a relative good prognosis. DNA microarray analysis can give prognostic information." }
     status: unverified
   # ---------- cases ----------
@@ -948,20 +967,40 @@ items:
         options: ["Excision biopsy of a lymph node", "Fine-needle aspiration only", "Antibiotics and review in 2 weeks", "Bone marrow aspirate"]
         answer: 0
         why: "Hodgkin is diagnosed by histology of an excised node; fine-needle aspiration (FNA) cannot show the architecture."
+        why_options:
+          - "Correct: Hodgkin lymphoma is diagnosed by histology of an excised node."
+          - "FNA cannot show the node's architecture."
+          - "Night sweats and a wide mediastinum need a diagnosis, not antibiotics."
+          - "The marrow is uncommonly involved in Hodgkin."
       - reveal: "Histology: lacunar RS cells, CD30+ CD15+, bands of fibrosis around nodules."
         question: Diagnosis?
         options: ["Nodular sclerosis Hodgkin lymphoma", "Mixed cellularity Hodgkin lymphoma", "Follicular non-Hodgkin lymphoma", "Diffuse large B-cell lymphoma"]
         answer: 0
         why: "Lacunar variants with nodular fibrosis in a young woman with a mediastinal mass."
+        why_options:
+          - "Correct: lacunar RS cells with nodular fibrosis are nodular sclerosis."
+          - "Mixed cellularity has no lacunar cells or nodular fibrosis."
+          - "Follicular lymphoma has no RS cells."
+          - "DLBCL cells are CD20 positive, not CD30 and CD15."
       - reveal: "CT: cervical and mediastinal nodes only. Marrow trephine clear. She has drenching night sweats."
         question: Stage?
         options: [IIB, IIA, IIIB, IB]
         answer: 0
         why: "Two node groups above the diaphragm = II; night sweats = B. Itching is not a B symptom."
+        why_options:
+          - "Correct: two node groups above the diaphragm make stage II, and night sweats make it B."
+          - "Night sweats make it B."
+          - "Stage III needs nodes below the diaphragm."
+          - "Stage I is a single node group."
       - question: Treatment per the book?
         options: ["Six to eight courses of ABVD", "Extended-field radiotherapy alone", "Six to eight courses of R-CHOP", "Oral chlorambucil until remission"]
         answer: 0
         why: "Stage IIB-IV is advanced disease: 6-8 courses of ABVD."
+        why_options:
+          - "Correct: IIB is advanced disease, treated with 6–8 courses of ABVD."
+          - "Radiotherapy alone is for early disease."
+          - "R-CHOP is for DLBCL."
+          - "Chlorambucil is for follicular lymphoma."
     src: { page: 198, quote: "Advanced disease (Stage IIB-IV)\nTreated with six to eight courses of combination chemotherapy (ABVD)" }
     status: unverified
   - id: hem.L12.097
@@ -974,15 +1013,30 @@ items:
         options: ["Diffuse large B-cell lymphoma", "Follicular lymphoma", "Lymphocyte predominance Hodgkin", "Small lymphocytic lymphoma"]
         answer: 0
         why: "Rapidly progressive with B symptoms and extranodal (GIT) involvement fits high-grade Diffuse large B-cell lymphoma (DLBCL)."
+        why_options:
+          - "Correct: a fast-growing mass with B symptoms and gastric involvement fits high-grade DLBCL."
+          - "Follicular lymphoma grows slowly over years."
+          - "Lymphocyte predominance Hodgkin is localised and rarely extranodal."
+          - "Small lymphocytic lymphoma is indolent."
       - reveal: "Biopsy: sheets of large CD20+ cells (centroblasts)."
         question: Which IPI features does he have (book list)?
         options: ["Age, raised LDH, extranodal disease and advanced stage", "Only his age, since he is over 60; the rest do not count", "Only the raised LDH level, as stage is not in the index", "None of them; DLBCL prognosis depends on histology alone"]
         answer: 0
         why: "The book's International Prognostic Index (IPI): extranodal disease, advanced stage, elevated lactate dehydrogenase (LDH) and increasing age all worsen prognosis."
+        why_options:
+          - "Correct: age, raised LDH, extranodal disease and advanced stage are the book's IPI features."
+          - "Age is only one of his four features."
+          - "Stage is part of the index."
+          - "The IPI shows prognosis is not set by histology alone."
       - question: Treatment?
         options: ["R-CHOP every 3 weeks for 6-8 courses, radiotherapy to bulky residual masses", "ABVD every 4 weeks for 6 cycles, with radiotherapy to bulky masses, as in Hodgkin", "Watch and wait, with treatment only when symptoms appear or the mass grows", "Single-agent chlorambucil by mouth until the nodes shrink, then observation"]
         answer: 0
         why: "CHOP is the gold standard; rituximab improves survival; radiotherapy to bulky or residual sites after chemotherapy."
+        why_options:
+          - "Correct: R-CHOP every 3 weeks for 6–8 courses, with radiotherapy to bulky residual masses."
+          - "ABVD is for Hodgkin lymphoma."
+          - "Watch and wait is for low-burden indolent lymphoma."
+          - "Chlorambucil is for follicular lymphoma."
     src: { page: 206, quote: "Recently, the addition of CD20 antibody (Rituximab) to CHOP has improved survival rates. The treatment is administered every 3 weeks for a total of six or eight courses." }
     status: unverified
   - id: hem.L12.098
@@ -995,14 +1049,29 @@ items:
         options: ["t(14;18) with BCL-2", "t(8;14) with c-MYC", "t(11;14) with cyclin D1", "3q27 with BCL-6"]
         answer: 0
         why: "Follicular lymphoma: t(14;18), constitutive BCL-2."
+        why_options:
+          - "Correct: follicular lymphoma carries t(14;18) with constant BCL-2 expression."
+          - "t(8;14) with c-MYC is Burkitt."
+          - "t(11;14) with cyclin D1 is mantle cell."
+          - "3q27 with BCL-6 is large cell lymphoma."
       - question: "Her stage is IV. Is that unusual?"
         options: ["No: most follicular lymphoma presents at stage III or IV", "Yes: it is usually localized at diagnosis", "Yes: the marrow is never involved in follicular", "It cannot be staged without a laparotomy"]
         answer: 0
         why: "The majority have stage III or IV disease, yet the course is benign for about 10 years."
+        why_options:
+          - "Correct: most follicular lymphoma presents at stage III or IV, yet it runs a benign course for years."
+          - "It is usually widespread at diagnosis."
+          - "The marrow is often involved."
+          - "Staging uses imaging and marrow, not laparotomy."
       - question: Which option is in the book's treatment list?
         options: ["Rituximab alone or with chemotherapy", "ABVD", "Extended-field radiotherapy to all node areas", "Allogeneic transplant first line"]
         answer: 0
         why: "Book: chlorambucil, cyclophosphamide, CVP, fludarabine combinations, and rituximab alone or with chemotherapy."
+        why_options:
+          - "Correct: rituximab alone or with chemotherapy is in the book's follicular list."
+          - "ABVD is for Hodgkin lymphoma."
+          - "Radiotherapy to every node area is not in the book's follicular plan."
+          - "Allogeneic transplant is not first-line therapy."
     src: { page: 204, quote: "Rituximab (Anti CD20) is also effective alone or in combination with chemotherapy." }
     status: unverified
   # ---------- essays ----------
@@ -1140,3 +1209,28 @@ items:
     back: "Diffuse large B-cell lymphoma, defined by large cells of B-cell origin: centroblasts (c) or immunoblasts (d). It is aggressive but potentially curable. (accepted reading, not printed in the book: the caption on p206 is not legible in the text)"
     src: { page: 205, quote: "Diffuse Large B-Cell Lymphoma\nIt is a rapidly progressive lymphadenopathy (high–grade Lymphoma). It is aggressive but potentially curable. Histologically, the disorder is characterized by the presence of Large cells of B-cell origin (centroblasts or immunoblasts)." }
     status: unverified
+  - id: hem.L12.111
+    kind: calc
+    topic: staging
+    calculator: ann_arbor
+    stem: "A 27-year-old woman has cervical and mediastinal lymphadenopathy, drenching night sweats and 12% weight loss over 4 months. PET-CT shows no disease below the diaphragm and no extralymphatic site."
+    inputs: { spread: "one_side", night_sweats: true, fever: false, weight_loss: true }
+    expect: ann_arbor.2b
+    interpret: "Two or more node groups on one side of the diaphragm (stage II) with B symptoms (night sweats, weight loss > 10%): Ann Arbor stage IIB (p192–193). Confirm the type on an excision biopsy and plan chemotherapy with or without radiotherapy."
+    src: { page: 192, quote: "Staging of Lymphomas\nAnn Arbor staging classification:\n  Stage I: Involvement of a single lymph node group.\n  Stage II: Involvement of two or more lymph node groups on one side of the diaphragm." }
+    status: unverified
+    tags: [numbers]
+  - id: hem.L12.112
+    kind: calc
+    topic: staging
+    calculator: ipi_nhl
+    stem: "A 67-year-old man with diffuse large B-cell lymphoma is fully active (ECOG 1). LDH is raised; stage III with one extranodal site."
+    inputs: { age_years: 67, ldh_high: true, ecog_2_plus: false, stage_3_4: true, extranodal_2_plus: false }
+    expect: ipi_nhl.high_int
+    interpret: "IPI 3 (age > 60, raised LDH, stage III–IV): high-intermediate risk, 5-year survival about 43% in the pre-rituximab era. Age, LDH and advanced stage are the book's poor prognostic factors (p193); treat with R-CHOP."
+    src: { page: 193, quote: "International Prognostic Index\nExtranodal disease:\n  Disease outside lymphatic sites confers a poor prognosis.\nAdvanced stage disease:\n  Worse prognosis.\nElevated LDH:\n  Worse prognosis.\nAge:\n  Increasing age is associated with worse prognosis." }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book lists the poor prognostic factors (p193); the IPI points (age > 60, LDH above normal, ECOG ≥ 2, stage III–IV, > 1 extranodal site) and risk groups are from Shipp 1993. With rituximab every group does better (R-IPI)."
+      ref: "Shipp et al., NEJM 1993; Sehn et al., Blood 2007"

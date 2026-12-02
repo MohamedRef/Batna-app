@@ -127,6 +127,21 @@ fn a_tutor_set_checks_each_answer_once_and_logs_it() {
     assert_eq!(t.count("button.q-option[data-state=wrong]"), 1);
     assert_eq!(t.count("button.q-option[data-state=missed]"), 1);
     assert_eq!(logged(), 2);
+    // UWorld style: the right answer ✓ and his pick ✗ in the why list, the
+    // objective when the question has one.
+    assert!(t.text().contains(tx::EXPLANATION));
+    assert_eq!(t.count("ol.q-why-list li[data-state=right]"), 1);
+    assert_eq!(t.count("ol.q-why-list li[data-state=wrong]"), 1);
+    let id = paper(&mut t).questions[1].id.clone();
+    let has_objective = t.in_root(|| {
+        lookup(&id).is_some_and(
+            |(_, i)| matches!(&i.body, Body::Mcq { objective: Some(o), .. } if !o.trim().is_empty()),
+        )
+    });
+    assert_eq!(t.count("aside.q-objective"), usize::from(has_objective));
+    if has_objective {
+        assert!(t.text().contains(tx::OBJECTIVE));
+    }
     // Leaving an in-progress tutor set asks once, then ends it with nothing kept to resume.
     t.click("button.run-leave");
     assert_eq!(t.count("[role=alertdialog]"), 1);

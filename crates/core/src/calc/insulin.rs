@@ -49,7 +49,10 @@ pub const GUIDES: &[(&str, Guide)] = &[(
             "Stop the sulfonylurea when premixed insulin starts.",
             "Night or pre-lunch hypoglycaemia: lower the dose before it.",
         ],
-        dd: &[],
+        dd: &[
+            "High fasting glucose despite titration: the dawn phenomenon or Somogyi rebound after night hypoglycaemia (check a 3 am glucose)",
+            "Glucose that will not settle: poor adherence or injection technique (lipohypertrophy), infection, steroids, or a missed type 1 or LADA",
+        ],
     },
 )];
 

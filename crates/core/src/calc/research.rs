@@ -713,6 +713,45 @@ pub const Z_SCORE: CalcSpec = CalcSpec {
     },
 };
 
+// What else could explain a research result: the "differential" of a
+// number (Gordis 2019; Basics of Research L02–L05).
+const RATE_DD: &[&str] = &[
+    "A wrong denominator: people not at risk (already ill, immune) counted, or not the mid-period population",
+    "More diagnosis rather than more disease: screening, a new case definition or better reporting",
+    "Chance in small numbers: give a 95% confidence interval",
+];
+const PMR_DD: &[&str] = &[
+    "Fewer deaths from other causes raise the PMR without more deaths from this one: it is a share of deaths, not a rate",
+    "Misclassified causes on death certificates",
+];
+const ASSOCIATION_DD: &[&str] = &[
+    "Chance: check the 95% confidence interval and the p value",
+    "Bias: selection or recall bias (case-control), loss to follow-up (cohort)",
+    "Confounding: a third factor tied to both exposure and disease; stratify or adjust",
+    "Reverse causation: the disease changed the exposure",
+];
+const NO_ASSOCIATION_DD: &[&str] = &[
+    "Too small a study (type II error): a wide confidence interval that includes a real effect",
+    "Non-differential misclassification of exposure pulls the result towards 1",
+    "Confounding or effect modification hiding an effect in a subgroup",
+];
+const NNT_DD: &[&str] = &[
+    "Your patient's baseline risk differs from the trial's: the NNT changes with it (NNT = 1 / ARR)",
+    "A non-significant difference gives an NNT whose confidence interval crosses infinity",
+    "The NNT holds only for the trial's follow-up time",
+];
+const TEST_DD: &[&str] = &[
+    "Spectrum bias: very sick cases against healthy controls inflate sensitivity and specificity",
+    "Verification bias: only test-positives had the reference test",
+    "An imperfect reference standard",
+    "Predictive values move with prevalence: another population gives another PPV and NPV",
+];
+const Z_DD: &[&str] = &[
+    "A skewed distribution makes z-based percentiles wrong",
+    "A measurement or unit error rather than a truly unusual value",
+    "A reference population that does not fit the person (age, sex, ancestry)",
+];
+
 /// How to read each result (the course slides, Lectures 2, 5 and 7). The
 /// differential heading does not fit a statistic, so these guides have next
 /// steps only. Diagnostic accuracy follows the Lecture 14 slides (SpPin and
@@ -734,7 +773,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Prevalence = incidence × mean duration: a long, non-fatal disease piles up cases (L02 slides 37–38)",
                 "Compare rates only over the same period and per the same population size (L02 slide 23)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -745,7 +784,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "More new cases or longer survival raise it; cure or death lowers it (L02 slides 37–40)",
                 "People with the disease moving in or out change it (L02 slide 32)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -756,7 +795,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "A treatment that prevents death without curing lengthens D and so raises P (L02 slides 40–41)",
                 "A rare but long-lasting disease, like diabetes, becomes a big public health problem (L02 slides 38–39)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -766,7 +805,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "An incidence for an outbreak: a defined group over a short time, as a percentage (L02 slides 26–28)",
                 "To find the source, compare the attack rate in those who did and did not eat or meet each suspect (CDC 2012)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -777,7 +816,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Count only cases within one incubation period (L02 slides 44–45)",
                 "It shows how infectious the disease is among close contacts (CDC 2012)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -788,7 +827,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "It is a share of the cases, not a death rate in the population (L02 slides 53, 60)",
                 "Early in an outbreak it misleads: mild cases go uncounted and some deaths come later (WHO 2020)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -799,7 +838,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Not a risk of dying: it can rise just because other causes fall (Gordis 2019)",
                 "It needs the deaths from all causes; the cases of one disease are not enough (L02 slide 62)",
             ],
-            dd: &[],
+            dd: PMR_DD,
         },
     ),
     (
@@ -810,7 +849,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "One of the most sensitive signs of a community's health and living standards (Park 2021)",
                 "Split it into neonatal (first 28 days) and later deaths to see where to act (L02 slide 64; Park 2021)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -820,7 +859,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Deaths in the first 28 days per 1,000 live births (L02 slide 64)",
                 "It mostly reflects care in pregnancy and at birth: low birth weight, birth injury, congenital anomalies (Park 2021)",
             ],
-            dd: &[],
+            dd: RATE_DD,
         },
     ),
     (
@@ -832,7 +871,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CONFOUNDING,
                 "The attributable risk percent shows how much of the disease in the exposed comes from the exposure (L05 slide 51)",
             ],
-            dd: &[],
+            dd: ASSOCIATION_DD,
         },
     ),
     (
@@ -844,7 +883,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CI,
                 CONFOUNDING,
             ],
-            dd: &[],
+            dd: ASSOCIATION_DD,
         },
     ),
     (
@@ -854,7 +893,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "RR of 1: no association between the exposure and the disease (L05 slide 53)",
                 SMALL_STUDY,
             ],
-            dd: &[],
+            dd: NO_ASSOCIATION_DD,
         },
     ),
     (
@@ -866,7 +905,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CI,
                 CASE_CONTROL_BIAS,
             ],
-            dd: &[],
+            dd: ASSOCIATION_DD,
         },
     ),
     (
@@ -878,7 +917,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 CI,
                 CASE_CONTROL_BIAS,
             ],
-            dd: &[],
+            dd: ASSOCIATION_DD,
         },
     ),
     (
@@ -889,7 +928,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 SMALL_STUDY,
                 CASE_CONTROL_BIAS,
             ],
-            dd: &[],
+            dd: NO_ASSOCIATION_DD,
         },
     ),
     (
@@ -900,7 +939,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Divided by Ie it gives the attributable risk percent (L05 slide 51)",
                 "Use it for public health impact, and the relative risk for how strong a cause is (Gordis 2019)",
             ],
-            dd: &[],
+            dd: ASSOCIATION_DD,
         },
     ),
     (
@@ -911,7 +950,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "It depends on the baseline risk: the same 50% relative reduction gives NNT 4 at a 50% risk but 4,000 at 0.05% (L07 slide 56)",
                 "Read it with the outcome, the follow-up time and the confidence interval (L07 slides 57, 64–65)",
             ],
-            dd: &[],
+            dd: NNT_DD,
         },
     ),
     (
@@ -921,7 +960,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Treat this many and one extra patient has the event: NNH = 1 / absolute risk increase (Straus 2018)",
                 "Weigh it against the NNT for the benefit: are the benefits worth the harm and the cost? (L07 slide 96)",
             ],
-            dd: &[],
+            dd: NNT_DD,
         },
     ),
     (
@@ -932,7 +971,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Use a high-sensitivity cut-point when missing a case is costly: fatal and treatable, or easily spread (L14 slide 21)",
                 FIXED,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -943,7 +982,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Use a high-specificity cut-point when the confirmatory test is invasive or a false label stigmatises (L14 slide 21)",
                 FIXED,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -953,7 +992,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "PPV rises with prevalence: where the disease is rare, more positives are false (L14 slide 24)",
                 THIS_TABLE,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -963,7 +1002,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "NPV falls as prevalence rises: where the disease is common, more negatives are false (L14 slide 24)",
                 THIS_TABLE,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -973,7 +1012,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Accuracy changes with prevalence even when sensitivity and specificity don't: with a rare disease it can look high for a weak test (Šimundić 2009)",
                 "So judge a test by its sensitivity, specificity and likelihood ratios (Šimundić 2009)",
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -983,7 +1022,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Above 10 shifts the probability a lot and often settles it; 5–10 moderately; 2–5 a little; 1–2 rarely matters (Jaeschke 1994)",
                 ODDS,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -993,7 +1032,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Below 0.1 shifts the probability a lot and often rules it out; 0.1–0.2 moderately; 0.2–0.5 a little; 0.5–1 rarely matters (Jaeschke 1994)",
                 ODDS,
             ],
-            dd: &[],
+            dd: TEST_DD,
         },
     ),
     (
@@ -1004,7 +1043,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Read the sign and size: +1.2 is well above average, −0.4 slightly below (L16 slide 20)",
                 NORMAL_ONLY,
             ],
-            dd: &[],
+            dd: Z_DD,
         },
     ),
     (
@@ -1015,7 +1054,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "+2.4 reads as unusually above average (L16 slide 20)",
                 NORMAL_ONLY,
             ],
-            dd: &[],
+            dd: Z_DD,
         },
     ),
     (
@@ -1026,7 +1065,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Check it is not a measuring or data-entry error before you keep or drop it (Kirkwood 2003)",
                 NORMAL_ONLY,
             ],
-            dd: &[],
+            dd: Z_DD,
         },
     ),
 ];

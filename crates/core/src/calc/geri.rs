@@ -861,6 +861,15 @@ const END_OF_LIFE_NEXT: &[&str] = &[
     "Palliative care for symptoms",
 ];
 
+const NOT_FRAIL_DD: &[&str] = &[
+    "Hidden pre-frailty: ask about weight loss, exhaustion and slowness (Fried phenotype) even in a fit-looking person",
+];
+
+const END_OF_LIFE_DD: &[&str] = &[
+    "A reversible cause of a sudden fall in function: delirium, infection, drugs, dehydration; treat it and score again",
+    "Severe depression mimicking end-stage frailty",
+];
+
 pub const GUIDES: &[(&str, Guide)] = &[
     (
         "katz_adl.independent",
@@ -868,7 +877,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
             next: &[
                 "Recheck after any acute illness or admission: a new loss points to acute disease (p. 111)",
             ],
-            dd: &[],
+            dd: &[
+                "Early decline shows first in instrumental tasks: check the Lawton IADL",
+                "Overstated independence (the patient's own report): ask a carer or watch the task",
+            ],
         },
     ),
     (
@@ -896,7 +908,13 @@ pub const GUIDES: &[(&str, Guide)] = &[
     ),
     (
         "lawton_iadl.independent",
-        Guide { next: &["Repeat yearly or after illness: IADLs are lost before basic ADLs"], dd: &[] },
+        Guide {
+            next: &["Repeat yearly or after illness: IADLs are lost before basic ADLs"],
+            dd: &[
+                "Mild cognitive impairment can precede any loss of IADLs: screen cognition if memory complaints",
+                "Overstated independence (the patient's own report): ask a carer",
+            ],
+        },
     ),
     (
         "lawton_iadl.partial",
@@ -930,7 +948,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
         "gds15.normal",
         Guide {
             next: &["A screen, not a diagnosis: if depression is still suspected, take a clinical history"],
-            dd: &[],
+            dd: &[
+                "Masked depression: presenting with physical complaints, pain, poor sleep or weight loss rather than low mood",
+                "Dementia can make self-report unreliable: use an informant (Cornell scale, not in Batna) if MMSE is low",
+            ],
         },
     ),
     (
@@ -960,7 +981,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
             next: &[
                 "Rescreen: yearly in the community, every 3 months in care homes, after any acute illness",
             ],
-            dd: &[],
+            dd: &[
+                "Sarcopenic obesity: a normal or high BMI can hide muscle loss (SARC-F, grip strength)",
+                "Oedema or ascites can mask weight loss",
+            ],
         },
     ),
     (
@@ -997,9 +1021,15 @@ pub const GUIDES: &[(&str, Guide)] = &[
             ],
         },
     ),
-    ("cfs.1", Guide { next: &["No frailty: keep active"], dd: &[] }),
-    ("cfs.2", Guide { next: &["No frailty: encourage regular exercise"], dd: &[] }),
-    ("cfs.3", Guide { next: &["No frailty: keep chronic disease controlled; encourage activity"], dd: &[] }),
+    ("cfs.1", Guide { next: &["No frailty: keep active"], dd: NOT_FRAIL_DD }),
+    ("cfs.2", Guide { next: &["No frailty: encourage regular exercise"], dd: NOT_FRAIL_DD }),
+    (
+        "cfs.3",
+        Guide {
+            next: &["No frailty: keep chronic disease controlled; encourage activity"],
+            dd: NOT_FRAIL_DD,
+        },
+    ),
     (
         "cfs.4",
         Guide {
@@ -1013,8 +1043,8 @@ pub const GUIDES: &[(&str, Guide)] = &[
     ("cfs.5", Guide { next: FRAIL_NEXT, dd: FRAILTY_DD }),
     ("cfs.6", Guide { next: FRAIL_NEXT, dd: FRAILTY_DD }),
     ("cfs.7", Guide { next: END_OF_LIFE_NEXT, dd: FRAILTY_DD }),
-    ("cfs.8", Guide { next: END_OF_LIFE_NEXT, dd: &[] }),
-    ("cfs.9", Guide { next: END_OF_LIFE_NEXT, dd: &[] }),
+    ("cfs.8", Guide { next: END_OF_LIFE_NEXT, dd: END_OF_LIFE_DD }),
+    ("cfs.9", Guide { next: END_OF_LIFE_NEXT, dd: END_OF_LIFE_DD }),
     (
         "cam.positive",
         Guide {
@@ -1042,7 +1072,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
                 "Delirium fluctuates: reassess each shift if it is still suspected (CAM sensitivity 94–100%, \
                  specificity 90–95%, Inouye 1990)",
             ],
-            dd: &[],
+            dd: &[
+                "Hypoactive delirium is easily missed: a quiet, drowsy patient can be delirious between assessments",
+                "Subsyndromal delirium: some CAM features without the full algorithm still carry a worse outcome",
+            ],
         },
     ),
     (
@@ -1065,15 +1098,26 @@ pub const GUIDES: &[(&str, Guide)] = &[
             ],
         },
     ),
-    ("sarc_f.negative", Guide { next: &["Rescreen yearly, or after an acute illness or a fall"], dd: &[] }),
+    (
+        "sarc_f.negative",
+        Guide {
+            next: &["Rescreen yearly, or after an acute illness or a fall"],
+            dd: &[
+                "SARC-F is specific but not sensitive: if sarcopenia is still suspected, measure grip strength (EWGSOP2)",
+            ],
+        },
+    ),
     (
         "mmse.normal",
         Guide {
             next: &[
                 "A highly educated person with early dementia can still score normal: if the history worries you, \
-                     use a harder test (MoCA)",
+                     use a harder test (MoCA, not in Batna)",
             ],
-            dd: &[],
+            dd: &[
+                "Mild cognitive impairment or early dementia in a well-educated person (ceiling effect)",
+                "Executive dysfunction (frontotemporal dementia, vascular) that the MMSE tests poorly",
+            ],
         },
     ),
     (
@@ -1081,7 +1125,7 @@ pub const GUIDES: &[(&str, Guide)] = &[
         Guide {
             next: &[
                 "Take an informant history and check IADLs (Lawton)",
-                "Repeat in 6–12 months or use a more sensitive test (MoCA)",
+                "Repeat in 6–12 months or use a more sensitive test (MoCA, not in Batna)",
             ],
             dd: COGNITION_DD,
         },
@@ -1112,7 +1156,10 @@ pub const GUIDES: &[(&str, Guide)] = &[
         "abi.normal",
         Guide {
             next: &["With typical claudication and a normal resting ABI, do an exercise (treadmill) ABI"],
-            dd: &[],
+            dd: &[
+                "Leg pain that is not arterial: spinal stenosis (pseudoclaudication), osteoarthritis, venous claudication, nerve root pain",
+                "Calcified arteries can falsely normalise the ABI: diabetes or CKD, use a toe-brachial index",
+            ],
         },
     ),
     (

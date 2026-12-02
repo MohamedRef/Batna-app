@@ -149,7 +149,7 @@ lessons:
       - "WHO: **< 2.5×** و **2.5–5×** mild، **5–10×** moderate، **> 10×** (ALT > 500) severe."
       - "DILI = **25–40%** من الـ fulminant hepatic failure."
       - "الأرقام مبنية على ULN ≈ 50: 125، 250، 500."
-    practice: [hb.L08.001, hb.L08.002, hb.L08.003, hb.L08.004, hb.L08.005, hb.L08.006, hb.L08.007]
+    practice: [hb.L08.001, hb.L08.002, hb.L08.003, hb.L08.004, hb.L08.005, hb.L08.006, hb.L08.007, hb.L08.099, hb.L08.100]
   # ------------------------------------------------------------------
   # Split from lesson1 on 2026-11-13 (#828): mechanism and classification.
   - id: hb.L08.lesson7
@@ -450,6 +450,11 @@ lessons:
           - ==Exclusion of other causes==: hepatitis B، hepatitis C، alcoholic liver disease، non-alcoholic fatty liver disease (NAFLD)، و hemochromatosis.
 
           الـ latency مهمة: دوا بدأ امبارح صعب يكون السبب، ودوا بقاله سنين من غير مشاكل أقل احتمالًا من دوا جديد.
+      - kind: update
+        page: 129
+        quote: "Diagnostic workflow for DILI and R value determination\nDILI is suspected on the basis of increased levels of enzyme → Patient history (6 month) include: drug and supplement intake → R value = (ALT value÷ALT ULN) / (ALP value÷ALP ULN):\n  R value<2 (cholestatic type of liver injury) → Ultrasound (abdominal part) → MRI or MRCP, liver biopsy\n  R value 2-5 (mixed type of liver injury) → Abdominal part ultrasound, Hepatitis A, B, C, E → Additional investigation: other viral causes (CMV, EBV, HSV) autoimmune hepatitis, budd-chiari syndrome, ischemic hepatitis, Wilson disease\n  R value>5 (hepatocellular type of liver injury) → Abdominal part ultrasound, Hepatitis A, B, C, E → Additional investigation: other viral causes (CMV, EBV, HSV) autoimmune hepatitis, budd-chiari syndrome, ischemic hepatitis, Wilson disease"
+        text: "الكتاب مابيدّيش **causality score** (مش في الكتاب). الـ essay عن «diagnostic approach to DILI» بيستنى:\n- **Roussel Uclaf Causality Assessment Method**: نقط على time to onset، الـ course بعد ما توقف الدوا (dechallenge)، risk factors (السن فوق 55، alcohol أو pregnancy)، الأدوية التانية، استبعاد الأسباب التانية، اللي معروف عن الدوا، والـ rechallenge. المجموع: ≤0 excluded، 1–2 unlikely، 3–5 possible، 6–8 probable، ≥9 highly probable.\n- **Hy's law**: ALT **>3× ULN** + bilirubin **>2× ULN** من غير cholestasis ومن غير سبب تاني = حوالي ==10% mortality أو زرع==."
+        ref: "EASL CPG drug-induced liver injury 2019"
       - kind: reveal
         page: 129
         quote: "Diagnosis of (DILD):\n  High index of suspicion.\n  Abnormalities in hepatic associated enzymes.\n  Hepatitis like symptoms.\n  Jaundice.\n  Drug history:\n    Dose.\n    Duration of therapy.\n    Time between initiating therapy and the development of hepatic injury (latency).\n  Exclusion of other causes of liver diseases (2%-5% of general population):\n    Hepatitis B.\n    Hepatitis C.\n    Alcoholic liver diseases.\n    Non alcoholic fatty liver diseases.\n    Hemochromatosis."
@@ -853,15 +858,15 @@ lessons:
       - kind: check
         page: 133
         quote: "Acute Hepatocelluler Injury (Direct toxic reaction)\nCharacterized by:\n  Marked elevation in ALT and AST.\n  Normal or minimally elevated alkaline phosphatase.\n  Bilirubin variably increased → worse prognosis.\nComprise 1/3 of all cases of fulminant hepatic failure in the US:\n  20% due to Acetominophen.\n  12%-15% due to other drugs.\nAlcohol:\n  AST is always 2-3 times higher than ALT.\n  AST remains less than 300 IU.\n  ALT is almost always less than 100 IU.\nTowering elevation of ALT&AST (5000-10000 IU):\n  Drugs (acetaminophen).\n  Differential: Chemical toxins. Toxic Mushrooms. Shock liver.\n  Unusual with other causes of liver diseases including Viral Hepatitis."
-        question: "Which enzyme pattern fits alcohol rather than acute drug hepatotoxicity?"
+        question: "A 50-year-old man who started several new drugs last month has raised liver enzymes. Which pattern instead suggests his drinking is the cause?"
         options:
-          - "AST 240 IU/L, ALT 90 IU/L"
-          - "ALT 6,500 IU/L, AST 5,800 IU/L"
-          - "ALT 900 IU/L, AST 400 IU/L"
-          - "ALT 1,200 IU/L, normal ALP"
+          - "AST 180 IU/L, ALT 70 IU/L"
+          - "ALT 7,200 IU/L, AST 6,100 IU/L"
+          - "ALT 850 IU/L, AST 380 IU/L"
+          - "ALT 1,400 IU/L, normal ALP"
         answer: 0
         why:
-          - "صح: AST ≈ **2.7× ALT**، AST **< 300**، ALT **< 100**: ده الـ alcohol بالحرف."
+          - "صح: AST ≈ **2.6× ALT**، AST **< 300**، ALT **< 100**: ده الـ alcohol بالحرف."
           - "ده **towering**: acetaminophen أو toxins أو mushrooms أو shock liver."
           - "ALT أعلى من AST و ALT فوق 100: مش pattern الـ alcohol."
           - "ALT عالي جدًا مع ALP طبيعي = **acute hepatocellular** (direct toxic)."
@@ -1015,7 +1020,7 @@ lessons:
       - kind: check
         page: 135
         quote: "Types of cholestasis resulting from drugs\n| | Canaliculer (Bland Jaundice) | Hepato-canaliculer (Cholestatic Jaundice) | Ductuler (Cholangioler) | Cholangio-destructive (Vanishing bile duct syndrome) | Cholagio-sclerotic (Sclerosing cholangitis) |\n|---|---|---|---|---|---|\n| Bile casts | + | + | +++ | + | + |\n| Portal inflammation | - | + | + | + | + |\n| Hepatocelluler necrosis | - | + | +/- | + | + |\n| Ductal lesion | - | +/- | + | +++ | +++ |\n| Cholangitis | - | +/- | + | + | + |\n| Bilirubin | +++ | +++ | +++ | + to +++ | + to +++ |\n| Alk Phos | <3X | >3X | >3X | >3X | >3X |\n| Cholesterol | +/- | ++ | +/- | +++ | +++ |\n| AST/ALT | <5X | 2-10X | <5X | <5X | <5X |\n| Examples | Contraceptive; Anabolic steroides | Chlorpromazine; Augmentin; Erythromycin | Benoxaprofen | Paraquat; Clorpromazine | Fluxuridine; Scoliocides |"
-        question: "A young woman on oral contraceptives has jaundice. ALP is under 3× ULN, AST/ALT under 5×, no portal inflammation on biopsy. Which type?"
+        question: "A 33-year-old bodybuilder taking anabolic steroids has jaundice and itching. ALP is 2× ULN, ALT 3× ULN, and the biopsy shows bile plugs without inflammation. Which type?"
         options:
           - "Canalicular (bland) cholestasis"
           - "Hepatocanalicular cholestasis"
@@ -1545,7 +1550,7 @@ lessons:
       - kind: check
         page: 141
         quote: "Mechanistic Biomarkers:\n| Markers and scales | Mechanism | Advantages | Limitations |\n|---|---|---|---|\n| Glutamate deshidrogenase GLDH | Mitochondrial dysfunction | Specific to the liver. Early detection is critical. It is useful in distinguishing between muscle and hepatic injuries. | |\n| Malate deshidrogenase MDH | MDH is a periportal enzyme whose presence in the blood suggests that the liver has been damaged. | Excellent association with ALT | It is not particular to the liver. |\n| High-morbility group box 1-HMGB1 (Hyperacetilated form) | DAMP (Damage-Associated Molecular Pattern) molecule. Immune activation marker | Greater sensitivity predicts outcome | APAP DILI |\n| Glutathione S transferases (GSTs) and alfa-GST | Reactive compounds are metabolised by phase II detoxification enzymes. | DILI susceptibility is conferred by GST gene polymorphisms. More specific and sensitive than alpha-GST. Increased earlier than ALT | APAP DILI |\n| Macrophage colony-stimulating factor receptor 1 (MCSFR1) | Marker of immune activation | Prognostic indicator. Death and transplant risk factors | |\n| Osteopontin (OPN) | Because of the activation of hepatic stem cells, it is linked to liver regeneration. | Prognostic indicator. Death and transplant risk factors | |\n| Alfa-fetoprotein | Because of the activation of hepatic stem cells, it is linked to liver regeneration. | Prognostic indicator. Death and transplant predictors | Worse than Osteopontin in terms of performance |"
-        question: "A marathon runner has raised AST and ALT after a race. Which biomarker best tells liver from muscle injury?"
+        question: "A 25-year-old weightlifter has AST 210 IU/L and ALT 120 IU/L two days after heavy training; his CK is very high. Which biomarker would show whether his liver is actually injured?"
         options:
           - "GLDH"
           - "AST"
@@ -1601,17 +1606,17 @@ lessons:
       - kind: check
         page: 141
         quote: "Agents that cause cholestatic injury rarely , if ever , produce acute fatalities. The prognosis is worse whenever jaundice accompanies hepatocelluler injury."
-        question: "Which DILI picture carries the worst prognosis in the lecture?"
+        question: "Four patients develop DILI on different drugs. Which one has the worst outlook, per the lecture?"
         options:
-          - "Hepatocellular injury with jaundice"
-          - "Cholestatic injury with pruritus"
-          - "Asymptomatic enzyme rise with drug tolerance"
-          - "Bland canalicular cholestasis"
+          - "ALT 15× ULN with bilirubin 6 mg/dL"
+          - "ALP 4× ULN with intense itching"
+          - "ALT 2× ULN, stable while on the drug"
+          - "ALP 2× ULN, bland bile plugs only"
         answer: 0
         why:
-          - "صح: **the prognosis is worse whenever jaundice accompanies hepatocellular injury**."
+          - "صح: **the prognosis is worse whenever jaundice accompanies hepatocellular injury**، وده hepatocellular (ALT 15×) مع jaundice."
           - "الـ cholestatic **rarely, if ever** بيعمل acute fatalities."
-          - "الـ tolerance معناها إن الإنزيمات **مش بتتقدم**."
+          - "ارتفاع بسيط ثابت = **tolerance**، الإنزيمات مش بتتقدم."
           - "الـ bland نوع cholestatic، و prognosis أحسن."
       - kind: aside
         tone: analogy

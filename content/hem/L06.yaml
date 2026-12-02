@@ -13,6 +13,7 @@ topics:
   - { id: delayed-reactions, title: "Delayed reactions: DHTR and post-transfusion purpura" }
   - { id: non-immune, title: "Sepsis, TACO, infections and hemosiderosis" }
   - { id: massive, title: "Massive transfusion" }
+  - { id: itp, title: "Immune thrombocytopenia (off-book supplement)" }
 items:
   # ---------- p84-85: antigens ----------
   - id: hem.L06.001
@@ -194,11 +195,12 @@ items:
       - Rh incompatibility only
     answer: 0
     why:
-      - "Correct: O to A is minor; the donor's anti-A acts on the recipient's red cells (p87)."
-      - "There is no anti-O antibody; O cells carry no A or B antigen."
-      - "Group O plasma carries anti-A and anti-B, so minor incompatibility is possible."
-      - "Recipient anti-B does not react with O cells."
-      - "Rh is not part of the stem."
+      - "Correct. In minor incompatibility the antibody is in the donated blood, as with O to A (p87). Group O plasma carries anti-A, which can act on the group A recipient's cells; whole blood carries more plasma than packed cells."
+      - "There is no anti-O antibody, because O cells carry neither A nor B antigen. Major incompatibility would be A cells given to an O patient."
+      - "Group O plasma contains anti-A and anti-B, so minor incompatibility is possible, especially with whole blood."
+      - "The recipient's anti-B cannot react with O cells, which lack the B antigen. This would be major only if B cells were given."
+      - "The stem gives no Rh information, and the ABO risk is already present."
+    objective: "Giving group O blood to a group A patient is a minor ABO incompatibility: anti-A in the donor plasma can destroy the recipient's red cells."
     src: { page: 87, quote: "Two types of ABO incompatibility can be distinguished:\n  Major incompatibility, where antibodies in the recipient will destroy transfused red cells (e.g. A to O, B to O, A to B, B to A).\n  Minor incompatibility, where antibodies in the donated blood will destroy the recipient's red cells (e.g. O to A, O to B)." }
     status: unverified
   - id: hem.L06.022
@@ -213,11 +215,12 @@ items:
       - Group B red cells to a group AB patient
     answer: 0
     why:
-      - "Correct: the O recipient's anti-A destroys the A cells: major (p87)."
-      - "O to A is minor incompatibility."
-      - "O to B is minor incompatibility."
-      - "AB recipients have no anti-A or anti-B."
-      - "AB recipients have no anti-B."
+      - "Correct. A group O recipient has anti-A and anti-B, which destroy transfused A cells: the lecture's first example of major incompatibility (p87). This is the setting of acute haemolytic reactions."
+      - "O to A is minor: the antibody is in the donor plasma."
+      - "O to B is also minor incompatibility."
+      - "A group AB patient has no anti-A or anti-B, so A cells are compatible."
+      - "An AB recipient has no anti-B, so B cells are compatible."
+    objective: "Major ABO incompatibility means the recipient's antibodies destroy the transfused red cells, as with group A cells to a group O patient."
     src: { page: 87, quote: "Two types of ABO incompatibility can be distinguished:\n  Major incompatibility, where antibodies in the recipient will destroy transfused red cells (e.g. A to O, B to O, A to B, B to A).\n  Minor incompatibility, where antibodies in the donated blood will destroy the recipient's red cells (e.g. O to A, O to B)." }
     status: unverified
   # ---------- p88-92: components ----------
@@ -388,6 +391,9 @@ items:
     src: { page: 91, quote: "Indications:\n  Correction of multiple clotting factor deficiencies in bleeding patients or prior to invasive procedures.\n  DIC, liver disease, massive transfusions.\n  Plasma exchange (as in TTP).\n  Rapid removal of warfarin effect.\n  Congenital factor deficiencies (concentrated or recombinant factor preparations are preferable to decrease viral transmission).\n  Should not be used for volume expansion or protein replacement in nutritional deficiencies" }
     status: unverified
     tags: [high-yield]
+    update:
+      text: "Four-factor prothrombin complex concentrate plus IV vitamin K is now preferred over fresh frozen plasma (FFP) for urgent warfarin reversal."
+      ref: "ACC Expert Consensus on anticoagulant-associated bleeding 2020"
   - id: hem.L06.040
     kind: card
     topic: components
@@ -439,11 +445,12 @@ items:
       - Leukoreduced platelets
     answer: 0
     why:
-      - "Correct: washing removes plasma proteins (including IgA); severe IgA deficiency is an indication to prevent anaphylaxis (p89)."
-      - "Irradiation prevents TA-GVHD; it does not remove IgA."
-      - "CMV-negative units still contain plasma IgA."
-      - "Whole blood carries the most plasma."
-      - "He needs red cells, not platelets."
+      - "Correct. A past anaphylactic reaction with undetectable IgA means anti-IgA antibodies, and severe IgA deficiency is the first indication for washed PRBCs (p89). Washing removes the plasma IgA that triggers the reaction."
+      - "Irradiation stops donor lymphocytes from proliferating and prevents TA-GVHD. It would be right for a stem cell transplant or fludarabine patient."
+      - "CMV-negative units protect against CMV but still contain plasma IgA."
+      - "Whole blood carries the most plasma and the most IgA."
+      - "He needs red cells for surgery, not platelets."
+    objective: "Washed red cells remove plasma proteins, including IgA, and are indicated in severe IgA deficiency to prevent anaphylaxis."
     src: { page: 89, quote: "Washed PRBCs\n  Purpose\n    To remove supernatant (plasma proteins, K, additive solution, etc)\n  Indications\n    Severe IgA deficiency to prevent anaphylaxis\n    Significant hyperkalemia\n    Ongoing hemolysis from anti-A or anti-B\n    History of repetitive allergic reactions\n  Risk\n    Contamination in the process of opening bag and adding saline multiple times - 24 hours of shelf-life" }
     status: unverified
   - id: hem.L06.045
@@ -458,11 +465,12 @@ items:
       - Whole blood instead
     answer: 0
     why:
-      - "Correct: recipients of fludarabine, nelarabine or clofarabine need irradiated products to prevent TA-GVHD (p90)."
-      - "Washing is for IgA deficiency, hyperkalemia, allergic reactions, anti-A/B hemolysis."
-      - "Purine analogues impair T cells, so TA-GVHD risk is high."
-      - "Cryoprecipitate is a plasma product, not a modification."
-      - "Whole blood is for acute hypovolemia."
+      - "Correct. Fludarabine impairs T-cell immunity, so donor lymphocytes could engraft and cause TA-GVHD; the lecture lists purine analogue recipients as an indication for irradiation (p90)."
+      - "Washing removes plasma and is for IgA deficiency, hyperkalaemia, repeated allergic reactions or anti-A/B haemolysis."
+      - "Standard units carry live lymphocytes and are unsafe here."
+      - "Cryoprecipitate is a plasma product for fibrinogen, not a modification of red cells."
+      - "Whole blood is for acute hypovolaemia and is not irradiated by default."
+    objective: "Recipients of purine analogues (fludarabine, nelarabine, clofarabine) need irradiated blood products to prevent transfusion-associated GVHD."
     src: { page: 90, quote: "Irradiation\n  Purpose\n    To prevent lymphocyte proliferation in recipient and transfusion-associated graft-versus-host disease (TA-GVHD)\n  Indications\n    Stem cell transplant patients: Must give at least 30 days before, and indefinitely after\n    Recipients of blood products from 1st degree relatives\n    Intrauterine transfusions & babies up to 4 months\n    Congenital Immunodeficiency Syndromes\n    Recipients of Fludarabine/Nelarabine/Clofarabine\n    Some hospitals irradiate for all cancer patients – not an absolute indication" }
     status: unverified
   - id: hem.L06.046
@@ -477,11 +485,12 @@ items:
       - Granulocyte transfusion from a matched family donor
     answer: 0
     why:
-      - "Correct: multiparity points to immune refractoriness (HLA/HPA); give HLA- or cross-match compatible platelets (p90)."
-      - "More random platelets will be destroyed by the same antibodies."
-      - "FFP does not supply platelets."
-      - "Platelets are still needed for bleeding; choose compatible units."
-      - "Granulocytes are for neutropenic infection."
+      - "Correct. A poor 1-hour increment with no fever, splenomegaly or DIC means immune refractoriness, and five pregnancies explain HLA alloimmunisation (p90). The lecture's management is HLA-compatible or cross-match compatible platelets."
+      - "More random-donor platelets will be destroyed by the same antibodies. A higher dose suits non-immune refractoriness."
+      - "FFP supplies clotting factors, not platelets."
+      - "Platelets can still work if they are compatible; stopping them leaves her at risk of bleeding."
+      - "Granulocytes are for neutropenia with documented infection, not for low platelets."
+    objective: "Platelet refractoriness from multiparity or repeated transfusion is immune (HLA or HPA antibodies) and is managed with HLA-compatible or cross-match compatible platelets."
     src: { page: 90, quote: "Management: HLA-compatible PLT or cross-match compatible PLT." }
     status: unverified
   - id: hem.L06.047
@@ -496,11 +505,12 @@ items:
       - Packed RBCs
     answer: 0
     why:
-      - "Correct: rapid removal of warfarin effect is an FFP indication (p91)."
-      - "Cryo lacks factors II, VII, IX and X."
-      - "Platelet function is not the problem."
-      - "Albumin is a volume expander, not a factor source."
-      - "Packed cells carry no useful factors."
+      - "Correct. FFP contains all clotting factors, and the lecture lists rapid removal of warfarin effect among its indications (p91). Newer guidance prefers four-factor PCC plus IV vitamin K, but the lecture's answer is FFP."
+      - "Cryoprecipitate contains fibrinogen, VIII, XIII and VWF, but not II, VII, IX and X, which warfarin lowers."
+      - "Platelet number and function are not affected by warfarin."
+      - "Albumin is a volume expander with no clotting factors."
+      - "Packed red cells carry very little plasma and no useful factors."
+    objective: "Rapid reversal of warfarin is an indication for fresh frozen plasma in the lecture; current practice prefers four-factor prothrombin complex concentrate with IV vitamin K."
     src: { page: 91, quote: "Indications:\n  Correction of multiple clotting factor deficiencies in bleeding patients or prior to invasive procedures.\n  DIC, liver disease, massive transfusions.\n  Plasma exchange (as in TTP).\n  Rapid removal of warfarin effect.\n  Congenital factor deficiencies (concentrated or recombinant factor preparations are preferable to decrease viral transmission).\n  Should not be used for volume expansion or protein replacement in nutritional deficiencies" }
     status: unverified
     update:
@@ -518,11 +528,12 @@ items:
       - IVIG
     answer: 0
     why:
-      - "Correct: cryoprecipitate contains fibrinogen and treats fibrinogen deficiency and DIC (p91–92)."
-      - "Albumin has no fibrinogen."
+      - "Correct. Cryoprecipitate is a plasma fraction rich in fibrinogen (p91), and it treats hypofibrinogenaemia and DIC (p92). A fibrinogen of 0.8 g/L after FFP needs this concentrated source."
+      - "Albumin contains no fibrinogen."
       - "Platelets do not replace fibrinogen."
-      - "Washed red cells have the plasma removed."
-      - "IVIG is an immunoglobulin."
+      - "Washed red cells have had their plasma removed."
+      - "IVIG is immunoglobulin, used for immune disorders."
+    objective: "Cryoprecipitate contains fibrinogen, factor VIII, factor XIII and VWF, and is the component to raise a low fibrinogen."
     src: { page: 91, quote: "A unit of cryoprecipitate is a fraction of plasma and contains factor VIII, fibrinogen, factor XIII and vWF activity." }
     status: unverified
   # ---------- p92-93: derivatives ----------
@@ -759,11 +770,12 @@ items:
       - Send a DAT and wait for the result
     answer: 0
     why:
-      - "Correct: this is AHTR; first stop the transfusion, then support BP and renal flow (p96)."
-      - "Slowing and paracetamol is FNHTR management; this is hemolysis with shock."
-      - "Antihistamines treat mild urticaria."
-      - "Anaphylaxis has no fever; the transfusion must be stopped in any case."
-      - "Samples are taken after stopping the transfusion and supporting the patient."
+      - "Correct. Fever, rigors, back pain, a sense of doom, hypotension and red urine minutes into a red cell unit are an AHTR (p95). The lecture's first step is to stop the transfusion; fluids, pressors and diuresis then protect the kidneys (p96)."
+      - "Slowing and paracetamol is for a febrile non-haemolytic reaction. Continuing incompatible blood here could be fatal."
+      - "Antihistamines treat mild urticarial reactions."
+      - "Anaphylaxis has no fever, and in any severe reaction the transfusion is stopped first."
+      - "Samples are sent after stopping the unit; waiting while the transfusion runs adds more incompatible blood."
+    objective: "In an acute haemolytic transfusion reaction the first step is to stop the transfusion, then support BP and renal flow (urine output >100 mL/hour) and check identities."
     src: { page: 96, quote: "Management:\n  - Stop transfusion.\n  - Support of BP and renal blood flow with fluids and pressors and induction of diuresis to maintain urine output > 100 ml/hour.\n  - Check the identity of the patient and units transfused.\n  - Obtain blood samples (repeat type, cross match, DAT (should be +ve), HCT decrease, LDH increase, bilirubin increase (within 6-10 Hs) as indicators of hemolysis." }
     status: unverified
   - id: hem.L06.073
@@ -778,11 +790,12 @@ items:
       - Bacterial contamination of the bag
     answer: 0
     why:
-      - "Correct: anaphylaxis from anti-IgA in an IgA-deficient patient; fever is not a feature (p95)."
-      - "Stored cytokines cause FNHTR, with fever."
-      - "AHTR causes fever, back pain and hemoglobinuria."
-      - "Anti-HPA-1a causes post-transfusion purpura days later."
-      - "Sepsis causes high fever and rigors."
+      - "Correct. Wheeze, stridor, oedema and hypotension within minutes, without fever, in a known IgA-deficient patient is anaphylaxis from anti-IgA reacting with donor IgA (p95)."
+      - "Cytokines accumulated in storage cause a febrile non-haemolytic reaction, with fever and chills."
+      - "Recipient anti-A destroying donor cells is an AHTR, with fever, back pain and haemoglobinuria."
+      - "Anti-HPA-1a causes post-transfusion purpura 5–10 days later."
+      - "Bacterial contamination causes high fever, rigors and shock."
+    objective: "Anaphylactic transfusion reactions happen in IgA-deficient patients with anti-IgA antibodies that react with IgA in donor plasma; fever is not a feature."
     src: { page: 95, quote: "Mechanism: presence of anti-IgA in an IgA deficient patient. These Abs react with IgA in the transfused plasma." }
     status: unverified
   - id: hem.L06.074
@@ -797,11 +810,12 @@ items:
       - Transfusion-associated circulatory overload
     answer: 0
     why:
-      - "Correct: a rise over 1°C with no hemolysis, TRALI or sepsis is FNHTR, the most common reaction (p94)."
-      - "AHTR has back pain, hypotension and hemolysis."
-      - "Anaphylaxis has no fever."
-      - "PTP is thrombocytopenia 5–10 days later."
-      - "TACO presents with dyspnea, orthopnea and raised JVP."
+      - "Correct. A rise of 1.3°C with chills, normal BP, no back pain or dyspnoea, clear urine and a negative haemolysis screen is FNHTR (p94). It is a diagnosis of exclusion."
+      - "AHTR causes back pain, hypotension and haemoglobinuria, with evidence of haemolysis."
+      - "Anaphylaxis gives wheeze and hypotension without fever."
+      - "Post-transfusion purpura causes thrombocytopenia 5–10 days later."
+      - "TACO causes dyspnoea, orthopnoea and a raised JVP."
+    objective: "A febrile non-haemolytic transfusion reaction is a temperature rise above 1°C, diagnosed after excluding AHTR, TRALI and sepsis; it is the most common reaction."
     src: { page: 94, quote: "Defined by > 1°C increase in temperature. It is a diagnosis of exclusion (AHTR, TRALI and sepsis)." }
     status: unverified
   # ---------- p97-99: delayed reactions ----------
@@ -899,11 +913,12 @@ items:
       - Febrile non-hemolytic reaction (FNHTR)
     answer: 0
     why:
-      - "Correct: 1–3 weeks, fever, jaundice, anemia, positive DAT, no hemoglobinuria (extravascular) = DHTR (p97)."
-      - "AHTR occurs during the transfusion."
-      - "PTP causes thrombocytopenia, not anemia and jaundice."
-      - "Hemosiderosis needs over 20 transfusions."
-      - "FNHTR is during or soon after the transfusion, without hemolysis."
+      - "Correct. Ten days after transfusion in a previously pregnant woman, fever, jaundice, a falling Hb and a positive DAT without dark urine fit DHTR (p97). Earlier sensitisation leads to an anamnestic antibody rise and extravascular haemolysis."
+      - "AHTR happens during or just after the transfusion, with haemoglobinuria."
+      - "Post-transfusion purpura lowers the platelets, not the Hb."
+      - "Haemosiderosis follows many transfusions (over 20 units) and does not cause acute haemolysis."
+      - "FNHTR happens during or soon after transfusion, without haemolysis."
+    objective: "A delayed haemolytic transfusion reaction appears 1–3 weeks after transfusion as fever, jaundice and anaemia with a positive DAT and no haemoglobinuria (extravascular)."
     src: { page: 97, quote: "Presentation: triad of fever, hyperbilirubinemia and anemia. DAT is +ve. There is no Hemoglobinuria because hemolysis is extra-vascular." }
     status: unverified
   - id: hem.L06.086
@@ -918,11 +933,12 @@ items:
       - IgM anti-A antibodies destroying the red cells
     answer: 0
     why:
-      - "Correct: post-transfusion purpura 5–10 days after RBCs; anti-HPA-1a is the most common culprit (p98)."
-      - "Anti-IgA causes anaphylaxis during transfusion."
-      - "Stored cytokines cause FNHTR."
-      - "Three units are not a massive transfusion."
-      - "Anti-A causes AHTR, a red cell problem."
+      - "Correct. Severe thrombocytopenia with purpura a week after red cells is post-transfusion purpura (p98). The recipient's anti-HPA-1a, from earlier pregnancy or transfusion, destroys donor and then her own platelets."
+      - "Anti-IgA causes anaphylaxis during the transfusion."
+      - "Stored cytokines cause fever during transfusion, not purpura a week later."
+      - "Dilution needs a massive transfusion; three units are not enough."
+      - "Anti-A destroys red cells and causes AHTR."
+    objective: "Post-transfusion purpura occurs 5–10 days after a platelet-containing transfusion, caused by an anti-HPA alloantibody, most commonly anti-HPA-1a."
     src: { page: 98, quote: "Mechanism:\n  Presence in the recipient of an Ab (anti-HPA-1a) against the PLT specific Ag (HPA-1a). The Ab results from a previous transfusion or pregnancy.\n  Antiplatelet alloantibodies to human platelet antigens (HPA), following the transfusion of any platelet-containing product (whole blood,red blood cells or platelets). usually due to prior transfusion, transplant or pregnancy\n  Anti-HPA-1a is the most common culprit\n  Other HPA antibodies have been implicated\n  Anti-HPA antibody destroys autologous platelets; mechanism is not fully understood\n  Passive transfer of antibody is possible\n  Antibody to autologous GPIIb/IIIa platelet receptor\n  Immune complex binding to platelets\n  Adhesion of transfused alloantigen to autologous platelets\nManagement: may be self limited, but if severe, IVIG or plasma exchange." }
     status: unverified
   # ---------- p99-101: non-immune ----------
@@ -1031,11 +1047,12 @@ items:
       - "Sepsis from the unit; give antibiotics only"
     answer: 0
     why:
-      - "Correct: elderly with cardiac compromise, raised CVP and cardiogenic edema = TACO; stop, O2, diuresis (p99–100)."
-      - "AHTR has fever, back pain and hypotension."
-      - "Anaphylaxis has wheeze, stridor and hypotension."
+      - "Correct. An elderly woman with heart failure who becomes orthopnoeic with a raised JVP, crackles and high BP during transfusion has TACO (p99). The lecture's care is to stop, give oxygen and diuresis, and transfuse at-risk patients slowly (p100)."
+      - "AHTR causes fever, back pain and hypotension, and the unit must be stopped, not continued."
+      - "Anaphylaxis gives wheeze, stridor and hypotension, not hypertension with a raised JVP."
       - "FNHTR is fever without breathlessness."
-      - "Sepsis causes rigors, fever and shock."
+      - "Sepsis from the unit gives fever, rigors and shock."
+    objective: "TACO causes breathlessness, orthopnoea, raised JVP and hypertension in elderly or cardiac patients; stop the transfusion and give oxygen and diuretics."
     src: { page: 100, quote: "Management & Prevention:\n  - Stop transfusion.\n  - Supportive care (O2, diuresis, phlebotomy if necessary).\n  - At risk patients should receive smaller amounts of blood at slower rates (1 - 4 ml/kg/H) i.e., at the maximum time of transfusion of any blood product (4 hours)" }
     status: unverified
   - id: hem.L06.099
@@ -1050,11 +1067,12 @@ items:
       - They are irradiated before issue
     answer: 0
     why:
-      - "Correct: platelets are kept at room temperature, so bacteria (staphylococci, streptococci) grow (p99)."
-      - "Platelets are not frozen; FFP is."
-      - "Washing applies to PRBCs."
-      - "Anti-IgA is a recipient antibody causing anaphylaxis."
-      - "Irradiation prevents TA-GVHD; it does not promote bacteria."
+      - "Correct. Rigors, high fever and shock after platelets, with Gram-positive cocci in the bag, is transfusion sepsis (p99). Platelets are kept at room temperature, which lets bacteria grow; cold-surviving organisms such as Yersinia contaminate red cells instead."
+      - "Platelets are never frozen; FFP is."
+      - "Washing is done for red cells, not routinely for platelets."
+      - "Anti-IgA is a recipient antibody and causes anaphylaxis, not sepsis."
+      - "Irradiation prevents TA-GVHD and does not promote bacterial growth."
+    objective: "Platelets are stored at room temperature, so they are more prone to bacterial contamination (often skin staphylococci and streptococci) than refrigerated red cells."
     src: { page: 99, quote: "Mechanism: Commonly implicated bacteria in RBCs: bacteria that survive the cold storage conditions (Yersinia, pseudomonas). PLT are stored at room temp. and thus more susceptible to bacterial growth. Commonly implicated bacteria in PLT: staphylococci & streptococci." }
     status: unverified
   - id: hem.L06.100
@@ -1069,11 +1087,12 @@ items:
       - Irradiated red cells
     answer: 0
     why:
-      - "Correct: over 20 units and/or ferritin above 1000 ng/ml: consider chelation (p101)."
-      - "He still needs transfusions."
-      - "Oral iron would worsen overload."
-      - "Washing removes plasma, not the iron inside red cells."
-      - "Irradiation prevents TA-GVHD."
+      - "Correct. Years of monthly transfusions and ferritin 3,200 ng/mL exceed the lecture's thresholds, so chelation is advised (p101)."
+      - "He remains transfusion dependent, and stopping would bring back severe anaemia."
+      - "Oral iron would add to the overload."
+      - "Washing removes plasma, not the iron in the red cells."
+      - "Irradiation prevents TA-GVHD and has nothing to do with iron."
+    objective: "Transfusional iron overload is prevented by considering chelation once over 20 units have been given and/or ferritin exceeds 1000 ng/mL."
     src: { page: 101, quote: "Prevention: consider chelation for > 20 unit RBC burden &/or serum ferritin > 1000 ng/ml" }
     status: unverified
   # ---------- p101-103: massive transfusion ----------
@@ -1195,11 +1214,12 @@ items:
       - Stop all blood products
     answer: 0
     why:
-      - "Correct: citrate hypocalcemia causes fluid-resistant hypotension; with liver dysfunction calcium chloride is preferred (p102–103)."
-      - "Gluconate needs liver function to release ionized calcium."
-      - "More saline worsens dilution and does not treat hypocalcemia."
-      - "Bicarbonate does not correct the calcium."
+      - "Correct. Hypotension despite fluids and a long QTc after 14 units point to citrate-induced hypocalcaemia (p102). His liver is shocked, and calcium chloride releases ionised calcium without needing liver function (p103)."
+      - "Calcium gluconate needs hepatic metabolism to release ionised calcium, so it is less reliable with a shocked liver."
+      - "More saline dilutes further and does not correct calcium."
+      - "Bicarbonate does not correct ionised calcium and may lower it further."
       - "He is still bleeding and needs blood."
+    objective: "In massive transfusion, citrate causes hypocalcaemia with fluid-resistant hypotension and a long QT; with liver dysfunction, calcium chloride is preferred to gluconate."
     src: { page: 103, quote: "For individuals with abnormal liver function, calcium chloride may be preferable to calcium gluconate since release of ionized calcium from calcium chloride does not require normal liver function" }
     status: unverified
   - id: hem.L06.115
@@ -1214,11 +1234,12 @@ items:
       - "Citrate in the units corrects the PT and APTT"
     answer: 0
     why:
-      - "Correct: hypothermic coagulopathy is not reflected in tests because samples are warmed (p103)."
-      - "He is clearly bleeding: slowed enzymes and poor platelet function below 34°C."
-      - "It is expected, not an error."
-      - "Hypothermia slows enzymes; it does not shorten clotting."
-      - "Citrate causes hypocalcemia; it does not correct the PT."
+      - "Correct. At 33°C clotting enzymes and platelets work poorly, but the lab warms samples to 37°C, so the PT and APTT look near normal (p103). The patient must be warmed rather than reassured by the numbers."
+      - "Oozing from every wound in a cold patient is a real coagulopathy, not just surgical bleeding."
+      - "The result is expected, not an error; repeating it gives the same answer."
+      - "Hypothermia slows clotting enzymes; it does not shorten clotting times."
+      - "Citrate binds calcium and does not correct the PT or APTT."
+    objective: "Hypothermic coagulopathy (below about 34°C) is not reflected in PT and APTT because samples are warmed in the laboratory."
     src: { page: 103, quote: "Coagulopathy due to hypothermia is not reflected in laboratory tests as the samples are warmed during processing." }
     status: unverified
   # ---------- cases ----------
@@ -1231,19 +1252,39 @@ items:
         options: ["Acute hemolytic transfusion reaction", "FNHTR from donor white cells", "Mild allergic reaction to plasma proteins", "TACO from too fast a transfusion"]
         answer: 0
         why: "ABO mismatch: her Immunoglobulin M (IgM) anti-A destroys the A cells (p95). Febrile non-haemolytic transfusion reaction (FNHTR) is a diagnosis of exclusion; allergic gives urticaria; transfusion-associated circulatory overload (TACO) gives dyspnea with raised CVP."
+        why_options:
+          - "Correct: ABO mismatch with fever, chills and flank pain minutes into the unit is an AHTR."
+          - "FNHTR is a diagnosis of exclusion and lacks flank pain."
+          - "A mild allergic reaction gives urticaria."
+          - "TACO gives dyspnoea with a raised JVP."
       - question: First action?
         options: [Stop the transfusion, Slow it and give paracetamol, Give an antihistamine, Finish the unit then investigate]
         answer: 0
         why: "Stop, then support blood pressure (BP) and renal flow and check identities (p96)."
+        why_options:
+          - "Correct: stop the transfusion first."
+          - "Slowing keeps incompatible blood running."
+          - "Antihistamines do not stop haemolysis."
+          - "Finishing the unit adds more incompatible cells."
       - reveal: "BP 85/50. Urine is dark red."
         question: Target urine output with fluids and diuresis?
         options: ["Above 100 ml/hour", "Above 30 ml/hour", "Above 0.5 ml/kg/hour", "No target"]
         answer: 0
         why: "Keep urine output above 100 ml/hour (p96)."
+        why_options:
+          - "Correct: keep urine output above 100 mL/hour."
+          - "30 mL/hour is too low to protect the kidneys here."
+          - "0.5 mL/kg/hour is a general target, not the lecture's figure."
+          - "The lecture gives a clear target."
       - question: Which test confirms an immune AHTR?
         options: ["Positive DAT and elution showing the alloantibody", "Normal haptoglobin and a normal bilirubin", "Negative DAT with a falling hemoglobin and rising bilirubin", "High platelet count and a normal film"]
         answer: 0
         why: "Positive DAT (anti-IgG and/or anti-C3) and positive elution confirm it (p96). A negative DAT does not show an immune cause. Haptoglobin falls in hemolysis."
+        why_options:
+          - "Correct: a positive DAT and elution showing the antibody confirm immune haemolysis."
+          - "Haptoglobin falls and bilirubin rises in haemolysis."
+          - "A negative DAT does not show an immune cause."
+          - "Platelets and a normal film do not confirm AHTR."
     src: { page: 95, quote: "4. Acute hemolytic transfusion reaction (AHTR) = ABO incompatibility = Mismatched blood transfusion" }
     status: unverified
   - id: hem.L06.117
@@ -1255,15 +1296,30 @@ items:
         options: [Irradiation, Washing only, None, CMV-positive units]
         answer: 0
         why: "Stem cell transplant patients need irradiated products from at least 30 days before and indefinitely after (p90), to prevent TA-GVHD."
+        why_options:
+          - "Correct: stem cell transplant patients need irradiated products from at least 30 days before."
+          - "Washing does not prevent TA-GVHD."
+          - "Unmodified products risk TA-GVHD."
+          - "CMV-positive units are the opposite of what he needs."
       - question: Why are his products also leukoreduced?
         options: ["To prevent FNHTR, CMV/HTLV transmission and HLA alloimmunization", "To remove potassium and free hemoglobin from stored units", "To add clotting factors and fibrinogen to the red cells", "To raise the platelet count after each transfusion"]
         answer: 0
         why: "LR removes 99.9% of white blood cells (WBCs), cutting febrile non-haemolytic transfusion reaction (FNHTR), cytomegalovirus (CMV), Human T-lymphotropic virus (HTLV), Epstein–Barr virus (EBV) and transfusion-related acute lung injury (TRALI) risk (p89), and non-leukoreduced platelets drive immune refractoriness (p90)."
+        why_options:
+          - "Correct: leukoreduction cuts FNHTR, CMV and HTLV transmission and HLA alloimmunisation."
+          - "Removing potassium is the job of washing."
+          - "Leukoreduction adds no clotting factors."
+          - "Leukoreduction does not raise platelet increments directly."
       - reveal: "After transplant his platelet increments become poor. He has fever and splenomegaly."
         question: Which type of refractoriness is most likely?
         options: [Non-immune, Immune HLA alloimmunization, Post-transfusion purpura, Hemosiderosis]
         answer: 0
         why: "Fever, infection and splenomegaly are non-immune causes (p90). Immune refractoriness follows repeated non-LR transfusions or multiparity."
+        why_options:
+          - "Correct: fever, infection and splenomegaly are non-immune causes of refractoriness."
+          - "Immune refractoriness follows repeated non-leukoreduced units or pregnancies, not fever and splenomegaly."
+          - "Post-transfusion purpura gives profound thrombocytopenia 5–10 days after a transfusion."
+          - "Haemosiderosis is iron overload."
     src: { page: 90, quote: "Irradiation\n  Purpose\n    To prevent lymphocyte proliferation in recipient and transfusion-associated graft-versus-host disease (TA-GVHD)\n  Indications\n    Stem cell transplant patients: Must give at least 30 days before, and indefinitely after\n    Recipients of blood products from 1st degree relatives\n    Intrauterine transfusions & babies up to 4 months\n    Congenital Immunodeficiency Syndromes\n    Recipients of Fludarabine/Nelarabine/Clofarabine\n    Some hospitals irradiate for all cancer patients – not an absolute indication" }
     status: unverified
   - id: hem.L06.118
@@ -1275,16 +1331,31 @@ items:
         options: ["Yes: over 20 units of PRBCs in 24 hours", "No: it needs 50 units of PRBCs", "No: the definition counts only whole blood, not PRBCs", "Only if given over more than 48 hours"]
         answer: 0
         why: "Blood volume replaced in 24 hours: about 10 units of whole blood or 20 units of PRBCs (p101)."
+        why_options:
+          - "Correct: 20 units of PRBCs (or 10 of whole blood) in 24 hours is massive transfusion."
+          - "50 units is not the definition."
+          - "Packed cells count."
+          - "The definition is within 24 hours."
       - reveal: "BP stays low despite fluids; ECG shows prolonged QT."
         question: Which complication explains this?
         options: ["Citrate-induced hypocalcemia", "Hypokalemia from stored cells", "Hypernatremia from the saline", "Hemosiderosis from iron load"]
         answer: 0
         why: "Hypotension not responding to fluids should alert to citrate hypocalcemia; myocardial depression comes first (p102)."
+        why_options:
+          - "Correct: fluid-resistant hypotension with a long QT means citrate hypocalcaemia."
+          - "Stored cells raise potassium; they do not lower it."
+          - "Saline does not cause this picture."
+          - "Haemosiderosis takes many transfusions over time."
       - reveal: "Core temperature 33.5°C. The lab coagulation profile looks only mildly abnormal."
         question: Why might the lab underestimate his coagulopathy?
         options: ["Samples are warmed during processing", "Citrate corrects the tests in the tube", "Hypothermia speeds the clotting enzymes", "Platelets work better in the cold"]
         answer: 0
         why: "Hypothermic coagulopathy below 34°C is not reflected because the samples are warmed (p103). Warm the fluids."
+        why_options:
+          - "Correct: the lab warms samples, hiding hypothermic coagulopathy."
+          - "Citrate in the tube is part of normal sampling and does not hide coagulopathy."
+          - "Hypothermia slows clotting enzymes."
+          - "Platelets work worse in the cold."
     src: { page: 101, quote: "The administration of blood components over a 24-hour period in amounts that equal or exceed the total blood volume of the patient 10 units of whole blood or 20 units of packed RBC in the adult)." }
     status: unverified
   # ---------- summary essays ----------
@@ -1322,4 +1393,182 @@ items:
       - "Granulocytes": ["ANC <0.5 with documented infection; CGD"]
       - "FFP and cryoprecipitate": ["FFP: multiple factor deficiency, DIC, liver disease, TTP exchange, warfarin reversal; not for volume", "Cryo: fibrinogen, dysfibrinogenemia, XIII, DIC, urgent hemophilia A/vWD"]
     src: { page: 91, quote: "Indications:\n  Correction of multiple clotting factor deficiencies in bleeding patients or prior to invasive procedures.\n  DIC, liver disease, massive transfusions.\n  Plasma exchange (as in TTP).\n  Rapid removal of warfarin effect.\n  Congenital factor deficiencies (concentrated or recombinant factor preparations are preferable to decrease viral transmission).\n  Should not be used for volume expansion or protein replacement in nutritional deficiencies" }
+    status: unverified
+  # ---------- added in critique fix round 2026-12-01 ----------
+  - id: hem.L06.122
+    kind: card
+    topic: itp
+    front: "The book lists refractory ITP among the IVIG indications (p93). What is immune thrombocytopenia (ITP), and how is it diagnosed? (off-book)"
+    back: "An autoimmune isolated thrombocytopenia (platelets < 100 × 10⁹/L) from antiplatelet antibodies. A diagnosis of exclusion: otherwise normal blood count and film (large platelets), no splenomegaly, and no other cause (drugs, HIV, HCV, SLE, CLL, pregnancy). Marrow is not needed in typical cases. Children: acute after a virus; adults: often chronic. (مش في الكتاب: see the update)"
+    src: { page: 93, quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome." }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: primary ITP is an autoimmune isolated thrombocytopenia (platelets < 100 × 10⁹/L) from antiplatelet antibodies and impaired platelet production; it is a diagnosis of exclusion (normal film apart from large platelets, no splenomegaly; exclude drugs, HIV, HCV, H. pylori, SLE, CLL, pregnancy). Marrow is not needed in typical cases. Children: usually acute after a viral illness and self-limiting; adults: often chronic (newly diagnosed < 3 months, persistent 3–12 months, chronic > 12 months)."
+      ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+  - id: hem.L06.123
+    kind: card
+    topic: itp
+    front: "ITP (IVIG list, p93): when do you treat an adult, and what is first-line treatment? (off-book)"
+    back: "Treat if platelets < 30 × 10⁹/L or bleeding. First line: corticosteroids (short prednisone or dexamethasone pulses); add IVIG when a fast rise is needed (bleeding, surgery). Platelets are transfused only for life-threatening bleeding. (مش في الكتاب: see the update)"
+    src: { page: 93, quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome." }
+    status: unverified
+    tags: [off-book, high-yield]
+    update:
+      text: "Off-book: treat adults with platelets < 30 × 10⁹/L or with bleeding. First line: corticosteroids (prednisone 1 mg/kg for no more than 6 weeks, or dexamethasone 40 mg daily for 4 days); IVIG 1 g/kg (with steroids) when a rapid rise is needed (bleeding, before surgery). Platelet transfusion only for life-threatening bleeding, with IVIG and steroids. Second line: thrombopoietin receptor agonists (eltrombopag, romiplostim, avatrombopag), rituximab, fostamatinib, or splenectomy (deferred at least 12 months from diagnosis)."
+      ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+  - id: hem.L06.124
+    kind: card
+    topic: itp
+    front: "Refractory ITP (p93): which second-line options exist after steroids fail? (off-book)"
+    back: "Thrombopoietin receptor agonists (eltrombopag, romiplostim, avatrombopag), rituximab, fostamatinib, or splenectomy (deferred at least 12 months from diagnosis). IVIG (the book's indication) bridges in bleeding or before surgery. (مش في الكتاب: see the update)"
+    src: { page: 93, quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: treat adults with platelets < 30 × 10⁹/L or with bleeding. First line: corticosteroids (prednisone 1 mg/kg for no more than 6 weeks, or dexamethasone 40 mg daily for 4 days); IVIG 1 g/kg (with steroids) when a rapid rise is needed (bleeding, before surgery). Platelet transfusion only for life-threatening bleeding, with IVIG and steroids. Second line: thrombopoietin receptor agonists (eltrombopag, romiplostim, avatrombopag), rituximab, fostamatinib, or splenectomy (deferred at least 12 months from diagnosis)."
+      ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+  - id: hem.L06.125
+    kind: mcq
+    topic: itp
+    stem: "A 32-year-old woman has had petechiae on her legs and gum oozing for 4 days. She is otherwise well, takes no drugs and has no splenomegaly. Platelets 12 × 10⁹/L; Hb and WBC normal; the film shows only a few large platelets. HIV and HCV tests are negative and she is not pregnant. What is the best initial treatment? (off-book topic; the book names ITP among the IVIG indications, p93)"
+    options:
+      - "Oral corticosteroids"
+      - "Urgent platelet transfusion"
+      - "Splenectomy"
+      - "Thrombopoietin receptor agonist (eltrombopag)"
+      - "Bone marrow transplantation"
+    answer: 0
+    why:
+      - "Correct. Isolated thrombocytopenia with a normal film and no other cause is primary ITP, and a count below 30 × 10⁹/L with mucosal bleeding needs treatment; corticosteroids are first line, with IVIG added when a rapid rise is needed (see the update). The book itself mentions ITP only as an IVIG indication for refractory disease (p93)."
+      - "Transfused platelets are destroyed quickly by the antibody, so they are kept for life-threatening bleeding (such as intracranial), given with IVIG and steroids. They would be right for bleeding from a production failure, such as aplastic anaemia (p90)."
+      - "Splenectomy is a second-line option, deferred at least 12 months because many patients remit. It would fit chronic ITP that failed medical therapy."
+      - "TPO receptor agonists are second line for persistent or chronic ITP after steroids. They would be the answer for relapse after steroids, not at first presentation."
+      - "Marrow transplantation has no role in ITP; the marrow makes platelets and the problem is immune destruction. It would be considered for marrow failure such as severe aplastic anaemia."
+    objective: "Newly diagnosed ITP with platelets below 30 × 10⁹/L or bleeding is treated first with corticosteroids (plus IVIG for a rapid rise); platelet transfusion is kept for life-threatening bleeding."
+    src: { page: 93, quote: "Indications:\n  Passive immunity and passive Ab prophylaxis.\n  Replacement in 1ry immunodeficiencies.\n  Immunomodulation of some autoimmune disorders: refractory ITP.\n  Treatment of certain infectious disorders: thrombocytopenia related to HIV, CMV interstitial pneumonitis, Guillian-Barré syndrome." }
+    status: unverified
+    tags: [off-book]
+    update:
+      text: "Off-book: treat adults with platelets < 30 × 10⁹/L or with bleeding. First line: corticosteroids (prednisone 1 mg/kg for no more than 6 weeks, or dexamethasone 40 mg daily for 4 days); IVIG 1 g/kg (with steroids) when a rapid rise is needed (bleeding, before surgery). Platelet transfusion only for life-threatening bleeding, with IVIG and steroids. Second line: thrombopoietin receptor agonists (eltrombopag, romiplostim, avatrombopag), rituximab, fostamatinib, or splenectomy (deferred at least 12 months from diagnosis)."
+      ref: "ASH guidelines for immune thrombocytopenia 2019; International Consensus Report on ITP 2019"
+  - id: hem.L06.126
+    kind: mcq
+    topic: antigens
+    stem: "Blood group proteins are drawn on p85 by how they sit in the red cell membrane. In which group does the RhD protein belong?"
+    options:
+      - "Polytopic multi-pass (type 3), with Kidd and Duffy"
+      - "Single-pass type 1, with the glycophorins A, B, C and D"
+      - "Single-pass type 2, with Kell"
+      - "GPI-anchored (type 5), with Cromer"
+      - "Cytoplasmic (type 4) proteins"
+    answer: 0
+    why:
+      - "Correct. The p85 figure groups RhD and RhCcEe with Kidd and Duffy as polytopic, multi-pass (type 3) proteins that cross the membrane many times (p85)."
+      - "Type 1 single-pass proteins are glycophorins A–D and Lutheran. That would be the answer for the MNS (glycophorin) antigens."
+      - "Kell is the type 2 single-pass protein. It would be the answer for the Kell antigen."
+      - "GPI-anchored type 5 proteins carry Cromer and JMH. They would be the answer for Cromer."
+      - "Type 4 proteins are cytoplasmic and absent in red cells, so no blood group sits there. This option fits no red cell antigen."
+    objective: "RhD and RhCcEe, Kidd and Duffy are polytopic multi-pass (type 3) membrane proteins; Kell is single-pass type 2 and glycophorins are type 1."
+    src: { page: 85, quote: "| Single-pass Type 1 | Single-pass Type 2 | Polytopic (multi-pass) Type 3 | GPI anchored Type 5 |\n| Glycophorins A to D, Lutheran, LW, Knops, Indian, Vel | Kell | RhD, RhCcEe, RhAG, Kidd, Diego, Colton, Gill, Kx, RAPH Junior, Lan; Duffy | Yt, Dombrock, Cromer, JMH |\nDiagram of different types of blood group active proteins and glycoproteins based on their integration into the red cell surface membrane. (Type 4 proteins are cytoplasmic and not present in red cells.)" }
+    status: unverified
+  - id: hem.L06.127
+    kind: mcq
+    topic: antigens
+    stem: "Why do the ABO antigens differ between people in a way that is unlike the Rh and Kell antigens, according to the lecture's table?"
+    options:
+      - "ABO differs in the oligosaccharide sequence of glycoproteins and glycolipids"
+      - "ABO differs in the amino acid sequence of an integral red cell membrane protein"
+      - "ABO antigens are carried only on plasma proteins, not on red cells"
+      - "ABO antigens are GPI-anchored proteins like Cromer and JMH"
+      - "ABO antigens are made of membrane lipid alone, without any sugar"
+    answer: 0
+    why:
+      - "Correct. The lecture's table puts the ABO polymorphism in the oligosaccharide (carbohydrate) sequence on glycoproteins and glycolipids, while Rh and Kell differ in the amino acid sequence of proteins (p84)."
+      - "Amino acid sequence differences are how Rh and Kell vary. That would be the answer for Rh or Kell."
+      - "ABO antigens sit on the red cell membrane, as glycoproteins and glycolipids. This would fit no red cell blood group."
+      - "GPI-anchored proteins carry Cromer and JMH (p85). That would be the answer for those systems."
+      - "The ABO determinant is the sugar chain itself, on proteins or lipids. Lipid without carbohydrate carries no ABO antigen."
+    objective: "ABO polymorphism lies in the carbohydrate (oligosaccharide) sequence of glycoproteins and glycolipids; Rh and Kell differ in protein amino acid sequence."
+    src: { page: 84, quote: "In proteins and glycoproteins, blood group polymorphisms and variants may represent differences in the amino acid sequence (e.g. Rh and Kell antigens). In glycoproteins and glycolipids, the blood group activity may reside in the carbohydrate moiety and polymorphism is associated with differences in the oligosaccharide sequence (e.g. ABO)." }
+    status: unverified
+  - id: hem.L06.128
+    kind: mcq
+    topic: antibodies
+    stem: "A 6-week-old group O baby needs a top-up transfusion. His mother asks whether he already has anti-A and anti-B in his plasma. What does the lecture say?"
+    options:
+      - "Not yet; they appear at about 3–6 months of age"
+      - "Yes; they are fully formed at birth"
+      - "Only if he was immunised by a previous transfusion"
+      - "Only after his first infection with a specific bacterium"
+      - "Never; group O people do not form ABO antibodies"
+    answer: 0
+    why:
+      - "Correct. Anti-A and anti-B are naturally occurring antibodies, made without an obvious immunising stimulus (probably antigens of inhaled or ingested bacteria and viruses); they are not present at birth and appear at about 3–6 months (p85)."
+      - "ABO antibodies are absent at birth, which is why the book gives the 3–6 month age. Any anti-A or anti-B in a newborn's plasma comes from the mother."
+      - "A previous transfusion is the trigger for immune (allo-) antibodies against other systems, not for ABO antibodies. It would be the answer for anti-Kell or anti-Kidd."
+      - "The book suggests bacterial, viral and other environmental antigens stimulate ABO antibodies in general, not one specific infection. No single infection is required."
+      - "Group O people have both anti-A and anti-B, the ABO antigens they lack (p86). This would wrongly describe group AB."
+    objective: "Anti-A and anti-B are naturally occurring antibodies that are absent at birth and appear at about 3–6 months of age."
+    src: { page: 85, quote: "These antibodies are not present at birth and, inthe case of anti-A,B, anti-A and anti-B, start to appear in the serum at about 3–6 months of age." }
+    status: unverified
+  - id: hem.L06.129
+    kind: mcq
+    topic: antibodies
+    stem: "In the blood bank, a patient's antibody agglutinates saline-suspended red cells directly, with no potentiator or anti-human globulin. Which immunoglobulin class is it most likely to be?"
+    options:
+      - "IgM"
+      - "IgG"
+      - "IgA"
+      - "IgE"
+      - "IgD"
+    answer: 0
+    why:
+      - "Correct. The lecture's table says IgM antibodies agglutinate saline-suspended red cells (saline or directly agglutinating antibodies), while IgG usually needs potentiators or anti-human globulin to show agglutination (p86)."
+      - "IgG antibodies usually do not agglutinate saline-suspended cells and need potentiators or anti-human globulin. IgG would be the answer for an antibody found only in the indirect antiglobulin phase."
+      - "The book says some blood group antibodies may be IgA, but it does not describe them as directly agglutinating. IgA would be the answer only for that rare exception."
+      - "IgE is not a blood group antibody class in the lecture. It would be relevant to allergic transfusion reactions, not red cell agglutination."
+      - "IgD is not listed as a blood group antibody. It is a distractor with no role here."
+    objective: "IgM blood group antibodies agglutinate saline-suspended red cells directly; IgG antibodies usually need potentiators or the anti-human globulin test."
+    src: { page: 86, quote: "As a general rule, IgM antibodies will directly agglutinate antigen-positive red cells in a saline medium, whereas most IgG antibodies require potentiators or anti-human globulin to effect agglutination" }
+    status: unverified
+  - id: hem.L06.130
+    kind: mcq
+    topic: derivatives
+    stem: "A newborn with haemolytic disease of the newborn has a rapidly rising unconjugated bilirubin and is prepared for exchange transfusion. Which plasma derivative is given first to lower the risk of kernicterus?"
+    options:
+      - "Albumin"
+      - "Rh immune globulin"
+      - "Intravenous immune globulin (IVIG)"
+      - "Factor IX complex (prothrombin complex)"
+      - "Recombinant factor VIIa"
+    answer: 0
+    why:
+      - "Correct. The book lists albumin before exchange transfusion for HDN because it binds excess free bilirubin and so decreases the risk of kernicterus (p92)."
+      - "Rh immune globulin is given to Rh-negative mothers to prevent anti-D formation and future HDN (p92). It would be the answer for prevention in the mother, not treatment of the baby."
+      - "IVIG is listed for passive immunity, immunodeficiency, refractory ITP and some infections (p93). It would be the answer for those indications."
+      - "Factor IX complex treats haemophilia B and factor X and VII deficiencies (p93). It would be the answer for a congenital factor deficiency."
+      - "Recombinant VIIa is for factor VII deficiency, inhibitors and refractory bleeding (p93). It would be the answer for a haemophilia patient with high inhibitor levels."
+    objective: "Albumin is given before exchange transfusion for haemolytic disease of the newborn because it binds free bilirubin and lowers the risk of kernicterus."
+    src: { page: 92, quote: "Indications:\n  - Hypovolemia: volume expansion.\n  - Acute liver failure: osmotic pressure, binds excess bilirubin.\n  - Cardiopulmonary bypass surgery: hemodilution.\n  - After extensive burns.\n  - Prior to exchange transfusion for HDN: binds excess free bilirubin to decrease risk of kernicterus." }
+    status: unverified
+  - id: hem.L06.131
+    kind: mcq
+    topic: derivatives
+    stem: "A 25-year-old man with congenital factor X deficiency bleeds after a dental extraction. Which coagulation product does the lecture indicate for him?"
+    options:
+      - "Factor IX complex (prothrombin complex)"
+      - "Recombinant factor VIII (a pure single factor)"
+      - "Factor VIII concentrate"
+      - "Rh immune globulin"
+      - "Albumin"
+    answer: 0
+    why:
+      - "Correct. Factor IX complex contains concentrated factor IX with variable amounts of activated II, VII and X and protein C, and the book indicates it in haemophilia B, factor X deficiency and factor VII deficiency (p93)."
+      - "Recombinant factor VIII is for haemophilia A only (p93). It would be the answer for factor VIII deficiency."
+      - "Factor VIII concentrate is for factor VIII deficiency and vWD (p93). It would be the answer for haemophilia A or von Willebrand disease."
+      - "Rh immune globulin prevents anti-D in Rh-negative mothers (p92). It has no role in a coagulation factor deficiency."
+      - "Albumin expands volume and binds bilirubin (p92); it carries no clotting factors. It would be the answer for hypovolaemia or burns."
+    objective: "Factor IX complex (prothrombin complex concentrate), containing factors II, VII, IX and X, is indicated in haemophilia B and in factor X and factor VII deficiencies."
+    src: { page: 93, quote: "Factor IX complex (prothrombin complex): concentrated F IX and variable amounts of activated F II, VII, X and protein C; indicated in hemophilia B, F X def. and F VII def." }
     status: unverified

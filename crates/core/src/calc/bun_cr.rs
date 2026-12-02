@@ -13,7 +13,8 @@ pub const SPEC: CalcSpec = CalcSpec {
     fields: &[
         num("bun_mg_dl", "BUN", "mg/dL", 1.0, 300.0, 0.1).normal_as(normals::BUN_MG_DL).hint("Urea ÷ 2.14."),
         num("creatinine_mg_dl", "Serum creatinine", "mg/dL", 0.1, 30.0, 0.01)
-            .normal_as(normals::CREATININE_MG_DL),
+            .normal_as(normals::CREATININE_MG_DL)
+            .hint("µmol/L ÷ 88.4 = mg/dL."),
     ],
     source: "Book Nephrology Lecture 5, p. 109 (prerenal vs ATN table); no validated cut-off \
              study, so read it with the FENa",

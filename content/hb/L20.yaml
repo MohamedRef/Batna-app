@@ -824,12 +824,22 @@ items:
     - "Cannot be assessed at all until the ascites has resolved"
     answer: 2
     why:
-    - "Wrong here: Child–Pugh C alone puts him at high risk, whatever his BMI (p404). Low risk would need Child A or B with a normal BMI and a low screening score."
-    - "Wrong here: screening tools are for Child A or B patients with a BMI of 18.5–29.9 (p404). They would be right for a Child B patient with the same BMI."
-    - "Correct. In the EASL scheme quoted in the book, a Child–Pugh C score or a BMI below 18.5 means high malnutrition risk, which goes straight to a detailed nutritional assessment (p404). His normal BMI does not lower that risk."
-    - "Wrong here: a BMI of 24 is not obese; the obesity pathway starts at a BMI above 30 (p404)."
-    - "Wrong here: dry weight can be estimated, so assessment does not wait for the ascites to go (p406)."
-    objective: "Child–Pugh C or BMI < 18.5 means high malnutrition risk in cirrhosis: go to detailed assessment."
+    - "Low risk is a result of the screening tool in a Child-Pugh A or B patient with a BMI of 18.5-29.9 (p406). Child-Pugh C skips that step: he is high risk whatever his BMI (p404)."
+    - "Screening tools sort medium and low risk only in Child-Pugh A or B patients with a BMI of 18.5-29.9 (p406). They would be right for a Child-Pugh B patient with the same BMI."
+    - "Correct. The guideline quoted in the book names two criteria for high malnutrition risk: underweight (BMI < 18.5) or advanced decompensated cirrhosis (Child-Pugh C) (p404). Child-Pugh C alone puts him at high risk, which goes straight to detailed nutritional assessment by a dietician (p404, p406)."
+    - "A BMI of 24 is normal; the obesity pathway starts at a BMI of 30 or more (p406)."
+    - "Fluid retention does not stop assessment: dry weight is estimated from the post-paracentesis weight or by subtracting a percentage for ascites and oedema (p406)."
+    explanation:
+    - "The book's screening pathway starts with **Child-Pugh**, then BMI (p404, p406):"
+    - table:
+        columns: ["Step", "Finding", "Result"]
+        rows:
+        - ["Child-Pugh", "**Child C**", "**High risk** → detailed nutritional assessment"]
+        - ["Child A or B: BMI", "< 18.5", "High risk"]
+        - ["Child A or B: BMI", "18.5-29.9", "Screening tool → high, medium or low risk"]
+        - ["Child A or B: BMI", "≥ 30", "Nutritional assessment + lifestyle intervention; consider sarcopenia"]
+    - "BMI misleads in decompensated cirrhosis, because ascites and oedema add weight while muscle is lost, so the guideline makes **Child-Pugh C** a high-risk criterion by itself (p404). His normal BMI after paracentesis does not lower his risk."
+    objective: "In cirrhosis, Child-Pugh C or a BMI below 18.5 means high malnutrition risk and leads straight to detailed nutritional assessment."
     src: { page: 404, quote: "Two criteria stratify patients at high risk of malnutrition: Being underweight (BMI <18.5 kg/m2) Advanced decompensated cirrhosis (Child–Pugh C)" }
     status: unverified
     tags:
@@ -846,12 +856,15 @@ items:
       - Restrict to 0.6 g/kg because of ascites
     answer: 2
     why:
-    - "Wrong here: 40 g is under 0.7 g/kg for her, far below the target (p407)."
-    - "Wrong here: 50 g is below the 1.2 g/kg minimum, which for 60 kg is 72 g (p407)."
-    - "Correct. The book's protein target in cirrhosis is 1.2–1.5 g/kg/day, so for a 60 kg dry weight that is 72–90 g a day (p407)."
-    - "Wrong here: 2 g/kg is the target only for obese patients on tube feeding after transplantation, based on ideal weight (p417)."
-    - "Wrong here: protein restriction is not advised in cirrhosis, and ascites is no reason for it (p407)."
-    objective: "Protein target in cirrhosis: 1.2–1.5 g/kg/day of dry weight."
+    - "40 g is under 0.7 g/kg for 60 kg, far below the floor of 1.2 g/kg (p407)."
+    - "50 g is about 0.8 g/kg, still below the 1.2 g/kg minimum, which is 72 g for her (p407)."
+    - "Correct. The guideline says daily protein should not be lower than 1.2-1.5 g/kg/day (p407). For a 60 kg dry weight that is 72-90 g a day."
+    - "120 g is 2 g/kg, the post-transplant target for obese patients on tube or parenteral feeding, calculated on ideal body weight (p417)."
+    - "Protein restriction is not advisable in cirrhosis (p408), and ascites is managed with salt restriction, not protein restriction."
+    explanation:
+    - "Cirrhosis is a state of **accelerated starvation**: the liver stores little glycogen, so after a short fast the body breaks down muscle protein for fuel (p407). Sarcopenia follows, and it worsens survival, infections and encephalopathy (p403)."
+    - "So the guideline sets **floors**, not ceilings: energy not lower than **35 kcal/kg/day** and protein not lower than **1.2-1.5 g/kg/day** (p407). Weight means the **dry weight** when there is fluid (p406). For her 60 kg: 1.2 × 60 = 72 g and 1.5 × 60 = 90 g."
+    objective: "Protein in cirrhosis should not be lower than 1.2-1.5 g/kg/day of dry weight; protein restriction is not advised."
     src: { page: 407, quote: "Nutritional management principles in cirrhosis: Energy and protein requirements\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| Performance of nutritional counselling in patients with malnutrition and cirrhosis by a multidisciplinary team to help the patient achieve adequate calorie and protein intake | II-2 C | 2 |\n| Optimal daily energy intake should not be lower than the recommended 35 kcal/kg actual BW/day (in non-obese individuals) | II-2 B | 1 |\n| Optimal daily protein intake should not be lower than the recommended 1.2–1.5 g/kg actual body weight/day | II-2 B | 1 |\n| Include late evening oral nutritional supplementation (ONS) and breakfast in the dietary regimen of malnourished patients with decompensated cirrhosis | II-1 B | 1 |" }
     status: unverified
     tags: [numbers]
@@ -867,12 +880,15 @@ items:
     - "2 meals + 3 snacks, skipping breakfast altogether each day"
     answer: 0
     why:
-    - "Correct. The book advises splitting intake into 3 meals and 3 snacks (mid-morning, mid-afternoon and late evening), and calls the late-evening snack the most important (p407). It shortens the overnight fast in a state of accelerated starvation."
-    - "Wrong here: without snacks the gaps are long, which worsens the accelerated starvation of cirrhosis (p407)."
-    - "Wrong here: too few feeds leave long gaps (p407)."
-    - "Wrong here: the late-evening snack is the most important one (p407)."
-    - "Wrong here: breakfast is one of the three main meals the book recommends (p407)."
-    objective: "Cirrhosis feeding: 3 meals and 3 snacks, with a late-evening snack the most important."
+    - "Correct. The book advises splitting food into three main meals (breakfast, lunch, dinner) and three snacks (mid-morning, mid-afternoon, late evening), and calls the late-evening snack the most important (p407). It shortens the overnight fast in a liver with little glycogen."
+    - "Three meals with no snacks leave long gaps, and cirrhosis is a state of accelerated starvation in which fasting quickly breaks down muscle (p407)."
+    - "Two meals with a long fast from the evening is the pattern most likely to cause overnight muscle breakdown (p407, p416)."
+    - "The number of feeds is right, but the book's most important snack is the late-evening one (p407); fasting from 6 pm makes the night fast longer."
+    - "Breakfast is one of the three main meals, and with the late-evening snack it is the guideline's key meal in decompensated cirrhosis (p407)."
+    explanation:
+    - "The cirrhotic liver holds little glycogen (p416), so after an overnight fast the body behaves as if starved for days, burning fat and **muscle protein** (accelerated starvation) (p407). The aim is to **keep fasting periods short** (p416)."
+    - "Hence the book's pattern: **3 meals + 3 snacks**, with the **late-evening snack the most important** (p407), and late-evening supplements plus breakfast in malnourished decompensated patients (p407). The late snack bridges the longest fast of the day."
+    objective: "Patients with cirrhosis should eat 3 meals and 3 snacks a day; the late-evening snack matters most because it shortens the overnight fast."
     src: { page: 407, quote: "Food intake should be split Three main meals: breakfast, lunch and dinner Three snacks: Mid-morning, mid-afternoon, late evening Late-evening snack is the most important" }
     status: unverified
   - id: hb.L20.100
@@ -887,12 +903,15 @@ items:
     - "Protein 0.8 g/kg/day, taken mainly as meat and other animal protein"
     answer: 2
     why:
-    - "Wrong here: protein restriction should be avoided in HE (p413)."
-    - "Wrong here: nitrogen needs in HE are the same as in other cirrhotics, not lower than 1.2–1.5 g/kg (p413)."
-    - "Correct. Patients with HE have the same energy and nitrogen needs as other cirrhotics, so protein stays at 1.2–1.5 g/kg/day, and vegetable and dairy protein are encouraged (p413)."
-    - "Wrong here: BCAA may be added to reach the nitrogen target, but not instead of dietary protein (p413)."
-    - "Wrong here: 0.8 g/kg is below target, and animal protein is less well tolerated than vegetable and dairy protein (p413)."
-    objective: "Hepatic encephalopathy: no protein restriction; 1.2–1.5 g/kg/day, favouring vegetable and dairy protein."
+    - "Protein restriction should be avoided in HE (p413); it worsens sarcopenia, and less muscle means less ammonia clearance."
+    - "Nitrogen needs in HE are the same as in other cirrhotics (p413), so 0.5 g/kg is too low at any stage."
+    - "Correct. The guideline says to avoid protein restriction in HE and keep intake no lower than the general cirrhosis targets (1.2-1.5 g/kg/day), while encouraging vegetable and dairy protein (p413). Patients with HE may tolerate animal protein less well (p408)."
+    - "BCAA supplements should be considered to improve neuropsychiatric performance and help reach the nitrogen target (p413), but they add to dietary protein, not replace it."
+    - "0.8 g/kg is below the 1.2-1.5 g/kg target, and animal protein is the type patients with HE tolerate less well (p408, p413)."
+    explanation:
+    - "The old practice of cutting protein in HE is wrong. **Skeletal muscle** clears ammonia by turning it into glutamine, and there is an **inverse relationship between muscle mass and blood ammonia** (p413). Restricting protein wastes muscle, which raises ammonia and makes HE worse."
+    - "So the guideline (p413): **avoid protein restriction**; energy and protein **no lower than for other cirrhotics** (1.2-1.5 g/kg/day); **favour vegetable and dairy protein**, which these patients may tolerate better than animal protein (p408); consider BCAA. A patient in grade III-IV HE who cannot eat is fed by nasogastric tube if the airway is protected (p413). This man is grade II and eating, so oral intake continues."
+    objective: "In hepatic encephalopathy, do not restrict protein: keep 1.2-1.5 g/kg/day and favour vegetable and dairy protein."
     src: { page: 413, quote: "Nutritional treatment options for hepatic encephalopathy (HE)\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| Nutritional status and sarcopenia should be evaluated in patients with HE | II-3 B | 1 |\n| Avoid protein restriction in patients with HE | II-1 A | 1 |\n| Optimal daily protein and energy intake should not be lower than the general recommendations for patients with cirrhosis | II-1 A | 1 |\n| Encourage the consumption of vegetables and dairy protein | II-3 B | 1 |\n| BCAA supplementation should be considered to improve neuropsychiatric performance and to reach the recommended nitrogen intake | I-1 A | 1 |\n| Oral dietary intake is preferred in patients who can tolerate it. In patients with grade III–IV encephalopathy who are unable to eat, provide nutrition by nasogastric tube (in patients with protected airways) or parenterally | II-1 B | 1 |" }
     status: unverified
   - id: hb.L20.101
@@ -907,12 +926,22 @@ items:
       - −500 to −800 kcal/day; protein 0.8 g/kg ideal BW
     answer: 1
     why:
-    - "Wrong here: too large a deficit with too little protein would cost muscle (p412)."
-    - "Correct. For obese compensated cirrhosis the guideline uses a moderately hypocaloric diet (−500 to −800 kcal/day) with protein above 1.5 g/kg ideal body weight, aiming for steady weight loss of 5–10% or more without losing protein stores (p412)."
-    - "Wrong here: 35 kcal/kg actual weight is the target for non-obese cirrhotics (p407)."
-    - "Wrong here: 25 kcal/kg and 2 g/kg ideal weight is the tube or parenteral target for obese patients after transplantation (p417)."
-    - "Wrong here: the deficit is right, but 0.8 g/kg is below the > 1.5 g/kg ideal weight the guideline asks for (p412)."
-    objective: "Obese compensated cirrhosis: −500 to −800 kcal/day with protein > 1.5 g/kg ideal body weight."
+    - "A 1,000-1,500 kcal deficit with only 0.8 g/kg protein would cause rapid loss of muscle as well as fat, worsening sarcopenia (p412)."
+    - "Correct. For obese patients with cirrhosis (BMI > 30 corrected for fluid), the guideline uses a tailored, moderately hypocaloric diet (−500 to −800 kcal/day) with protein above 1.5 g/kg ideal body weight, to achieve weight loss of 5-10% or more without compromising protein stores (p412)."
+    - "35 kcal/kg actual weight and 1.2 g/kg is the target for non-obese cirrhotics (p407). It would make her gain weight."
+    - "25 kcal/kg and 2 g/kg ideal weight is the target for obese patients on tube or parenteral feeding after transplantation (p417)."
+    - "The calorie deficit is right, but 0.8 g/kg is below the > 1.5 g/kg ideal weight needed to protect muscle (p412)."
+    explanation:
+    - "Obesity is present in most MASH (NASH) cirrhosis, and fat can hide **muscle loss** (sarcopenic obesity) (p402, p411). The aim is to lose fat while **keeping muscle** (p412):"
+    - table:
+        columns: ["Element", "Guideline (p412)"]
+        rows:
+        - ["Who", "Obese cirrhosis: **BMI > 30** corrected for fluid retention"]
+        - ["Energy", "**Moderately hypocaloric: −500 to −800 kcal/day**"]
+        - ["Protein", "**> 1.5 g/kg ideal body weight/day**"]
+        - ["Goal", "Progressive weight loss **≥ 5-10%**, with supervised moderate exercise"]
+    - "A modest deficit with high protein loses fat without spending protein stores; a large deficit or low protein would deepen sarcopenia."
+    objective: "Obese compensated cirrhosis: a moderately hypocaloric diet (−500 to −800 kcal/day) with protein above 1.5 g/kg ideal body weight, aiming for ≥ 5-10% weight loss."
     src: { page: 412, quote: "Nutritional management principles in cirrhosis: Approach and management of obesity\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| Implement a nutritional and lifestyle programme to achieve progressive weight loss (≥5–10%) in obese patients with cirrhosis (BMI >30 kg/m2 corrected for water retention) | II-2 C | 1 |\n| Adopt a tailored, moderately hypocaloric (-500–800 kcal/day) diet, including an adequate amount of protein (>1.5 g protein/kg ideal BW/day) to achieve weight loss without compromising protein stores in obese patients with cirrhosis | II-1 C | 2 |" }
     status: unverified
   - id: hb.L20.102
@@ -927,12 +956,15 @@ items:
     - "Not at all; parenteral nutrition is used instead"
     answer: 1
     why:
-    - "Wrong here: early feeding risks raising portal pressure and causing re-bleeding (p418)."
-    - "Correct. The book advises withholding enteral nutrition for 48–72 h after acute variceal bleeding because of the risk of increased portal pressure and re-bleeding (p418)."
-    - "Wrong here: 7 days is too long; prolonged fasting worsens starvation in cirrhosis (p407)."
-    - "Wrong here: PEG is avoided in cirrhosis."
-    - "Wrong here: enteral feeding is preferred once the 48–72 h window has passed (p418)."
-    objective: "Withhold enteral feeding for 48–72 h after acute variceal bleeding."
+    - "Feeding immediately after a variceal bleed risks raising portal pressure and re-bleeding, so the book withholds it for 48-72 h (p418)."
+    - "Correct. The book advises withholding enteral nutrition for 48-72 hours after acute variceal bleeding because of the risk of increased portal pressure and variceal re-bleeding (p418). After that window, feeding resumes to limit starvation."
+    - "Seven days of fasting is far too long in cirrhosis, a state of accelerated starvation (p407)."
+    - "The guideline says to avoid PEG insertion in cirrhosis because of the risk of bleeding (p418). When tube feeding is needed, naso-gastroenteric tubes are used; they are not contraindicated with non-bleeding varices (p418)."
+    - "Enteral feeding is preferred once the 48-72 h window has passed (p418); parenteral nutrition is kept for patients who cannot be fed enterally."
+    explanation:
+    - "Eating increases splanchnic blood flow, and with it **portal pressure**. In the first days after a variceal bleed, when the banded varices are most fragile, that rise risks **re-bleeding**. The book therefore says **withhold enteral nutrition for 48-72 hours after acute bleeding** (p418)."
+    - "The window is short on purpose: cirrhosis is a state of accelerated starvation (p407), so feeding restarts after 48-72 h. He bled 12 hours ago, so he is still inside the window."
+    objective: "After acute variceal bleeding, withhold enteral feeding for 48-72 hours (portal pressure and re-bleeding risk), then restart it."
     src: { page: 418, quote: "Withhold enteral nutrition for 48-72 hours after acute bleeding due to risk of increased portal pressure and variceal re-bleeding" }
     status: unverified
   - id: hb.L20.103
@@ -947,12 +979,15 @@ items:
       - No target; vitamin D is not checked in cirrhosis
     answer: 2
     why:
-    - "Wrong here: 10 ng/ml is still deficient (p412)."
-    - "Wrong here: 20 ng/ml is the threshold below which to supplement, not the target (p412)."
-    - "Correct. In cirrhosis with vitamin D below 20 ng/ml, the guideline gives oral supplements to reach a 25(OH)D above 30 ng/ml (p412). Deficiency is common in cholestatic disease such as PBC."
-    - "Wrong here: 100 ng/ml is far above the target."
-    - "Wrong here: vitamin D should be checked, because deficiency is common in liver disease and tracks severity (p412)."
-    objective: "Supplement vitamin D below 20 ng/ml in cirrhosis to reach 25(OH)D above 30 ng/ml."
+    - "25(OH)D at 10 ng/ml is still deficient; it is below the 20 ng/ml supplementation threshold (p412)."
+    - "20 ng/ml is the level below which supplementation starts, not the target (p412). It would be the answer to 'below which level should vitamin D be supplemented?'."
+    - "Correct. The guideline says to supplement vitamin D orally in cirrhosis with levels below 20 ng/ml, to reach a serum 25(OH)D above 30 ng/ml (p412). Her level of 14 ng/ml qualifies, and deficiency is common in chronic cholestasis such as PBC (p412)."
+    - "100 ng/ml is far above the target and would risk toxicity."
+    - "The guideline says to assess vitamin D in cirrhosis, because deficiency is highly prevalent and may worsen outcomes (p412)."
+    explanation:
+    - "Vitamin D is fat-soluble, so cholestasis (less bile in the gut) impairs its absorption, and the diseased liver hydroxylates it less. Levels **below 20 ng/ml** are reported in chronic cholestatic disease and track disease severity and Child-Pugh score (p412)."
+    - "The guideline gives two numbers (p412): **supplement below 20 ng/ml**, aiming for **25(OH)D above 30 ng/ml**. Her 14 ng/ml calls for oral supplementation to above 30."
+    objective: "In cirrhosis, supplement vitamin D orally when below 20 ng/ml, aiming for 25(OH)D above 30 ng/ml."
     src: { page: 412, quote: "Micronutrients\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| In patients with cirrhosis, administer micronutrients and vitamins to treat confirmed or clinically suspected deficiency | II-1 C | 1 |\n| Assess vitamin D levels in patients with cirrhosis as deficiency is highly prevalent and may adversely affect clinical outcomes | II-3 B | 1 |\n| Supplement vitamin D orally in patients with cirrhosis and vitamin D levels <20 ng/ml, to reach serum vitamin D (25(OH)D) >30 ng/ml | II-1 B | 1 |" }
     status: unverified
   - id: hb.L20.104
@@ -967,12 +1002,21 @@ items:
     - "Start corticosteroids for her liver disease and repeat DEXA in 1 year"
     answer: 1
     why:
-    - "Wrong here: calcium and 25(OH)D with DEXA in 3 years is the plan for a normal BMD (p415)."
-    - "Correct. A T-score of −2.5 or lower is osteoporosis, treated with calcium, 25(OH)D and a bisphosphonate, with a repeat DEXA in 1 year (p415). Bisphosphonates raise bone mass in PBC without serious adverse events."
-    - "Wrong here: osteoporosis needs treatment, not observation (p415)."
-    - "Wrong here: UDCA is not a cause of bone loss in the lecture (p415)."
-    - "Wrong here: corticosteroids increase bone loss and should be minimised (p415)."
-    objective: "Osteoporosis in liver disease (T ≤ −2.5): calcium, 25(OH)D and a bisphosphonate; repeat DEXA in 1 year."
+    - "Calcium and 25(OH)D alone with a repeat DEXA in 2-3 years is the plan for a normal T-score (> −1.5) (p415). Hers is −2.8."
+    - "Correct. A T-score of −2.5 or lower is osteoporosis, treated with calcium, 25(OH)D and a bisphosphonate (or newer agents), with a repeat DEXA in 1 year (p415). Bisphosphonates are reported to increase bone mass in PBC without serious adverse events (p415)."
+    - "Osteoporosis needs treatment; observation without supplements fits no row of the guideline (p415)."
+    - "UDCA is the standard PBC treatment and is not named as a cause of bone loss (p415). The book's factors to minimise are alcohol, tobacco and corticosteroids."
+    - "Corticosteroids increase bone loss and should be minimised (p415); they are not PBC treatment."
+    explanation:
+    - "About 30% of patients with chronic liver disease have osteoporosis, more in cholestasis such as PBC (p414). DEXA of the lumbar spine and hip makes the diagnosis (p414), and the T-score decides treatment (p415):"
+    - table:
+        columns: ["T-score", "Diagnosis", "Treatment", "Repeat DEXA"]
+        rows:
+        - ["> −1.5", "Normal", "Calcium + 25(OH)D", "2-3 years"]
+        - ["≤ −1.5 and > −2.5", "Osteopenia", "Calcium + 25(OH)D, bisphosphonate depending on risk factors", "1-2 years"]
+        - ["**≤ −2.5**", "**Osteoporosis**", "**Calcium + 25(OH)D + bisphosphonate** (or new agents)", "**1 year**"]
+    - "Her T-score of **−2.8** is osteoporosis. Note the liver guideline's osteopenia threshold is −1.5, not the usual −1."
+    objective: "Osteoporosis in chronic liver disease (T-score ≤ −2.5): calcium, vitamin D and a bisphosphonate, with DEXA repeated in 1 year."
     src: { page: 415, quote: "Diagnosis and management of bone disease in patients with chronic liver disease – summary\nDiagnosis: Bone densitometry (DEXA) of lumbar spine and hip; Lateral X-rays of dorsal and lumbar spine; Laboratory measurements to identify abnormal calcium and vitamin D metabolism\n| Result | DEXA | Treatment |\n|---|---|---|\n| Normal: T-score >-1.5 | Repeat in 2–3 years | Ca + 25(OH)D* |\n| Osteopenia: T-score ≤-1.5 and >-2.5 | Repeat in 1–2 years† | Ca + 25(OH)D*, Bisphosphonates‡ |\n| Osteoporosis: T-score ≤-2.5 | Repeat in 1 year† | Ca + 25(OH)D*, Bisphosphonates, New agents |\n*Calcium (1,000–1,500 mg/d) and 25-hydroxy-vitamin D (400–800 IU/day or 260 µg every 2 weeks) to preserve normal levels; †According to the severity of liver disease and cholestasis, and in patients taking corticosteroids; ‡Depending on additional risk factors" }
     status: unverified
   - id: hb.L20.105
@@ -987,12 +1031,22 @@ items:
       - 64 kg
     answer: 3
     why:
-    - "Wrong here: fluid retention must be subtracted from the scale weight (p406)."
-    - "Wrong here: 76 kg subtracts only 5%, the figure for mild ascites (p406)."
-    - "Wrong here: 72 kg subtracts 10% for moderate ascites but forgets the extra 5% for pedal oedema (p406)."
-    - "Correct. Without a post-paracentesis weight, the book subtracts 5%, 10% or 15% for mild, moderate or severe ascites, plus 5% for bilateral pedal oedema: 10% + 5% = 15% of 80 kg = 12 kg, so 68 kg (p406)."
-    - "Wrong here: 64 kg subtracts 20%, more than his fluid accounts for (p406)."
-    objective: "Estimate dry weight: subtract 5/10/15% for mild/moderate/severe ascites and 5% more for pedal oedema."
+    - "The scale weight includes ascitic and oedema fluid, so it must be corrected to a dry weight (p406)."
+    - "76 kg subtracts only 5%, the figure for mild ascites (p406). His ascites is moderate."
+    - "72 kg subtracts 10% for moderate ascites but forgets the extra 5% for bilateral pedal oedema (p406)."
+    - "Correct. Without a post-paracentesis weight, the book subtracts 5%, 10% or 15% for mild, moderate or severe ascites, plus 5% if there is bilateral pedal oedema (p406). Moderate ascites (10%) + oedema (5%) = 15% of 80 kg = 12 kg, so his dry weight is 68 kg."
+    - "64 kg subtracts 20%, which would fit severe ascites (15%) with pedal oedema (5%), not moderate ascites."
+    explanation:
+    - "Nutritional targets are per kg of **dry weight**, so fluid must be taken off first. The book's order of preference (p406): post-paracentesis weight, or weight recorded before fluid retention; otherwise subtract a percentage:"
+    - table:
+        columns: ["Fluid", "Subtract from body weight (p406)"]
+        rows:
+        - ["Mild ascites", "5%"]
+        - ["**Moderate ascites**", "**10%**"]
+        - ["Severe ascites", "15%"]
+        - ["**Bilateral pedal oedema**", "**+ 5%**"]
+    - "He has moderate ascites and pedal oedema: 10% + 5% = **15%**; 80 × 0.85 = **68 kg**."
+    objective: "Estimate dry weight in cirrhosis by subtracting 5/10/15% for mild/moderate/severe ascites and another 5% for bilateral pedal oedema."
     src: { page: 406, quote: "In the case of fluid retention, body weight should be corrected by evaluating the patient's dry weight by post- paracentesis body weight or weight recorded before fluid retention if available, or by subtracting a percentage of weight based upon severity of ascites (mild, 5%; moderate, 10%; severe, 15%), with an additional 5% subtracted if bilateral pedal oedema is present" }
     status: unverified
     tags: [numbers]
@@ -1008,12 +1062,20 @@ items:
       - A BCAA-enriched immune-enhancing formula
     answer: 1
     why:
-    - "Wrong here: 30 kcal/kg and 1.2 g/kg is maintenance, not repletion (p416)."
-    - "Correct. To improve nutritional status before transplantation, the book gives 35 kcal/kg and 1.5 g/kg protein a day (p416)."
-    - "Wrong here: 25 kcal/kg and 2 g/kg ideal weight is for obese patients on tube or parenteral feeding after transplantation (p417)."
-    - "Wrong here: 20 kcal/kg and 0.8 g/kg is too low for any group."
-    - "Wrong here: specialised immune-enhancing regimens have not been shown to help; standard regimens are used (p416)."
-    objective: "Malnourished transplant candidates need 35 kcal/kg and 1.5 g/kg protein a day."
+    - "30 kcal/kg and 1.2 g/kg protein is the plan when the goal is to maintain nutritional status (p416). He is malnourished, so the goal is improvement."
+    - "Correct. For patients listed for transplant or surgery, the guideline gives 35 kcal/kg/day and 1.5 g/kg/day protein when the goal is to improve nutritional status (p416). Better protein status before surgery improves outcomes."
+    - "25 kcal/kg and 2.0 g/kg ideal body weight is the target for obese patients on tube or parenteral feeding after transplantation (p417)."
+    - "20 kcal/kg and 0.8 g/kg would starve a cirrhotic patient and worsen sarcopenia; no group in the guideline is fed this low."
+    - "Specialised regimens such as BCAA-enriched or immune-enhancing diets have not been shown to improve morbidity or mortality; standard regimens are used (p416)."
+    explanation:
+    - "Malnutrition and sarcopenia raise waiting-list mortality and post-operative complications (p404), so the guideline screens listed patients and treats sarcopenia before surgery (p416). The target depends on the **goal** (p416):"
+    - table:
+        columns: ["Goal", "Energy", "Protein"]
+        rows:
+        - ["Maintain nutritional status", "30 kcal/kg/day", "1.2 g/kg/day"]
+        - ["**Improve nutritional status**", "**35 kcal/kg/day**", "**1.5 g/kg/day**"]
+    - "He is **malnourished**, so the goal is improvement, using standard (not BCAA-enriched or immune-enhancing) regimens (p416)."
+    objective: "A malnourished transplant candidate needs 35 kcal/kg and 1.5 g/kg protein a day (maintenance is 30 kcal/kg and 1.2 g/kg), using standard regimens."
     src: { page: 416, quote: "Malnutrition in patients undergoing liver surgery and liver transplantation – preoperative nutrition\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| Screen for malnutrition and sarcopenia in patients with cirrhosis listed for LT or scheduled for elective surgery. Treat sarcopenia prior to elective surgery, to enable improvement in body protein status and clinical outcomes | III B | 2 |\n| Screen for sarcopenic obesity with body composition analysis in obese patients with cirrhosis considered for surgery | III C | 2 |\n| If treatment goal is maintenance of nutritional status, plan: Total energy intake 30 kcal/kg.BW/day and protein intake 1.2 g/kg.BW/day. If treatment goal is improvement of nutritional status, plan: Total energy intake 35 kcal/kg.BW/day and protein intake 1.5 g/kg.BW/day | II-3 B | 1 |\n| Utilize standard nutrition regimens. Specialized regimens (e.g. BCAA-enriched, immune-enhancing diets) have not been shown to improve morbidity or mortality | II-1 B | 1 |" }
     status: unverified
   - id: hb.L20.107
@@ -1028,12 +1090,14 @@ items:
     - "About 80% of patients whose cirrhosis is compensated"
     answer: 2
     why:
-    - "Wrong here: 20% is the compensated figure; in decompensated cirrhosis it is more than 50% (p402)."
-    - "Wrong here: 30% is too low for decompensated cirrhosis (p402)."
-    - "Correct. The book gives malnutrition in 20% of compensated and more than 50% of decompensated cirrhosis (p402)."
-    - "Wrong here: 50% is too high for compensated cirrhosis, where the figure is 20% (p402)."
-    - "Wrong here: 80% is far too high for compensated cirrhosis (p402)."
-    objective: "Malnutrition affects 20% of compensated and more than 50% of decompensated cirrhosis."
+    - "20% is the figure for compensated cirrhosis; in decompensated disease it is more than 50% (p402)."
+    - "30% is too low for decompensated cirrhosis, where the book gives more than 50% (p402)."
+    - "Correct. The book gives malnutrition in 20% of patients with compensated cirrhosis and in more than 50% of those with decompensated cirrhosis (p402). Malnutrition progresses with liver failure (p402)."
+    - "50% is too high for compensated cirrhosis, where the figure is 20% (p402)."
+    - "80% is far above the book's compensated figure of 20% (p402)."
+    explanation:
+    - "Malnutrition is common in cirrhosis and **grows with liver failure**: **20% in compensated** and **more than 50% in decompensated** cirrhosis (p402). It may be hidden in compensated disease and obvious in decompensated disease (p402). Poor intake, malabsorption, accelerated starvation and the muscle-wasting effect of ammonia all worsen as the liver fails (p407, p409)."
+    objective: "Malnutrition affects about 20% of compensated and more than 50% of decompensated cirrhosis, rising with liver failure."
     src: { page: 402, quote: "In 20% of patients with compensated cirrhosis. In >50% of patients with decompensated cirrhosis" }
     status: unverified
   - id: hb.L20.108
@@ -1048,12 +1112,15 @@ items:
       - 45 kcal/kg; protein 0.6 g/kg
     answer: 2
     why:
-    - "Wrong here: too little of both, and active alcohol use may even raise energy expenditure (p418)."
-    - "Wrong here: 25 kcal/kg and 2 g/kg ideal weight is for obese patients on tube or parenteral feeding after transplantation (p417)."
-    - "Correct. For critically ill cirrhotics, including severe alcoholic hepatitis, energy should not be lower than 35–40 kcal/kg/day (or 1.3 × measured REE) and protein not lower than 1.2–1.3 g/kg/day, with REE measured by indirect calorimetry where possible (p417)."
-    - "Wrong here: both are below the critically ill floor of 35–40 kcal/kg and 1.2–1.3 g/kg (p417)."
-    - "Wrong here: protein restriction worsens sarcopenia; the protein floor is 1.2–1.3 g/kg (p417)."
-    objective: "Critically ill cirrhotics (including severe alcoholic hepatitis): ≥ 35–40 kcal/kg and ≥ 1.2–1.3 g/kg protein a day."
+    - "20 kcal/kg and 0.8 g/kg is far below the critically ill floors (p417), and patients with active alcohol abuse may have an even higher resting energy expenditure (p418)."
+    - "25 kcal/kg and 2.0 g/kg ideal body weight is the target for obese patients on tube or parenteral feeding after transplantation (p417)."
+    - "Correct. The book counts acute alcoholic hepatitis and ICU patients among the critically ill (p417), and for them daily energy should not be lower than 35-40 kcal/kg (or 1.3 × measured REE) and protein not lower than 1.2-1.3 g/kg (p417). REE is best measured by indirect calorimetry (p417)."
+    - "30 kcal/kg and 1.2 g/kg is the maintenance plan before surgery or transplant (p416); the energy is below the critically ill floor of 35-40 kcal/kg (p417)."
+    - "0.6 g/kg protein is a restriction, which worsens sarcopenia; the floor is 1.2-1.3 g/kg (p417)."
+    explanation:
+    - "The book's **critically ill** cirrhotics are those hospitalised for severe complications, with acute-on-chronic liver failure, in an ICU, or with **acute alcoholic hepatitis** (p417). Their catabolism is high, and active alcohol abuse may raise resting energy expenditure further (p418)."
+    - "So the floors rise (p417): energy **not lower than 35-40 kcal/kg/day** (or 1.3 × measured REE, ideally by indirect calorimetry) and protein **not lower than 1.2-1.3 g/kg/day**. He is eating little, so enteral (or parenteral) support is more likely to be needed (p417)."
+    objective: "Critically ill cirrhotics, including severe alcoholic hepatitis, need at least 35-40 kcal/kg and 1.2-1.3 g/kg protein a day."
     src: { page: 417, quote: "Malnutrition in critically ill patients with cirrhosis\n| Recommendations | Grade of evidence | Grade of recommendation |\n|---|---|---|\n| Consider nutritional status and presence of sarcopenia. Provide nutritional support while treating other manifestations of severe decompensation | II-3 C | 1 |\n| Daily energy intake should not be lower than 35–40 kcal/kg.BW/day, or 1.3x measured REE | II-2 B | 1 |\n| Daily protein intake should not be lower than 1.2–1.3 g/kg.BW/day | II-2 B | 1 |" }
     status: unverified
   # ---------- cases ----------

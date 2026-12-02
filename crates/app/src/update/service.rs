@@ -121,6 +121,7 @@ impl Updater {
             content_at,
             content_check: None,
             unpublished: None,
+            switching: None,
             history,
         };
         let (tx, _) = watch::channel(status);
@@ -133,6 +134,7 @@ impl Updater {
             tx,
             job: Mutex::new(()),
             content_job: Mutex::new(()),
+            content_epoch: AtomicU64::new(0),
         }
     }
 
@@ -277,6 +279,8 @@ impl Updater {
     }
 
     fn check_locked<'a>(&'a self, job: std::sync::MutexGuard<'a, ()>, download: bool, content: bool) {
+        // A channel switch from here on makes this check's content stale.
+        let epoch = self.content_epoch.load(Ordering::SeqCst);
         if self.status().off.is_some() {
             return;
         }
@@ -345,7 +349,7 @@ impl Updater {
         // may start now instead of waiting for the content pack below.
         drop(job);
         if content && let Some(_content) = try_lock_unpoisoned(&self.content_job) {
-            let found = self.refresh_content(&m);
+            let found = self.refresh_content(&m, epoch);
             self.tx.send_modify(|s| s.content_check = Some(found));
         }
         if to_download.is_some() {
@@ -410,7 +414,13 @@ impl Updater {
     /// Downloads the feed's content pack when it differs from the one in
     /// use, checks it decodes, and keeps it for the next start. Failures
     /// are only reported: the pack built into the app keeps working.
-    pub(super) fn refresh_content(&self, m: &UpdateManifest) -> ContentCheck {
+    ///
+    /// `epoch` is the channel epoch the feed was read at: a channel switch
+    /// since then stops it (the feed is the old channel's).
+    fn refresh_content(&self, m: &UpdateManifest, epoch: u64) -> ContentCheck {
+        if self.content_epoch.load(Ordering::SeqCst) != epoch {
+            return ContentCheck::Failed;
+        }
         let current = load_pack_info(&self.dir).and_then(|i| i.origin());
         let asset = match content_update(&self.installed(), m, current.as_ref()) {
             Ok(Some(a)) => a.clone(),
@@ -447,10 +457,10 @@ impl Updater {
                 Some(bytes) => bytes,
                 None => {
                     self.tx.send_modify(|s| s.content_check = Some(ContentCheck::Fetching));
-                    match self.joined_parts(m, &asset) {
+                    match self.joined_parts(m, &asset, epoch) {
                         Some(bytes) => bytes,
                         None => {
-                            let bytes = self.fetch(&asset).map_err(|e| (false, e))?;
+                            let bytes = self.fetch(&asset, epoch).map_err(|e| (false, e))?;
                             check_download(&asset, bytes.len() as u64, &sha256_hex(&bytes))
                                 .map_err(|e| (false, e.to_string()))?;
                             bytes
@@ -501,10 +511,12 @@ impl Updater {
         }
     }
 
-    /// One feed file, up to its signed size.
-    fn fetch(&self, asset: &UpdateAsset) -> Result<Vec<u8>, String> {
+    /// One feed file, up to its signed size. A channel switch since
+    /// `epoch` stops it.
+    fn fetch(&self, asset: &UpdateAsset, epoch: u64) -> Result<Vec<u8>, String> {
         let url = format!("{}/{}", self.feed_url(), asset.file);
-        get_limited(&url, asset.size, Duration::from_secs(10 * 60), Failure::Network)
+        let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
+        get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), Failure::Network, &stop)
             .map_err(|f| format!("{f:?}"))
     }
 
@@ -513,14 +525,14 @@ impl Updater {
     /// same hash, so a text fix downloads about a quarter of the pack.
     /// Taken only when the joined bytes hash to the full pack's signed
     /// SHA-256; `None` (logged) falls back to the full download.
-    fn joined_parts(&self, m: &UpdateManifest, full: &UpdateAsset) -> Option<Vec<u8>> {
+    fn joined_parts(&self, m: &UpdateManifest, full: &UpdateAsset, epoch: u64) -> Option<Vec<u8>> {
         let text = m.asset(UpdatePlatform::ContentText)?;
         let pictures = m.asset(UpdatePlatform::ContentPictures)?;
         if text.size.saturating_add(pictures.size) > 2 * MAX_PACK_BYTES {
             return None;
         }
         let get = |a: &UpdateAsset| -> Result<Vec<u8>, String> {
-            let bytes = self.fetch(a)?;
+            let bytes = self.fetch(a, epoch)?;
             check_download(a, bytes.len() as u64, &sha256_hex(&bytes)).map_err(|e| e.to_string())?;
             Ok(bytes)
         };
@@ -579,15 +591,35 @@ impl Updater {
     /// library and the stylesheets switch over, and "What's new" says what
     /// came. Returns whether anything changed; screens must then be shown
     /// again.
+    #[cfg(test)]
     pub fn apply_content(&self) -> bool {
+        self.prepare_content().is_some_and(|p| self.finish_content(p))
+    }
+
+    /// Opens the waiting pack (the slow half of a live content switch).
+    /// Runs off the UI thread (`use_content_switch`), so every button stays
+    /// usable while it works. `None` when nothing waits, or past the run's
+    /// bound on live switches (it then opens at the next start).
+    pub fn prepare_content(&self) -> Option<PreparedContent> {
         if !self.status().content_waiting {
+            return None;
+        }
+        let pack = pack_in_use(&self.dir, &self.info)?;
+        let library = crate::content::Library::prepare()?;
+        Some(PreparedContent { pack, library })
+    }
+
+    /// The quick half: puts a prepared pack in use, unless another one
+    /// came since (then it is dropped and `false`; the next tick prepares
+    /// the newer one).
+    pub fn finish_content(&self, prepared: PreparedContent) -> bool {
+        let PreparedContent { pack, library } = prepared;
+        let still = self.status().content_waiting
+            && pack_in_use(&self.dir, &self.info).is_some_and(|now| now.sha256 == pack.sha256);
+        if !still {
             return false;
         }
-        let Some(pack) = pack_in_use(&self.dir, &self.info) else { return false };
-        // Past the run's bound on live switches it waits for the next start.
-        if !crate::content::Library::reload() {
-            return false;
-        }
+        library.install();
         let s = self.status();
         let before = s.content_key().unwrap_or_else(|| s.app_key());
         self.tx.send_modify(|s| {
@@ -839,10 +871,17 @@ impl Updater {
             self.tx.send_modify(|s| s.unpublished = Some(channel));
             return;
         }
+        // The pick shows at once, and a content download still running for
+        // the old channel stops instead of holding the switch back.
+        self.tx.send_modify(|s| {
+            s.unpublished = None;
+            s.switching = Some(channel);
+        });
+        self.content_epoch.fetch_add(1, Ordering::SeqCst);
         let job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
         let content_job = self.content_job.lock().unwrap_or_else(PoisonError::into_inner);
         if self.status().channel == channel {
-            self.tx.send_if_modified(|s| s.unpublished.take().is_some());
+            self.tx.send_if_modified(|s| s.switching.take().is_some());
             return;
         }
         self.tx.send_modify(|s| {
@@ -854,6 +893,7 @@ impl Updater {
             p.channel = Some(channel);
             p.wifi_download = None;
         });
+        self.tx.send_modify(|s| s.switching = None);
         self.clear_downloads(None);
         self.set_phase(Phase::Idle);
         drop(content_job);

@@ -714,6 +714,17 @@ Add a bullet here when a PR adds something a later agent must know.
 - **Live content switches are bounded** (audit F17): old libraries are
   leaked (screens hold `&'static`), so a run switches packs live at most
   `MAX_LIVE_RELOADS` (2) times; a later pack opens at the next start.
+- **New content opens off the UI thread** (2026-12-02): reading, hashing
+  and decoding a pack takes seconds on a phone, and doing it on the UI
+  thread froze every button (Settings › Updates included) while «بيجيب
+  الدروس والأسئلة الجديدة…» still showed. `use_content_switch` now opens it
+  with `study_platform::off_thread` (`Updater::prepare_content`,
+  `content::Library::prepare`) and only swaps it in at a calm moment
+  (`finish_content`, dropped if a newer pack came meanwhile, or as soon as nothing waits); saving the
+  last good pack (`pack_settled`) runs on its own thread too. A channel
+  pick shows at once (`Status::switching`) and stops a content download
+  still running for the old channel at its next read (`content_epoch`,
+  `get_limited_until`) instead of waiting minutes for it.
 - **Two connections, bounded waits** (audit F16): the UI's connection
   waits at most `UI_BUSY` (750 ms) for the sync engine's write lock, then
   the write fails into the screen's own saving/retry state; the sync
@@ -1076,6 +1087,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-02. Settings › Updates no longer freezes while new lessons come in: the pack opens off the UI thread (`study_platform::off_thread`), and a channel pick shows at once and stops the old channel's content download (§ 10; Mohamed).
 - 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows that page's lesson pictures (up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-img` in `hover.js`; Mohamed).
 - 2026-12-02. Calculator review fixes (critique round 2026-12-01, `calc.md`): secondary peritonitis needs 2 of Runyon's 3 criteria (or polymicrobial / PMN > 5,000); CHA₂DS₂-VASc rebuilt around stroke risk (Friberg 2012 annual rates, ESC 2020 bands, CHA₂DS₂-VA note, the book's forced-high recent stroke/valvular items, endoscopy reading as a note, Blood area); MELD 3-month mortality and MELD 3.0 note; FIB-4 uses 2.0 at 65 or over and flags under 35; BCLC single nodule > 5 cm is stage A; notes for APRI, BISAP, Baveno VII, SOS EBMT 2016, King's pH and Bernal lactate, Hillier sodium, GBS ≥ 7; µmol/L hints; new `modified_marshall`, `lille`, `r_iss`, `dipss`, `asdas_crp`, `basdai`, `sledai_2k`, `kfre`, `kt_v_pd` (111 calculators); every band has a DD, enforced by tests.
 - 2026-12-02. Curriculum critic round 2026-12-01 fixed across all courses (§ 11): updates for book errors, off-book exam topics flagged, calculator fixes + 8 new calculators + a practice item per calculator, every MCQ and case step explained UWorld style.

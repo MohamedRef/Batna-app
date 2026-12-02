@@ -50,7 +50,13 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     let peritoneal = d / p * vd * 7.0 / v;
     let renal = match (i.opt_num("urine_urea")?, i.opt_num("urine_l")?) {
         (Some(u), Some(ul)) => u / p * ul * 7.0 / v,
-        _ => 0.0,
+        (None, None) => 0.0,
+        (Some(_), None) => {
+            return Err(CalcError::Invalid { field: "urine_l", reason: "needed with the urine urea" });
+        }
+        (None, Some(_)) => {
+            return Err(CalcError::Invalid { field: "urine_urea", reason: "needed with the urine volume" });
+        }
     };
     let total = peritoneal + renal;
     let at = shown(total, 2);
@@ -141,5 +147,25 @@ mod tests {
         let o = compute(&i.num("urine_urea", 600.0).num("urine_l", 0.5)).unwrap();
         assert!((o.score.unwrap() - 2.449).abs() < 0.002);
         assert_eq!(o.band, "kt_v_pd.target");
+    }
+
+    #[test]
+    fn a_half_filled_urine_pair_is_refused() {
+        let i = Inputs::new()
+            .num("dialysate_urea", 54.0)
+            .num("plasma_urea", 60.0)
+            .num("drained_l", 10.0)
+            .choice("sex", "male")
+            .num("age_years", 50.0)
+            .num("height_cm", 175.0)
+            .num("weight_kg", 70.0);
+        assert!(matches!(
+            compute(&i.clone().num("urine_urea", 600.0)),
+            Err(CalcError::Invalid { field: "urine_l", .. })
+        ));
+        assert!(matches!(
+            compute(&i.num("urine_l", 0.5)),
+            Err(CalcError::Invalid { field: "urine_urea", .. })
+        ));
     }
 }

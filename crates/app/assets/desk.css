@@ -89,10 +89,13 @@
 .peek > .peek-text { white-space: pre-wrap; overflow: hidden; display: -webkit-box;
   -webkit-box-orient: vertical; -webkit-line-clamp: 14; line-clamp: 14; }
 .peek-note { font-family: var(--font); opacity: 0.75; }
-/* The figure a citation names ("بص على شكل ص 5"), above its words, on
-   white like the book page so a crop reads in every theme. */
-.peek-img { display: block; inline-size: 100%; block-size: auto; flex: none;
-  border-radius: calc(var(--radius) / 2); background: #fff; margin-block-end: var(--sp-1); }
+/* The figure a citation names ("بص على شكل ص 5"), above its words: a
+   book crop on white like the page, a drawn figure in the lesson's colours. */
+.peek-img, .peek-svg { display: block; inline-size: 100%; flex: none;
+  border-radius: calc(var(--radius) / 2); margin-block-end: var(--sp-1); }
+.peek-img { block-size: auto; background: #fff; }
+.peek-svg { box-sizing: border-box; padding: var(--sp-1); background: var(--bg); color: var(--text); }
+.peek-svg svg { display: block; inline-size: 100%; block-size: auto; max-block-size: 40vh; }
 [data-peek]:not([data-peek=""]) { text-decoration: underline dotted; text-underline-offset: 3px; }
 /* A chip that opens a sheet is plainly a button; and on touch an answered
    option's why is printed under it, so neither needs the hover underline. */

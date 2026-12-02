@@ -1,8 +1,8 @@
 // Batna hover peeks (PARITY.md §6.3, §6.4): a small card that shows while
 // the S Pen hovers (in range, not touching) or the mouse rests:
 //   - over an element with data-peek: its text (a book page's quote, an MCQ
-//     option's `why` after answering), with the page's pictures above it
-//     when the element has data-peek-img ("بص على شكل ص 5");
+//     option's `why` after answering), with the page's figures above it
+//     when the element has data-peek-figs ("بص على شكل ص 5");
 //   - over any English word that is in the glossary: its expansion.
 // Settings turn pen and mouse peeks off per device: data-pen-hover="off" /
 // data-mouse-hover="off" on <html>. A finger has no hover, so a tap on a
@@ -83,15 +83,28 @@
   function show(text, note, rect, full = false, pictures = "") {
     card.classList.toggle("peek-full", full);
     card.textContent = "";
-    // The figures a citation names: lesson pictures as data: URLs. The
-    // card is placed again once each has its size.
-    for (const src of pictures.split(" ").filter((s) => s.startsWith("data:image/"))) {
-      const img = document.createElement("img");
-      img.className = "peek-img";
-      img.alt = "";
-      img.src = src;
-      img.onload = () => { if (!card.hidden) place(rect, full); };
-      card.appendChild(img);
+    // The figures a citation names (a JSON list): the book's pictures as
+    // data: URLs, or the lesson's drawn SVG. The card is placed again once
+    // a picture has its size.
+    let figures = [];
+    try { figures = pictures ? JSON.parse(pictures) : []; } catch (_) { figures = []; }
+    for (const fig of Array.isArray(figures) ? figures : []) {
+      if (typeof fig !== "string") continue;
+      if (fig.startsWith("data:image/")) {
+        const img = document.createElement("img");
+        img.className = "peek-img";
+        img.alt = "";
+        img.src = fig;
+        img.onload = () => { if (!card.hidden) place(rect, full); };
+        card.appendChild(img);
+      } else if (fig.trimStart().startsWith("<svg")) {
+        // Lesson content from the app's own pack, styled like its lesson figure.
+        const box = document.createElement("div");
+        box.className = "peek-svg ls-fig-svg";
+        box.dir = "ltr";
+        box.innerHTML = fig;
+        card.appendChild(box);
+      }
     }
     const body = document.createElement("span");
     body.className = "peek-text";
@@ -139,7 +152,7 @@
     if (el && el.dataset.peek) {
       if (state.shownFor === el) return;
       state.shownFor = el;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), el.classList.contains("inline-ref") || el.classList.contains("page"), el.dataset.peekImg || "");
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), el.classList.contains("inline-ref") || el.classList.contains("page"), el.dataset.peekFigs || "");
       return;
     }
     const hit = wordAt(x, y);
@@ -185,7 +198,7 @@
       if (previous === el) return hide();
       state.shownFor = el;
       pinned = true;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), Boolean(inline) || el.classList.contains("inline-ref"), el.dataset.peekImg || "");
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), Boolean(inline) || el.classList.contains("inline-ref"), el.dataset.peekFigs || "");
       return;
     }
     const hit = wordAt(e.clientX, e.clientY);

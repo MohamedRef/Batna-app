@@ -298,17 +298,18 @@ function hoverHarness() {
   };
 }
 
-test('a citation that names a figure shows its pictures above the words', () => {
+test('a citation that names a figure shows its figures above the words', () => {
   const h = hoverHarness();
-  h.chip.dataset.peekImg = 'data:image/webp;base64,AAA data:image/webp;base64,BBB javascript:x';
+  h.chip.dataset.peekFigs = JSON.stringify(['data:image/webp;base64,AAA', '<svg viewBox="0 0 1 1"></svg>', 'javascript:x']);
   h.tapChip();
-  const pics = h.card.children.filter((c) => c.className === 'peek-img');
-  assert.deepEqual(pics.map((p) => p.src), ['data:image/webp;base64,AAA', 'data:image/webp;base64,BBB']);
-  assert.equal(h.card.children[2].className, 'peek-text', 'the words follow the pictures');
+  const kinds = h.card.children.map((c) => c.className);
+  assert.deepEqual(kinds, ['peek-img', 'peek-svg ls-fig-svg', 'peek-text'], 'pictures, then drawn figures, then the words');
+  assert.equal(h.card.children[0].src, 'data:image/webp;base64,AAA');
+  assert.equal(h.card.children[1].innerHTML, '<svg viewBox="0 0 1 1"></svg>');
   h.fire('pointerdown', { target: h.outside, pointerType: 'touch' });
-  delete h.chip.dataset.peekImg;
+  h.chip.dataset.peekFigs = 'not json';
   h.tapChip();
-  assert.equal(h.card.children[0].className, 'peek-text', 'a plain citation has no picture');
+  assert.equal(h.card.children[0].className, 'peek-text', 'a broken list shows the words alone');
 });
 
 test('a book quote stays open while a finger scrolls it, then closes a little after', () => {

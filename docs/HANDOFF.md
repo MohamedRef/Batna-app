@@ -1051,7 +1051,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows that page's lesson pictures (up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-img` in `hover.js`; Mohamed).
+- 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows the lesson figures for that page (the book crops, else the drawn SVGs; up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-figs` in `hover.js`; Mohamed).
 - 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).
 - 2026-12-01. the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.
 - 2026-12-01. The page quote card's scroll linger only extends a countdown a finger or pen release started (`lingering` in `hover.js`), so a mouse wheel over a hovered or pinned card never closes it (Gitar on #1546).

@@ -2470,9 +2470,18 @@ items:
   - "Correct. The diagnosis of acute pancreatitis needs 2 of 3 criteria: typical pain, amylase or lipase > 3 × ULN, and imaging findings (p278). Her pain and a lipase of 4 × ULN already make 2, so a normal-looking pancreas on ultrasound does not matter."
   - "Wrong here: either enzyme above 3 × ULN is enough, so amylase adds nothing (p278). It would help only if lipase were not available."
   - "Wrong here: MRCP looks for the cause (a duct stone), not for the diagnosis. It would be used if a CBD stone were suspected without cholangitis (p291)."
-  - "Wrong here: CRP is a severity marker (≥ 150 mg/l on day 3), not a diagnostic criterion (p280)."
+  - "Wrong here: CRP ≥ 150 mg/l on day 3 predicts severe disease (p280); it is not one of the three diagnostic criteria. It would be the answer to 'which test predicts a severe course?'."
   - "Wrong here: contrast CT is needed only when the diagnosis is uncertain or the patient fails to improve in 48–72 h (p282). It would be right if her pain were typical but her enzymes were normal."
-  objective: "Acute pancreatitis needs 2 of 3: typical pain, amylase or lipase > 3 × ULN, typical imaging."
+  explanation:
+  - "The book diagnoses acute pancreatitis with **2 of 3 criteria** (p278):"
+  - table:
+      columns: ["Criterion", "This patient"]
+      rows:
+      - ["Typical pain: sudden, epigastric, radiating to the back", "**Yes**"]
+      - ["Amylase and/or lipase **> 3× ULN**", "**Lipase 4× ULN**"]
+      - ["Characteristic imaging findings", "Not needed (pancreas looks normal on ultrasound)"]
+  - "Two criteria are met, so the diagnosis is made. Imaging is the third criterion only for when pain or enzymes are missing; early ultrasound and even CT often look normal before oedema and collections develop (p281). Her ultrasound has done its real job: finding **gallstones**, the cause."
+  objective: "Acute pancreatitis is diagnosed by 2 of 3: typical pain, amylase or lipase > 3× ULN, or typical imaging; pain plus enzymes needs no imaging."
   src:
     page: 278
     quote: "The diagnosis of AP requires the presence of 2/3 of the following criteria: Clinical: Abdominal pain consistent with the disease,"
@@ -2494,10 +2503,13 @@ items:
   why:
   - "Wrong here: amylase rises early, within hours of onset, and falls within days (p279). A late rise is not why it is normal here."
   - "Correct. The book notes that amylase may be normal in alcohol-induced pancreatitis, hypertriglyceridaemia and acute-on-chronic disease (p279). Lipase or imaging is then used to confirm the diagnosis."
-  - "Wrong here: renal impairment raises amylase, because it is cleared by the kidney (p279)."
+  - "Wrong here: a low eGFR raises amylase, because the kidney clears it (p279), so it cannot explain a normal value. It would explain a high amylase without pancreatitis."
   - "Wrong here: a normal amylase does not exclude pancreatitis; it can be normal on admission in about 20% (p279)."
-  - "Wrong here: macroamylasemia gives a falsely high amylase, not a normal one (p279)."
-  objective: "Amylase may be normal in alcoholic pancreatitis, hypertriglyceridaemia and acute-on-chronic disease."
+  - "Wrong here: macroamylasaemia gives a falsely high amylase, because the large complex is not filtered (p279). It would explain a high amylase in a patient with no pancreatitis."
+  explanation:
+  - "Amylase rises within about 4 hours, normalises in 3–5 days and is normal on admission in about 20% (p279). The book names three settings where it **may stay normal despite pancreatitis**: **alcohol-induced AP**, **hypertriglyceridaemia** and **acute-on-chronic pancreatitis** (p279). In long-standing alcohol damage the fibrosed gland has less acinar tissue left to release enzymes."
+  - "So a heavy drinker with typical pain and a normal amylase still needs lipase, which is more specific and stays up longer (p280), or imaging to complete 2 of 3 criteria. Low eGFR and macroamylasaemia push amylase **up**, not down (p279)."
+  objective: "Amylase can be normal in alcoholic pancreatitis, hypertriglyceridaemia and acute-on-chronic disease; confirm with lipase or imaging."
   src:
     page: 279
     quote: "It may be normal in: Alcohol-induced AP Hypertriglyceridemia. Acute on chronic pancreatitis."
@@ -2516,11 +2528,21 @@ items:
   answer: 3
   why:
   - "Wrong here: a hematocrit above 44% is a risk factor for pancreatic necrosis (p280), so it does help judge severity."
-  - "Wrong here: CRP ≥ 150 mg/l on day 3 predicts severe disease (p280)."
-  - "Wrong here: blood urea > 20 mg/dl is an independent predictor of mortality (p280)."
+  - "Wrong here: CRP ≥ 150 mg/l on day 3 predicts severe AP with 90% sensitivity and specificity (p280). It does have a role in severity."
+  - "Wrong here: urea > 20 mg/dl is an independent predictor of mortality (p280), and lowering it is a goal of fluid therapy (p289). It does help."
   - "Correct. The book states that neither amylase nor lipase has a role in prognosis, severity or follow-up (p280). Their level does not track how sick the patient is."
-  - "Wrong here: procalcitonin ≥ 3.8 ng/ml predicts infected pancreatic necrosis (p280)."
-  objective: "Amylase and lipase diagnose AP but have no role in severity, prognosis or follow-up."
+  - "Wrong here: procalcitonin ≥ 3.8 ng/ml in the first 96 h predicts infected necrosis, and a low value argues against it (p280). It does help."
+  explanation:
+  - "Amylase and lipase answer **is it pancreatitis?**, not **how bad is it?**: the book says neither has any role in prognosis, severity or follow-up (p280). Their level reflects enzyme leak, not the inflammation or necrosis that drives outcome."
+  - table:
+      columns: ["Marker", "What it predicts (p280)"]
+      rows:
+      - ["CRP ≥ 150 mg/l on day 3", "Severe AP (90% sensitivity and specificity)"]
+      - ["Haematocrit > 44%", "Pancreatic necrosis (haemoconcentration)"]
+      - ["Urea > 20 mg/dl", "Mortality (independent predictor)"]
+      - ["Procalcitonin ≥ 3.8 ng/ml (first 96 h)", "Infected pancreatic necrosis"]
+      - ["**Amylase, lipase**", "**Diagnosis only**"]
+  objective: "Amylase and lipase diagnose acute pancreatitis but have no role in severity, prognosis or follow-up; use CRP, haematocrit, urea and procalcitonin."
   src:
     page: 280
     quote: "Neither amylase nor lipase has any role in prognosis , severity or follow up."
@@ -2541,11 +2563,14 @@ items:
   answer: 2
   why:
   - "Wrong here: genetic testing (PRSS1, SPINK1) is for patients under 30 with no cause and a family history (p280). It is not the first step."
-  - "Wrong here: routine CT on admission is not recommended (p282)."
+  - "Wrong here: routine CT on admission is not recommended (p281–282); she is young and the cause, not the diagnosis, is the question. CT would be right if she failed to improve in 48–72 h."
   - "Correct. Without gallstones or alcohol, the book's next tests are serum triglycerides and calcium (p280), looking for hypertriglyceridaemia and hypercalcaemia."
   - "Wrong here: IgG4 and ANA are not the book's first tests (p280). Autoimmune pancreatitis is considered later if the cause stays unclear."
-  - "Wrong here: diagnostic ERCP should be avoided (p280); it can itself cause pancreatitis."
-  objective: "In AP without gallstones or alcohol, check serum triglycerides and calcium."
+  - "Wrong here: ERCP is for treatment (cholangitis or an obstructed duct, p291), not for finding a cause, and it can itself cause pancreatitis (p277). It would be right for a stone with cholangitis."
+  explanation:
+  - "Gallstones (80%) and alcohol are the main causes of AP, so ultrasound and the drinking history come first (p277–278). When **both are negative**, the book's next step is **serum triglycerides and calcium** (p280): a triglyceride level **over 1000 mg/dl** is enough to be the cause, and hypercalcaemia activates trypsinogen inside the gland."
+  - "Further steps are kept for later: genetic testing for patients **under 30** with no cause and a **family history** (p280), EUS for **recurrent** idiopathic attacks (p283), and ERCP for treatment, not diagnosis."
+  objective: "In acute pancreatitis without gallstones or alcohol, measure serum triglycerides (> 1000 mg/dl is causal) and calcium next."
   src:
     page: 280
     quote: "In the absence of gallstones or a significant history of alcohol use, serum triglyceride and calcium levels should be measured. Serum triglyceride levels over 1000 mg/dl indicate it as the etiology."
@@ -2563,12 +2588,21 @@ items:
   - "Confirming the diagnosis, as his lipase is 5 × ULN"
   answer: 3
   why:
-  - "Wrong here: a BISAP score is not an indication for CT in the book (p282)."
+  - "Wrong here: BISAP grades severity (≥ 2 predicts a severe course, p288) and is not an ACG indication for CT (p282). CT would be needed if a severe patient failed to improve in 48–72 h."
   - "Wrong here: early routine CT for severity is not recommended, and contrast can worsen ischemia and kidney injury before resuscitation (p282)."
-  - "Wrong here: amylase has no role in follow-up, and CT does not monitor it (p280)."
+  - "Wrong here: amylase has no role in follow-up (p280), and CT is not used to track it. Neither would change his management."
   - "Correct. The ACG indications for contrast CT are an uncertain diagnosis, failure to improve within 48–72 h, and age > 40 with no clear cause, looking for a pancreatic tumour (p282). He is 62 with no cause found."
-  - "Wrong here: the diagnosis is already clear with a lipase 5 × ULN and typical pain (p278)."
-  objective: "Contrast CT in AP: uncertain diagnosis, no improvement in 48–72 h, or age > 40 with no clear cause."
+  - "Wrong here: typical pain plus lipase 5× ULN already makes the diagnosis (p278). CT to confirm is for an uncertain diagnosis, for example typical pain with normal enzymes."
+  explanation:
+  - "Routine contrast CT is not recommended in AP: the diagnosis is usually clear, CT misses early changes, and contrast before resuscitation can worsen ischaemia, necrosis and AKI (p281–282). The ACG lists three indications (p282):"
+  - table:
+      columns: ["ACG indication for contrast CT", "This patient"]
+      rows:
+      - ["Uncertain diagnosis", "No: the diagnosis is clear"]
+      - ["No improvement within 48–72 h", "No: improving on day 2"]
+      - ["**Age > 40 with no clear cause (tumour?)**", "**Yes: 62, no gallstones, no alcohol**"]
+  - "A small pancreatic tumour can obstruct the duct and present as 'idiopathic' pancreatitis; the book says to suspect cancer when AP presents after 40 (p278)."
+  objective: "Contrast CT in AP is for an uncertain diagnosis, no improvement in 48–72 h, or age > 40 with no clear cause (to look for a tumour)."
   src:
     page: 282
     quote: "Patient > 40 years old ( pancreatic tumor ?) when no clear cause identified"
@@ -2588,10 +2622,13 @@ items:
   why:
   - "Correct. In pregnancy, contrast allergy or renal insufficiency, a T2-weighted MRI without gadolinium can diagnose necrosis (p283). It avoids radiation and contrast."
   - "Wrong here: contrast CT gives radiation and iodinated contrast; MRI can answer the question (p283). CT would be right in a non-pregnant patient with normal kidneys."
-  - "Wrong here: a plain film cannot show necrosis."
-  - "Wrong here: the book specifies MRI without gadolinium in pregnancy (p283)."
-  - "Wrong here: ERCP is invasive and is not a test for necrosis (p291)."
-  objective: "Use non-contrast T2 MRI to look for necrosis in pregnancy or renal failure."
+  - "Wrong here: a plain film cannot show pancreatic necrosis; it only shows gas, obstruction or calcification. It would be useful for suspected perforation, not necrosis."
+  - "Wrong here: the book specifies T2-weighted MRI without gadolinium in pregnancy (p283), and gadolinium is avoided in pregnancy (L14, p267). Contrast MRI would be fine outside pregnancy with normal kidneys."
+  - "Wrong here: ERCP is an invasive therapeutic procedure for duct stones and cholangitis (p291), not an imaging test for necrosis. It would be right for gallstone pancreatitis with cholangitis."
+  explanation:
+  - "She has failed to improve, so imaging for necrosis is indicated, but **pregnancy** rules out the usual contrast CT (radiation and iodinated contrast). The book's alternative in **pregnancy, contrast allergy or renal insufficiency** is **T2-weighted MRI without gadolinium**, which can show pancreatic necrosis, though it is less sensitive to gas (p283)."
+  - "Gadolinium is avoided in pregnancy because it crosses the placenta; the pregnancy section of the course also allows MRI without gadolinium in the second and third trimesters (L14, p267)."
+  objective: "In pregnancy, contrast allergy or renal failure, use T2-weighted MRI without gadolinium to look for pancreatic necrosis."
   src:
     page: 283
     quote: "In patients with a contrast allergy / renal insufficiency / pregnant female  T2-weighted images without gadolinium contrast can diagnose pancreatic necrosis (less sensitive to gas foci)"
@@ -2610,11 +2647,22 @@ items:
   answer: 0
   why:
   - "Correct. A single peripancreatic fluid collection is Balthazar grade D (3 points), and necrosis < 30% adds 2 points, so the CT severity index is 5 (p282)."
-  - "Wrong here: 3 is grade D alone, without the necrosis points (p282)."
-  - "Wrong here: necrosis scores 0, 2, 4 or 6; there is no 1-point necrosis score (p282)."
-  - "Wrong here: 6 would be grade E (two or more collections, 4 points) plus 2 for necrosis (p282)."
-  - "Wrong here: 7 would need 30–50% necrosis (4 points) with grade D (p282)."
-  objective: "Compute the CT severity index: Balthazar grade (0–4) plus necrosis score (0, 2, 4 or 6)."
+  - "Wrong here: 3 is grade D alone, with no necrosis (p282). It would be the answer for one collection with uniform enhancement."
+  - "Wrong here: necrosis scores 0, 2, 4 or 6 (p282), so 4 would need grade D with 1 necrosis point, which does not exist. Grade E (4) with no necrosis would also give 4."
+  - "Wrong here: 6 would be grade E (two or more collections, 4 points) plus 2 for necrosis < 30% (p282). It would fit two collections."
+  - "Wrong here: 7 would need 30–50% necrosis (4 points) with grade D (p282). It would fit a larger area of non-enhancement."
+  explanation:
+  - "The CT severity index adds two scores (p282):"
+  - table:
+      columns: ["Balthazar grade", "Points", "Necrosis", "Points"]
+      rows:
+      - ["A: normal pancreas", "0", "None", "0"]
+      - ["B: enlarged pancreas", "1", "**< 30%**", "**2**"]
+      - ["C: inflammation and/or peripancreatic fat", "2", "30–50%", "4"]
+      - ["**D: single peripancreatic fluid collection**", "**3**", "> 50%", "6"]
+      - ["E: ≥ 2 collections and/or retroperitoneal air", "4", "—", "—"]
+  - "Grade D (3) + necrosis < 30% (2) = **5**. A CTSI of 4–6 carries about 35% morbidity and 6% mortality (p282), and a CTSI ≥ 3 calls for a follow-up CT at 7–10 days (p283)."
+  objective: "CT severity index = Balthazar grade (0–4) + necrosis score (0, 2, 4, 6); one collection plus < 30% necrosis scores 5."
   src:
     page: 282
     quote: "CT severity index (Balthazar score):\n| CT grade | Grade score | Definition |\n|---|---|---|\n| A | 0 | Normal pancreas |\n| B | 1 | Pancreatic enlargement |\n| C | 2 | Pancreatic inflammation and/or peripancreatic fat |\n| D | 3 | Single peripancreatic fluid collection |\n| E | 4 | ≥ 2 fluid collections and/or retroperitoneal air |\n| % of necrosis | Necrosis score | Definition |\n| None | 0 | Uniform pancreatic enhancement |\n| < 30% | 2 | Non-enhancement of region(s) of gland equivalent in size of pancreatic |\n| 30–50% | 4 | Non-enhancement of 30–50% of the gland |\n| > 50% | 6 | Non-enhancement of over 50% of the gland |\n| CT Severity Index | Morbidity | Mortality |\n| 0–1 | 0 | 0 |\n| 2–3 | 8% | 3% |\n| 4–6 | 35% | 6% |\n| 7–10 | 92% | 17% |\nCT severity Index = grade score (0–4) + necrosis score (0–6)"
@@ -2635,11 +2683,20 @@ items:
   answer: 2
   why:
   - "Wrong here: severe AP needs organ failure persisting beyond 48 h (p285). His resolved within 36 h."
-  - "Wrong here: 'critical' is not a grade in the revised Atlanta classification (p285)."
+  - "Wrong here: 'critical' is not a grade in the revised Atlanta classification, which has mild, moderately severe and severe (p285). The book's term 'acute critical pancreatitis' appears only in its pain advice (p291)."
   - "Correct. In the revised Atlanta classification, organ failure that resolves within 48 h is transient, which makes the attack moderately severe (p285). The grade depends on how long organ failure lasts."
-  - "Wrong here: mild AP means no organ failure and no local or systemic complications (p285)."
-  - "Wrong here: Atlanta grading does not depend on Ranson's score (p285)."
-  objective: "Revised Atlanta: transient organ failure (< 48 h) = moderately severe; persistent (> 48 h) = severe."
+  - "Wrong here: mild AP means no organ failure at all and no complications (p285); he had shock and renal failure on day 1. It would be right if he had had neither."
+  - "Wrong here: Atlanta grading uses organ failure and complications, not Ranson's score (p285). Ranson's is a separate mortality score (p288)."
+  explanation:
+  - "The revised Atlanta classification grades AP by **organ failure and its duration**, plus local or systemic complications (p285):"
+  - table:
+      columns: ["Grade", "Criteria (p285)"]
+      rows:
+      - ["Mild", "No organ failure; no local or systemic complications"]
+      - ["**Moderately severe**", "**Organ failure that resolves within 48 h (transient)** and/or local or systemic complications without persistent organ failure"]
+      - ["Severe", "Persistent organ failure > 48 h (single or multiple)"]
+  - "His shock and renal failure **resolved by 36 hours**, so the organ failure was transient: moderately severe. Organ failure that outlasts 48 h marks an attack that is still driving systemic inflammation, and that is what raises mortality."
+  objective: "Revised Atlanta: transient organ failure (resolves < 48 h) = moderately severe AP; persistent organ failure (> 48 h) = severe."
   src:
     page: 285
     quote: "Atlanta Revised criteria 2012\n| Grade of severity | Criteria |\n|---|---|\n| Mild | No organ failure; No local or systemic complications |\n| Moderately severe | Organ failure that resolves within 48 h (transient organ failure) and/or Local or systemic complications without persistent organ failure |\n| Severe | Persistent organ failure (> 48 h): Single organ failure, Multiple organ failure |\nMild = interstitial AP, moderately severe and severe = necrotizing AP."
@@ -2660,11 +2717,22 @@ items:
   answer: 0
   why:
   - "Correct. BISAP gives one point each for BUN > 25 mg/dl, impaired mental status, SIRS, age > 60 and pleural effusion (p287). She has BUN 30, drowsiness and age 72, so 3 points, and a score ≥ 2 predicts severe AP, organ failure and mortality (p288)."
-  - "Wrong here: she has three positive items, and even 2 already means high risk (p288)."
-  - "Wrong here: 1 undercounts her urea, mental status and age."
-  - "Wrong here: SIRS is only one item; the total score sets the risk, and 3 is high (p288)."
-  - "Wrong here: 4 would need SIRS or a pleural effusion as well, and she has neither."
-  objective: "BISAP: BUN > 25, impaired mental status, SIRS, age > 60, pleural effusion; ≥ 2 predicts severe AP."
+  - "Wrong here: she has three positive items (BUN, mental status, age), and even a score of 2 already means high risk (p288). A score of 2 would fit only two of them."
+  - "Wrong here: a score of 1 misses two of her positive items (urea 30, GCS 14, age 72 give 3) (p287). It would fit a patient with only one of them."
+  - "Wrong here: SIRS is only one of five items; the total score sets the risk, and 3 is high (p288). No single item is required for a high score."
+  - "Wrong here: 4 would need SIRS or a pleural effusion as well, and she has neither (p287). It would fit the same patient with a pleural effusion."
+  explanation:
+  - "BISAP is a five-item bedside score, one point each (p287):"
+  - table:
+      columns: ["Item", "This patient"]
+      rows:
+      - ["**B**UN > 25 mg/dl", "**30: 1 point**"]
+      - ["**I**mpaired mental status (GCS < 15)", "**GCS 14: 1 point**"]
+      - ["**S**IRS", "Absent: 0"]
+      - ["**A**ge > 60", "**72: 1 point**"]
+      - ["**P**leural effusion", "Clear chest film: 0"]
+  - "Her total is **3**, and a BISAP of **2 or more** predicts severe AP, organ failure and mortality (p288). No single item is required; the total sets the risk."
+  objective: "BISAP gives 1 point each for BUN > 25, impaired mental status, SIRS, age > 60 and pleural effusion; a score ≥ 2 predicts severe AP."
   src:
     page: 287
     quote: "Bedside index of severity in acute pancreatitis (BISAP) score. This calculator evaluates the following Clinical Criteria:\n  BUN >25 mg/dL (8.9 mmol/L)\n  Impairment of mental status with a Glasgow coma score <15\n  SIRS (systemic inflammatory response syndrome)\n  Age >60 years old\n  Pleural effusion"
@@ -2684,12 +2752,24 @@ items:
   - "Calcium < 8 mg/dl"
   answer: 4
   why:
-  - "Wrong here: AST > 250 IU/L is an admission criterion (p288)."
-  - "Wrong here: age > 55 is an admission criterion (p288)."
-  - "Wrong here: LDH > 350 IU/L is an admission criterion (p288)."
-  - "Wrong here: WBC > 16,000/mm³ is an admission criterion (p288)."
+  - "Wrong here: AST > 250 IU/L is one of the five admission criteria (p288). It is on the list, so it cannot be the exception."
+  - "Wrong here: age > 55 is an admission criterion (p288). It is on the list, so it cannot be the exception."
+  - "Wrong here: LDH > 350 IU/L is an admission criterion (p288). It is on the list, so it cannot be the exception."
+  - "Wrong here: WBC > 16,000/mm³ is an admission criterion (p288). It is on the list, so it cannot be the exception."
   - "Correct. Serum calcium < 8 mg/dl is one of Ranson's 48-hour criteria, not an admission one (p288). The admission five are age, WBC, glucose, LDH and AST."
-  objective: "Ranson admission criteria: age, WBC, glucose, LDH, AST; calcium is a 48-hour criterion."
+  explanation:
+  - "Ranson's 11 criteria come in two sets (p288):"
+  - table:
+      columns: ["On admission", "Within 48 hours"]
+      rows:
+      - ["Age > 55", "Haematocrit fall > 10%"]
+      - ["WBC > 16,000", "BUN rise > 5"]
+      - ["Glucose > 200", "**Calcium < 8 mg/dl**"]
+      - ["LDH > 350", "Base deficit > 4"]
+      - ["AST > 250", "PaO2 < 60"]
+      - ["—", "Fluid sequestration > 6 L"]
+  - "The admission set (age, WBC, glucose, LDH, AST) measures the initial inflammatory hit; the 48-hour set measures its consequences, such as fluid loss and calcium falling as it is bound in fat necrosis (saponification). Mortality rises with the score: ≤ 2 points 0–3%, 3–4 15%, 5–6 40%, 7 or more nearly 100% (p288)."
+  objective: "Ranson admission criteria are age > 55, WBC > 16,000, glucose > 200, LDH > 350 and AST > 250; calcium < 8 belongs to the 48-hour set."
   src:
     page: 288
     quote: "Ranson's criteria.. 1 point for each:\nOn admission:\n  Patient older than 55\n  WBC > 16,000\n  Serum glucose >200\n  Serum lactate dehydrogenase >350\n  Aspartate aminotransferase > 250\nDuring initial 48 hours after admission:\n  10% decrease in Hct\n  BUN increase > 5\n  Serum calcium < 8\n  Base deficit > 4\n  PaO2 < 60\n  Estimated fluid sequestration > 6 liters\n≤ 2 points: Mortality 0% to 3%\n3 to 4 points: 15%\n5 to 6 points: 40%\n7 to 11: nearly 100%"
@@ -2714,7 +2794,15 @@ items:
   - "Wrong here: acute peripancreatic fluid collections are non-encapsulated and occur in the first 4 weeks (p286)."
   - "Correct. An encapsulated, fluid-only collection more than 4 weeks after interstitial oedematous pancreatitis is a pseudocyst, and an asymptomatic one needs no intervention (p286, p292)."
   - "Wrong here: walled-off necrosis follows necrotizing pancreatitis and contains necrotic material (p286)."
-  objective: "A pseudocyst is an encapsulated fluid-only collection after 4 weeks; asymptomatic ones need no treatment."
+  explanation:
+  - "The book names collections by **type of pancreatitis** and **time** (p286):"
+  - table:
+      columns: ["Type of AP", "First 4 weeks (no wall)", "After 4 weeks (encapsulated)"]
+      rows:
+      - ["Interstitial oedematous AP", "Acute peripancreatic fluid collection", "**Pseudocyst**: fluid only"]
+      - ["Necrotising AP", "Acute necrotic collection", "Walled-off necrosis: necrotic material"]
+  - "At **6 weeks** after **interstitial** pancreatitis, a round, **encapsulated, fluid-only** collection is a pseudocyst. Its wall is granulation tissue with no lining (p303). The book does not treat **asymptomatic** pseudocysts (p292); drainage, usually EUS-guided, is for symptomatic or growing ones beyond 4 weeks (p292, p303)."
+  objective: "An encapsulated, fluid-only collection > 4 weeks after interstitial pancreatitis is a pseudocyst; if asymptomatic, it is followed, not drained."
   src:
     page: 286
     quote: "Acute peripancreatic fluid collections : first 4 wk: non-encapsulated, contains fluids. Pseudocysts: develop after 4 weeks; encapsulated fluid collections."
@@ -2737,9 +2825,18 @@ items:
   - "Wrong here: 1.5 ml/kg/h is the cap for patients without hypovolaemia (p289), and she is dry and tachycardic."
   - "Wrong here: large volumes of normal saline cause hyperchloraemic acidosis and are linked to compartment syndrome (p289); the ACG prefers moderate, goal-directed fluids."
   - "Correct. The ACG guideline gives hypovolaemic patients a bolus of 10 ml/kg, with lactated Ringer's preferred, and reassesses fluid needs every 6 h for 48 h (p289). The goal is to lower the BUN and keep organs perfused."
-  - "Wrong here: albumin is not part of the recommendation (p289)."
-  - "Wrong here: she is hypovolaemic and needs fluid (p289)."
-  objective: "ACG fluids in AP: 10 ml/kg bolus if hypovolaemic (lactated Ringer's), else ≤ 1.5 ml/kg/h; reassess every 6 h."
+  - "Wrong here: albumin is not part of the ACG recommendation, which uses crystalloid, preferably lactated Ringer's (p289). Albumin would be considered in other settings, such as large-volume paracentesis."
+  - "Wrong here: she is hypovolaemic and needs a bolus (p289). Compartment syndrome is linked to large volumes of normal saline, which is why the ACG prefers moderate, reassessed fluids, not restriction."
+  explanation:
+  - "The ACG fluid plan in the book (p289):"
+  - table:
+      columns: ["Situation", "Fluids"]
+      rows:
+      - ["No hypovolaemia", "No more than 1.5 ml/kg/h"]
+      - ["**Hypovolaemia**", "**Bolus 10 ml/kg** (usually 3–4 L in the first 24 h)"]
+      - ["All", "Benefit is greatest in the first 12–24 h; reassess every 6 h for 48 h; aim to lower BUN and keep organs perfused"]
+  - "She is **tachycardic, dry and haemoconcentrated** (rising haematocrit, a necrosis risk factor, p280), so she is hypovolaemic: 600 ml bolus, then reassess. The book prefers **lactated Ringer's**: it is balanced, its calcium binds free fatty acids, and lactate is anti-inflammatory, while large saline volumes cause hyperchloraemic acidosis, kidney injury and compartment syndrome (p289)."
+  objective: "ACG fluids in AP: a 10 ml/kg bolus (lactated Ringer's) if hypovolaemic, otherwise ≤ 1.5 ml/kg/h, reassessed every 6 h for 48 h."
   src:
     page: 289
     quote: "Patients with no evidence of hypovolemia no more than 1.5 ml/kg/h. Patients with hypovolemia  a bolus of 10 ml/kg (usually 3 – 4 L the first 24 hours)."
@@ -2759,12 +2856,15 @@ items:
   - Start antifungal prophylaxis
   answer: 1
   why:
-  - "Wrong here: antibiotic prophylaxis is not recommended in severe AP (p289)."
+  - "Wrong here: routine antibiotic prophylaxis is not recommended in severe AP (p289). A carbapenem would be right for suspected infected necrosis after 7–10 days (p290)."
   - "Correct. The book states that routine antibiotic prophylaxis in severe AP is not recommended (p289). Antibiotics are kept for suspected infected necrosis or extra-pancreatic infection."
   - "Wrong here: routine CT-guided FNA is no longer needed (p290), and there is no suspected infection."
-  - "Wrong here: quinolones penetrate well but there is nothing to treat (p290)."
-  - "Wrong here: routine antifungals are not recommended (p290)."
-  objective: "Do not give prophylactic antibiotics in severe acute pancreatitis."
+  - "Wrong here: quinolones penetrate the pancreas but meet high resistance, and there is no infection to treat (p290). An antibiotic would be right only for suspected infection."
+  - "Wrong here: routine antifungals are not recommended (p290). They would be given only for a proven fungal infection."
+  explanation:
+  - "Early AP causes fever, tachycardia, tachypnoea and leucocytosis from SIRS, which can look like sepsis without any infection (p290). Prophylaxis has not been shown to prevent infected necrosis, so the book does **not recommend routine antibiotic prophylaxis** in severe AP, nor routine antifungals (p289–290)."
+  - "Antibiotics are given for a real or suspected infection: extra-pancreatic infection (cholangitis, UTI, bacteraemia) or infected necrosis, suspected when the patient deteriorates or fails to improve after 7–10 days (p290). A high BISAP on day 1 predicts severity, not infection."
+  objective: "Do not give prophylactic antibiotics or antifungals in severe acute pancreatitis; treat only suspected or proven infection."
   src:
     page: 289
     quote: "Routine antibiotic prophylaxis in SAP is not recommended."
@@ -2786,8 +2886,19 @@ items:
   - "Wrong here: early open surgery is avoided; if needed, minimally invasive necrosectomy is used later (p292)."
   - "Wrong here: routine CT-guided FNA is no longer needed; antibiotics are started on clinical grounds (p290)."
   - "Wrong here: when infection is suspected, antibiotics are given while the source is looked for (p290)."
-  - "Wrong here: routine antifungals are not recommended (p290)."
-  objective: "Suspected infected necrosis: start a carbapenem and delay drainage beyond 4 weeks if stable."
+  - "Wrong here: routine antifungals are not recommended (p290), and suspected infected necrosis is bacterial until proven otherwise. Antifungals would be added only for a proven fungal infection."
+  explanation:
+  - "Infected necrosis is suspected when a patient **deteriorates or fails to improve after 7–10 days** (p290); a procalcitonin ≥ 3.8 ng/ml supports it (p280). The book's plan:"
+  - table:
+      columns: ["Step", "Book's advice (p290, p292)"]
+      rows:
+      - ["Confirm?", "Routine CT-guided FNA no longer needed; start antibiotics on clinical grounds"]
+      - ["Antibiotic", "One that penetrates the pancreas: **carbapenems** (good penetration, high efficacy); quinolones penetrate but meet resistance; metronidazole for anaerobes"]
+      - ["Duration", "About 30 days before deciding on intervention; most improve without surgery"]
+      - ["Drainage if stable", "**Delay, preferably > 4 weeks**, until the necrosis is walled off"]
+      - ["If intervention needed", "Minimally invasive necrosectomy"]
+  - "Day 12, fever, worsening and procalcitonin 5 in a **stable** patient: start a carbapenem and wait for the collection to wall off before any drainage."
+  objective: "Suspected infected necrosis (worsening after 7–10 days): start a pancreas-penetrating antibiotic such as a carbapenem and delay drainage beyond 4 weeks if stable."
   src:
     page: 290
     quote: "In these patients, use of antibiotics which penetrate the pancreatic tissues, is recommended for 30 days before deciding surgical intervention (most of cases improve with no need for surgery).\nQuinolones: good penetration, high resistance.\nCarbapenems: good penetration, high efficacy.\nMetronidazole: for anaerobes."
@@ -2807,11 +2918,20 @@ items:
   answer: 2
   why:
   - "Wrong here: parenteral nutrition is avoided unless the enteral route is not available or tolerated (p291)."
-  - "Wrong here: nasojejunal feeding works, but the book says nasogastric is now preferred (p291)."
+  - "Wrong here: nasojejunal feeding works, but the book now prefers nasogastric delivery (p291). Nasojejunal would be used if nasogastric feeding were not tolerated."
   - "Correct. In severe AP enteral nutrition starts within 24–72 h to prevent infection and gut failure, and nasogastric delivery is now preferred over nasojejunal (p290-291)."
-  - "Wrong here: oral feeding is for mild AP without nausea, vomiting or pain (p290)."
-  - "Wrong here: amylase does not guide feeding, and early feeding is recommended (p290)."
-  objective: "Severe AP: early enteral feeding within 24–72 h, nasogastric preferred."
+  - "Wrong here: oral low-fat feeding is for mild AP once there is no nausea, vomiting or pain (p290); this patient cannot eat. It would be right for a mild attack."
+  - "Wrong here: amylase does not guide feeding (p280), and early enteral feeding is recommended within 24–72 h (p290). Waiting starves the gut and raises infection risk."
+  explanation:
+  - "Feeding depends on severity (p290–291):"
+  - table:
+      columns: ["Situation", "Nutrition (p290–291)"]
+      rows:
+      - ["Mild AP", "Oral low-fat solid diet as soon as there is no nausea, vomiting or pain"]
+      - ["**Severe AP**", "**Enteral feeding within 24–72 h; nasogastric now preferred over nasojejunal**"]
+      - ["Enteral route not available or not tolerated", "Parenteral nutrition"]
+  - "Keeping the gut fed protects the mucosal barrier, so fewer gut bacteria cross into the necrotic pancreas; that is why the book gives enteral feeding to **prevent infections and gut failure** (p290). Nasogastric feeding works as well as nasojejunal and is easier to place, which is the newly changed recommendation (p291)."
+  objective: "In severe acute pancreatitis start enteral feeding within 24–72 h, by nasogastric tube in preference to nasojejunal; avoid parenteral nutrition."
   src:
     page: 291
     quote: "Nasogastric is preferred than nasojejunal delivery of enteral feeding (newly changed)"
@@ -2829,12 +2949,21 @@ items:
   - Cholecystectomy within 24 hours
   answer: 1
   why:
-  - "Wrong here: MRCP or EUS is for a suspected CBD stone without cholangitis or jaundice (p291)."
-  - "Correct. Gallstone pancreatitis with cholangitis needs ERCP within 24 h (p291)."
-  - "Wrong here: EUS is a screening tool for duct stones when there is no cholangitis (p291)."
-  - "Wrong here: delaying ERCP in cholangitis is wrong (p291)."
+  - "Wrong here: MRCP or EUS is for a suspected CBD stone without cholangitis or jaundice (p291); cholangitis needs drainage now. MRCP would be right for a stable patient with a dilated duct and no fever."
+  - "Correct. Fever, jaundice and right upper quadrant pain in gallstone pancreatitis are cholangitis, and the book gives ERCP within 24 h (p291). Only drainage of the infected, obstructed duct controls it."
+  - "Wrong here: EUS screens for duct stones when there is no cholangitis or jaundice (p291). It would be right for suspected choledocholithiasis without infection."
+  - "Wrong here: cholangitis needs ERCP within 24 h (p291); antibiotics alone leave infected bile under pressure. Delayed ERCP would fit a patient whose duct stone was found after recovery."
   - "Wrong here: cholecystectomy comes later, before discharge in mild AP (p292). It does not clear the duct."
-  objective: "Gallstone AP with cholangitis needs ERCP within 24 hours."
+  explanation:
+  - "The book's ERCP rules in gallstone pancreatitis depend on whether the bile duct is infected or blocked (p291):"
+  - table:
+      columns: ["Situation", "Action (p291)"]
+      rows:
+      - ["**With cholangitis**", "**ERCP within 24 h**"]
+      - ["CBD obstruction with a progressively rising bilirubin", "ERCP"]
+      - ["Suspected CBD stone, no cholangitis or jaundice", "MRCP or EUS first, not ERCP"]
+  - "Fever, jaundice and right upper quadrant pain are cholangitis: infected bile under pressure behind a stone. Only drainage relieves it, so ERCP is done within 24 hours with antibiotics; imaging first would delay the treatment."
+  objective: "Gallstone pancreatitis with cholangitis needs ERCP within 24 hours; without cholangitis or jaundice, screen for a duct stone with MRCP or EUS."
   src:
     page: 291
     quote: "Role of ERCP: Recommendations:\n  5. We suggest medical therapy over early (within the first 72 hours) ERCP in acute biliary pancreatitis without cholangitis (conditional recommendation, low quality of evidence).\n  In patients with AP complicated by cholangitis, early ERCP within the first 24 hours has been shown to decrease morbidity and mortality.\n  In the absence of cholangitis and/or jaundice, if a CBD stone is suspected, MRCP or EUS should be used to screen for the presence of CBD stones before the use of ERCP, and diagnostic ERCP should be avoided."
@@ -2855,11 +2984,21 @@ items:
   answer: 3
   why:
   - "Wrong here: pre-procedure IV hydration lowers the risk (p292), so keeping the patient dry is the opposite."
-  - "Wrong here: antibiotics are not on the book's list (p292)."
-  - "Wrong here: octreotide is not on the book's list (p292)."
+  - "Wrong here: antibiotics are not among the book's four measures against post-ERCP pancreatitis (p292). They would be given for cholangitis."
+  - "Wrong here: octreotide is not among the book's four measures (p292). The proven drug measure in the book is rectal indomethacin."
   - "Correct. The book's four measures to reduce post-ERCP pancreatitis are rectal indomethacin, guidewire rather than contrast cannulation, pre-procedure IV hydration and a prophylactic pancreatic duct stent (p292)."
-  - "Wrong here: guidewire cannulation is preferred over contrast-guided cannulation (p292)."
-  objective: "Reduce post-ERCP pancreatitis with rectal indomethacin, guidewire cannulation, IV hydration and a PD stent."
+  - "Wrong here: the book prefers guidewire cannulation to contrast-guided cannulation (p292), because injecting contrast into the pancreatic duct raises the risk. The option names the method to avoid."
+  explanation:
+  - "ERCP is itself a cause of AP (p277). The book lists four measures to reduce post-ERCP pancreatitis (p292):"
+  - table:
+      columns: ["Measure", "Why it helps"]
+      rows:
+      - ["**Rectal indomethacin**", "NSAID that damps the inflammatory cascade started by duct trauma"]
+      - ["Guidewire cannulation (not contrast-guided)", "Less contrast injected into, and less pressure on, the pancreatic duct"]
+      - ["Pre-procedure IV hydration", "Keeps pancreatic perfusion"]
+      - ["Prophylactic pancreatic duct stent", "Keeps the duct draining if the papilla swells"]
+  - "For high-risk patients the book pairs a PD stent with rectal indomethacin (p291). Antibiotics and octreotide are not on its list."
+  objective: "Prevent post-ERCP pancreatitis with rectal indomethacin, guidewire cannulation, pre-procedure IV hydration and a prophylactic pancreatic duct stent."
   src:
     page: 292
     quote: "How to reduce the risk of PEP ?\n1- Rectal indomethacin\n2- Guidewire cannulation rather than contrast guided cannulation\n3- Pre-procedure IV fluid hydration\n4- Prophylactic PD stenting."
@@ -2877,11 +3016,19 @@ items:
   answer: 3
   why:
   - "Wrong here: the gallbladder stones remain a cause of recurrence even when the duct is clear (p292)."
-  - "Wrong here: the book removes the gallbladder to prevent a recurrence, not after one (p292)."
-  - "Wrong here: delay is the rule for necrotizing biliary AP, not mild (p292)."
+  - "Wrong here: the book removes the gallbladder to prevent a recurrence, not after one (p292). Waiting exposes her to a second, possibly severe, attack."
+  - "Wrong here: delay is the rule for necrotising biliary AP, not mild (p292). A 6-week wait would fit a patient whose collections are still settling."
   - "Correct. In mild AP with gallbladder stones, the book advises cholecystectomy before discharge to prevent recurrence (p292)."
-  - "Wrong here: waiting for collections to settle is the rule in necrotizing biliary AP (p292)."
-  objective: "Mild gallstone pancreatitis: cholecystectomy before discharge."
+  - "Wrong here: waiting for collections to resolve or stabilise is the rule in necrotising biliary AP (p292). She had mild AP with no collections."
+  explanation:
+  - "After gallstone pancreatitis the stones in the gallbladder stay, and the next one can pass and cause another attack. The book's timing (p292):"
+  - table:
+      columns: ["Gallstone AP", "Cholecystectomy"]
+      rows:
+      - ["**Mild**", "**Before discharge**, to prevent recurrence"]
+      - ["Necrotising", "Deferred until inflammation subsides and collections resolve or stabilise, to avoid infecting them"]
+  - "She had mild AP and recovered in 4 days, so the gallbladder is removed in this admission."
+  objective: "After mild gallstone pancreatitis, remove the gallbladder before discharge; in necrotising biliary AP, defer it until the collections settle."
   src:
     page: 292
     quote: "In patients with mild AP with GB stones, cholecystectomy should be performed before discharge to prevent a recurrence of AP."
@@ -2905,8 +3052,11 @@ items:
   - "Wrong here: calcification does not indicate cancer, though chronic pancreatitis raises cancer risk."
   - "Wrong here: a serous cystadenoma may have a calcified central scar, but scattered calcification over the gland is chronic pancreatitis (p303)."
   - "Correct. Pancreatic calcification, seen in 25–59% of chronic pancreatitis, is pathognomonic on plain films (p295). With pain and steatorrhoea in a heavy drinker it settles the diagnosis."
-  - "Wrong here: pancreatic calcification is not a normal finding."
-  objective: "Pancreatic calcification on plain film is pathognomonic of chronic pancreatitis."
+  - "Wrong here: pancreatic calcification is not a normal or age-related finding; the book calls it pathognomonic of chronic pancreatitis (p295). Vascular calcification in the elderly can lie nearby but follows the arteries, not the gland."
+  explanation:
+  - "Chronic pancreatitis is recurrent inflammation with fibrosis, and in 70% the cause is alcohol (p292–293). Protein plugs in the damaged ducts calcify, so **pancreatic calcification** appears in **25–59%** of patients and is **pathognomonic** for chronic pancreatitis on plain films; it can be punctate or coarse, focal, segmental or diffuse (p295)."
+  - "With chronic pain, **steatorrhoea** (fat maldigestion from lost exocrine tissue, p297) and years of drinking, scattered calcification over the gland settles the diagnosis. Chronic pancreatitis does raise cancer risk (5–10%, p296), but calcification itself is not a sign of cancer."
+  objective: "Pancreatic calcification on plain film (25–59% of cases) is pathognomonic of chronic pancreatitis."
   src:
     page: 295
     quote: "Plain films:\n  Pancreatic calcifications are shown in 25-59% of patients.\n  This feature is pathognomonic for chronic pancreatitis.\n  Calcification is punctate or coarse, and it may have a focal, segmental, or diffuse distribution."
@@ -2929,9 +3079,12 @@ items:
   - "Correct. The guideline in the lecture recommends CT or MRI as first-line imaging for chronic pancreatitis (strong recommendation) (p294). EUS follows only if doubt remains."
   - "Wrong here: faecal elastase supports exocrine insufficiency but does not establish the diagnosis alone (p294)."
   - "Wrong here: function tests have low sensitivity and turn positive only after most of the gland is lost (p294)."
-  - "Wrong here: ERCP is sensitive but invasive and can cause pancreatitis or cholangitis (p294)."
-  - "Wrong here: EUS is used only if the diagnosis is still in doubt after CT or MRI (p294)."
-  objective: "CT or MRI is first-line imaging for suspected chronic pancreatitis."
+  - "Wrong here: ERCP is sensitive but invasive and can cause pancreatitis or cholangitis (p294), so it is not used to diagnose CP. It would be used to treat duct stones or strictures (p297)."
+  - "Wrong here: EUS is invasive and less specific, so it is used only if the diagnosis is still in doubt after CT or MRI (p294). It is the second step, not the first."
+  explanation:
+  - "The guideline in the lecture recommends **CT or MRI as first-line** diagnosis of chronic pancreatitis (strong recommendation): they show calcification, duct dilatation and atrophy without risk (p294). **EUS**, invasive and less specific, is used only if the diagnosis is still in question afterwards (p294)."
+  - "Function tests confirm insufficiency rather than make the diagnosis: exocrine tests turn positive only after more than 90% of the gland is lost, and faecal elastase-1 below 100 is the common one used today (p294)."
+  objective: "CT or MRI is the first-line test for suspected chronic pancreatitis; EUS only if doubt remains, and function tests are insensitive."
   src:
     page: 294
     quote: "1. We recommend computed tomography (CT) or MRI for the first-line diagnosis of CP. Either test should be the first choice for the diagnosis of CP. Endoscopic ultrasonography (EUS), because of its invasiveness and lack of specificity, should be used only if the diagnosis is in question after cross-sectional imaging is performed (strong recommendation, low quality of evidence)."
@@ -2953,10 +3106,13 @@ items:
   why:
   - "Wrong here: he does not drink, and chronic pancreatitis is less likely at his age with these features (p294)."
   - "Correct. The book warns that a non-drinker aged 60–70 with weight loss, pain and jaundice must have pancreatic cancer ruled out before chronic pancreatitis is accepted (p294)."
-  - "Wrong here: irritable bowel syndrome does not cause jaundice or a dilated duct."
-  - "Wrong here: a serous cystadenoma is usually asymptomatic with a honeycomb pattern (p303)."
+  - "Wrong here: irritable bowel syndrome is a functional disorder and never causes jaundice, weight loss or a dilated duct. It would fit a young patient with long-standing pain and normal tests."
+  - "Wrong here: a serous cystadenoma is usually asymptomatic, with a honeycomb pattern and a central scar (p303), not jaundice and a dilated duct. It would fit an incidental cyst in a woman in her 50s."
   - "Wrong here: annular pancreas is a congenital anomaly that usually presents in childhood (p276)."
-  objective: "In an older non-drinker with weight loss and jaundice, rule out pancreatic cancer before diagnosing chronic pancreatitis."
+  explanation:
+  - "Pancreatic cancer and chronic pancreatitis share jaundice, pain and weight loss (p294). The book's warning trio for **cancer** is **no alcohol history, age 60–70 and significant constitutional symptoms** (p294). Painless or painful jaundice with weight loss and a **dilated pancreatic duct** (a tumour in the head blocks it) is cancer until proven otherwise."
+  - "Ductal adenocarcinoma is 90% of pancreatic tumours and peaks in the 6th–7th decades (p298), so this man has every feature. Missing it in favour of 'chronic pancreatitis' loses the chance of resection."
+  objective: "In a non-drinker aged 60–70 with weight loss and jaundice, rule out pancreatic cancer before accepting chronic pancreatitis."
   src:
     page: 294
     quote: "Absent history of alcohol abuse, older age (60–70 years), and Significant constitutional symptoms → cancer"
@@ -2975,12 +3131,22 @@ items:
   - "Immediate Whipple resection, then adjuvant chemotherapy for the next 6 months"
   answer: 1
   why:
-  - "Wrong here: palliative chemotherapy is for metastatic disease (p300); he has none."
+  - "Wrong here: palliative chemotherapy is the plan for metastatic or locally advanced disease (p300); he has no metastases and no arterial contact. It would be right with liver metastases."
   - "Correct. Venous contact of 90–270° without occlusion and no arterial contact is borderline resectable, and the algorithm gives neoadjuvant chemotherapy or chemoradiotherapy, then surgery if suitable (p300)."
   - "Wrong here: palliation alone ignores a tumour that may become resectable (p300). It fits a frail patient or metastatic disease."
   - "Wrong here: distal pancreatectomy is for tumours of the body and tail (p299); this one is in the head."
-  - "Wrong here: upfront Whipple is for resectable disease with venous contact ≤ 90° (p300)."
-  objective: "Borderline resectable pancreatic cancer (venous contact 90–270°) gets neoadjuvant therapy before surgery."
+  - "Wrong here: upfront Whipple is for resectable disease, usually venous contact ≤ 90° (p300); 180° makes him borderline. It would be right for a head tumour with no vessel contact."
+  explanation:
+  - "The lecture's treatment plan sorts pancreatic cancer into three groups (p300):"
+  - table:
+      columns: ["Stage", "Plan (p300)"]
+      rows:
+      - ["Resectable", "Surgery → adjuvant chemotherapy"]
+      - ["**Borderline resectable**", "**Neoadjuvant chemotherapy or chemoradiotherapy → surgery if suitable**, or palliative chemotherapy"]
+      - ["Locally advanced", "Palliative chemotherapy (clinical trial preferred if performance status good)"]
+      - ["Metastatic", "Palliative chemotherapy"]
+  - "His head tumour has **180° contact with the SMV**, **no arterial contact** and **no metastases**. Venous contact between 90° and 270° without occlusion is the usual borderline definition: too close to the vein for a clean margin now, but treatment first may shrink it enough to operate."
+  objective: "Borderline resectable pancreatic cancer (venous contact 90–270°, no arterial contact, no metastases) gets neoadjuvant therapy, then surgery if suitable."
   src:
     page: 300
     quote: "Diagnosis of pancreatic cancer\n| Resectable | Borderline resectable | Advanced |\n|---|---|---|\n| Surgery → Adjuvant Chemotherapy | Neoadjuvant Chemotherapy or Chemoradiotherapy → Surgery (if suitable) or Palliative Chemotherapy | Local Advanced → (if PS good, clinical trial preferred) Palliative Chemotherapy; Metastatic → Palliative Chemotherapy |"
@@ -2998,12 +3164,15 @@ items:
   - Insulinoma
   answer: 4
   why:
-  - "Wrong here: VIPoma causes watery diarrhoea (p301)."
-  - "Wrong here: somatostatinoma does not cause hypoglycaemic attacks (p301)."
-  - "Wrong here: gastrinoma causes peptic ulcers (Zollinger-Ellison) (p301)."
-  - "Wrong here: glucagonoma causes hyperglycaemia, not hypoglycaemia (p301)."
+  - "Wrong here: VIPoma causes watery diarrhoea (p300), not hypoglycaemia. It would fit large-volume diarrhoea with low potassium."
+  - "Wrong here: somatostatinoma inhibits insulin release and does not cause hypoglycaemic attacks (p300). It would fit diabetes with gallstones and steatorrhoea."
+  - "Wrong here: gastrinoma causes Zollinger-Ellison syndrome, with severe peptic ulcers and diarrhoea (p301). It would fit refractory ulcers."
+  - "Wrong here: glucagonoma causes hyperglycaemia, not hypoglycaemia (p300). It would fit new diabetes with a rash and weight loss."
   - "Correct. Fasting neuroglycopenia, low glucose during an attack and relief with sugar is Whipple's triad, pointing to insulinoma, the commonest pancreatic endocrine tumour, from B-cells (p301)."
-  objective: "Whipple's triad points to insulinoma, the commonest pancreatic endocrine tumour."
+  explanation:
+  - "**Insulinoma**, from the islet **B-cells**, is the commonest pancreatic endocrine tumour; most are benign adenomas, 15% low-grade carcinomas (p301). It presents with **Whipple's triad**: symptoms of hypoglycaemia, a low glucose during the attack, and relief with glucose (p301)."
+  - "Insulin secretion continues during fasting, so attacks come when she has not eaten. Confusion is neuroglycopenia, and the sugary drink relieves it. Each of the other islet tumours has its own syndrome: gastrinoma ulcers, VIPoma watery diarrhoea, glucagonoma hyperglycaemia."
+  objective: "Whipple's triad (fasting hypoglycaemic symptoms, low glucose, relief with glucose) points to insulinoma, the commonest pancreatic endocrine tumour, from B-cells."
   src:
     page: 301
     quote: "Clinically presents by \"Whipple's tirade\" (symptomatic hypoglycemia, low glucose during attack and relieved by glucose)"
@@ -3021,12 +3190,23 @@ items:
   - It is the commonest pancreatic endocrine tumor
   answer: 3
   why:
-  - "Wrong here: gastrinoma is a non-beta islet cell tumour (p301); B-cells give insulinoma."
-  - "Wrong here: Whipple's triad is the presentation of insulinoma (p301)."
-  - "Wrong here: gastrinoma is associated with MEN 1, which fits his hyperparathyroidism (p301)."
+  - "Wrong here: gastrinoma is a non-beta islet cell tumour (p301); B-cells give insulinoma. It would be true of a tumour presenting with Whipple's triad."
+  - "Wrong here: Whipple's triad (fasting hypoglycaemia relieved by glucose) is the presentation of insulinoma (p301). It would fit fasting confusion with a low glucose."
+  - "Wrong here: gastrinoma is associated with MEN 1 (p301), which fits his hyperparathyroidism. The statement would be true of a sporadic insulinoma."
   - "Correct. Refractory ulcers with diarrhoea are gastrinoma, a non-beta islet tumour of which about 60% are malignant, associated with MEN 1 (p301)."
-  - "Wrong here: insulinoma, not gastrinoma, is the commonest pancreatic endocrine tumour (p301)."
-  objective: "Gastrinoma: non-beta islet tumour, about 60% malignant, associated with MEN 1."
+  - "Wrong here: insulinoma, not gastrinoma, is the commonest pancreatic endocrine tumour (p301). The statement would be true of insulinoma."
+  explanation:
+  - "Refractory duodenal ulcers with diarrhoea are **Zollinger-Ellison syndrome**: gastric acid hypersecretion, severe peptic ulceration and a **non-beta islet cell tumour**, the **gastrinoma** (p301). Diarrhoea follows because the acid load inactivates pancreatic enzymes and damages the small bowel."
+  - table:
+      columns: ["Feature", "Insulinoma", "Gastrinoma"]
+      rows:
+      - ["Cell", "B-cell", "**Non-beta islet cell**"]
+      - ["Frequency", "Commonest endocrine tumour", "Less common"]
+      - ["Malignant", "15%", "**About 60%**"]
+      - ["Presentation", "Whipple's triad", "Ulcers, diarrhoea, skin lesions"]
+      - ["MEN 1", "—", "**Associated**"]
+  - "His **hyperparathyroidism** with an islet tumour suggests MEN 1. The true statement is that most gastrinomas (60%) are malignant (p301)."
+  objective: "Gastrinoma is a non-beta islet tumour, about 60% malignant and linked to MEN 1; insulinoma is the commonest and usually benign."
   src:
     page: 301
     quote: "The majority (60%) of these tumors are malignant. Associated with (MEN 1) syndrome."
@@ -3044,12 +3224,15 @@ items:
   - "EUS-guided cystogastrostomy to drain it"
   answer: 2
   why:
-  - "Wrong here: resection is not needed for an asymptomatic serous cystic neoplasm (p303)."
-  - "Wrong here: the book still recommends surveillance (p303)."
+  - "Wrong here: an asymptomatic serous cystic neoplasm (0.1% malignant) is not resected (p303). Surgery would be right if it caused symptoms or grew beyond 4 cm (p308)."
+  - "Wrong here: the book still follows it every 6 months in the first year, then yearly (p303). Discharge without imaging would fit a simple retention cyst, not a neoplasm."
   - "Correct. A microcystic honeycomb lesion with a central scar and low CEA is a serous cystic neoplasm, with about 0.1% malignant potential; it is followed and operated on only if symptomatic (p303)."
-  - "Wrong here: total pancreatectomy is excessive for a benign lesion."
-  - "Wrong here: cystogastrostomy drains symptomatic pseudocysts (p292)."
-  objective: "Serous cystic neoplasm: very low malignant potential; follow up and operate only if symptomatic."
+  - "Wrong here: total pancreatectomy is excessive for a lesion with 0.1% malignant potential (p303). It belongs to diffuse main-duct IPMN, where recurrence is otherwise high (p309)."
+  - "Wrong here: EUS-guided cystogastrostomy drains symptomatic pseudocysts (p303), not neoplasms. It would be right for a symptomatic pseudocyst after pancreatitis."
+  explanation:
+  - "The **serous cystic neoplasm** (serous cystadenoma, 30% of pancreatic cystic lesions) is common in women in the 5th decade. Its imaging signature is a **microcystic honeycomb** pattern with a **central scar**, and its malignant potential is very low, **0.1%** (p303). Cyst fluid CEA is **low**, as in all non-mucinous cysts (p306)."
+  - "So the book does not operate unless it is **symptomatic**, and follows it every 6 months with MRI/EUS and CA19-9 in the first year, then yearly (p303); a larger cyst (> 4 cm) or symptoms lead to considering surgery (p308)."
+  objective: "A serous cystic neoplasm (honeycomb, central scar, low CEA) has about 0.1% malignant potential: follow it and operate only if symptomatic."
   src:
     page: 303
     quote: "No need for surgery except if SYMPTOMATIC Follow up / 6 m using MRI/EUS + CA19.9 for first year then yearly."
@@ -3069,12 +3252,22 @@ items:
   - "Solid pseudopapillary epithelial neoplasm"
   answer: 1
   why:
-  - "Wrong here: a pseudocyst has low CEA and no KRAS or GNAS mutation (p306)."
+  - "Wrong here: a pseudocyst has low CEA and no KRAS or GNAS mutation, though its amylase is high (p306). It would fit high amylase with low CEA after pancreatitis."
   - "Correct. High CEA marks a mucinous cyst, high amylase shows duct communication, and KRAS with GNAS mutations are typical of IPMN (p306)."
-  - "Wrong here: a serous cystic neoplasm has low CEA and low amylase (p306)."
+  - "Wrong here: a serous cystic neoplasm has low CEA, low amylase and no mutations (p306). It would fit a honeycomb cyst with bland fluid."
   - "Wrong here: a mucinous cystic neoplasm has high CEA but low amylase (no duct link) and is GNAS-negative (p306)."
   - "Wrong here: solid pseudopapillary neoplasm is not in the fluid table; it is a mixed solid-cystic mass in young women (p305)."
-  objective: "IPMN cyst fluid: high CEA, high amylase, KRAS and GNAS mutations."
+  explanation:
+  - "Cyst fluid separates the cystic lesions (p306):"
+  - table:
+      columns: ["Lesion", "CEA", "Amylase", "KRAS", "GNAS"]
+      rows:
+      - ["Pseudocyst", "Low", "High", "–", "–"]
+      - ["Serous cystic neoplasm", "Low", "Low", "–", "–"]
+      - ["Mucinous cystic neoplasm", "High", "Low", "+", "–"]
+      - ["**IPMN**", "**High**", "**High**", "**+**", "**+**"]
+  - "**High CEA** marks a mucin-producing cyst; **high amylase** shows that it communicates with the pancreatic duct, as an IPMN grows inside the duct system; **GNAS** separates IPMN from MCN. Only IPMN has all four."
+  objective: "IPMN cyst fluid shows high CEA, high amylase and both KRAS and GNAS mutations; MCN lacks the amylase and GNAS."
   src:
     page: 306
     quote: "Pancreatic cyst fluid analysis in each type of pancreatic cysts:\n| Type of PCL | CEA | Amylase | CA 19-9 | KRAS | GNAS |\n|---|---|---|---|---|---|\n| Pseudocysts | Low | High | High | – | – |\n| SCN | Low | Low | Variable | – | – |\n| MCN | High | Low | Variable | + | – |\n| IPMN | High | High | Variable | + | + |\nPCLs—pancreatic cystic lesions; SCN—serous cystic neoplasm; MCN—mucinous cystic neoplasm; IPMN—intraductal papillary mucinous neoplasm; CA—carbohydrate antigen; CEA—carcinoembryonic antigen."
@@ -3095,12 +3288,15 @@ items:
   - EUS-guided cystogastrostomy
   answer: 1
   why:
-  - "Wrong here: about 10–15% are malignant, so it is not left alone (p305)."
+  - "Wrong here: 10–15% of SPENs are malignant (p305), so it is not left alone. 'Benign, no follow-up' would fit a simple retention cyst."
   - "Correct. The book advises resecting all solid pseudopapillary neoplasms because of their malignant potential, with excellent outcomes (p305)."
-  - "Wrong here: chemotherapy is not the treatment (p305)."
-  - "Wrong here: surveillance is not advised for this tumour (p305)."
-  - "Wrong here: cystogastrostomy drains pseudocysts (p292)."
-  objective: "All solid pseudopapillary neoplasms are resected."
+  - "Wrong here: the book treats SPEN by resection, not chemotherapy (p305). Chemotherapy belongs to pancreatic adenocarcinoma."
+  - "Wrong here: surveillance is not advised for SPEN, which is always resected (p305). Yearly MRI would fit a small serous cystic neoplasm (p308)."
+  - "Wrong here: cystogastrostomy drains symptomatic pseudocysts (p303). It would be right for a pseudocyst causing obstruction."
+  explanation:
+  - "The **solid pseudopapillary neoplasm** affects young women (2nd–3rd decade) and is usually found by chance; small ones are solid and large ones mixed solid and cystic (p305). **10–15% are malignant**, yet outcomes after removal are excellent, with 5-year disease-specific survival above 98% (p305)."
+  - "Because of the malignant potential, the book's rule is simple: **all SPENs are resected** (p305, p307). EUS-guided biopsy from several sites is the diagnostic gold standard (p305), which she already has."
+  objective: "All solid pseudopapillary neoplasms are resected because 10–15% are malignant, with excellent survival afterwards."
   src:
     page: 305
     quote: "All SPENs should be surgically resected (malignant potential)."
@@ -3121,11 +3317,20 @@ items:
   answer: 0
   why:
   - "Correct. A main pancreatic duct ≥ 10 mm is an MRI high-risk stigma, and in a fit patient the plan is surgery with follow-up MRI (p308)."
-  - "Wrong here: yearly MRI is surveillance for cysts without worrisome features (p308)."
-  - "Wrong here: EUS is for worrisome features without high-risk stigmata (p308)."
-  - "Wrong here: a 6-month MRI is for cysts without worrisome features (p308)."
-  - "Wrong here: no further work-up applies only to patients who are not fit for surgery (p308)."
-  objective: "A main duct ≥ 10 mm is a high-risk stigma of a pancreatic cyst and calls for surgery in a fit patient."
+  - "Wrong here: yearly MRI is surveillance for cysts with no worrisome features or high-risk stigmata (p308). A 12 mm duct is a high-risk stigma."
+  - "Wrong here: EUS is used for worrisome features without high-risk stigmata (p308). It would be right for a 3 cm cyst with a normal duct."
+  - "Wrong here: a 6-month MRI is surveillance for low-risk cysts (p308). It would fit a small cyst with no worrisome features."
+  - "Wrong here: no further work-up applies only to patients who are not fit for surgery (p308). He is fit, so surgery is offered."
+  explanation:
+  - "The book's cyst algorithm escalates by risk (p308):"
+  - table:
+      columns: ["Finding", "Examples (p308)", "Action in a fit patient"]
+      rows:
+      - ["**High-risk stigmata**", "Jaundice, mural nodule ≥ 5 mm, **main duct ≥ 10 mm**, symptoms (pancreatitis, weight loss)", "**Surgery**, then follow-up MRI"]
+      - ["Worrisome features", "Cyst ≥ 3 cm, any mural nodule, enhancing wall, duct calibre change, raised CA19-9, growth > 1.5 mm", "EUS (± aspiration) to decide"]
+      - ["Neither", "—", "MRI surveillance"]
+  - "A **12 mm main duct** suggests main-duct IPMN, whose malignant potential is 40–70% (p304). In a surgically fit 66-year-old that is a high-risk stigma, so he goes to surgery without further staging."
+  objective: "A main pancreatic duct ≥ 10 mm is a high-risk stigma of a pancreatic cyst: send a fit patient to surgery."
   src:
     page: 308
     quote: "Additional risk data in cyst evaluation and risk for malignant transformation for decision making:\n| | |\n|---|---|\n| MRI Risk stigmata | Does the patient present with any high risk stigmata? Jaundice; Mural nodule ≥5mm; Main duct ≥10mm; Clinically symptomatic (e.g: pancreatitis, unintended weight loss) |\n| Are there worrisome features? | Concerning Presentation. Clinical Presentations: New onset or exacerbated diabetes; New onset or exacerbated depression. Imaging Results: Cyst ≥3cm; Mural nodule any size; Enhancing cyst walls; Pancreatic duct caliber change and distal pancreatic atrophy; Abnormal CA19-9; Cyst growth > 1.5 mm over serial studies |\n| EUS Risk stigmata | High Risk EUS Stigmata: Mural nodule >5mm; Main duct features; +cytology: suspicious or positive for malignancy |"
@@ -3147,10 +3352,13 @@ items:
   why:
   - "Wrong here: a common pancreatobiliary channel presents with recurrent pancreatitis, not a newborn double bubble (p276)."
   - "Wrong here: pancreas divisum is usually silent or causes recurrent pancreatitis in adults (p276)."
-  - "Wrong here: ectopic pancreas does not cause a double bubble (p276)."
+  - "Wrong here: ectopic pancreatic tissue in the stomach or bowel is usually silent, or causes bleeding or intussusception (p275), not a newborn double bubble. Resection would fit a symptomatic ectopic nodule."
   - "Correct. Annular pancreas encircles the second part of the duodenum, giving non-bilious vomiting and a double bubble in a newborn, often with Down syndrome; it is bypassed by duodenoduodenostomy (p276)."
   - "Wrong here: atresia distal to the ampulla usually gives bilious vomiting. Vomiting without bile places the block above the ampulla."
-  objective: "Annular pancreas: newborn non-bilious vomiting and a double bubble, treated by duodenoduodenostomy."
+  explanation:
+  - "In **annular pancreas** a ring of pancreatic tissue encircles the **second part of the duodenum** (D2) and can obstruct it; it is associated with other gut atresias and **Down syndrome** (p276). On an abdominal X-ray the dilated stomach and proximal duodenum give the **double bubble**."
+  - "The vomiting is **non-bilious** in the book (unlike duodenal atresia, which is usually bilious, p276). Treatment bypasses the ring with **duodenoduodenostomy** (p276); dividing the pancreatic ring is avoided because it risks a fistula."
+  objective: "Annular pancreas: a newborn (often with Down syndrome) with non-bilious vomiting and a double bubble, treated by duodenoduodenostomy."
   src:
     page: 276
     quote: "Non-bilious vomiting (in duodenal atresia, usually bilious vomiting) Diagnosed by X ray abdomen (double bubble sign….CT, EUS. Treatment → duodenoduodenostomy."
@@ -3634,9 +3842,12 @@ items:
   - "Correct. Coarse calcification along the whole gland on non-contrast CT is the hallmark of chronic pancreatitis, matching years of pain and steatorrhoea (p295)."
   - "Wrong here: necrosis shows as non-enhancing parenchyma on contrast CT, not as diffuse calcification (p283)."
   - "Wrong here: a serous cystic neoplasm is a focal microcystic lesion; any calcification sits in one central scar (p303)."
-  - "Wrong here: a solid pseudopapillary neoplasm is a single large solid or mixed mass (p305)."
+  - "Wrong here: a solid pseudopapillary neoplasm is a single large solid or mixed mass in a young woman (p305), not calcification along the whole gland. It would fit a 6 cm mass in a 25-year-old."
   - "Wrong here: a pseudocyst is a round fluid-filled collection, not calcified specks along the gland (p286)."
-  objective: "Recognise parenchymal calcification along the pancreas on CT as chronic pancreatitis."
+  explanation:
+  - "**Coarse bright foci along the whole gland** on non-contrast CT are parenchymal and ductal calcification. The book calls pancreatic calcification pathognomonic of **chronic pancreatitis**, punctate or coarse and focal, segmental or diffuse (p295). Years of epigastric pain with **steatorrhoea** (lost exocrine function) complete the picture."
+  - "The look-alikes calcify in one place: a serous cystic neoplasm in its central scar (p303), a pseudocyst or SPN as a single round lesion. Diffuse calcification follows the duct system, which only chronic pancreatitis involves end to end."
+  objective: "Diffuse coarse calcification along the pancreas on CT, with chronic pain and steatorrhoea, is chronic pancreatitis."
   src: { page: 295, quote: "Plain films:\n  Pancreatic calcifications are shown in 25-59% of patients.\n  This feature is pathognomonic for chronic pancreatitis.\n  Calcification is punctate or coarse, and it may have a focal, segmental, or diffuse distribution." }
   status: unverified
   tags:
@@ -3765,6 +3976,9 @@ items:
   - "Wrong here: resection is for resectable (or downstaged borderline) disease; liver metastases make the tumour advanced. A Whipple would be right for a head tumour with no metastases and venous contact of 90 degrees or less."
   - "Wrong here: the book only says chemoradiotherapy 'may become an alternative in the future' (p300); it is used selectively for local disease, not for metastases."
   - "Wrong here: coeliac block for pain and a stent for jaundice are the book's palliative measures (p300) and can be added, but a fit patient is also offered chemotherapy. Palliation alone fits a frail patient with poor performance status."
+  explanation:
+  - "The book's operations for pancreatic cancer (Whipple, pylorus-preserving resection, distal or total pancreatectomy, p299) are for disease that can be removed. Its treatment plan sends **metastatic** disease to **palliative chemotherapy** (p300), with palliative measures (coeliac block for pain, biliary stent for jaundice) as needed (p300)."
+  - "**Liver metastases** make this disease advanced, so resection of the primary does not change the outcome. Current guidelines (off-book; see the update) choose a **combination regimen** for a fit patient (ECOG 0–1): FOLFIRINOX, NALIRIFOX or gemcitabine plus nab-paclitaxel. His bilirubin is normal, so no stent is needed before starting."
   objective: "Fit patients with metastatic pancreatic adenocarcinoma receive combination chemotherapy (FOLFIRINOX, NALIRIFOX or gemcitabine plus nab-paclitaxel); resection is only for non-metastatic disease."
   src:
     page: 300

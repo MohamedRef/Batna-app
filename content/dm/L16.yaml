@@ -134,12 +134,15 @@ items:
       - "2 × Na + glucose/18 (the osmolality) = 274"
     answer: 0
     why:
-      - "Correct. The book's figure of 29 is reached only if potassium is included: Na + K − (Cl + HCO3) = 134 + 5.7 − 111 = 28.7, about 29 (p197). Whichever formula is used, the gap is high, which is what matters for the diagnosis."
-      - "The usual formula without potassium gives 23; that is still a high gap, and it is the formula to use when the book does not say otherwise."
+      - "Correct. The book's figure of 29 is reached only if potassium is included: Na + K − (Cl + HCO3) = 134 + 5.7 − (101 + 10) = 28.7, about 29 (p197). Whichever formula is used, the gap is high, which is what matters for the diagnosis."
+      - "The usual formula without potassium gives 23; that is still a high gap, and it is the formula to use when a question does not say otherwise, but it does not reproduce the book's 29."
       - "Na − Cl leaves out bicarbonate, one of the two main measured anions, so it is not an anion gap."
       - "Cl − HCO3 subtracts one anion from another and leaves out the main cation; it has no clinical meaning."
-      - "2 × Na + glucose/18 is the effective osmolality, used for HHS, not the anion gap."
-    objective: "The anion gap is Na − (Cl + HCO3); the book's Case 1 figure of 29 includes potassium, and either way the gap is high."
+      - "2 × Na + glucose/18 is the effective osmolality, used to diagnose HHS (p189), not the anion gap."
+    explanation:
+      - "The anion gap is the measured cations minus the measured anions; the \"gap\" is the unmeasured anions, which rise when an acid such as β-hydroxybutyrate adds its anion. The usual formula is **Na − (Cl + HCO3)**; some labs add **K**."
+      - "For Case 1: 134 + 5.7 − (101 + 10) = **28.7 ≈ 29**, the book's value (p197); without K it is 23. Both are well above normal, so this is a **high anion gap acidosis** with 4+ ketones and normal lactate: euglycemic ketoacidosis in a man who kept taking insulin while barely eating (p198)."
+    objective: "The anion gap is Na − (Cl + HCO3), sometimes with K added; the book's Case 1 figure of 29 includes potassium, and either way the gap is high."
     src: { page: 197, quote: "Laboratory investigations\n  1. Plasma Glucose = 105 mg/dl\n  2. Metabolic acidosis with a pH of 7.3\n  3. Bicarbonate = 10 mEq/l\n  4. Anion gap = 29 mEq/l\n  5. Na+=134 mEq/l, K+=5.7 mEq/l, Cl-=101 mEq/l\n  6. BUN=9.5 mg/dl, Creatinine=0.98 mg/dl\n  7. Urine analysis: Ketone (4+), no glucosuria\n  8. Amylase = 104 IU/l (normal: <150 IU/l)\n  9. Lactate =1.1 mmol/l (normal: 0.5–2.2mmol/l).\n  10. Blood salicylate, alcohol, & methanol levels were all undetectable." }
     status: unverified
   - id: dm.L16.010
@@ -159,7 +162,10 @@ items:
       - "Stopping insulin in type 1 DM removes the only brake on ketogenesis and turns ketosis into DKA; sick-day rules keep basal insulin going."
       - "Glucagon is for severe hypoglycemia; her glucose is 140, and glucagon would raise glucose without treating ketosis."
       - "Waiting 24 h risks missing a dangerous acidosis; the gas and ketones are needed now."
-    objective: "A type 1 patient who is vomiting with a normal glucose can still be in ketoacidosis, so acid-base status must be checked."
+    explanation:
+      - "When intake falls but insulin continues, glucose can stay near normal while ketones keep forming (p198): glycogen stores are depleted, so the liver has little glucose to release; fasting accelerates lipolysis; and insulin is **less effective at suppressing lipolysis and ketogenesis during a fast**. The result is **DKA with only mild hyperglycemia or even normoglycemia**."
+      - "Her story is that setting: **3 days of gastroenteritis, full basal insulin, little food, 3+ ketones and glucose 140**. The book's lesson from Case 1: a type 1 patient with nausea and vomiting and a normal glucose **may still have life-threatening ketoacidosis, so acid-base status must be assessed** (p200). Only a blood gas (pH, bicarbonate, anion gap) and blood ketones can tell ketosis from ketoacidosis."
+    objective: "A type 1 patient who is vomiting with a normal glucose can still be in ketoacidosis, so acid-base status (gas and ketones) must be checked."
     src: { page: 200, quote: "Patients with T1DM presenting with nausea & vomiting & found to have a normal glucose may still have life-threatening ketoacidosis, & an assessment of their acid/base status is still indicated." }
     status: unverified
   # ---------- Case 2, p200-202: excipients ----------
@@ -495,11 +501,14 @@ items:
       - Wait for the K to rise on its own before any other step
     answer: 0
     why:
-      - "Correct. With K below 3.3 mEq/L, potassium replacement begins with the fluids and insulin is delayed until K is restored to above 3.3, because insulin drives potassium into cells (p208). Adequate urine output makes potassium replacement safe."
-      - "Giving insulin first would push K lower and risk arrhythmia or paralysis; insulin first is right only when K is already above 3.3."
+      - "Correct. With K below 3.3 mEq/L, potassium replacement begins with the fluid therapy and insulin is delayed until K is restored to above 3.3, because insulin drives potassium into cells (p208). Adequate urine output makes potassium replacement safe."
+      - "Giving insulin first would push K lower and risk arrhythmia or respiratory muscle paralysis (p207); insulin first is right only when K is already above 3.3."
       - "Bicarbonate also shifts K into cells and is not the first step; the book does not lead with it."
-      - "The serum K looks normal or high in DKA because of acidosis, but total-body K is depleted; at 2.9 it must be replaced."
+      - "The serum K looks normal or high in DKA because of acidosis, but total-body K is depleted (p208); at 2.9 it must be replaced, and insulin without potassium would deepen it."
       - "Treatment with fluids and insulin lowers K further, so waiting only makes it worse."
+    explanation:
+      - "DKA's most characteristic electrolyte problem is **loss of total-body potassium**: acidosis moves K out of cells in exchange for H+, and osmotic diuresis then loses it in the urine, a deficit of 300-600 mEq (p208). Serum K stays normal or high only because of that shift, so a **low** serum K means a very large deficit."
+      - "Insulin and fluids drive K back into cells, and serum K can **fall precipitously** (p208). In the book's case, severe hypokalemia in DKA caused quadriparesis and respiratory failure, and insulin had to be withheld until potassium was corrected (p207). Hence the order: **potassium with the fluids first, insulin once K >3.3** (p208)."
     objective: "In DKA with K below 3.3 mEq/L, start potassium with the fluids and delay insulin until K is above 3.3."
     src: { page: 208, quote: "In such cases, potassium replacement should begin with fluid therapy, & insulin treatment should be delayed until K+ concentration is restored to >3.3 mEq/L." }
     status: unverified
@@ -666,7 +675,10 @@ items:
       - "Her urine had 4+ ketones, so ketones were clearly present."
       - "Her lactate was normal; a high lactate would point to sepsis or hypoperfusion."
       - "She had GDM, not type 1 DM, and no insulin pump."
-    objective: "The book's euglycemic DKA needs glucose <180 mg/dL with HCO3 <10 mmol/L, so it calls Case 7 starvation ketoacidosis."
+    explanation:
+      - "The case-report discussion defines euglycemic DKA strictly: **glucose <180 mg/dL with bicarbonate <10 mmol/L** (p213). Case 7 had glucose 53-85, ketones 4+, a raised anion gap (18.9) and normal lactate, but **bicarbonate 13.7**, above 10. She was not known to have pre-existing diabetes; her GDM had been well controlled, and she had had **24 hours of vomiting and no intake** in late pregnancy, a ketogenic state."
+      - "So the book's diagnosis is **starvation ketoacidosis in pregnancy** (p213). The exam answer for Case 7 is the book's; the current consensus criteria (L15) are discussed in this item's update."
+    objective: "The book's case-report definition of euglycemic DKA needs glucose <180 mg/dL with HCO3 <10 mmol/L, so it calls Case 7 (HCO3 13.7 after a day without intake in late pregnancy) starvation ketoacidosis."
     src: { page: 213, quote: "Euglycaemic diabetic ketoacidosis\n  1. The differential diagnosis for our case included euglycaemic DKA.\n  2. The definition of euglycaemic DKA is a glucose concentration of less than 180 mg/dl in association with a bicarbonate concentration less than 10 mmol/L." }
     status: unverified
     update:
@@ -708,12 +720,21 @@ items:
     options: ["Glucose >600, osmolality >330, mild acidosis pH >7.2", "Glucose >600, osmolality >300, pH ≥7.3", "Glucose >250, osmolality >320, pH <7.3", "Glucose >800, osmolality >350, no acidosis", "Glucose >600, osmolality >320, pH >7.4"]
     answer: 0
     why:
-      - "Correct. The Case 3 discussion defines HHS as glucose >600 mg/dL, osmolality >330 mOsm/L and a mild metabolic acidosis with pH >7.2 (p203). This is the pediatric definition, looser on pH and stricter on osmolality than the adult one in L15."
-      - "Glucose ≥600, effective osmolality >300 and pH ≥7.3 are the L15 adult consensus criteria; they are right for an adult HHS question."
-      - "Glucose above 250 with acidosis is the DKA threshold, not HHS."
+      - "Correct. The Case 3 discussion defines HHS as glucose >600 mg/dL, osmolality >330 mOsm/L and a mild metabolic acidosis with pH >7.2 (p203). This pediatric case definition is looser on pH and higher on osmolality than the adult criteria in L15."
+      - "Glucose ≥600, effective osmolality >300 and pH ≥7.3 are the L15 adult criteria (p189); they are right for an adult HHS question, not for the Case 3 discussion."
+      - "Glucose above 250 with pH <7.3 describes DKA-range values, not HHS in either definition."
       - "These numbers are not in the book; HHS does not need glucose above 800."
-      - "HHS allows a mild acidosis; pH above 7.4 is alkalosis and is not part of either definition."
-    objective: "The book's pediatric HHS definition (Case 3) is glucose >600, osmolality >330 and pH >7.2; the adult L15 criteria differ."
+      - "HHS allows a mild acidosis; pH above 7.4 is alkalemia and is not part of either definition."
+    explanation:
+      - "The book uses two HHS definitions, and the question asks which one belongs to which lecture:"
+      - table:
+          columns: ["Criterion", "L15 adult criteria (p189)", "Case 3 discussion (p203)"]
+          rows:
+            - ["Glucose", "≥600 mg/dL", ">600 mg/dL"]
+            - ["Osmolality", "Effective >300 mOsm/kg (or total >320)", "**>330 mOsm/L**"]
+            - ["Acid-base", "pH ≥7.3, HCO3 >15", "**Mild acidosis, pH >7.2**"]
+      - "Case 3 was a child with glucose 954, osmolality 412, pH 7.21 and no ketones (p203): too acidotic for the adult pH ≥7.3 rule, but HHS by the case definition. A mild acidosis can come from the profound dehydration and poor perfusion of HHS rather than from ketones."
+    objective: "The book's Case 3 (pediatric) HHS definition is glucose >600, osmolality >330 and pH >7.2; the adult L15 criteria are glucose ≥600, effective osmolality >300 and pH ≥7.3."
     src: { page: 203, quote: "Discussion\n  1. HHS is characterized by hyperglycemia more than 600 mg/dL, hyper osmolality more than 330 mOsm/L, & a mild metabolic acidosis (pH>7.2).\n  2. HHS classically occurs in patients with T2DM, but there are increased reports in T1DM.\n  3. DKA has a mortality rate below 1% in pediatrics with a good prognosis." }
     status: unverified
   - id: dm.L16.048

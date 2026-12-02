@@ -1513,12 +1513,20 @@ items:
       - Diagnose functional heartburn and start a neuromodulator
     answer: 1
     why:
-      - "Adding a nocturnal H2 blocker is only more of the same empirical treatment. It would fit a patient whose GERD is already proven and who has night-time breakthrough, not one who has never had an objective test."
+      - "Adding a nocturnal H2 blocker is only more empirical acid suppression. It would fit a patient whose GERD is already proven and who has night-time breakthrough, not one who has never had an objective test."
       - "Correct. He has had no endoscopy or pH study, so GERD has never been proven, and an 8-week double-dose PPI has failed. The lecture says to stop the PPI for 2-4 weeks and scope off PPI, because PPIs heal erosive esophagitis well and can hide it, and stopping them also makes eosinophilic esophagitis easier to find (p4)."
       - "Testing ON PPI is for patients whose pathologic GERD was proven before (for example LA grade C/D or Barrett's); it asks whether the PPI is failing. In an unproven patient it would come after the off-PPI work-up."
       - "Fundoplication needs objective GERD first. It would be considered only after testing proves reflux that is truly PPI-refractory."
       - "Functional heartburn is a diagnosis of exclusion made after endoscopy and reflux monitoring are normal and show no symptom-reflux association. Here no test has been done yet."
-    objective: "In PPI-refractory heartburn with no prior objective evidence of GERD, stop the PPI for 2-4 weeks and do endoscopy off PPI before escalating or operating."
+    explanation:
+      - "The lecture's algorithm for heartburn that persists after an 8-week double-dose PPI trial splits patients by one question: **has GERD ever been proven objectively?** (p4, p5, p6)"
+      - table:
+          columns: ["GERD status before", "Next test", "What it answers"]
+          rows:
+            - ["**Unproven** (no endoscopy or pH study yet)", "**Stop the PPI for 2-4 weeks, endoscopy off PPI**; if normal, pH (± impedance) monitoring off PPI", "Is there GERD at all, or EoE, or something else?"]
+            - ["Proven (LA grade C/D, peptic stricture, Barrett's, abnormal acid exposure off PPI)", "pH-impedance monitoring **on** PPI", "Is acid still getting through the PPI (AET >6% = PPI-refractory GERD)?"]
+      - "He has never been tested, so he is in the unproven row. PPIs heal erosive esophagitis very well, so scoping on PPI can miss it; stopping for 2-4 weeks maximizes the yield for erosive disease and also makes eosinophilic esophagitis easier to diagnose (p4)."
+    objective: "In PPI-refractory heartburn with no prior objective evidence of GERD, stop the PPI for 2-4 weeks and do endoscopy off PPI before escalating, testing on PPI or operating."
     src: { page: 4, quote: "To maximize the yield of GERD diagnosis and assess for EE, Because PPIs are highly effective for healing EE, underlying EE clearly can be missed." }
     status: unverified
   - id: git.L01.164
@@ -1532,10 +1540,12 @@ items:
       - Greater than 10%
     answer: 2
     why:
-      - "An acid exposure time of 1% is normal; it would never support refractory GERD."
-      - "4% is below the consensus cut-off; a value between the normal range and 6% would be borderline, not diagnostic."
+      - "An acid exposure time of 1% is normal. It would never support refractory GERD; it would point instead to reflux hypersensitivity or functional heartburn if symptoms persist."
+      - "4% is below the consensus cut-off of 6% the lecture quotes (p5). It would not, on its own, label this patient's on-PPI study as refractory GERD."
       - "Correct. When pH-impedance is done ON PPI in a patient with previously proven GERD (here LA grade C), the GERD Consensus Group says an acid exposure time above 6% is consistent with PPI-refractory GERD (p5). It shows that acid is still reaching the esophagus despite the PPI."
-      - "10% is well above the cut-off. Requiring it would miss many patients who already meet the >6% definition."
+      - "10% is well above the cut-off. Requiring it would miss patients who already meet the >6% definition; any value above 6% qualifies."
+    explanation:
+      - "Once GERD has been **proven** (here LA grade C esophagitis), the question after PPI failure is no longer \"is it reflux?\" but \"is the PPI failing to control acid?\". So pH-impedance is done **on PPI**, and the GERD Consensus Group cut-off is an **acid exposure time greater than 6%** (p5). Above it, acid is still reaching the esophagus despite the drug: PPI-refractory GERD."
     objective: "On-PPI pH-impedance in proven GERD: an acid exposure time >6% is consistent with PPI-refractory GERD."
     src: { page: 5, quote: "According to the GERD Consensus Group, esophageal acid exposure time greater than 6% on PPI is consistent with PPI refractory GERD." }
     status: unverified
@@ -1557,6 +1567,15 @@ items:
       - "Functional heartburn also has normal acid exposure, but symptoms do NOT correlate with reflux episodes. It would be the answer if the symptom association were negative."
       - "Rumination is effortless regurgitation of recently eaten food, a behavioural disorder. It would fit postprandial regurgitation without retching, not heartburn linked to reflux episodes."
       - "Achalasia is a motility disorder with dysphagia and poor LES relaxation on manometry; reflux monitoring would not explain it."
+    explanation:
+      - "The lecture lists the mechanisms behind \"GERD\" symptoms that persist on PPI (p3). Two measurements on pH-impedance separate the three reflux-related labels: the **acid exposure time** and whether symptoms are **associated with reflux episodes**."
+      - table:
+          columns: ["Label", "Acid exposure on study", "Symptoms linked to reflux episodes?"]
+          rows:
+            - ["Refractory GERD", "**Abnormal** despite PPI", "Yes"]
+            - ["**Reflux hypersensitivity**", "**Normal** (PPI has normalized it)", "**Yes**: physiologic acidic or weakly acidic episodes evoke symptoms"]
+            - ["Functional heartburn", "Normal", "No: not due to GERD or any structural, motility or histologic cause"]
+      - "His exposure is normal but his symptoms track physiologic weakly acidic episodes, so the esophagus is hypersensitive to normal amounts of reflux (p3)."
     objective: "Normal acid exposure on PPI with symptoms that correlate with physiologic reflux episodes is reflux hypersensitivity; no correlation means functional heartburn."
     src: { page: 3, quote: "There is reflux hypersensitivity, a condition in which PPI have normalized acid exposure but physiologic reflux episodes(acidic or non acidic) evoke symptoms" }
     status: unverified
@@ -1575,6 +1594,8 @@ items:
       - "Two distal biopsies are too few and sample only one level, so a patchy disease can be missed."
       - "Correct. EoE is patchy and the mucosa can look normal, so when EoE is suspected the lecture asks for at least six biopsies from the distal and mid/proximal esophagus, whatever the endoscopic appearance (p7)."
       - "Rings and furrows support EoE, but their absence does not exclude it. Biopsies are taken even when the mucosa is normal."
+    explanation:
+      - "EoE is a **patchy** disease and the esophagus can look entirely normal, so endoscopic appearance cannot rule it out. The lecture therefore recommends **at least six biopsies from the distal and mid/proximal esophagus**, taken **regardless of the endoscopic appearance** whenever EoE is suspected (p7). Here dysphagia with PPI-unresponsive heartburn in a young man is exactly the setting where EoE is suspected (p4)."
     objective: "When EoE is suspected, take at least six biopsies from the distal and mid/proximal esophagus even if the mucosa looks normal."
     src: { page: 7, quote: "The biopsy samples should be obtained regardless of the endoscopic appearance if EoE is suspected." }
     update: { text: "git.L10 (p283) gives 4-8 biopsies and more than 15 eosinophils/hpf; this lecture (p7) gives at least six biopsies and ≥15 in ≥2 hpfs. They agree on the threshold of 15: in the exam write ≥15 eosinophils/hpf on at least six biopsies from two levels (distal and mid/proximal), as BSG 2022 also advises.", ref: "BSG/BSPGHAN EoE guideline 2022; AGREE consensus 2018" }
@@ -1590,10 +1611,12 @@ items:
       - 20 eosinophils in one high-power field only
     answer: 2
     why:
-      - "10 eosinophils/hpf is below the threshold of 15, however many fields show it."
+      - "10 eosinophils/hpf is below the threshold of 15, however many fields show it. It would qualify only if the count reached 15 in two fields or 25 in one."
       - "15/hpf counts only when seen in at least 2 high-power fields; a single field needs ≥25."
       - "Correct. The lecture's criterion is intraepithelial eosinophils ≥15 in ≥2 hpfs, or ≥25 in any single hpf (p7). 18 eosinophils in 2 fields meets the first arm."
       - "One field with 20 eosinophils falls short of the single-field arm (≥25). It would qualify if the same count were seen in a second field."
+    explanation:
+      - "The lecture's histologic threshold has two arms (p7): **≥15 intraepithelial eosinophils in ≥2 high-power fields**, or **≥25 in any single high-power field**. A count must satisfy one arm completely: the count per field and the number of fields go together. 18 per field in 2 fields meets the first arm."
     objective: "EoE histology: ≥15 eosinophils in ≥2 hpfs, or ≥25 in any single hpf."
     src: { page: 7, quote: "Eosinophilic esophagitis is diagnosed with intraepithelial eosinophils ≥15 in ≥2 hpfs or ≥25 in any single hpf." }
     update: { text: "git.L10 (p283) gives 4-8 biopsies and more than 15 eosinophils/hpf; this lecture (p7) gives at least six biopsies and ≥15 in ≥2 hpfs. They agree on the threshold of 15: in the exam write ≥15 eosinophils/hpf on at least six biopsies from two levels (distal and mid/proximal), as BSG 2022 also advises.", ref: "BSG/BSPGHAN EoE guideline 2022; AGREE consensus 2018" }
@@ -1616,6 +1639,17 @@ items:
       - "Correct. She is young, from a low-risk area and has no alarm features or endoscopy criteria. The lecture says all other dyspeptic patients get non-invasive H. pylori testing and treatment if positive ('test and treat') (p10)."
       - "Abdominal CT is for patients ≥60 with abdominal pain and weight loss, to look for pancreatic cancer. Not her."
       - "A gastric emptying study is not part of the lecture's first-line approach; it might be considered later for refractory symptoms suggesting gastroparesis."
+    explanation:
+      - "For dyspepsia without alarm features, the lecture goes down a fixed ladder (p10, p11): look for a reason to image first, and only if there is none, test and treat."
+      - table:
+          columns: ["Who", "Action"]
+          rows:
+            - ["≥55 years with weight loss; >40 years from a high gastric-cancer-risk area; family history of gastro-esophageal cancer", "Urgent endoscopy"]
+            - ["≥55 years with treatment-resistant dyspepsia, raised platelets, or nausea/vomiting", "Non-urgent endoscopy"]
+            - ["≥60 years with abdominal pain and weight loss", "Urgent abdominal CT (pancreatic cancer)"]
+            - ["**All other patients**", "**Non-invasive H. pylori test and treat**"]
+            - ["H. pylori negative", "Empirical acid suppression"]
+      - "She is 34, from a low-risk area, with no alarm feature, so she falls straight to \"all other patients\" (p10)."
     objective: "Dyspepsia without alarm features or endoscopy criteria: non-invasive H. pylori test and treat."
     src: { page: 10, quote: "We recommend that all other patients with dyspepsia are offered noninvasive testing for Helicobacter pylori ('test and treat') and, if infected," }
     status: unverified
@@ -1633,7 +1667,9 @@ items:
       - "Test and treat is for patients who do not meet any endoscopy criterion. Weight loss at 58 overrides it."
       - "Empirical PPI is for H. pylori-negative patients without alarm features; using it here could delay a cancer diagnosis."
       - "Correct. Age ≥55 with dyspepsia and unintentional weight loss is a criterion for urgent upper endoscopy in the lecture's algorithm (p10), because gastric or esophageal cancer must be excluded quickly."
-      - "Functional dyspepsia is diagnosed only after organic disease is excluded. Weight loss is an alarm feature."
+      - "Functional dyspepsia is diagnosed only after organic disease is excluded, and weight loss is an alarm feature (p8). It would fit a younger patient with no alarm features and normal investigations."
+    explanation:
+      - "Before test-and-treat, the lecture screens every dyspeptic patient for endoscopy criteria (p10). **Age ≥55 with weight loss** is the first criterion for **urgent** endoscopy, because unintentional weight loss in an older patient raises the chance of gastric or esophageal cancer, which must be seen and biopsied, not treated blindly. Any criterion overrides test-and-treat and empirical PPI, which come only for \"all other patients\" (p10, p11)."
     objective: "Dyspepsia at age ≥55 with weight loss warrants urgent upper endoscopy."
     src: { page: 10, quote: "We recommend that if no other upper gastrointestinal alarm symptoms or signs are reported, urgent endoscopy is warranted in\nPatients aged ≥55 years with dyspepsia with weight loss,\nPatients aged >40 years from an area at an increased risk of gastric cancer\nPatients with a family history of gastro-esophageal cancer." }
     status: unverified
@@ -1654,6 +1690,8 @@ items:
       - "Correct. Postprandial fullness is a core symptom of functional dyspepsia (postprandial distress syndrome), not an alarm feature. The alarm list (p8) is weight loss >5%, overt GI bleeding, dysphagia, odynophagia, unexplained iron deficiency anemia, persistent vomiting, a palpable mass or lymphadenopathy, and a family history of upper GI cancer."
       - "Persistent vomiting is an alarm feature; it can mean gastric outlet obstruction."
       - "A palpable mass or lymphadenopathy is an alarm feature of malignancy."
+    explanation:
+      - "Alarm features are the clues that dyspepsia may be **organic**, chiefly cancer, ulcer or bleeding: if any is present the dyspepsia is treated as organic, if none it is likely functional (p8). The book's list: weight loss >5% over 6-12 months, overt GI bleeding, dysphagia, odynophagia, unexplained iron deficiency anemia, persistent vomiting, a palpable mass or lymphadenopathy, and a family history of upper GI cancer. **Postprandial fullness** and early satiety are the core symptoms of functional dyspepsia itself, like the bloated patient who cannot finish a meal in the lecture's case (p7)."
     objective: "Know the dyspepsia alarm features; postprandial fullness and early satiety are functional symptoms, not alarms."
     src: { page: 8, quote: "Alarm features in dyspepsia\n  Clinically significant, unintentional weight loss (>5% usual body weight over 6 to 12 months)\n  Overt gastrointestinal bleeding (eg, hematemesis, hematochezia, melena)\n  Dysphagia\n  Odynophagia\n  Unexplained iron deficiency anemia\n  Persistent vomiting\n  Palpable mass or lymphadenopathy\n  Family history of upper gastrointestinal cancer" }
     status: unverified
@@ -1672,6 +1710,16 @@ items:
       - "Correct. Atrophy confined to the corpus and fundus with a spared antrum is the signature of autoimmune gastritis (p14). Parietal-cell loss gives B12 deficiency (macrocytic anemia), and AIG clusters with other autoimmune diseases such as Hashimoto thyroiditis."
       - "Chemical (reactive) gastritis comes from bile reflux or NSAIDs and is antral and non-atrophic. It would fit a post-gastrectomy or NSAID user."
       - "Lymphocytic gastritis is linked to gluten, ticlopidine or H. pylori and shows intraepithelial lymphocytes, not corpus-restricted atrophy."
+    explanation:
+      - "The two atrophic gastritides differ in **where the atrophy is**, because they attack different targets (p14, p15):"
+      - table:
+          columns: ["Feature", "Autoimmune (type A) gastritis", "Multifocal atrophic (type B) gastritis"]
+          rows:
+            - ["Cause", "Anti-parietal cell antibodies", "Mostly H. pylori"]
+            - ["Site", "**Corpus and fundus only, antrum spared**", "Starts in body and antrum, then spreads through the stomach"]
+            - ["Consequence", "Loss of acid and intrinsic factor: iron and **B12 deficiency**, megaloblastic anemia", "Atrophy and intestinal metaplasia, gastric cancer risk"]
+            - ["Associations", "**Hashimoto thyroiditis**, type 1 DM, Addison, vitiligo; hyposplenism", "H. pylori outcomes (ulcer, MALT, adenocarcinoma)"]
+      - "Her corpus-only atrophy with a normal antrum, macrocytic anemia and Hashimoto thyroiditis fit every row of the autoimmune column."
     objective: "Corpus-restricted atrophy sparing the antrum, with B12 deficiency and autoimmune disease, means autoimmune (type A) gastritis."
     src: { page: 14, quote: "The inflammation is restricted to the corpus and fundus, sparing the antrum, which distinguishes AIG from other conditions leading to atrophic gastritis (such as Helicobacter pylori infection)." }
     status: unverified
@@ -1690,6 +1738,8 @@ items:
       - "Correct. The lecture states that hyposplenism, defined by a pitted red cell count above 4%, has been found in 55% of patients with AIG (p14). It is a less known association, which is why it is tested."
       - "Type 1 diabetes and thyroid disease are associated autoimmune diseases, but the lecture gives no percentage for them."
       - "Type 1 gastric NETs arise from hypergastrinemia in AIG, but this lecture does not mention them or give 55%."
+    explanation:
+      - "The lecture attaches one number to autoimmune gastritis: **hyposplenism**, defined by a **pitted red cell count above 4%**, found in **55%** of patients (p14). Pitted cells are red cells with membrane vacuoles that a normal spleen would clear, so their excess measures poor splenic function. The other AIG facts on the page (B12 deficiency, autoimmune associations) carry no percentage."
     objective: "In autoimmune gastritis, hyposplenism (pitted RBCs >4%) is found in 55% of patients."
     src: { page: 14, quote: "Defective spleen function (hyposplenism), defined by a pitted RBC count of >4%, has been found in 55% of patients with AIG" }
     status: unverified
@@ -1709,6 +1759,17 @@ items:
       - "3 still leaves out one point: atrophy 2 + metaplasia 1 + diffuse redness 1 is 4, not 3."
       - "Correct. Kyoto score: atrophy O2 = 2, intestinal metaplasia in the antrum = 1, enlarged folds 0, nodularity 0, diffuse redness with RAC = 1; total 4 (p16). A score of ≥2 suggests current H. pylori infection and ≥4 a higher gastric cancer risk."
       - "5 overcounts: metaplasia confined to the antrum scores 1; it would score 2 only if it reached the corpus."
+    explanation:
+      - "The Kyoto score adds five endoscopic findings (p16, p19):"
+      - table:
+          columns: ["Finding", "0", "1", "2"]
+          rows:
+            - ["Atrophy (Kimura-Takemoto)", "C0-C1", "C2-C3", "**O1-O3**"]
+            - ["Intestinal metaplasia", "None", "**Within the antrum**", "Up to the corpus"]
+            - ["Enlarged folds", "**No**", "Yes", "-"]
+            - ["Nodularity", "**No**", "Yes", "-"]
+            - ["Diffuse redness", "None", "**Mild (with RAC)**", "Severe"]
+      - "Here: O2 = 2, antral metaplasia = 1, folds 0, nodularity 0, mild redness = 1; total **4**. A score of 0 means no H. pylori, ≥2 current infection and **≥4 a higher gastric cancer risk** (p16, p21)."
     objective: "Kyoto score sums atrophy, intestinal metaplasia, folds, nodularity and diffuse redness; ≥2 means current H. pylori and ≥4 higher gastric cancer risk."
     src: { page: 16, quote: "A score of 0 indicates no Helicobacter pylori (H. pylori) infection, a score of ≥ 2 indicates current H. pylori infection, and a score of ≥ 4 indicates higher risk of gastric cancer risk." }
     status: unverified
@@ -1728,6 +1789,8 @@ items:
       - "Correct. The light blue crest, a blue-white line on the epithelial rim seen with magnifying narrow-band imaging, marks gastric intestinal metaplasia (p20)."
       - "Tree-like abnormal vessels on blue light imaging are described in gastric MALT lymphoma, not metaplasia."
       - "Diffuse redness reflects active H. pylori gastritis; it is part of the Kyoto score's infection signs, not metaplasia."
+    explanation:
+      - "Intestinal metaplasia looks greyish-white, slightly raised and villous on white light, and narrow-band imaging improves its detection. On **magnified NBI** its specific sign is the **light blue crest**, a blue-white line on the rim of the epithelium (p20). The other options are signs of different states in the lecture: RAC of a normal uninfected corpus, diffuse redness of active infection (p16), and tree-like vessels of MALT lymphoma (p23)."
     objective: "On magnified NBI, the light blue crest is the sign of gastric intestinal metaplasia; RAC means a normal H. pylori-negative stomach."
     src: { page: 20, quote: "(light blue crest on the mucosal epithelial rim visualized using magnified NBI)" }
     status: unverified
@@ -1746,6 +1809,8 @@ items:
       - "Correct. vacA s1/m1 strains cause more mucosal inflammation and a higher risk of atrophy and carcinoma than s2/m2 strains (p22). Bacterial virulence factors change the clinical outcome."
       - "CagA-positive strains, not CagA-negative ones, carry the cancer risk, and s2 is the weak vacA allele. This combination is low risk."
       - "Outcome is not equal across strains; bacterial (vacA, cagA) and host factors both shape it."
+    explanation:
+      - "The outcome of H. pylori infection depends on bacterial and host factors (p21). Almost all strains carry vacA, the vacuolating cytotoxin gene, but its **genotype** sets how strongly it is expressed: in **s1/m1** strains VacA is highly active, causing more mucosal inflammation and a higher risk of **atrophy and carcinoma** than s2/m2 strains (p22). CagA-positive strains are likewise linked to gastric ulcer and cancer (p22)."
     objective: "H. pylori vacA s1/m1 (and CagA-positive) strains carry the highest risk of atrophy and gastric carcinoma."
     src: { page: 22, quote: "It has been shown that H. pylori vacA s1 and m1 strains are associated with high levels of inflammation in the gastric mucosa and increased risk for gastric atrophy and carcinoma, compared with the less virulent vacA s2 and m2 strains" }
     status: unverified
@@ -1764,6 +1829,8 @@ items:
       - "Stool antigen detects current infection and is an accepted test of cure."
       - "Correct. Antibodies persist for months after eradication, so serology stays positive and cannot show early cure. The lecture's table says serology is inexpensive and convenient but not useful for early follow-up (p23)."
       - "A biopsy-based rapid urease test shows current infection and is accepted when endoscopy is needed anyway; its only caveat is false negatives on recent PPI, antibiotics or bismuth."
+    explanation:
+      - "A test of cure must detect **live, current infection**. Urea breath, stool antigen and biopsy tests do; serology does not, because IgG antibodies **persist for months after eradication**. So the book's table marks serology as inexpensive and convenient but **not useful for early follow-up** (p23). The test of cure is done at least 4 weeks after therapy, with PPIs stopped beforehand to avoid false negatives (p31, p23); 5 weeks after treatment and 2 weeks off PPI meets both."
     objective: "Serology cannot confirm H. pylori cure because antibodies persist; use urea breath, stool antigen or biopsy-based tests."
     src: { page: 23, quote: "Tests for H pylori\n| Test | Sensitivity/Specificity, % | Comments |\n|---|---|---|\n| Invasive (Endoscopy/Biopsy Required) | | |\n| Rapid urease | 80-95/95-100 | Simple, false negative with recent use of PPIs, antibiotics, or bismuth compounds |\n| Histology | 80-90/>95 | Requires pathology processing and staining; provides histologic information |\n| Culture | —/— | Time-consuming, expensive, dependent on experience; allows determination of antibiotic susceptibility |\n| Noninvasive | | |\n| Serology | >80/>90 | Inexpensive, convenient; not useful for early follow-up |\n| Urea breath test | >90/>90 | Simple, rapid; useful for early follow-up; false negatives with recent therapy (see rapid urease test); exposure to low-dose radiation with 14C test |\n| Stool antigen | >90/>90 | Inexpensive, convenient |" }
     status: unverified
@@ -1782,6 +1849,8 @@ items:
       - "Histology shows the organism and the gastritis but not antibiotic sensitivity."
       - "Correct. Culture is slow, expensive and depends on experience, but it is the only test in the lecture's table that allows antibiotic susceptibility testing (p23), which is what a patient failing two regimens needs."
       - "The urea breath test shows active infection only; it is the test of cure, not of susceptibility."
+    explanation:
+      - "Of the tests in the book's table, only **culture** grows the organism, so only culture can test it against antibiotics. It is time-consuming, expensive and depends on experience, but it **allows antibiotic susceptibility testing** (p23). The book advises susceptibility testing whenever the choice of regimen is unclear after previous treatments (p31), as in a patient who has failed two regimens."
     objective: "Only culture (biopsy) gives H. pylori antibiotic susceptibility, useful after repeated treatment failure."
     src: { page: 23, quote: "Tests for H pylori\n| Test | Sensitivity/Specificity, % | Comments |\n|---|---|---|\n| Invasive (Endoscopy/Biopsy Required) | | |\n| Rapid urease | 80-95/95-100 | Simple, false negative with recent use of PPIs, antibiotics, or bismuth compounds |\n| Histology | 80-90/>95 | Requires pathology processing and staining; provides histologic information |\n| Culture | —/— | Time-consuming, expensive, dependent on experience; allows determination of antibiotic susceptibility |\n| Noninvasive | | |\n| Serology | >80/>90 | Inexpensive, convenient; not useful for early follow-up |\n| Urea breath test | >90/>90 | Simple, rapid; useful for early follow-up; false negatives with recent therapy (see rapid urease test); exposure to low-dose radiation with 14C test |\n| Stool antigen | >90/>90 | Inexpensive, convenient |" }
     status: unverified
@@ -1800,6 +1869,8 @@ items:
       - "Correct. NSAIDs including aspirin can cause both ulcer types but are more often linked to gastric ulcers, and the risk-factor table adds co-administered corticosteroids and bisphosphonates to the risk (p26). She has aspirin, ibuprofen, prednisolone and alendronate together."
       - "Stress ulcers occur in critically ill patients (ventilation, coagulopathy, shock); she is an outpatient."
       - "A gastrinoma ulcer (ZES) would show multiple, post-bulbar or refractory ulcers with diarrhea; her risk is purely drug-related."
+    explanation:
+      - "The book's risk-factor table says NSAIDs, **including aspirin**, can cause both ulcer types but are **more commonly associated with gastric ulcers**, and that **co-administered corticosteroids and bisphosphonates** add to the risk (p26). NSAIDs act mainly by systemic COX-1 inhibition, removing the prostaglandins that keep mucus, bicarbonate and blood flow (p27); steroids and bisphosphonates add to that injury. She has low-dose aspirin plus ibuprofen (two NSAIDs) plus prednisolone and alendronate: every item in that row."
     objective: "NSAIDs, including low-dose aspirin, mainly cause gastric ulcers, and steroids and bisphosphonates with NSAIDs add to the risk."
     src: { page: 26, quote: "May lead to both gastric and duodenal ulcers Includes acetylsalicylic acid (ASA) More commonly associated with gastric ulcers Co-administration of corticosteroids and bisphosphonates with NSAIDs; Sirolimus, selective serotonin reuptake inhibitors (SSRIs), 5-fluorouracil (5-FU)" }
     status: unverified
@@ -1818,6 +1889,8 @@ items:
       - "Correct. When gastric ulcer biopsies are benign, EGD is repeated 8 weeks later to confirm healing, because up to 4% of apparently benign gastric ulcers turn out to be malignant (p29)."
       - "A year is far too late to catch a missed cancer; the check comes once the ulcer should have healed, at 8 weeks."
       - "Gastric ulcers are not routinely premalignant. Surgery is for refractory, complicated or suspicious ulcers."
+    explanation:
+      - "Gastric ulcers carry a cancer risk that duodenal ulcers do not, so biopsies are taken from their **edges** (p29). Benign biopsies are not the end: because **up to 4% of apparently benign gastric ulcers prove malignant**, EGD is repeated **8 weeks later** to confirm healing (p29). An ulcer that has not healed by then is re-biopsied as a possible cancer."
     objective: "A benign-biopsied gastric ulcer needs repeat EGD at 8 weeks to confirm healing, since up to 4% are malignant."
     src: { page: 29, quote: "If the GU biopsies are benign, EGD is repeated 8 weeks later to confirm healing of the GU, because up to 4% of apparently benign GUs at initial endoscopy are subsequently found to be malignant." }
     status: unverified
@@ -1836,6 +1909,8 @@ items:
       - "Correct. A succussion splash is the sound of retained fluid in the stomach, so with vomiting it means gastric outlet obstruction (p28), here from scarring or edema of a duodenal ulcer."
       - "Active bleeding shows as hematemesis or melena with tachycardia and orthostasis."
       - "Pancreatitis (for example from a penetrating ulcer) gives back pain and raised amylase, not a succussion splash."
+    explanation:
+      - "The examination is what reveals ulcer complications (p28). A **succussion splash** is fluid sloshing in a stomach that cannot empty, so with vomiting it means **gastric outlet obstruction**, here from edema or scarring at a duodenal ulcer. The book's companion signs: tachycardia and orthostasis for bleeding or dehydration, a **board-like abdomen** for perforation (p28)."
     objective: "A succussion splash with vomiting in ulcer disease indicates gastric outlet obstruction."
     src: { page: 28, quote: "Presence of a succussion splash indicates retained fluid in the stomach, suggesting gastric outlet obstruction" }
     status: unverified
@@ -1854,6 +1929,14 @@ items:
       - "Correct. The lecture regards systemic inhibition of constitutive COX-1-derived prostaglandins as the main mechanism (p27). Prostaglandins maintain mucus, bicarbonate and mucosal blood flow, so losing them exposes the mucosa to acid; this is why even IV or rectal NSAIDs cause ulcers."
       - "Shunting to the lipoxygenase pathway (more leukotrienes and TNF) is a topical mechanism in the lecture, not the main one."
       - "Increased surface permeability is another topical effect, secondary to the main prostaglandin loss."
+    explanation:
+      - "The book separates NSAID injury into systemic and topical mechanisms (p27):"
+      - table:
+          columns: ["Mechanism", "Book's examples"]
+          rows:
+            - ["**Systemic (main)**", "Inhibition of constitutive **COX-1-derived prostaglandins**: less mucus and bicarbonate, less cell proliferation, less mucosal blood flow"]
+            - ["Topical", "Increased surface permeability; ion trapping of the weak-acid NSAID inside epithelial cells; altered mucus with back-diffusion of H+ and pepsin; lipoxygenase activation with more TNF and leukotrienes"]
+      - "Because the main mechanism is systemic, enteric-coated, rectal or parenteral NSAIDs still cause ulcers."
     objective: "NSAIDs damage the gastroduodenal mucosa mainly by systemic inhibition of COX-1-derived prostaglandins; topical effects are secondary."
     src: { page: 27, quote: "Inhibition of constitutively expressed cyclooxygenase 1 (COX-1)-derived prostaglandins which is regarded as the main mechanism." }
     status: unverified
@@ -1872,6 +1955,18 @@ items:
       - "Correct. A non-bleeding visible vessel (pigmented protuberance) is Forrest IIA and a high-risk stigma (p30), so it needs endoscopic therapy."
       - "Forrest IIC is a flat pigmented spot, a low-risk lesion."
       - "Forrest III is a clean-based ulcer, the lowest risk."
+    explanation:
+      - "The Forrest classification grades bleeding ulcers by the stigma seen at endoscopy and splits them into high and low risk of rebleeding (p30):"
+      - table:
+          columns: ["Forrest", "Finding", "Risk"]
+          rows:
+            - ["IA", "Active spurting bleeding", "High"]
+            - ["IB", "Oozing bleeding", "High"]
+            - ["**IIA**", "**Non-bleeding visible vessel** (pigmented protuberance)", "**High**"]
+            - ["IIB", "Adherent clot", "High"]
+            - ["IIC", "Flat pigmented spot", "Low"]
+            - ["III", "Clean base", "Low"]
+      - "A visible vessel is not bleeding now, but it is an exposed artery that can bleed again, so it counts as high risk."
     objective: "A non-bleeding visible vessel is Forrest IIA, a high-risk stigma."
     src: { page: 30, quote: "Pigmented protuberance or nonbleeding visible vessel (NBVV [Forrest IIA]) adherent clot (Forrest IIB)" }
     status: unverified
@@ -1890,6 +1985,8 @@ items:
       - "Oozing bleeding is Forrest IB, high risk."
       - "Correct. The lecture's low-risk ulcers are the flat pigmented spot (Forrest IIC) and the clean base (Forrest III) (p30); these rarely rebleed."
       - "Spurting (arterial) bleeding is Forrest IA, the highest risk."
+    explanation:
+      - "In the Forrest classification only two stigmata are **low risk**: the **flat pigmented spot (IIC)** and the **clean-based ulcer (III)** (p30). Everything with active bleeding (IA spurting, IB oozing), a visible vessel (IIA) or an adherent clot (IIB) is high risk. A flat spot is only haematin residue on the ulcer base, with no exposed vessel left to rebleed."
     objective: "Forrest low-risk lesions are IIC (flat pigmented spot) and III (clean base); IA, IB, IIA and IIB are high risk."
     src: { page: 30, quote: "Low risk ulcers • Flat pigmented spot (Forrest IIC) • Clean-based ulcer (Forrest III)" }
     status: unverified
@@ -1906,8 +2003,18 @@ items:
     why:
       - "Clarithromycin triple therapy is avoided when susceptibility is unknown, because clarithromycin resistance is common. It would be chosen only when the strain is proven sensitive."
       - "Correct. In the book's table optimized bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole) carries the only strong recommendation (moderate quality of evidence) for treatment-naive patients of unknown susceptibility (p31)."
-      - "Levofloxacin triple therapy is not first line and is avoided without proven quinolone susceptibility."
+      - "Levofloxacin triple therapy is not in the treatment-naive table and is avoided without proven quinolone susceptibility (p31). It is a later option for treatment-experienced patients with a known levofloxacin-sensitive strain."
       - "High-dose PPI-amoxicillin dual therapy is not recommended in the table (an evidence gap)."
+    explanation:
+      - "The book's table for treatment-naive patients gives four regimens (p31):"
+      - table:
+          columns: ["Regimen", "Recommendation"]
+          rows:
+            - ["**Optimized bismuth quadruple** (PPI, bismuth, tetracycline, metronidazole)", "**Strong** (moderate quality of evidence)"]
+            - ["Rifabutin triple", "Conditional (low quality)"]
+            - ["PCAB dual (vonoprazan + amoxicillin)", "Conditional (moderate quality)"]
+            - ["PCAB triple (vonoprazan + clarithromycin + amoxicillin)", "Conditional (moderate quality)"]
+      - "Its key concepts add that clarithromycin and levofloxacin regimens are avoided unless susceptibility is shown (p31). With unknown clarithromycin susceptibility, bismuth quadruple therapy is the only strongly recommended choice."
     objective: "Treatment-naive H. pylori with unknown clarithromycin susceptibility: optimized bismuth quadruple therapy."
     src: { page: 31, quote: "| Regimen | Drugs (doses) | Dosing frequency | FDA Approval | Recommendation |\n|---|---|---|---|---|\n| Optimized bismuth quadruple | PPI (standard dose); Bismuth subcitrate (120 - 300 mg) or subsalicylate (300 mg); Tetracycline (500 mg); Metronidazole (500 mg) | b.i.d.; q.i.d.; q.i.d.; t.i.d. or q.i.d. | No | Strong (moderate quality of evidence) |\n| Rifabutin triple (Talicia) | Omeprazole (10 mg); Amoxicillin (250 mg); Rifabutin (12.5 mg) | 4 capsules t.i.d. | Yes | Conditional (low quality of evidence) |\n| PCAB dual (Voquezna DualPak) | Vonoprazan (20 mg); Amoxicillin (1,000 mg) | b.i.d; t.i.d | Yes | Conditional (moderate quality of evidence) |\n| PCAB triple (Voquezna TriplePak) | Vonoprazan (20 mg); Clarithromycin (500 mg); Amoxicillin (1,000 mg) | b.i.d | Yes | Conditional (moderate quality of evidence) |" }
     status: unverified
@@ -1922,10 +2029,19 @@ items:
       - PCAB dual therapy
     answer: 1
     why:
-      - "Repeating bismuth quadruple therapy is for patients who have not had it before; after failure a different regimen is chosen."
+      - "Repeating bismuth quadruple therapy is for treatment-experienced patients who have NOT received it before (for example after failed clarithromycin triple therapy). After it fails, a different regimen is chosen."
       - "Correct. For treatment-experienced patients with persistent infection after bismuth quadruple therapy, the book suggests rifabutin triple therapy (conditional recommendation, low-quality evidence) (p31)."
       - "Probiotics added to a PPI do not improve eradication and are not a regimen."
       - "Vonoprazan (PCAB) dual therapy has insufficient evidence in treatment-experienced patients; it appears in the table for treatment-naive ones."
+    explanation:
+      - "For **treatment-experienced** patients the book chooses the next regimen by what has **already failed** (p31):"
+      - table:
+          columns: ["Previous treatment", "Suggested next"]
+          rows:
+            - ["Not bismuth quadruple (for example PPI-clarithromycin triple)", "Optimized bismuth quadruple"]
+            - ["**Bismuth quadruple**", "**Rifabutin triple**"]
+            - ["Bismuth quadruple and rifabutin used or unavailable, strain levofloxacin-sensitive", "Levofloxacin triple"]
+      - "High-dose PPI or PCAB dual therapy has insufficient evidence in this group, and probiotics do not improve eradication (p31)."
     objective: "After failed bismuth quadruple therapy, rifabutin triple therapy is suggested."
     src: { page: 31, quote: "8. In treatment-experienced patients with persistent H. pylori infection who have received bismuth quadruple therapy, rifabutin triple therapy is suggested (conditional recommendation; low quality of evidence)" }
     status: unverified
@@ -1944,6 +2060,8 @@ items:
       - "Esomeprazole, the S-isomer of omeprazole, inhibits CYP2C19 in the same way."
       - "Correct. The interaction table says to switch to pantoprazole, which does not inhibit CYP2C19 and does not affect clopidogrel effectiveness (p33)."
       - "PPIs differ: the CYP2C19 interaction belongs to omeprazole and esomeprazole, not to pantoprazole."
+    explanation:
+      - "Clopidogrel is a **prodrug** activated by **CYP2C19**. Omeprazole and esomeprazole inhibit CYP2C19, so less active clopidogrel is made and its blood levels fall (p33); the table links this to major cardiac events, rehospitalization and reinfarction after stenting (p34). The lecture's solution is to **switch to pantoprazole**, which does not inhibit CYP2C19 and does not affect clopidogrel's effectiveness (p33, p34)."
     objective: "With clopidogrel, choose pantoprazole; omeprazole and esomeprazole inhibit CYP2C19 and reduce clopidogrel activation."
     src: { page: 33, quote: "Table: Drug-drug interactions for proton pump inhibitors and antacids\n| Medications | Interactions | Mechanism | Solution |\n|---|---|---|---|\n| Omeprazole, Esomeprazole | Clopidogrel | CYP2C19 is inhibited by omeprazole and esomeprazole, which normally convert clopidogrel to its active form, thereby decreasing its blood levels. | Switch to pantoprazole, which does not inhibit CYP2C19. |\n| Omeprazole, Esomeprazole | Diazepam, Warfarin, Citalopram, Phenytoin | Omeprazole inhibits elimination, potentially increasing drug levels. | Switch to pantoprazole. |\n| All PPIs | Nelfinavir, Rilpivirine | PPIs increase stomach pH, leading to decreased absorption of these medications. | Switch to an H2 blocker. |\n| All PPIs | Harvoni | PPIs decrease gastric acid, which is needed for Harvoni drug absorption. | Decrease to omeprazole 20 mg daily or equivalent, or switch to an H2 blocker. |\n| All PPIs | Methotrexate | PPIs inhibit active secretion of medication in renal tubules. | Switch to an H2 blocker, or monitor for signs and symptoms of methotrexate toxicity. |\n| All PPIs | Digoxin | PPIs can increase blood levels by changing gastric pH, favoring increased absorption of digoxin. | Switch to an H2 blocker. |\n| Antacids | Fluoroquinolones, Tetracyclines | Ions in antacids bind and form insoluble chelate complexes, inhibiting absorption of these medications. | Separate medications and antacids by 4 hours. |" }
     update: { text: "The 2016 ACC/AHA focused update on dual antiplatelet therapy recommends a PPI (not an H2 antagonist) for patients on DAPT at high risk of GI bleeding (prior GI bleed, older age, anticoagulants, steroids or NSAIDs); pantoprazole avoids the clopidogrel interaction. Give the book's line when asked what the lecture says.", ref: "ACC/AHA DAPT focused update 2016" }
@@ -1959,10 +2077,12 @@ items:
       - Rabeprazole
     answer: 1
     why:
-      - "Pantoprazole was category B in the lecture's list."
+      - "Pantoprazole was class B in the lecture's list; only omeprazole was class C."
       - "Correct. The lecture states that, with the exception of omeprazole (pregnancy class C), all PPIs were categorized as class B (p32). This is the book's exam answer."
-      - "Lansoprazole was category B."
-      - "Rabeprazole was category B."
+      - "Lansoprazole was class B in the lecture's list; only omeprazole was class C."
+      - "Rabeprazole was class B in the lecture's list; only omeprazole was class C."
+    explanation:
+      - "Among the PPI indications the lecture adds one pregnancy fact: **with the exception of omeprazole (pregnancy class C), all PPIs are class B** (p32). This is the old FDA letter system; the exam answer is the book's line."
     objective: "In the book's (pre-2015 FDA) letter system, omeprazole is the only class C PPI; the others are class B."
     src: { page: 32, quote: "Component in treatment of H pylori eradication With the exception of omeprazole (pregnancy class C) all PPIs have been categorized as class B agents." }
     update: { text: "The FDA retired the A/B/C/D/X pregnancy letters in 2015 (Pregnancy and Lactation Labeling Rule): labels now describe the human data. Large cohort data on PPIs, omeprazole included, are reassuring, and a PPI may be used in pregnancy when needed. Keep the book's 'omeprazole class C' as the exam answer.", ref: "FDA Pregnancy and Lactation Labeling Rule 2015" }
@@ -1982,6 +2102,16 @@ items:
       - "Correct. All PPIs raise gastric pH, which increases digoxin absorption and can cause toxicity; the table's solution is to switch to an H2 blocker (p33)."
       - "Chelation needing doses 4 hours apart is the interaction of antacids with fluoroquinolones and tetracyclines."
       - "Reduced renal elimination with level monitoring is the methotrexate interaction."
+    explanation:
+      - "The book's PPI interaction table groups interactions by mechanism, and each mechanism has its own fix (p33):"
+      - table:
+          columns: ["Mechanism", "Drugs affected", "Solution"]
+          rows:
+            - ["CYP2C19 inhibition (omeprazole, esomeprazole)", "Clopidogrel; diazepam, warfarin, citalopram, phenytoin", "Switch to pantoprazole"]
+            - ["**Higher gastric pH changes absorption** (all PPIs)", "Nelfinavir, rilpivirine, Harvoni (less absorbed); **digoxin (more absorbed)**", "**Switch to an H2 blocker** (Harvoni: or lower the PPI dose)"]
+            - ["Reduced renal tubular secretion (all PPIs)", "Methotrexate", "H2 blocker or monitor for toxicity"]
+            - ["Chelation (antacids)", "Fluoroquinolones, tetracyclines", "Separate doses by 4 hours"]
+      - "Digoxin toxicity after starting a PPI is the pH-absorption mechanism, so the fix is an H2 blocker, not another PPI."
     objective: "PPIs raise gastric pH and increase digoxin absorption; the lecture's fix is to switch to an H2 blocker."
     src: { page: 33, quote: "Table: Drug-drug interactions for proton pump inhibitors and antacids\n| Medications | Interactions | Mechanism | Solution |\n|---|---|---|---|\n| Omeprazole, Esomeprazole | Clopidogrel | CYP2C19 is inhibited by omeprazole and esomeprazole, which normally convert clopidogrel to its active form, thereby decreasing its blood levels. | Switch to pantoprazole, which does not inhibit CYP2C19. |\n| Omeprazole, Esomeprazole | Diazepam, Warfarin, Citalopram, Phenytoin | Omeprazole inhibits elimination, potentially increasing drug levels. | Switch to pantoprazole. |\n| All PPIs | Nelfinavir, Rilpivirine | PPIs increase stomach pH, leading to decreased absorption of these medications. | Switch to an H2 blocker. |\n| All PPIs | Harvoni | PPIs decrease gastric acid, which is needed for Harvoni drug absorption. | Decrease to omeprazole 20 mg daily or equivalent, or switch to an H2 blocker. |\n| All PPIs | Methotrexate | PPIs inhibit active secretion of medication in renal tubules. | Switch to an H2 blocker, or monitor for signs and symptoms of methotrexate toxicity. |\n| All PPIs | Digoxin | PPIs can increase blood levels by changing gastric pH, favoring increased absorption of digoxin. | Switch to an H2 blocker. |\n| Antacids | Fluoroquinolones, Tetracyclines | Ions in antacids bind and form insoluble chelate complexes, inhibiting absorption of these medications. | Separate medications and antacids by 4 hours. |" }
     status: unverified
@@ -2000,6 +2130,8 @@ items:
       - "Correct. The table explains hip, wrist and spine fractures by reduced calcium absorption at higher gastric pH; the FDA required a labeling change and the risk is higher than with H2 antagonists (p34)."
       - "Pneumonia is linked to acid suppression in general; sucralfate, which does not change gastric pH, may be safer."
       - "Rebound acid hypersecretion appears when the PPI is stopped, not from calcium malabsorption."
+    explanation:
+      - "Each long-term PPI adverse effect in the book's table has its own mechanism (p34). Fractures of the **hip, wrist and spine** are explained by **reduced calcium absorption at a higher gastric pH**; the FDA required a labeling change for all PPIs, and the risk is higher than with H2 antagonists. C. difficile comes from bacterial overgrowth at high pH, iron deficiency from reduced iron absorption, and rebound symptoms from stopping the drug."
     objective: "Long-term PPIs raise fracture risk through reduced calcium absorption at high gastric pH."
     src: { page: 34, quote: "Table 2: Potential Adverse Effects of Proton Pump Inhibitors\n| Adverse effect | Comments |\n|---|---|\n| Clostridium difficile infection | Nosocomial and recurrent infection following hospital discharge; Proposed mechanism is C. difficile overgrowth from elevated gastric pH |\n| Community-acquired pneumonia and hospital-acquired pneumonia | Histamine H2 antagonists and PPIs have been implicated in pneumonia; Sucralfate (Carafate) use does not alter gastric pH and may offer an advantage over PPIs and H2 antagonists |\n| Fractures of the hip, wrist, and spine | The U.S. Food and Drug Administration requires labeling change for all PPIs; Higher fracture risk with PPI use than with H2 antagonists; Mechanism is reduced calcium absorption from increased gastric pH |\n| Gastric acid rebound or reflux symptoms after discontinuation of PPIs | PPIs may exacerbate symptoms when discontinued |\n| Iron deficiency anemia in patients with low baseline iron stores | Acid suppression is proposed mechanism of reduced iron absorption |\n| Major adverse cardiac events in the year following percutaneous angiography in those taking PPIs and clopidogrel (Plavix) | Clopidogrel label changed to recommend avoiding concurrent omeprazole (Prilosec) use because it decreases the effectiveness of clopidogrel |\n| Rehospitalization with concomitant use of PPIs and clopidogrel after admission for acute coronary syndrome | The American College of Cardiology and the American Heart Association guidelines suggest that H2 antagonists be considered for the treatment or prevention of gastrointestinal injury in patients on dual antiplatelet therapy |\n| Reinfarction in patients taking PPIs and clopidogrel | Pantoprazole (Protonix) use does not affect clopidogrel effectiveness |" }
     status: unverified
@@ -2018,6 +2150,8 @@ items:
       - "Correct. Sudden severe pain, a board-like abdomen and air under the right hemidiaphragm on an erect film mean a perforated ulcer (p35). Management is nothing by mouth, IV fluids and antibiotics, and surgery."
       - "Balloon dilatation treats gastric outlet obstruction (vomiting, succussion splash)."
       - "Perforation is a surgical emergency; a PPI alone and discharge would miss peritonitis."
+    explanation:
+      - "The book lists perforation with its picture and management (p35): an **acute abdomen** (sudden severe epigastric pain, a **board-like abdomen**, p28) with **air under the right copula of the diaphragm** on an erect chest and abdomen film. Management: **NPO, IV antibiotics and fluids, and surgery**; perforation is also one of the book's indications for surgery (p36). Gastric outlet obstruction, by contrast, is managed with resuscitation, NG suction, balloon dilatation or bypass (p35)."
     objective: "Perforated peptic ulcer (free air under the diaphragm, rigid abdomen): NPO, IV fluids and antibiotics, and surgery."
     src: { page: 35, quote: "Patient presents with picture of acute abdomen Plain X ray chest and abdomen standing shows air under right copula of diaphragm" }
     status: unverified
@@ -2036,6 +2170,14 @@ items:
       - "Correct. In the book's algorithm, a fasting gastrin off PPI between ≥110 and <1000 pg/mL goes to the secretin stimulation test (p39). 450 pg/mL is in that grey zone, where hypochlorhydria could also explain it."
       - "Gastrin must be measured off PPI for a week, because PPI-induced hypochlorhydria raises gastrin itself."
       - "Surgery comes only after biochemical confirmation and tumor localization (EUS, somatostatin receptor scintigraphy) and MEN1 evaluation."
+    explanation:
+      - "Gastrin is measured **off PPI for one week**, and the level decides the next step in the book's algorithm (p39):"
+      - table:
+          columns: ["Fasting gastrin off PPI", "Next step"]
+          rows:
+            - ["**≥110 to <1000 pg/mL**", "**Secretin stimulation test**: positive → EUS and somatostatin receptor scintigraphy; negative → reassess later"]
+            - ["≥1000 pg/mL", "Gastric pH probe: pH ≤4.0 → localize the tumour; >4.0 → no further work-up"]
+      - "450 pg/mL is in the grey zone where hypochlorhydria can also raise gastrin, so a provocative test is needed. A rise of ≥120 pg within 15 minutes of secretin has >90% sensitivity and specificity for ZES (p38). His multiple post-bulbar ulcers with diarrhea are classic triggers for suspecting ZES (p37, p39)."
     objective: "Suspected ZES with fasting gastrin 110-1000 pg/mL off PPI: do a secretin stimulation test."
     src: { page: 39, quote: "Algorithm for suspected ZES\nSuspected ZES (gastrinoma):\n  Multiple peptic ulcers; Post bulbar ulcer; PUD + diarrhea; Unexplained refractory diarrhea; Large gastric folds\n  Personal or family history of hypercalcemia or pituitary tumor; Recurrent PUD after surgery; PUD refractory to conventional dose PPI\nSerum gastrin off PPI (one week)\n≥110 to <1000 pg/mL: Secretin stimulation test\n  Negative: No further workup; Reassess in future as needed since test it not 100 pecent sensitive\n  Positive: EUS, Somatostatin receptor scintigraphy (MRI)\n≥1000 pg/mL: Gastric pH probe (off PPI for one week)\n  ≤4.0: EUS, Somatostatin receptor scintigraphy (MRI)\n  >4.0: No further workup\nEUS, Somatostatin receptor scintigraphy (MRI):\n  No liver mets: Evaluate for MEN1 (calcium, pituitary imaging)\n    Negative: Surgical exploration\n    Positive: Medical treatment; ? if pancreatic tumor >2 cm: Surgical exploration\n  Liver mets: Medical treatment" }
     status: unverified
@@ -2054,6 +2196,8 @@ items:
       - "Correct. Low acid removes the negative feedback on antral G cells, so gastrin rises. The lecture names gastric hypochlorhydria or achlorhydria, with or without pernicious anemia, as the most frequent cause of a high fasting gastrin (p37); long-term PPI use works the same way."
       - "Renal insufficiency raises gastrin through poor clearance; it is on the list but not the most frequent."
       - "Antral G-cell hyperplasia is a listed cause but uncommon."
+    explanation:
+      - "Acid in the antrum normally switches off G cells. When acid falls, that **negative feedback is lost** and gastrin rises. So the **most frequent** cause of a high fasting gastrin is **gastric hypochlorhydria or achlorhydria**, with or without pernicious anemia (p37); anti-secretory drugs such as long-term PPIs act the same way. Other listed causes (G-cell hyperplasia, gastric outlet obstruction, renal insufficiency, some systemic diseases) are less common, and gastrinoma is the rare cause the work-up must exclude."
     objective: "The most frequent cause of hypergastrinemia is hypochlorhydria or achlorhydria (including PPI use and pernicious anemia), not gastrinoma."
     src: { page: 37, quote: "Gastric hypochlorhydria or achlorhydria(the most frequent), with or without pernicious anemia" }
     status: unverified
@@ -2072,6 +2216,8 @@ items:
       - "Correct. PPI-induced hypochlorhydria or achlorhydria may give a false-positive secretin test, so the PPI must be stopped for 1 week before testing (p38)."
       - "A higher PPI dose makes the hypochlorhydria worse and the false positive more likely."
       - "A potassium-competitive acid blocker (vonoprazan) also suppresses acid, so it causes the same problem."
+    explanation:
+      - "The secretin test separates gastrinoma from other causes of high gastrin (p38). PPI-induced hypochlorhydria raises gastrin by itself and **may give a false-positive secretin test**, so the PPI must be **stopped for 1 week** before testing (p38). The same rule applies to the fasting gastrin itself, which the algorithm measures off PPI for one week (p39)."
     objective: "Stop PPIs for 1 week before a secretin test to avoid a false positive."
     src: { page: 38, quote: "PPI–induced hypochlorhydria or achlorhydria may lead to a false-positive secretin test, thus this agent must be stopped for 1 week before testing." }
     status: unverified
@@ -2090,6 +2236,8 @@ items:
       - "Correct. Gastric MALT lymphoma is a marginal zone B-cell lymphoma and one of the H. pylori outcomes (p23); EUS is used to stage its depth."
       - "A gastrinoma is a neuroendocrine tumor causing Zollinger-Ellison syndrome, unrelated to H. pylori."
       - "A carcinoid (NET) is not among the H. pylori outcomes the lecture lists."
+    explanation:
+      - "The lecture lists four clinical outcomes of H. pylori: gastritis, peptic ulcer, **MALT lymphoma** and gastric adenocarcinoma (p23). Gastric MALT lymphoma is a **marginal zone B-cell lymphoma**; chronic H. pylori antigen drives the B-cell proliferation. Endoscopically it may be subtle (ulcer, enlarged folds, erosive nodules, scars; tree-like vessels on blue light imaging), and **EUS** is a routine part of its staging (p23, p24, p25)."
     objective: "Gastric MALT lymphoma is an H. pylori-driven marginal zone B-cell lymphoma, staged with EUS."
     src: { page: 23, quote: "Gastric adenocarcinoma MALT-lymphomas (marginal zone B-cell lymphoma) Endoscopic aspects of gastric MALT lymphoma by virtual chromoendoscopy." }
     status: unverified
@@ -2363,6 +2511,16 @@ items:
       - "Correct. Mucosal breaks extending between the tops of two or more folds but involving less than 75% of the circumference are LA grade C, and LA grade C or D esophagitis counts as objective evidence of GERD (p4)."
       - "Grade D needs breaks involving at least 75% of the circumference; these involve less."
       - "EoE is a biopsy diagnosis with rings, furrows and plaques; the photos show erosive breaks graded by the LA system."
+    explanation:
+      - "The Los Angeles grade is set by how far the mucosal breaks spread:"
+      - table:
+          columns: ["LA grade", "Mucosal breaks"]
+          rows:
+            - ["A", "≤5 mm, not extending between the tops of two folds"]
+            - ["B", ">5 mm, not extending between the tops of two folds"]
+            - ["**C**", "**Extend between the tops of ≥2 folds, <75% of the circumference**"]
+            - ["D", "≥75% of the circumference"]
+      - "The lecture quotes grade C's definition and counts erosive disease of **LA grade C or D** (with peptic stricture or Barrett's) as **objective GERD** (p4, p5). That is why these patients go on to pH-impedance **on** PPI if symptoms continue (p5)."
     objective: "LA grade C (breaks between ≥2 folds, <75% circumference) and grade D esophagitis are objective evidence of GERD."
     src: { page: 4, quote: "Objective Diagnosis of PPI Refractory GERD\n1. Endoscopy\nMucosal breaks that extend between the tops of two or" }
     status: unverified
@@ -2507,8 +2665,10 @@ items:
     why:
       - "Correct. The lecture defines GERD objectively by characteristic mucosal injury at endoscopy and/or abnormal esophageal acid exposure on reflux monitoring (p1). Erosive esophagitis of LA grade C (or D) is that mucosal injury."
       - "A PPI response supports reflux but is not objective proof; reflux hypersensitivity and functional heartburn can also respond. It would count only as the empirical first step."
-      - "Symptoms are nonspecific and overlap with other disorders (p2), so history alone is not objective evidence."
+      - "Symptoms are nonspecific and overlap with other disorders (p2), so the history alone is not objective evidence. It is how GERD is suspected and treated empirically, not how it is proven."
       - "A hiatal hernia predisposes to reflux but does not prove pathologic reflux; abnormal acid exposure or mucosal injury would."
+    explanation:
+      - "The lecture defines GERD objectively by one of two findings: **characteristic mucosal injury at endoscopy** and/or **abnormal esophageal acid exposure on reflux monitoring** (p1). Symptoms are nonspecific and overlap with rumination, achalasia, EoE, reflux hypersensitivity, functional heartburn and cardiac or pulmonary disease (p2), so neither the history nor a PPI response proves GERD. LA grade C esophagitis is the injury the lecture accepts as objective proof (p4)."
     objective: "GERD is objectively defined by mucosal injury at endoscopy and/or abnormal acid exposure on reflux monitoring, not by symptoms or PPI response."
     src: { page: 1, quote: "GERD is objectively defined by the presence of characteristic mucosal injury seen at endoscopy and/or abnormal esophageal acid exposure demonstrated on a reflux monitoring study." }
     status: unverified
@@ -2527,6 +2687,8 @@ items:
       - "Achalasia also regurgitates undigested food, but with progressive dysphagia to solids and liquids, weight loss and failed LES relaxation on manometry."
       - "EoE presents in atopic young men with solid-food dysphagia and food impaction; biopsies show eosinophils."
       - "Functional heartburn is retrosternal burning with normal acid exposure and no reflux-symptom link, not regurgitation of food."
+    explanation:
+      - "GERD symptoms are nonspecific, and the lecture lists the disorders they overlap with: **rumination**, achalasia, EoE, reflux hypersensitivity, functional heartburn, and cardiac or pulmonary disease (p2); rumination is also among the non-esophageal causes of PPI-refractory symptoms (p3). Rumination is a behavioural regurgitation: food returns **effortlessly within minutes of eating, without nausea or retching**. Acid is not the cause, so PPIs do not help."
     objective: "Rumination (effortless postprandial regurgitation without retching) is a GERD mimic that does not respond to PPIs."
     src: { page: 2, quote: "The Symptoms of GERD are Nonspecific and may Overlap Or Be Confused With Those Of Other Disorders Such As\n  Rumination\n  Achalasia\n  Eosinophilic Esophagitis (EoE)\n  Reflux Hypersensitivity\n  Functional heartburn, Cardiac or Pulmonary Disease" }
     status: unverified

@@ -164,12 +164,14 @@ items:
       - Acute water intoxication from primary polydipsia
     answer: 0
     why:
-      - "Correct. Very high plasma proteins (myeloma) or lipids lower the measured sodium by displacing plasma water, while the measured osmolality stays normal: pseudohyponatraemia, which needs no treatment (p129)."
-      - "SIADH causes true hypotonic hyponatraemia with a low serum osmolality; it fits a low osmolality with concentrated urine."
-      - "Translocational hyponatraemia from hyperglycaemia or mannitol gives a HIGH serum osmolality."
-      - "Hypovolaemic hyponatraemia is hypotonic, with signs of volume loss."
-      - "Primary polydipsia gives hypotonic hyponatraemia with maximally dilute urine."
-    objective: "Hyponatraemia with normal measured osmolality and very high protein or lipids is pseudohyponatraemia."
+      - "Correct. Very high plasma **proteins** (myeloma) or lipids take up part of the plasma volume, so the lab measures less sodium per litre of plasma although the sodium in plasma **water** is normal. The **measured osmolality stays normal** and he is well: **pseudohyponatraemia**, which needs no sodium treatment (p129). **Back pain, anaemia and a total protein of 11** point to myeloma."
+      - "SIADH causes true hypotonic hyponatraemia with a LOW serum osmolality and concentrated urine. His measured osmolality is normal."
+      - "Translocational hyponatraemia from hyperglycaemia or mannitol gives a HIGH serum osmolality, as water moves out of cells. His osmolality is normal and no glucose problem is mentioned."
+      - "Hypovolaemic hyponatraemia is hypotonic (low osmolality) with signs of volume loss. He is well with a normal osmolality."
+      - "Primary polydipsia gives hypotonic hyponatraemia with maximally dilute urine. His osmolality is normal."
+    explanation:
+      - "The first step with a low sodium is to check **serum osmolality**: true (hypotonic) hyponatraemia has a low osmolality. A low Na with a **normal osmolality** is **pseudohyponatraemia** (p129): the book lists **raised lipids**, **raised plasma proteins (myeloma)**, hyperglycaemia and absorbed glycine or sorbitol irrigants in this group; with hyperglycaemia the measured osmolality is high, not normal, because glucose itself is an effective osmole. The abnormal sodium is a measurement artefact, so the patient has no symptoms and needs treatment of the myeloma, not of the sodium."
+    objective: "Hyponatraemia with a normal measured osmolality and very high plasma protein (myeloma) or lipids is pseudohyponatraemia and needs no sodium treatment."
     src: { page: 129, quote: "Increase plasma proteins (myeloma)." }
     status: unverified
   - id: neph.L06.018
@@ -221,12 +223,21 @@ items:
       - Pseudohyponatremia
     answer: 0
     why:
-      - "Correct. Hypovolaemia with urine sodium below 20 means the kidneys are conserving sodium, so the loss is extrarenal, here vomiting (p129)."
-      - "Renal losses (diuretics, mineralocorticoid deficiency, salt-wasting) give urine sodium above 20."
-      - "SIADH is euvolaemic with urine sodium above 30."
-      - "Hypervolaemic hyponatraemia shows oedema or ascites, not dryness."
-      - "Pseudohyponatraemia has normal osmolality and no volume change."
-    objective: "Hypovolaemic hyponatraemia with urine sodium below 20 means extrarenal losses."
+      - "Correct. She is **hypovolaemic** (dry, postural hypotension) and her **urine Na is 8 (below 20)**: the kidney is holding on to sodium, so the loss is **extrarenal**, here **vomiting** (p129). Volume depletion releases ADH, and the water she drinks dilutes the serum sodium."
+      - "Renal losses (diuretics, mineralocorticoid deficiency, salt-losing nephropathy) give a urine sodium above 20 despite dryness. Her urine Na of 8 shows tubules that conserve sodium."
+      - "SIADH is euvolaemic with a urine sodium above 20–30. She is clinically dry with a low urine sodium."
+      - "Hypervolaemic hyponatraemia (heart failure, cirrhosis, nephrotic syndrome) shows oedema or ascites. She is dry."
+      - "Pseudohyponatraemia has a normal osmolality and no change in volume. She is clinically volume depleted."
+    explanation:
+      - "The book classifies hyponatraemia by **volume status first, then urine sodium** (p129):"
+      - table:
+          columns: ["Volume", "Urine Na < 20 (kidney holding Na)", "Urine Na > 20 (kidney losing Na / no avid retention)"]
+          rows:
+            - ["Hypovolaemic (TBW ↓, total Na ↓↓)", "Extrarenal losses: vomiting, diarrhoea, burns", "Renal losses: diuretics, salt-wasting, mineralocorticoid deficiency"]
+            - ["Euvolaemic (no oedema)", "—", "SIADH, hypothyroidism, glucocorticoid deficiency, drugs"]
+            - ["Hypervolaemic (oedema; TBW ↑↑, total Na ↑)", "**Cirrhosis, nephrotic syndrome, heart failure**", "Acute or chronic kidney injury"]
+      - "**Dry + urine Na < 20** = hypovolaemic, extrarenal: vomiting, diarrhoea or third spacing. Treatment is to restore volume with saline, which also switches off the ADH."
+    objective: "Hypovolaemic hyponatraemia with urine sodium below 20 means extrarenal losses such as vomiting or diarrhoea."
     src: { page: 129, quote: "Hyponatremia\n  Assess volume status\n    Hypovolemia: Total body water ↓; Total body Na+ ↓↓\n      Measure urinary [Na+]\n        >20 mmol/l: Renal losses\n          Diuretic excess\n          Mineralocorticoid deficiency\n          Salt-losing nephropathy\n          Bicarbonaturia with renal tubular acidosis and metabolic alkalosis\n          Ketonuria\n          Osmotic diuresis\n          Cerebral salt wasting\n        <20 mmol/l: Extrarenal losses\n          Vomiting\n          Diarrhea\n          Third spacing of fluids in burns, pancreatitis, trauma\n    Euvolemia (no edema): Total body water ↑; No change in total body Na+ (>20 mmol/l urinary Na+)\n      Glucocorticoid deficiency\n      Hypothyroidism\n      Stress\n      Drugs (see Table 8-2)\n      Syndrome of inappropriate ADH secretion (SIADH)\n    Hypervolemia: Total body water ↑↑; Total body Na+ ↑\n      Measure urinary [Na+]\n        >20 mmol/l: Acute or chronic kidney injury\n        <20 mmol/l\n          Nephrotic syndrome\n          Cirrhosis\n          Cardiac failure" }
     status: unverified
   - id: neph.L06.023
@@ -241,12 +252,21 @@ items:
       - Hypovolemic, urine Na below 20 (extrarenal losses, vomiting)
     answer: 0
     why:
-      - "Correct. Oedema and ascites with urine sodium below 20 is hypervolaemic hyponatraemia of cirrhosis, nephrotic syndrome or heart failure: effective arterial volume is low, so the kidney retains sodium (p129)."
-      - "Hypervolaemia with urine sodium above 20 fits acute or chronic kidney injury."
-      - "Euvolaemia with urine sodium above 20 fits SIADH or hypothyroidism; he has oedema."
-      - "Hypovolaemia with urine sodium above 20 fits renal losses or diuretics."
-      - "Hypovolaemia with urine sodium below 20 fits extrarenal losses such as vomiting."
-    objective: "Hypervolaemic hyponatraemia with urine sodium below 20: cirrhosis, nephrotic syndrome or heart failure."
+      - "Correct. He is **hypervolaemic** (ascites and oedema) and his **urine Na is 6 (below 20)**. In cirrhosis the effective arterial volume is low although total body water is high, so RAAS and ADH switch on and the kidney avidly keeps sodium and even more water: the book's oedematous group of **cirrhosis, nephrotic syndrome and heart failure** (p129)."
+      - "Right if failing kidneys could not retain sodium (AKI or CKD with oedema). His urine Na of 6 shows tubules that retain sodium perfectly."
+      - "Right in a patient without oedema, e.g. small-cell lung cancer or post-operative pain, with concentrated urine and urine Na above 20. He has ascites and oedema."
+      - "Right after over-diuresis or Addison's, with dry mucosa and a postural drop. Diuretics can complicate cirrhosis, but this urine Na is too low for ongoing renal loss."
+      - "Right after vomiting or diarrhoea, where the kidney also holds sodium, but the patient is dry, not oedematous."
+    explanation:
+      - "The book classifies hyponatraemia in two steps (p129): **first the volume status** from the bedside, **then the urine sodium**, which tells you whether the kidney is losing salt or holding on to it."
+      - table:
+          columns: ["Volume", "Urine Na < 20 (kidney holding Na)", "Urine Na > 20 (kidney losing Na / no avid retention)"]
+          rows:
+            - ["Hypovolaemic (TBW ↓, total Na ↓↓)", "Extrarenal losses: vomiting, diarrhoea, burns", "Renal losses: diuretics, salt-wasting, mineralocorticoid deficiency"]
+            - ["Euvolaemic (no oedema)", "—", "SIADH, hypothyroidism, glucocorticoid deficiency, drugs"]
+            - ["Hypervolaemic (oedema; TBW ↑↑, total Na ↑)", "**Cirrhosis, nephrotic syndrome, heart failure**", "Acute or chronic kidney injury"]
+      - "He is **hypervolaemic** (ascites and oedema). In cirrhosis splanchnic vasodilatation lowers the *effective* arterial volume although total body water is high; RAAS and ADH switch on, so the kidney avidly keeps sodium (urine Na 6) and keeps even more water, which dilutes the serum sodium. Low urine Na with oedema = the \"edematous states\"."
+    objective: "Classify hyponatraemia by volume first, then urine sodium: oedema with urine Na < 20 is the hypervolaemic \"low effective volume\" group (cirrhosis, nephrotic syndrome, heart failure)."
     src: { page: 129, quote: "Hyponatremia\n  Assess volume status\n    Hypovolemia: Total body water ↓; Total body Na+ ↓↓\n      Measure urinary [Na+]\n        >20 mmol/l: Renal losses\n          Diuretic excess\n          Mineralocorticoid deficiency\n          Salt-losing nephropathy\n          Bicarbonaturia with renal tubular acidosis and metabolic alkalosis\n          Ketonuria\n          Osmotic diuresis\n          Cerebral salt wasting\n        <20 mmol/l: Extrarenal losses\n          Vomiting\n          Diarrhea\n          Third spacing of fluids in burns, pancreatitis, trauma\n    Euvolemia (no edema): Total body water ↑; No change in total body Na+ (>20 mmol/l urinary Na+)\n      Glucocorticoid deficiency\n      Hypothyroidism\n      Stress\n      Drugs (see Table 8-2)\n      Syndrome of inappropriate ADH secretion (SIADH)\n    Hypervolemia: Total body water ↑↑; Total body Na+ ↑\n      Measure urinary [Na+]\n        >20 mmol/l: Acute or chronic kidney injury\n        <20 mmol/l\n          Nephrotic syndrome\n          Cirrhosis\n          Cardiac failure" }
     status: unverified
   - id: neph.L06.024
@@ -343,12 +363,23 @@ items:
       - Urine Na 8 mEq/L
     answer: 0
     why:
-      - "Correct. A low serum uric acid (below 4 mg/dL) supports SIADH, reflecting mild volume expansion and increased urate clearance; carbamazepine and smoking add to the picture (p130)."
-      - "A high uric acid points to volume depletion, against SIADH."
-      - "A rise in sodium after normal saline suggests hypovolaemia; in SIADH saline may worsen hyponatraemia."
-      - "Urine osmolality of 60 means maximally dilute urine, as in primary polydipsia."
-      - "Urine sodium of 8 points to extrarenal losses or hypervolaemia."
-    objective: "Low serum uric acid supports SIADH; a rise in sodium after saline argues against it."
+      - "Correct. The book's box lists **serum uric acid below 4 mg/dL** as additional data supporting SIADH (p130). The mild volume expansion of SIADH increases urate clearance (fractional excretion of urate above 10%), so the serum level falls; in volume depletion it would rise."
+      - "A high uric acid (8 mg/dL) goes with volume depletion, where the proximal tubule reabsorbs more urate. It argues against SIADH."
+      - "A rise in sodium after normal saline suggests a hypovolaemic cause. In SIADH the book says hyponatraemia may WORSEN with saline, because the kidney excretes the salt and keeps the water."
+      - "A urine osmolality of 60 is maximally dilute urine, meaning ADH is suppressed, as in primary polydipsia. SIADH needs urine osmolality above 100."
+      - "A urine sodium of 8 means avid sodium retention, as in extrarenal losses or oedematous states. SIADH needs a urine sodium above 30."
+    explanation:
+      - "He already meets the **Bartter–Schwartz criteria** (p130):"
+      - table:
+          columns: ["Criterion", "His value"]
+          rows:
+            - ["Hypotonic hyponatraemia (SOsm < 275)", "258"]
+            - ["Euvolaemia", "Yes"]
+            - ["Urine not maximally dilute (UOsm > 100)", "420"]
+            - ["Urine Na > 30", "48"]
+            - ["No hypothyroidism, adrenal insufficiency, diuretics, CKD, cirrhosis, HF", "Normal TSH and cortisol"]
+      - "The book's **supporting data** add: **serum uric acid < 4 mg/dL**, FE urate > 10%, **worsening with IV normal saline**, inappropriately high vasopressin or copeptin, and an abnormal water-load test. His likely causes are **carbamazepine** and **smoking-related lung disease** (e.g. small-cell cancer)."
+    objective: "A serum uric acid below 4 mg/dL supports SIADH; a rise in sodium after normal saline argues against it."
     src: { page: 130, quote: "Box 3: Diagnostic Criteria and Clinical Data Consistent With SIADH\nBartter & Schwartz Criteria for SIADH:\n  Hypotonic hyponatremia (effective SOsm < 275 mOsm/kg H2O)\n  Euvolemia\n  Less than maximally dilute urine (UOsm > 100 mOsm/kg H2O)\n  Elevated urine sodium excretion commensurate with lack of avid sodium retention during normal intake of sodium and water (UNa > 30 mEq/L)\n  Absence of advanced kidney disease, cirrhosis, or heart failure\n  Absence of alternative causes of euvolemic hypotonic hyponatremia with less than maximally dilute urine including but not limited to hypothyroidism, glucocorticoid insufficiency, or diuretic use\nAdditional Data Supporting Diagnosis of SIADH:\n  Serum uric acid < 4 mg/dL\n  Fractional excretion of uric acid > 10%\n  Worsening of hyponatremia with IV normal saline solution infusion\n  Plasma vasopressin or copeptin level inappropriately elevated relative to serum osmolality\n  Abnormal response to water load (excretion of < 80% of 20 mL/kg load in 4 h with failure to dilute urine to <100 mOsm/kg H2O)" }
     status: unverified
   # ---------- p131-132: treatment, hypertonic saline ----------
@@ -510,12 +541,15 @@ items:
       - Stroke from hypertonic saline thrombophlebitis of the arm vein
     answer: 0
     why:
-      - "Correct. A rise of 18 mmol/L in 24 hours in chronic hyponatraemia, in a high-risk elderly woman on a thiazide, exceeds the limit of 10–12 mmol/L; the delayed dysarthria, dysphagia and quadriparesis are osmotic demyelination (p132)."
-      - "Hyponatraemic encephalopathy occurs at low sodium; her sodium had risen."
-      - "Sodium of 126 is not hypernatraemia."
-      - "Hyperchloraemic acidosis does not cause pontine signs days later."
-      - "Thrombophlebitis does not explain a delayed pontine syndrome."
-    objective: "Correcting chronic hyponatraemia faster than 10–12 mmol/L in 24 h risks osmotic demyelination days later."
+      - "Correct. Her sodium rose **18 mmol/L in 24 hours** (108 → 126) in **chronic** hyponatraemia of unknown duration, above the book's limit of **12 mmol/L per 24 hours**. Brain cells that had shed osmolytes to adapt shrink when tonicity rises too fast, causing **osmotic demyelination**; its delayed **dysarthria, dysphagia and quadriparesis** are classic (p132). Elderly women on thiazides are a high-risk group."
+      - "Hyponatraemic encephalopathy (brain swelling) happens while the sodium is LOW. Her sodium had risen to 126 when the new signs appeared days later."
+      - "A sodium of 126 is still low, not hypernatraemia. The book mentions hypernatraemia only with prolonged hypertonic saline."
+      - "Hyperchloraemic metabolic acidosis is a listed side effect of hypertonic saline, but it does not cause pontine signs days later."
+      - "Thrombophlebitis is a local side effect at the infusion site; it does not cause a stroke-like brainstem syndrome."
+    explanation:
+      - "In **chronic** hyponatraemia the brain adapts by **exporting organic osmolytes** so its cells do not swell. If serum tonicity then rises faster than the cells can re-accumulate them, the cells **shrink** and myelin is damaged (p132). The book's emergency algorithm says **do not correct serum Na by more than 12 mmol/L in 24 hours** (p131), and lists ODS among the side effects of hypertonic saline."
+      - "ODS appears **2–6 days after** the correction (background), often after an initial improvement, with **dysarthria, dysphagia, spasticity, quadriparesis**, and in severe cases a 'locked-in' state; the sequelae are often irreversible (p132)."
+    objective: "Correcting chronic hyponatraemia by more than 12 mmol/L in 24 hours risks osmotic demyelination, which appears days later with dysarthria, dysphagia and quadriparesis."
     src: { page: 132, quote: "While a brain cell depleted of its organic osmolytes resists swelling in a hypotonic environment, it may dehydrate and shrink if its surrounding tonicity increases faster than it can reaccumulate effective osmoles. Osmotic demyelin- ation syndrome (ODS) can occur if correction of hypo-natremia is achieved too rapidly. Sequelae of ODS are often irreversible and include dysphagia, dysarthria, spasticity, behavioral disturbance, cognitive impairment, delirium, seizures, quadriparesis, coma, and \"locked in\" syndrome." }
     status: unverified
   # ---------- p133-134: hypernatremia ----------
@@ -563,12 +597,23 @@ items:
       - Hypertonic fluid administration
     answer: 0
     why:
-      - "Correct. Dilute urine that does not concentrate after desmopressin with high copeptin means the kidney resists ADH: nephrogenic DI, here from lithium (p133)."
-      - "Central DI has low copeptin and urine concentrates after desmopressin."
-      - "Osmotic diuresis gives urine osmolality above 300 with a solute load."
-      - "Inadequate intake gives concentrated urine above 600."
-      - "Hypertonic fluid gives concentrated urine and a sodium load."
-    objective: "Hypernatraemia with dilute urine unresponsive to desmopressin and high copeptin is nephrogenic DI (lithium)."
+      - "Correct. **Dilute urine** (180 mOsm/kg) that **does not rise after desmopressin** with a **high copeptin** means ADH is present but the **kidney cannot respond**: **nephrogenic DI**. Years of **lithium** is the classic cause (p133)."
+      - "Central DI also gives dilute urine, but copeptin is LOW and the urine concentrates after desmopressin. It would follow head trauma, pituitary surgery or infiltration."
+      - "Osmotic diuresis (glucose, urea) gives isosthenuric urine around 300, not 180. It would fit hyperglycaemia with glycosuria."
+      - "Inadequate water intake gives maximally concentrated urine, above 600 mOsm/kg, because the kidney works normally."
+      - "Hypertonic fluid gives concentrated urine (above 600) with a high urine sodium (above 100). There is no such history."
+    explanation:
+      - "In hypernatraemia, the **urine osmolality** shows whether the kidney is trying to save water (p133):"
+      - table:
+          columns: ["Cause", "Urine osmolality", "Key test"]
+          rows:
+            - ["Inadequate intake, extrarenal loss", "> 600", "Kidney concentrates normally"]
+            - ["Osmotic diuresis, diuretics", "≈ 300 (isosthenuric)", "Solute load, glycosuria"]
+            - ["Central DI", "Dilute", "**Low copeptin; urine concentrates with desmopressin**"]
+            - ["**Nephrogenic DI**", "**< 300**", "**High copeptin; no response to desmopressin**"]
+            - ["Hypertonic fluid", "> 600", "Urine Na > 100"]
+      - "The book lists **lithium**, demeclocycline, hypercalcaemia, hypokalaemia and tubulointerstitial disease as causes of nephrogenic DI. Lithium enters collecting-duct cells and blocks their response to ADH (background)."
+    objective: "Hypernatraemia with dilute urine that does not concentrate after desmopressin and a high copeptin is nephrogenic DI, classically from lithium."
     src: { page: 133, quote: "Table 2: Causes of Hypernatremia\n| Cause | Proximate Cause | Findings Supporting Diagnosis |\n| Inadequate water intake | Lack of access to water | Altered sensorium, immobility, endotracheal intubation; Chronic care facility residence; Fluid prescription that does not take into account insensible losses; UOsm > 600 mOsm/kg H2O |\n| Extrarenal hypotonic fluid loss | GI losses or perspiration | History of diarrhea, febrile illness, gastric suction, or enteric fistula; UOsm > 600 mOsm/kg H2O |\n| Renal concentrating defect | Diuretics | History of loop diuretic use; Isosthenuric urine |\n| | Osmotic diuresis | Hyperglycemia with glucosuria; Urea-induced osmotic diuresis; Isosthenuric urine (eg, recovery from ATN) |\n| | Central diabetes insipidus | Presence of brain trauma, surgery, tumor, infiltrative disease, or infection including tuberculosis; Maximally or submaximally dilute urine; Persistently dilute urine during water deprivation test; Low copeptin levels; UOsm increases in response to desmopressin |\n| | Nephrogenic diabetes insipidus | Treatment with lithium or demeclocycline, hypercalcemia, hypokalemia, renal tubulointerstitial disease, especially sickle cell nephropathy and obstructive uropathy; UOsm < 300 mOsm/kg H2O; Persistently dilute urine during water deprivation test; High copeptin levels; UOsm fails to increase in response to desmopressin |\n| Excessive salt intake | Hypertonic fluid administration | Receipt of hypertonic sodium bicarbonate solution during cardiac arrest or hypertonic saline solution; History of dilution error for powdered feeding formulas in infants; Administration of TPN or concentrated enteral tube feeds; UOsm > 600 mOsm/kg H2O; UNa > 100 mEq/L |" }
     status: unverified
   - id: neph.L06.051
@@ -818,12 +863,20 @@ items:
       - Hemolysis from a small-bore needle
     answer: 0
     why:
-      - "Correct. In extreme leucocytosis, fragile white cells leak potassium in heparinised plasma tubes, so plasma K is falsely high while serum K is normal: reverse pseudohyperkalaemia (p137)."
-      - "Thrombocytosis raises SERUM K (platelets release K on clotting), the opposite of this pattern."
-      - "Tumour lysis would raise both samples and alter the ECG."
-      - "AKI would raise both samples."
-      - "Haemolysis raises K in the sample, but would not explain the plasma–serum gap."
-    objective: "In extreme leucocytosis, plasma K can be falsely high with normal serum K (reverse pseudohyperkalaemia)."
+      - "Correct. In **extreme leucocytosis** (CLL, WBC 190,000), fragile leukaemic cells are damaged by **heparin** in the plasma tube and leak potassium, so **plasma K is falsely high** while the **serum K is normal**: **reverse pseudohyperkalaemia** (p137). The normal ECG confirms the true potassium is normal."
+      - "Thrombocytosis raises SERUM K, because platelets release potassium during clotting, while plasma K is normal. That is the opposite pattern to this one."
+      - "Tumour lysis raises potassium in every sample and is usually accompanied by ECG changes, high phosphate and uric acid."
+      - "AKI raises potassium in every sample. It would not produce a plasma–serum gap of almost 3 mmol/L."
+      - "Haemolysis from a fine needle raises K in whichever tube is affected and shows as a pink sample; it does not explain a consistent heparin-plasma versus serum difference."
+    explanation:
+      - "Compare the two tubes:"
+      - table:
+          columns: ["Pattern", "Serum K (clotted)", "Plasma K (heparin)", "Cause"]
+          rows:
+            - ["Pseudohyperkalaemia", "High", "Normal", "Thrombocytosis (K released during clotting)"]
+            - ["**Reverse pseudohyperkalaemia**", "**Normal**", "**High**", "**Haematological malignancy: heparin damages fragile WBCs**"]
+      - "The book attributes reverse pseudohyperkalaemia to **heparin-induced cell membrane damage** of fragile leukaemic or lymphoma cells (p137). Treating this 'hyperkalaemia' with insulin or binders could cause real hypokalaemia."
+    objective: "In extreme leucocytosis, plasma K in a heparin tube can be falsely high while serum K is normal (reverse pseudohyperkalaemia); check the ECG and a serum sample before treating."
     src: { page: 137, quote: "Refers to a false elevation in plasma K+ concentration when serum K+ concentration is normal. This condition most commonly occurs in the setting of hematologic malignancy and is due to heparin-induced cell membrane damage. Several hypotheses exist in explaining this phenomenon such theory explains that the dysplastic white blood cells of leukemia and lymphoma exhibit increased fragility that makes these cells prone to lysis." }
     status: unverified
   # ---------- p138: causes of hyperkalemia ----------
@@ -866,12 +919,21 @@ items:
       - Theophylline
     answer: 0
     why:
-      - "Correct. High-dose trimethoprim blocks the ENaC sodium channel in the collecting duct, like amiloride, and causes hyperkalaemia (p138)."
-      - "Salbutamol shifts K into cells and causes hypokalaemia."
-      - "Amphotericin B causes renal K wasting and hypokalaemia."
-      - "Thiazides cause renal K loss and hypokalaemia."
-      - "Theophylline shifts K into cells and causes hypokalaemia."
-    objective: "Trimethoprim (ENaC block) causes hyperkalaemia; beta-agonists, theophylline, thiazides and amphotericin cause hypokalaemia."
+      - "Correct. The book lists **high-dose trimethoprim** among the drugs causing hyperkalaemia (p138). Trimethoprim blocks the collecting-duct **sodium channel (ENaC)**, as amiloride does, so less sodium enters the cell and less potassium is secreted (background)."
+      - "Salbutamol stimulates beta-2 receptors, activates Na-K-ATPase and shifts K into cells, causing HYPOkalaemia."
+      - "Amphotericin B damages the collecting duct and causes renal K wasting and HYPOkalaemia (and hypomagnesaemia)."
+      - "Thiazides increase sodium delivery to the collecting duct and cause renal K loss, HYPOkalaemia."
+      - "Theophylline shifts K into cells and causes HYPOkalaemia, especially in intoxication."
+    explanation:
+      - "Drugs move potassium in two directions:"
+      - table:
+          columns: ["Effect", "Drug", "Mechanism"]
+          rows:
+            - ["Hyperkalaemia", "**High-dose trimethoprim**, amiloride", "Block ENaC in the collecting duct → less K secretion"]
+            - ["Hypokalaemia (shift)", "Salbutamol, theophylline, insulin", "Drive K into cells"]
+            - ["Hypokalaemia (renal loss)", "Thiazide and loop diuretics, amphotericin B", "Increase renal K excretion"]
+      - "Trimethoprim-induced hyperkalaemia matters in high-dose co-trimoxazole (e.g. for Pneumocystis) and in CKD or with RAAS blockers (p138)."
+    objective: "High-dose trimethoprim causes hyperkalaemia by blocking ENaC like amiloride; beta-agonists, theophylline, thiazides and amphotericin cause hypokalaemia."
     src: { page: 138, quote: "High-dose trimethoprim." }
     status: unverified
   # ---------- p139: hyperkalemia treatment ----------
@@ -950,12 +1012,22 @@ items:
       - Nebulized albuterol 10 mg
     answer: 0
     why:
-      - "Correct. Sodium zirconium cyclosilicate has the fastest onset (about 1 hour) and acts along the whole intestine (p139)."
-      - "Patiromer acts in the colon with an onset of about 7 hours."
-      - "Sodium polystyrene sulfonate is slow and unpredictable, with gut necrosis risk."
-      - "Calcium gluconate stabilises the membrane but does not remove K."
-      - "Albuterol shifts K into cells; it does not bind or remove it."
-    objective: "Sodium zirconium cyclosilicate is the potassium binder with the fastest onset, acting in the whole intestine."
+      - "Correct. In the book's binder table, **sodium zirconium cyclosilicate** has the **fastest onset (about 1 hour)** and binds K **along the entire intestinal tract**, exchanging it for hydrogen and sodium (p139). Watch for oedema, from its sodium content."
+      - "Patiromer exchanges calcium for potassium in the **colon** with an onset of about **7 hours**. It would be chosen when speed matters less, but it causes hypomagnesaemia and constipation."
+      - "Sodium polystyrene sulfonate acts in the colon with a variable onset of hours to days, and can rarely cause colonic necrosis."
+      - "Calcium gluconate stabilises the cardiac membrane in hyperkalaemia with ECG changes, but it does not remove or bind potassium."
+      - "Nebulised albuterol shifts potassium into cells for a few hours; it does not bind or remove it."
+    explanation:
+      - "The book compares the three potassium binders (p139):"
+      - table:
+          columns: ["", "Sodium polystyrene sulfonate", "Patiromer", "Sodium zirconium cyclosilicate"]
+          rows:
+            - ["Mechanism", "Na–K exchange resin, non-selective", "Ca for K exchange, also binds Mg", "K for H and Na exchange"]
+            - ["Onset", "Hours to days", "7 h", "**1 h**"]
+            - ["Site", "Colon", "Colon", "**Entire intestine**"]
+            - ["Main problems", "Diarrhoea, hypernatraemia, volume overload, rare colonic necrosis", "Constipation, hypomagnesaemia; separate other drugs by 3 h", "Oedema; raises gastric pH"]
+      - "For a patient who must stay on **spironolactone** for heart failure, the binder lets the life-saving drug continue."
+    objective: "Sodium zirconium cyclosilicate is the potassium binder with the fastest onset (about 1 hour), acting along the entire intestine."
     src: { page: 139, quote: "| | Sodium polystyrene sulfonate | Patiromer | Sodium zirconium cyclosilicate |\n| Mechanism of action | Na+-K+ exchange resin often given with sorbitol, nonselectively binds K+, Ca2+, Mg2+ | Exchanges Ca2+ for K+, also binds Mg2+ | Binds K+ in exchange for H+ and Na+ |\n| Time of onset | Variable (hours to days) | 7 h | 1 h |\n| Binding site | Colon | Colon | Entire intestinal tract |\n| Commonly reported adverse reactions and precautions | Diarrhea, metabolic alkalosis, hypernatremia, volume overload, rarely colonic necrosis, must separate dose from other oral drugs by at least 3 h | Constipation, diarrhea, flatulence, hypomagnesemia, must separate dose from other oral drugs by at least 3 h | Constipation, diarrhea, edema, can increase gastric pH potentially interfering with drugs having pH dependent solubility |" }
     status: unverified
   - id: neph.L06.084
@@ -1049,12 +1121,14 @@ items:
       - Pseudohypokalemia, a laboratory artifact of sampling
     answer: 0
     why:
-      - "Correct. Beta-2 stimulation by salbutamol activates Na-K-ATPase and shifts K into cells, without total-body loss (p139)."
-      - "Hyperaldosteronism gives renal K loss with hypertension and alkalosis."
-      - "There are no GI losses in this history."
-      - "Hypomagnesaemia causes renal K wasting, not a quick shift."
-      - "Pseudohypokalaemia occurs with very high white counts left at room temperature."
-    objective: "Beta-2 agonists cause hypokalaemia by shifting potassium into cells."
+      - "Correct. The book lists **beta-2 agonists (albuterol, terbutaline)** among causes of hypokalaemia by **intracellular shift** (p139). Beta-2 stimulation activates Na-K-ATPase and drives potassium into cells, so serum K falls without any loss from the body. Repeated puffs during an attack and **no losses** fit."
+      - "Hyperaldosteronism causes renal K loss with hypertension and metabolic alkalosis. It would be the answer for chronic hypokalaemia with high BP."
+      - "GI losses (diarrhoea, villous adenoma, vomiting) need a history of losses, which the stem excludes."
+      - "Hypomagnesaemia causes renal K wasting that resists replacement. It would be suspected with refractory hypokalaemia on diuretics or cisplatin."
+      - "Pseudohypokalaemia occurs when a sample with a very high white count stands at room temperature and the cells take up potassium. There is no such clue."
+    explanation:
+      - "Hypokalaemia comes from **too little intake, too much loss (gut or kidney), or a shift into cells** (p139). Shift causes in the book: **insulin** (including TPN), **beta-2 agonists**, **thyrotoxicosis** (thyrotoxic periodic paralysis) and **familial periodic paralysis**. A shift lowers serum K without depleting body stores, so it reverses as the drug wears off; care is needed not to overcorrect."
+    objective: "Beta-2 agonists such as salbutamol cause hypokalaemia by shifting potassium into cells, without total-body loss."
     src: { page: 139, quote: "Stimulation of the sympathetic nervous system. particularly with beta 2- agonists (albuterol, terbutaline)." }
     status: unverified
   - id: neph.L06.090
@@ -1145,12 +1219,14 @@ items:
       - 3% saline
     answer: 0
     why:
-      - "Correct. IV K is given in 0.9% saline; glucose triggers insulin release and shifts K into cells (p141)."
-      - "Dextrose stimulates insulin and lowers K further."
-      - "Bicarbonate shifts K into cells."
-      - "Dextrose with insulin is a hyperkalaemia treatment."
-      - "3% saline is for severe symptomatic hyponatraemia."
-    objective: "Give IV potassium in 0.9% saline, not dextrose or bicarbonate."
+      - "Correct. The book gives IV potassium as **0.9% saline 1 L with 20–40 mmol KCl**, at **no more than 10–20 mmol/h** through a peripheral cannula, and says to **avoid glucose-containing solutions or sodium bicarbonate** (p141). Saline does not trigger insulin release, so the added potassium stays in the blood."
+      - "5% dextrose stimulates insulin release, which drives potassium into cells and can lower the serum K further."
+      - "Sodium bicarbonate shifts potassium into cells; the book says to give K before bicarbonate in acidaemic patients."
+      - "Dextrose with insulin is a treatment for HYPERkalaemia; it would make his hypokalaemia worse."
+      - "3% saline is for severe symptomatic hyponatraemia. It is not a carrier for potassium."
+    explanation:
+      - "The carrier fluid matters because **glucose → insulin → K into cells**, and **bicarbonate → K into cells**. The book's regimen (p141): **0.9% saline 1 L + 20–40 mmol KCl**, **≤ 10–20 mmol/h** peripherally, **no glucose or bicarbonate**. In acidaemic patients, give potassium **before** correcting the acidosis, because bicarbonate will push potassium into cells."
+    objective: "Give IV potassium in 0.9% saline at no more than 10–20 mmol/h peripherally, not in dextrose or bicarbonate, which shift potassium into cells."
     src: { page: 141, quote: "IV 0.9% saline 1L with 20-40mmol KCl at no more than 10-20mmol KCl/h through peripheral cannula. (Avoid glucose-containing solutions or sodium bicarbonate)." }
     status: unverified
   - id: neph.L06.099
@@ -1257,12 +1333,20 @@ items:
       - Vitamin B12
     answer: 0
     why:
-      - "Correct. Cisplatin causes renal magnesium wasting; hypomagnesaemia causes refractory hypocalcaemia (impaired PTH) and hypokalaemia (renal K loss), which correct only after magnesium (p142)."
-      - "Low phosphate does not cause refractory hypocalcaemia and hypokalaemia."
-      - "Bicarbonate is not the missing factor."
-      - "Sodium does not cause tetany."
-      - "B12 does not cause tetany."
-    objective: "Hypocalcaemia and hypokalaemia that resist replacement suggest hypomagnesaemia (e.g. cisplatin)."
+      - "Correct. **Cisplatin** is one of the book's nephrotoxins that cause **renal magnesium wasting** (p142). The book notes low Mg occurs with **low K and low Ca**, and causes **carpopedal spasm and Trousseau's sign**. Low Mg impairs PTH release and action (so calcium will not rise) and lets the kidney waste potassium (background), so both correct only after magnesium is replaced."
+      - "Low phosphate causes weakness and haemolysis but does not make hypocalcaemia and hypokalaemia resistant to replacement."
+      - "Bicarbonate is not the missing factor; giving it would shift potassium into cells and lower ionised calcium further."
+      - "Sodium does not cause tetany, and it is not mentioned as low."
+      - "Vitamin B12 deficiency causes neuropathy and anaemia, not tetany with refractory hypokalaemia."
+    explanation:
+      - "Think of **magnesium** whenever low calcium or low potassium **will not correct** (p142). Causes of hypomagnesaemia in the book:"
+      - table:
+          columns: ["Route", "Causes"]
+          rows:
+            - ["Renal", "Loop or thiazide diuretics; recovery from obstruction or ATN; **nephrotoxins: aminoglycosides, cisplatin, ciclosporin, amphotericin, foscarnet**; Gitelman, Bartter"]
+            - ["Gut", "Diarrhoea, NG suction, malabsorption, pancreatitis, alcohol"]
+      - "Signs: weakness, cramps, **carpopedal spasm**, **Chvostek and Trousseau**, tetany, convulsions and arrhythmias; low Mg accompanies low K in about half of cases."
+    objective: "Hypocalcaemia and hypokalaemia that resist replacement suggest hypomagnesaemia (e.g. cisplatin); replace magnesium first."
     src: { page: 142, quote: "Nephrotoxins (aminoglycosides cisplatin, ciclosporin, amphotericin, foscarnet)." }
     status: unverified
   - id: neph.L06.106
@@ -1387,12 +1471,22 @@ items:
       - Isotonic saline at 150 mL/h with Na checks
     answer: 0
     why:
-      - "Correct. Acute symptomatic hyponatraemia (seizure, under 48 hours) needs emergency 3% saline, 100 mL boluses or 1–2 mL/kg/h, with furosemide to clear free water (p132)."
-      - "Fluid restriction is too slow for a seizure."
-      - "Demeclocycline is a long-term SIADH drug."
-      - "Seizures need immediate correction."
-      - "Isotonic saline is too weak for symptomatic acute hyponatraemia."
-    objective: "Acute symptomatic hyponatraemia (seizure) needs emergency 3% saline."
+      - "Correct. A **seizure** from hyponatraemia that developed **within hours** (marathon water loading) needs **emergency correction**: the book's algorithm gives **3% saline** as **100 mL boluses** (up to three, 10 minutes apart) or **1–2 mL/kg/h**, with **furosemide** to help excrete free water (p131–132). Acute hyponatraemia carries a low ODS risk, so rapid correction is safe while the brain is swelling."
+      - "Fluid restriction raises sodium over days. It is the treatment for mild chronic SIADH, not for a seizure."
+      - "Demeclocycline is a long-term drug for chronic SIADH; it does nothing for an emergency."
+      - "A seizure means cerebral oedema now; waiting 24 hours risks brain herniation and death."
+      - "Isotonic saline (154 mmol/L) is too weak to raise sodium quickly and, if ADH is high, the kidney may keep the water. It suits hypovolaemic hyponatraemia without severe symptoms."
+    explanation:
+      - "Severe symptoms (seizures, coma) mean **brain oedema**, and in **acute** hyponatraemia (< 48 h) the brain has not yet adapted, so rapid correction is both urgent and relatively safe. The book's emergency plan (p131–132):"
+      - table:
+          columns: ["Step", "Book detail"]
+          rows:
+            - ["3% saline", "100 mL boluses at 10-min intervals, up to three; or 1–2 mL/kg/h (each 1 mL/kg/h raises Na about 1 mmol/L/h)"]
+            - ["Furosemide", "Co-administer (about 20 mg IV)"]
+            - ["Then", "Switch to water restriction after a 10% rise in Na"]
+            - ["Limit", "Do not correct Na by more than 12 mmol/L in 24 h"]
+      - "Marathon runners who drink heavily and keep ADH high from exertion are a classic acute case."
+    objective: "Acute symptomatic hyponatraemia (seizure) needs emergency 3% saline boluses or 1–2 mL/kg/h with furosemide, without exceeding 12 mmol/L in 24 hours."
     src: { page: 132, quote: "In patients with severe hyponatremia, serum sodium should undergo correction by 4 to 6 mEq/L per day, which can be achieved with 100 mL boluses of 3% HS at 10-minute intervals up to three total boluses." }
     status: unverified
   - id: neph.L06.117

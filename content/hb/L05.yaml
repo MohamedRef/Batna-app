@@ -405,10 +405,13 @@ items:
     answer: 1
     why:
       - "Treatment needs confirmed viraemia first; antibody alone may mean a past, cleared infection. DAAs would be right once HCV RNA is detectable."
-      - "Correct. A positive anti-HCV screen is followed by HCV RNA by PCR (or core antigen) to confirm active infection (p92). About a quarter of antibody-positive people have cleared the virus."
+      - "Correct. A positive anti-HCV screen is confirmed with HCV RNA by PCR (or core antigen) (p92). Because 15-45% of infected people clear the virus but keep the antibody (p91), only RNA shows whether he still has active infection."
       - "Genotyping is for treatment planning and only after viraemia is confirmed, and pangenotypic regimens make it often unnecessary. It would follow a positive RNA."
-      - "Biopsy is rarely used now; fibrosis is staged non-invasively. It would be considered only for unclear coexisting liver disease."
+      - "Biopsy is rarely used now; fibrosis is staged non-invasively with FibroScan, APRI or FIB-4 (p92). It would be considered only for unclear coexisting liver disease, and never before viremia is confirmed."
       - "Waiting delays diagnosis; confirmation is done now with RNA, not by repeating the screen. A repeat antibody test would fit a suspected very recent exposure with negative RNA."
+    explanation:
+      - "Anti-HCV is an antibody: it shows that he has **met** the virus, not that the virus is still there. After acute infection **15-45% clear HCV spontaneously** (p91) but stay antibody-positive, so a positive screen can mean a past, cured infection."
+      - "The book's diagnostic sequence is a **screening test (anti-HCV)** followed by a **confirmatory test: HCV RNA by PCR or HCV core antigen** (p92). Only a detectable RNA proves active infection and leads to fibrosis assessment and DAA treatment (p93); a normal ALT does not exclude viremia."
     objective: "Confirm a positive anti-HCV screen with HCV RNA before any treatment decision."
     src: { page: 92, quote: "Confirmatory test: HCV RNA (PCR) or HCV core antigen" }
     status: unverified
@@ -429,6 +432,9 @@ items:
       - "Renal injury is not the described risk. It would fit ribavirin or sofosbuvir in severe CKD, which is a different issue."
       - "Amiodarone prolongs, not shortens, the QT, and this is not the stated interaction. QT effects would fit a different drug question."
       - "The risk is cardiac toxicity, not reduced antiviral effect. Loss of efficacy would fit enzyme inducers such as rifampicin or carbamazepine."
+    explanation:
+      - "Before DAAs the book asks you to **check for drug-drug interactions**, and gives one example: **amiodarone is absolutely contraindicated** with sofosbuvir because it **can result in serious bradycardia** (p93)."
+      - "The combination slows conduction (symptomatic bradycardia, heart block and even cardiac arrest have been reported), usually within the first days to weeks of starting. So amiodarone must be stopped or replaced before the sofosbuvir regimen, or a non-sofosbuvir regimen chosen; because amiodarone has a very long half-life, its effect can persist for months after it is stopped."
     objective: "Amiodarone is absolutely contraindicated with sofosbuvir because of serious bradycardia."
     src: { page: 93, quote: "Check for any possible drug-drug interactions. Example: Amiodarone is absolutely contraindicated… can result in serious bradycardia." }
     status: unverified
@@ -450,6 +456,15 @@ items:
       - "Correct. Sofosbuvir is a nucleotide NS5B polymerase inhibitor that blocks viral RNA replication (p93). The '-buvir' suffix marks NS5B inhibitors."
       - "Grazoprevir is an NS3/4A protease inhibitor ('-previr'). It would be the answer for protease inhibitors."
       - "Pibrentasvir is an NS5A inhibitor ('-asvir'). It would be the answer for NS5A."
+    explanation:
+      - "The book groups DAAs by their viral target (p92-93), and the suffix gives the class away:"
+      - table:
+          columns: ["Class (suffix)", "Examples (p92-93)", "Target"]
+          rows:
+            - ["NS3/4A protease inhibitors (-previr)", "Grazoprevir, glecaprevir", "Polyprotein cleavage"]
+            - ["NS5A inhibitors (-asvir)", "Ledipasvir, velpatasvir, pibrentasvir", "Replication complex"]
+            - ["**NS5B polymerase inhibitors (-buvir)**", "**Sofosbuvir**", "**Viral RNA replication**"]
+      - "Sofosbuvir is a nucleotide analogue that the RNA-dependent RNA polymerase (NS5B) builds into new viral RNA, where it stops chain growth."
     objective: "Classify DAAs by target: -previr NS3/4A, -asvir NS5A, -buvir NS5B."
     src: { page: 93, quote: "NS5B polymerase inhibitors Sofosbuvir Viral RNA replication" }
     status: unverified
@@ -465,11 +480,14 @@ items:
       - Defer treatment until after kidney transplant
     answer: 1
     why:
-      - "The lecture says sofosbuvir is better avoided in severe CKD and never reduces its dose. Sofosbuvir/velpatasvir would be right with normal renal function."
+      - "The book avoids sofosbuvir in severe CKD and, when it must be used, never reduces its dose (p94). Sofosbuvir/velpatasvir would be right with normal renal function, or as a fallback at full dose under close observation."
       - "Correct. Glecaprevir/pibrentasvir is the preferred option in severe CKD, including haemodialysis (p94). Neither drug depends on renal clearance."
-      - "Ribavirin needs dose adjustment below a CrCl of 50, so full-dose ribavirin is wrong here. A sofosbuvir/ledipasvir regimen would fit a patient with normal kidneys."
-      - "Interferon regimens are toxic, long and less effective. They would appear only as a historical option."
-      - "Effective, safe DAAs exist, so there is no reason to delay. Deferral would fit pregnancy, not CKD."
+      - "Ribavirin needs dose adjustment when CrCl is below 50 (p94), so full-dose ribavirin is wrong on dialysis. Sofosbuvir/ledipasvir would fit genotype 1 or 4 with normal kidneys (p93)."
+      - "Interferon regimens are toxic, long and less effective (p92). They would appear only as the historical answer."
+      - "Effective, safe DAAs exist for dialysis patients (p94), so there is no reason to wait. Deferral would fit pregnancy, where DAAs are not approved (p94)."
+    explanation:
+      - "Sofosbuvir's main metabolite is cleared by the kidney and builds up in severe CKD. So the book says **it is better to avoid sofosbuvir in severe CKD and use glecaprevir/pibrentasvir** (p94), which is cleared by the liver and needs no renal dose change."
+      - "If glecaprevir/pibrentasvir is not available, a sofosbuvir regimen may be used **with close observation and without modifying the sofosbuvir dose**; ribavirin needs a dose adjustment below a CrCl of 50 (p94). Hemodialysis patients are also a named risk group for HCV (p91)."
     objective: "Prefer glecaprevir/pibrentasvir for HCV in severe chronic kidney disease."
     src: { page: 94, quote: "Renal impairment: It is better to avoid sofosbuvir in severe CKD (use Glecaprevir/Pibrentasvir)" }
     status: unverified
@@ -486,10 +504,13 @@ items:
     answer: 1
     why:
       - "Most patients (55–85%) do not clear HCV. Near-universal clearance fits acute HAV or most adult acute HBV, not HCV."
-      - "Correct. Spontaneous clearance after acute HCV is 15–45%, and 55–85% stay viraemic beyond 6 months and become chronic (p91). That is why most acute infections progress."
-      - "Chronic HCV means viraemia for more than 6 months, not 4 weeks. Four weeks would be too early to call."
-      - "Cirrhosis develops in about 15–30% over 20 years. Eighty per cent in 5 years overstates progression."
-      - "HCC occurs mainly in patients with cirrhosis. HCC without cirrhosis fits HBV, not HCV."
+      - "Correct. Spontaneous clearance after acute HCV is 15-45%, and 55-85% stay viremic beyond 6 months and become chronic (p91). So she is more likely than not to need treatment if RNA persists."
+      - "Chronic HCV means viremia persisting for more than 6 months (p91), not 4 weeks. Four weeks is still within the acute phase."
+      - "Cirrhosis develops in about 15-30% over 20 years (p91). Eighty per cent in 5 years grossly overstates progression."
+      - "HCC in HCV occurs mainly in patients with cirrhosis (p91). HCC without cirrhosis is a feature of HBV, not HCV."
+    explanation:
+      - "The book's natural history (p91): after **acute infection, 15-45% clear the virus spontaneously**; **55-85% stay viremic beyond 6 months**, which defines chronic infection. Of those, cirrhosis develops in **about 15-30% over 20 years**, and **HCC occurs mainly with cirrhosis**."
+      - "HCV escapes immunity by mutating rapidly (an error-prone RNA polymerase), which is why most acute infections become chronic, unlike HAV or adult HBV."
     objective: "After acute HCV, 15–45% clear the virus and the rest become chronic."
     src: { page: 91, quote: "Acute infection: 15-45% spontaneous clearance." }
     status: unverified
@@ -509,8 +530,11 @@ items:
       - "An undetectable RNA at week 4 is an on-treatment response, not cure. It would answer a question on early response."
       - "An end-of-treatment response can still relapse. It would answer 'end-of-treatment response'."
       - "Correct. SVR12, undetectable HCV RNA 12 weeks after the end of treatment, equals cure (p92). Late relapse after SVR12 is very rare."
-      - "Anti-HCV usually stays positive for life after cure. A negative antibody would never be needed."
-      - "ALT can normalise without viral clearance. A normal ALT would support, not define, cure."
+      - "Anti-HCV usually stays positive for life after cure, so it cannot show clearance. A negative antibody would be the answer to nothing in HCV follow-up."
+      - "ALT can normalise without viral clearance, and can stay raised from other liver disease after cure. It supports, but does not define, cure."
+    explanation:
+      - "The goal of HCV treatment is a **sustained virologic response: undetectable HCV RNA 12 weeks after the end of treatment (SVR12), which equals cure** (p92), and the book schedules that test after treatment (p93)."
+      - "An undetectable RNA during or at the end of treatment only shows that the drugs are suppressing the virus; relapse, if it happens, appears in the weeks after stopping. Antibodies persist after cure, so anti-HCV never becomes the test of cure. Patients with cirrhosis still need HCC surveillance every 6 months after SVR (p93)."
     objective: "Define HCV cure as SVR12: undetectable RNA 12 weeks after treatment ends."
     src: { page: 92, quote: "Goal: Sustained Virologic Response (SVR) = undetectable HCV RNA 12 weeks after treatment (SVR12 = cure)." }
     status: unverified
@@ -527,11 +551,14 @@ items:
       - Non-Hodgkin lymphoma infiltrating the kidney
     answer: 1
     why:
-      - "Porphyria cutanea tarda is not listed in the lecture and causes blistering, not purpura with nephritis. It would fit photosensitive blisters on the hands."
+      - "Porphyria cutanea tarda is not on the lecture's list (p92) and causes photosensitive blisters, not purpura with nephritis. It would fit blisters and fragile skin on sun-exposed hands."
       - "Correct. Mixed cryoglobulinaemia and glomerulonephritis are HCV extrahepatic manifestations, and palpable purpura, arthralgia and an active urine sediment are their classic triad (p92). Low complement would support it."
-      - "With chronic HCV, the HCV-related cause comes first. IgA vasculitis would fit a child after an upper respiratory infection."
-      - "Insulin resistance does not cause purpura or nephritis. It would fit a metabolic question."
-      - "Lymphoma is HCV-related but does not explain purpura and nephritis. It would fit lymphadenopathy or a mass."
+      - "With chronic HCV, the HCV-related cause (cryoglobulinemia) comes first (p92). IgA vasculitis would fit a child after an upper respiratory infection."
+      - "Insulin resistance is an HCV extrahepatic manifestation (p92), but it does not cause purpura or nephritis. It would fit new diabetes in a patient with HCV."
+      - "Lymphoma is HCV-related (p92) but does not explain purpura and nephritis. It would fit lymphadenopathy or a mass."
+    explanation:
+      - "The book lists HCV's extrahepatic manifestations as **cryoglobulinemia, glomerulonephritis, lymphoma and insulin resistance** (p92). **Palpable purpura, arthralgia** and a **nephritic urine** (proteinuria with hematuria) are the picture of **mixed cryoglobulinemia with glomerulonephritis**."
+      - "Chronic HCV drives B cells to make immune complexes (IgM rheumatoid factor against IgG with HCV antigens) that precipitate in the cold, deposit in small vessels of skin, joints and glomeruli, and consume complement, causing vasculitis and membranoproliferative glomerulonephritis."
     objective: "Recognise HCV-related mixed cryoglobulinaemia from purpura, arthralgia and glomerulonephritis."
     src: { page: 92, quote: "Extrahepatic: cryoglobulinemia, glomerulonephritis, lymphoma, insulin resistance" }
     status: unverified
@@ -547,11 +574,14 @@ items:
       - "Add weekly pegylated interferon alfa"
     answer: 1
     why:
-      - "The lecture says decompensated cirrhosis needs an adjusted regimen. The standard 12-week course fits compensated disease."
+      - "The lecture says decompensated cirrhosis needs an adjusted regimen (p94). The standard 12-week course (p93) fits compensated disease."
       - "Correct. In decompensated cirrhosis, sofosbuvir/velpatasvir is given with ribavirin, or the course is extended to 24 weeks (p94). Protease inhibitors are avoided."
-      - "Shortening to 8 weeks is for easy-to-treat patients, not decompensated ones. It would fit treatment-naive patients without cirrhosis on suitable regimens."
-      - "The sofosbuvir dose is not changed. Dose reduction never appears in the lecture."
-      - "Interferon is contraindicated in decompensated cirrhosis and is the old, toxic regimen. It would never be the answer here."
+      - "Shortening to 8 weeks fits glecaprevir/pibrentasvir in easier patients (p93), not decompensated cirrhosis, which needs more treatment, not less."
+      - "The sofosbuvir dose is never changed in the lecture, even in severe CKD (p94). Halving it would only reduce efficacy."
+      - "Interferon is the old, toxic regimen (p92) and is contraindicated in decompensated cirrhosis. It would never be the answer here."
+    explanation:
+      - "The book: **decompensated cirrhosis requires adjusted regimens: add ribavirin, or increase the duration to 24 weeks** (p94). The standard sofosbuvir/velpatasvir course is 12 weeks (p93)."
+      - "Decompensated patients respond less well, so treatment is reinforced (ribavirin) or prolonged. Protease inhibitors (glecaprevir, grazoprevir) are avoided in decompensated disease because they are cleared by the liver and become toxic."
     objective: "In decompensated HCV cirrhosis, add ribavirin to sofosbuvir/velpatasvir or extend it to 24 weeks."
     src: { page: 94, quote: "Special Populations Cirrhosis: Decompensated cirrhosis requires adjusted regimens... Add ribavirin, or increase the duration to 24 weeks." }
     status: unverified
@@ -760,10 +790,20 @@ items:
     answer: 0
     why:
       - "Correct. The lecture places HCV in the family Flaviviridae, genus Hepacivirus, with a single-stranded positive-sense RNA genome (p90). Positive-sense RNA is translated directly into the viral polyprotein, whose protease and polymerase are the targets of DAAs."
-      - "This describes hepatitis B virus, a partly double-stranded DNA virus that forms cccDNA (hb.L07)."
-      - "This describes hepatitis A virus, an enteric RNA virus spread faeco-orally."
-      - "This describes hepatitis E virus, another enteric RNA virus."
-      - "The family and genus are right, but HCV RNA is positive-sense, not negative-sense (p90)."
+      - "This describes hepatitis B virus, a partly double-stranded DNA virus that forms cccDNA (hb.L07). It would be the answer for HBV."
+      - "This describes hepatitis A virus, an enteric RNA virus spread by the fecal-oral route. It would be the answer for HAV."
+      - "This describes hepatitis E virus, another enteric RNA virus. It would be the answer for HEV."
+      - "The family and genus are right, but HCV RNA is positive-sense, not negative-sense (p90). The sense of the genome is the trap."
+    explanation:
+      - "The lecture classifies HCV as **family Flaviviridae, genus Hepacivirus**, with a **single-stranded positive-sense RNA** genome (p90)."
+      - "Positive-sense RNA acts directly as messenger RNA: it is translated into one polyprotein that the NS3/4A protease cuts into working proteins, and the NS5B polymerase copies the genome. These are exactly the targets of the DAAs (p92-93). The other hepatitis viruses differ:"
+      - table:
+          columns: ["Virus", "Family", "Genome"]
+          rows:
+            - ["HAV", "Picornaviridae", "ss positive-sense RNA"]
+            - ["HBV", "Hepadnaviridae", "Partly double-stranded DNA"]
+            - ["**HCV**", "**Flaviviridae (Hepacivirus)**", "**ss positive-sense RNA**"]
+            - ["HEV", "Hepeviridae", "ss positive-sense RNA"]
     objective: "HCV is a single-stranded positive-sense RNA virus of the family Flaviviridae, genus Hepacivirus."
     src: { page: 90, quote: "Genome: Single-stranded positive-sense RNA." }
     status: unverified
@@ -780,10 +820,13 @@ items:
     answer: 0
     why:
       - "Correct. The lecture lists HCV genotypes 1 to 7, with 1, 3 and 4 the most common in Egypt and the Middle East (p90). With pangenotypic DAAs genotype matters less for treatment, but it remains a classic question."
-      - "There are seven genotypes, not four, and genotype 2 is not named as common in the region."
-      - "Seven genotypes is right, but genotype 5 is not among the common ones in the lecture."
-      - "Genotypes A to J belong to hepatitis B virus (hb.L07), not HCV."
-      - "The lecture gives 1 to 7 genotypes; genotype 6 is not named as common in Egypt."
+      - "There are seven HCV genotypes, not four, and genotype 2 is not named as common in the region (p90)."
+      - "Seven genotypes is right, but genotype 5 is not among those the lecture names as common in Egypt (1, 3, 4) (p90)."
+      - "Genotypes A to J belong to hepatitis B virus (hb.L07), not HCV. It would be the answer to an HBV genotype question."
+      - "The lecture gives genotypes 1 to 7 (p90), and genotype 6 is not named as common in Egypt."
+    explanation:
+      - "The lecture lists **HCV genotypes 1 to 7**, with **1, 3 and 4 the most common in Egypt and the Middle East** (p90). Egypt once had the highest HCV prevalence in the world, and its national screening and treatment campaign greatly reduced the burden (p90, p94)."
+      - "Genotype used to choose the regimen; with **pangenotypic DAAs** it matters less for treatment (p92), though some regimens still note genotypes (sofosbuvir/ledipasvir for 1 and 4; special care with genotype 3 on sofosbuvir/daclatasvir, p93)."
     objective: "HCV has genotypes 1 to 7; genotypes 1, 3 and 4 are the most common in Egypt and the Middle East (per the lecture)."
     src: { page: 90, quote: "Genotypes: 1 to 7 (most common: 1, 3, 4 in Egypt and Middle East)." }
     status: unverified

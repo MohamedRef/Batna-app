@@ -531,10 +531,20 @@ items:
     answer: 0
     why:
       - "Correct. The WHO DEXA categories are normal T ≥ –1, osteopenia between –1 and –2.5, osteoporosis ≤ –2.5, and severe osteoporosis ≤ –2.5 with a fragility fracture (p223). A T-score of –2.1 with no fracture is osteopenia."
-      - "Wrong: normal is a T-score of –1 or higher (p223)."
-      - "Wrong: osteoporosis needs a T-score of –2.5 or lower (p223)."
-      - "Wrong: severe osteoporosis needs T ≤ –2.5 plus a fragility fracture (p223)."
-      - "Wrong: the T-score alone gives the category; FRAX estimates the 10-year fracture risk and decides treatment in osteopenia (p223–224)."
+      - "Wrong: normal is a T-score of –1 or higher (p223); –2.1 is more than one SD below the young-adult mean, so it is not normal."
+      - "Wrong: osteoporosis needs a T-score of –2.5 or lower (p223). It would be the answer if her femoral neck T-score were, say, –2.7."
+      - "Wrong: severe osteoporosis needs T ≤ –2.5 plus a fragility fracture (p223); she has neither."
+      - "Wrong: the T-score alone gives the diagnostic category (p223). FRAX estimates 10-year fracture probability and decides whether osteopenia needs drugs (p224), which is a treatment question, not a classification."
+    explanation:
+      - "The T-score compares her bone density with a young adult's peak, in standard deviations. DEXA is the gold standard, and the book's categories are (p223):"
+      - table:
+          columns: ["T-score (p223)", "Category"]
+          rows:
+            - ["T ≥ –1", "Normal"]
+            - ["**–1 > T > –2.5**", "**Osteopenia**"]
+            - ["T ≤ –2.5", "Osteoporosis"]
+            - ["T ≤ –2.5 + fragility fracture", "Severe osteoporosis"]
+      - "Her **–2.1** falls between –1 and –2.5, and **no fractures** removes the severe category even in principle. Osteopenia is a diagnosis, not a decision: whether she needs drugs then depends on FRAX (p224)."
     objective: "On DEXA, a T-score between –1 and –2.5 is osteopenia; ≤ –2.5 is osteoporosis, and severe when a fragility fracture is present."
     src: { page: 223, quote: "T-score interpretation:\n  Normal: T ≥ –1.\n  Osteopenia: –1 > T > –2.5.\n  Osteoporosis: T ≤ –2.5.\n  Severe osteoporosis: T ≤ –2.5 + fragility fracture." }
     status: unverified
@@ -546,10 +556,19 @@ items:
     answer: 0
     why:
       - "Correct. Drug treatment is indicated in postmenopausal women with a hip or vertebral fracture, a T-score ≤ –2.5, or osteopenia with a high FRAX score (p224). Her osteopenia plus high FRAX meets the third rule."
-      - "Wrong: calcium alone with a DEXA in 10 years under-treats a patient whom FRAX shows to be at high risk."
-      - "Wrong: a high FRAX qualifies for treatment even without T ≤ –2.5 (p224)."
-      - "Wrong: teriparatide is for severe osteoporosis (T ≤ –3), multiple vertebral fractures or bisphosphonate failure (p227); she would start with a bisphosphonate."
-      - "Wrong: bone biopsy is not part of the osteoporosis work-up; it might be used for unexplained osteomalacia or renal bone disease."
+      - "Wrong: calcium with a repeat DEXA in 10 years ignores the high FRAX result, which is itself a treatment indication (p224). This plan would fit osteopenia with a low FRAX score."
+      - "Wrong: the book does not wait for T ≤ –2.5; osteopenia plus a high FRAX score is listed as an indication in its own right (p224)."
+      - "Wrong: teriparatide is reserved for severe osteoporosis (T ≤ –3), multiple vertebral fractures or bisphosphonate failure (p227). She would start with a first-line bisphosphonate (p225)."
+      - "Wrong: bone biopsy is not part of the book's osteoporosis work-up (p223–224), which uses DEXA, FRAX and blood tests for secondary causes."
+    explanation:
+      - "The book recommends drug therapy for postmenopausal women or men ≥50 who meet **any one** of three criteria (p224):"
+      - table:
+          columns: ["Indication for drugs (p224)", "Does she meet it?"]
+          rows:
+            - ["Hip or vertebral fracture", "No"]
+            - ["T-score ≤ –2.5 (spine, femoral neck or total hip)", "No (T –2.1)"]
+            - ["**Osteopenia + high FRAX score**", "**Yes**"]
+      - "FRAX estimates the 10-year probability of hip and major osteoporotic fracture from clinical risk factors with or without BMD (p223). It exists because many fractures occur in osteopenic patients: density alone under-calls their risk. A high FRAX in osteopenia therefore earns treatment, with a bisphosphonate as the usual first line (p225), alongside calcium, vitamin D and fall prevention."
     objective: "Osteopenia with a high FRAX score is an indication for osteoporosis drug treatment."
     src: { page: 224, quote: "Osteopenia (T-score between –1 and –2.5) + high FRAX score." }
     status: unverified
@@ -569,8 +588,16 @@ items:
       - "Correct. Type I (postmenopausal) primary osteoporosis follows estrogen deficiency, which increases osteoclast activity and bone resorption (p222). It mainly affects trabecular bone, hence vertebral and wrist fractures."
       - "Wrong: age-related decline in osteoblast function is type II (senile) osteoporosis (p222), in both sexes over about 70."
       - "Wrong: glucocorticoid excess is a secondary cause (p222), with a history of long-term steroids."
-      - "Wrong: vitamin D malabsorption causes secondary bone disease (malabsorption syndromes are listed as secondary causes, p222)."
-      - "Wrong: hyperparathyroidism is an endocrine secondary cause, with high calcium and PTH."
+      - "Wrong: malabsorption syndromes are listed as a secondary cause (p222); poor vitamin D absorption leads to defective mineralisation, which is osteomalacia, not primary osteoporosis."
+      - "Wrong: hyperparathyroidism is an endocrine secondary cause; PTH excess increases bone turnover. It would fit a patient with raised calcium and PTH, not plain postmenopausal bone loss."
+    explanation:
+      - "The book splits primary osteoporosis by mechanism (p222):"
+      - table:
+          columns: ["Primary osteoporosis (p222)", "Mechanism"]
+          rows:
+            - ["**Type I (postmenopausal)**", "**Estrogen deficiency → increased osteoclast activity**"]
+            - ["Type II (senile)", "Age-related decline in osteoblast function"]
+      - "Estrogen normally restrains osteoclasts, in part by limiting the bone-resorbing cytokines the book lists (IL-6, TNF-α, RANKL; p222). At menopause that brake is released and resorption outruns formation. Glucocorticoids, malabsorption and hyperparathyroidism are all named causes of **secondary** osteoporosis, so they cannot define a primary type."
     objective: "Type I (postmenopausal) osteoporosis results from estrogen deficiency increasing osteoclast resorption; type II is senile osteoblast decline."
     src: { page: 222, quote: "Primary Osteoporosis\n  Type I (Postmenopausal): Estrogen deficiency leads to increased osteoclast activity.\n  Type II (Senile): Age-related decline in osteoblast function." }
     status: unverified
@@ -587,10 +614,12 @@ items:
     answer: 0
     why:
       - "Correct. Oesophageal disorders contraindicate oral bisphosphonates (p225) because the tablet irritates the oesophagus, and achalasia keeps it there. The book's table offers denosumab or an IV bisphosphonate for patients with GI intolerance (p228)."
-      - "Wrong: alendronate is oral, so achalasia contraindicates it even with correct technique; it would suit her if she swallowed normally."
-      - "Wrong: risedronate is also oral, with the same oesophageal problem."
-      - "Wrong: raloxifene suits younger postmenopausal women at breast cancer risk and is not for high fracture risk (p226)."
-      - "Wrong: she has osteoporosis and needs treatment; the problem is only the route."
+      - "Wrong: alendronate is an oral bisphosphonate, and oesophageal disorders contraindicate it whatever the technique (p225). With normal swallowing it would be a first-line choice."
+      - "Wrong: risedronate is also oral, with the same oesophageal contraindication (p225)."
+      - "Wrong: raloxifene is for prevention and treatment in postmenopausal women at breast cancer risk and is not for high-risk fracture patients (p226). A 70-year-old with osteoporosis needs a more potent agent."
+      - "Wrong: osteoporosis at 70 carries real fracture risk and is treated; only the route of the bisphosphonate is the problem."
+    explanation:
+      - "Oral bisphosphonates must be taken on an empty stomach with a full glass of water, staying upright for 30–60 minutes (p225), because the tablet irritates the oesophageal mucosa if it lingers. In **achalasia** the lower oesophageal sphincter does not relax, so a tablet stays in the oesophagus: **oesophageal disorders** are a listed contraindication (p225). The book's selection table gives the route around it: **CKD or GI intolerance → denosumab or IV bisphosphonate** (p228). Zoledronic acid 5 mg IV yearly (p225) bypasses the oesophagus; denosumab is given subcutaneously."
     objective: "Oesophageal disease contraindicates oral bisphosphonates; use denosumab or IV zoledronic acid instead."
     src: { page: 225, quote: "Esophageal disorders Hypocalcemia Severe renal impairment (eGFR <30–35 mL/min)" }
     status: unverified
@@ -602,10 +631,12 @@ items:
     answer: 0
     why:
       - "Correct. Bisphosphonates are contraindicated with eGFR below 30–35 mL/min (p225), while denosumab is suitable in CKD because it is not nephrotoxic (p226). Watch for hypocalcaemia, which is commoner in CKD."
-      - "Wrong: alendronate is contraindicated in severe renal impairment, eGFR < 30–35 (p225); it would be first-line with normal kidneys."
-      - "Wrong: zoledronic acid shares the same renal contraindication."
-      - "Wrong: teriparatide is for severe osteoporosis (T ≤ –3) or bisphosphonate failure, not for a T-score above –2."
-      - "Wrong: HRT is for symptomatic menopausal women, not osteoporosis alone, and raises breast cancer, VTE and stroke risk (p227)."
+      - "Wrong: alendronate is contraindicated in severe renal impairment, eGFR < 30–35 mL/min (p225). With normal kidneys it would be first-line."
+      - "Wrong: zoledronic acid is a bisphosphonate with the same renal contraindication (p225). The book's 'IV bisphosphonate' alternative fits GI intolerance with adequate renal function, not eGFR 25."
+      - "Wrong: teriparatide is for severe osteoporosis (T ≤ –3), multiple vertebral fractures or bisphosphonate failure (p227); a condition of 'T > –2' is not an indication at all."
+      - "Wrong: HRT is for symptomatic menopausal women, is not recommended solely for osteoporosis, and raises breast cancer, thromboembolism and stroke risk (p227)."
+    explanation:
+      - "Bisphosphonates are cleared by the kidney, and the book lists **severe renal impairment (eGFR < 30–35 mL/min)** as a contraindication to all of them (p225). Her **eGFR 25** rules out both oral and IV forms. **Denosumab**, an anti-RANKL antibody, is not cleared by the kidney, so the book lists **CKD patients (not nephrotoxic)** among its indications (p226). The price is **hypocalcaemia, especially with CKD** (p226), so calcium and vitamin D are corrected and calcium checked."
     objective: "In osteoporosis with eGFR below 30–35, avoid bisphosphonates and use denosumab (monitor calcium)."
     src: { page: 226, quote: "Indications\n  High fracture risk patients.\n  CKD patients (not nephrotoxic)." }
     status: unverified
@@ -622,10 +653,12 @@ items:
     answer: 0
     why:
       - "Correct. Stopping denosumab without a follow-on agent can cause rebound vertebral fractures, so the book says to transition to another agent (p226). The suppressed osteoclasts rebound when the anti-RANKL effect wears off."
-      - "Wrong: osteosarcoma is not a denosumab risk in the book."
-      - "Wrong: the book links denosumab to hypocalcemia while on it (p226), not to hypercalcaemia on stopping."
-      - "Wrong: atrial fibrillation is not a denosumab withdrawal effect in the book."
-      - "Wrong: rebound vertebral fractures may occur, so it needs transition to another agent (p226)."
+      - "Wrong: osteosarcoma in rats is teriparatide's black-box warning (p227), not a denosumab risk."
+      - "Wrong: denosumab causes hypocalcaemia while on it, especially in CKD (p226), not hypercalcaemia after stopping. Hypercalcaemia is a teriparatide side effect (p227)."
+      - "Wrong: atrial fibrillation is not among denosumab's listed risks (hypocalcaemia, ONJ, infections; p226)."
+      - "Wrong: the book flags the opposite: rebound vertebral fractures may occur if it is stopped without transition to another agent (p226)."
+    explanation:
+      - "Denosumab blocks RANKL and so stops osteoclasts forming (p225), but its effect is reversible and it is not stored in bone, unlike a bisphosphonate. When the 6-monthly injections stop, osteoclast formation **rebounds** above baseline, bone turnover surges, and the BMD gained is lost quickly, mainly in the trabecular spine. Hence the book's warning: **rebound vertebral fractures may occur if discontinued without transition to another agent** (p226), usually a bisphosphonate to hold the gain."
     objective: "Never stop denosumab without switching to another agent: rebound vertebral fractures can follow."
     src: { page: 226, quote: "Important: Rebound vertebral fractures may occur if discontinued without transition to another agent." }
     status: unverified
@@ -638,10 +671,12 @@ items:
     answer: 0
     why:
       - "Correct. Raloxifene is an estrogen agonist in bone and an antagonist in breast and uterus, so it suits postmenopausal women, especially those at breast cancer risk (p226). She has no VTE history, its main risk."
-      - "Wrong: HRT raises breast cancer risk (p227), the opposite of what she needs."
-      - "Wrong: romosozumab is for high-risk postmenopausal osteoporosis (p227), not osteopenia."
-      - "Wrong: teriparatide is for severe osteoporosis (T ≤ –3) or multiple vertebral fractures (p227)."
-      - "Wrong: denosumab is for high fracture risk or CKD (p226); she has neither."
+      - "Wrong: HRT increases breast cancer, thromboembolism and stroke risk and is not recommended solely for osteoporosis (p227); with a strong breast cancer family history it is the worst fit."
+      - "Wrong: romosozumab is for high-risk postmenopausal osteoporosis (p227), not osteopenia, and is avoided after recent MI or stroke (p228)."
+      - "Wrong: teriparatide is for severe osteoporosis (T ≤ –3), multiple vertebral fractures or bisphosphonate failure (p227); she has osteopenia."
+      - "Wrong: denosumab is for high fracture risk patients and CKD (p226); she has neither, and it brings no breast benefit."
+    explanation:
+      - "Raloxifene is a SERM: an **estrogen agonist in bone**, so it reduces resorption, and an **antagonist in breast and uterus** (p226). The book's use is prevention and treatment in postmenopausal women, **especially those at risk for breast cancer** (p226). Its risks are hot flashes and **VTE**, and it is not for men or high-risk fracture patients (p226). This woman fits every condition: postmenopausal, osteopenia (low, not high, fracture risk), a **strong breast cancer family history** and **no VTE history**."
     objective: "Raloxifene suits postmenopausal women at breast cancer risk; avoid it with VTE risk or high fracture risk."
     src: { page: 226, quote: "Use\n  Prevention and treatment in postmenopausal women.\n  Especially those at risk for breast cancer." }
     status: unverified
@@ -658,10 +693,12 @@ items:
     answer: 0
     why:
       - "Correct. Romosozumab should be avoided in patients with a recent MI or stroke because some trials showed more cardiovascular events (p228). An MI 2 months ago rules it out."
-      - "Wrong: severe osteoporosis with vertebral fractures is exactly where an anabolic such as romosozumab is used."
-      - "Wrong: intolerance of bisphosphonates makes her a candidate for another agent, including romosozumab."
-      - "Wrong: very high fracture risk is its indication (p227)."
-      - "Wrong: age alone is not a contraindication; cardiovascular history is."
+      - "Wrong: T –3.4 with two vertebral fractures is severe osteoporosis, where the book starts with teriparatide or romosozumab (p228)."
+      - "Wrong: intolerance of bisphosphonates makes her a candidate for another agent, including an anabolic; it is not a contraindication."
+      - "Wrong: high-risk postmenopausal osteoporosis is romosozumab's indication (p227)."
+      - "Wrong: a 70-year-old with hip T –3 has severe osteoporosis, an indication (p228); age is not a contraindication, recent cardiovascular events are."
+    explanation:
+      - "Romosozumab blocks sclerostin, an osteocyte signal that brakes bone formation, so it both **raises formation and lowers resorption** (p227). Its use is high-risk postmenopausal osteoporosis, but the book adds a caution: **increased risk of CV events in some trials → avoid in recent MI/stroke** (p228). An **MI 2 months ago** is exactly that; every other woman listed is a typical candidate."
     objective: "Avoid romosozumab after a recent myocardial infarction or stroke."
     src: { page: 228, quote: "Caution: Increased risk of CV events in some trials → avoid in recent MI/stroke." }
     status: unverified
@@ -673,10 +710,12 @@ items:
     answer: 0
     why:
       - "Correct. On treatment, DEXA is repeated every 1–2 years to assess response, along with checks of adherence, calcium and vitamin D status and side effects (p228)."
-      - "Wrong: every 3 months is too soon for measurable BMD change."
-      - "Wrong: every 5 years is not the book's interval and would miss treatment failure."
-      - "Wrong: response is monitored routinely, not only after a fracture."
-      - "Wrong: monthly DEXA is pointless; BMD changes slowly."
+      - "Wrong: BMD changes slowly; in 3 months any change is smaller than the error of the test, so the scan would not show response."
+      - "Wrong: every 5 years is not the book's interval (p228) and would leave treatment failure undetected for too long."
+      - "Wrong: response is monitored routinely (p228); waiting for a fracture means the failure is found only after harm."
+      - "Wrong: monthly DEXA adds radiation and cost without any measurable change between scans."
+    explanation:
+      - "The book's treatment monitoring (p228): **repeat DEXA every 1–2 years** to assess response, monitor adherence and calcium/vitamin D status, and watch for side effects (atypical fractures, ONJ). Bone remodelling is slow, so this interval is the shortest at which a true change in BMD exceeds the precision error of the scan."
     objective: "Repeat DEXA every 1–2 years on osteoporosis treatment."
     src: { page: 228, quote: "Repeat DEXA every 1–2 years to assess response." }
     status: unverified
@@ -693,10 +732,12 @@ items:
     answer: 0
     why:
       - "Correct. Everyone on ≥2.5 mg/day prednisone for more than 3 months should be assessed for GIOP, and bisphosphonates are first-line with calcium and vitamin D (p228). He is on 7.5 mg for 4 months, which also meets the book's BMD-testing threshold of ≥5 mg for ≥3 months (p223)."
-      - "Wrong: GIOP risk begins within 3 months of starting steroids (p228)."
-      - "Wrong: men on steroids are at risk too; GIOP applies to all patients on long-term steroids."
-      - "Wrong: raloxifene is not for men (p226) and is not first-line for GIOP."
-      - "Wrong: calcitonin is not the book's first-line GIOP drug; bisphosphonates are."
+      - "Wrong: the book says GIOP risk begins within 3 months of starting steroids (p228), not after a year."
+      - "Wrong: the rule covers all patients on ≥2.5 mg/day for >3 months (p228), men included; bisphosphonates are first-line in male osteoporosis too (p225)."
+      - "Wrong: raloxifene is not for use in men (p226) and is not the GIOP first line."
+      - "Wrong: calcitonin is not in the book's drug list; bisphosphonates are first-line for GIOP (p228)."
+    explanation:
+      - "Glucocorticoids suppress osteoblasts and speed bone loss early, so the book sets a low threshold: **risk begins within 3 months**, and **all patients on ≥2.5 mg/day prednisone for >3 months should be assessed**; **bisphosphonates are first-line**, with calcium, vitamin D and lifestyle change (p228). He takes **7.5 mg for 4 months**, above that threshold and also above the BMD-testing rule of ≥5 mg for ≥3 months (p223). Sex and age do not exempt him."
     objective: "Assess everyone on ≥2.5 mg/day prednisone for >3 months for GIOP; bisphosphonates are first-line."
     src: { page: 228, quote: "All patients on ≥2.5 mg/day of prednisone for >3 months should be assessed. Bisphosphonates are first-line therapy for GIOP." }
     status: unverified
@@ -874,9 +915,11 @@ items:
     answer: 3
     why:
       - "Wrong: –1.0 separates normal from osteopenia (p223)."
-      - "Wrong: –1.5 lies within osteopenia (between –1 and –2.5)."
-      - "Wrong: –2.0 also lies within osteopenia."
+      - "Wrong: –1.5 lies within osteopenia (between –1 and –2.5; p223)."
+      - "Wrong: –2.0 also lies within osteopenia (p223); it is not low enough for osteoporosis."
       - "Correct. A T-score of –2.5 or lower defines osteoporosis on DEXA (p223); with a fragility fracture it is severe."
+    explanation:
+      - "DEXA is the gold standard for BMD, and the T-score is the patient's density in standard deviations from the young-adult peak (p223). The WHO cut-offs: **normal T ≥ –1**, osteopenia –1 > T > –2.5, **osteoporosis T ≤ –2.5**, and severe osteoporosis T ≤ –2.5 plus a fragility fracture. –1 is the other threshold in the list, which is why it is the common trap."
     objective: "The WHO DEXA threshold for osteoporosis is a T-score of –2.5 or lower."
     src: { page: 223, quote: "Dual-energy X-ray absorptiometry (DEXA) is the gold standard.\nT-score interpretation:\n  Normal: T ≥ –1.\n  Osteopenia: –1 > T > –2.5.\n  Osteoporosis: T ≤ –2.5.\n  Severe osteoporosis: T ≤ –2.5 + fragility fracture." }
     status: unverified
@@ -892,10 +935,12 @@ items:
       - "Lower ribs"
     answer: 1
     why:
-      - "Wrong: the skull vault is not a typical osteoporotic fracture site."
+      - "Wrong: the skull vault is not a typical osteoporotic fracture site (p221); skull fractures follow direct trauma."
       - "Correct. The book's typical osteoporotic fracture sites are the vertebral bodies, the proximal femur (hip) and the distal forearm (p221). Among the options only the proximal femur is one of them."
-      - "Wrong: the humeral shaft is not among the book's typical sites."
-      - "Wrong: lower ribs are not among the book's typical sites."
+      - "Wrong: the humeral shaft is cortical bone and not one of the book's typical sites (p221)."
+      - "Wrong: lower ribs are not among the book's typical sites (p221)."
+    explanation:
+      - "The book's typical osteoporotic fracture sites are the **vertebral bodies**, the **proximal femur (hip)** and the **distal forearm (Colles')** (p221). They share a high content of **trabecular bone** (vertebrae, pelvis and the ends of long bones; p222), which has a large surface for remodelling and loses mass fastest. Only the proximal femur appears among the options."
     objective: "Typical osteoporotic fractures are vertebral, proximal femur (hip) and distal forearm (Colles')."
     src: { page: 221, quote: "Fracture sites typically include:\n  Vertebral bodies (spine).\n  Proximal femur (hip).\n  Distal forearm (Colles‘ fracture)." }
     status: unverified
@@ -909,8 +954,10 @@ items:
     why:
       - "Wrong choice here: RA is a chronic inflammatory illness, a cause of secondary osteoporosis (p222)."
       - "Wrong choice here: long-term corticosteroids are the classic drug cause (p222)."
-      - "Wrong choice here: type 1 diabetes is counted as a risk factor in this book question."
+      - "Wrong choice here: type 1 diabetes is an autoimmune chronic illness, and the book's key names autoimmune disease with corticosteroids as causes of bone loss (p229). It is a risk factor, so it is not the exception."
       - "Correct. Beta blockers are not a cause of secondary osteoporosis; the book's drug causes are glucocorticoids, heparin and anticonvulsants (p222)."
+    explanation:
+      - "The book groups the causes of secondary osteoporosis as endocrine disorders (hyperthyroidism, Cushing's), **medications (glucocorticoids, heparin, anticonvulsants)**, malabsorption syndromes and chronic illnesses such as **RA** and CKD (p222). Its answer key (p229) adds that **beta blockers are not associated with bone loss**; corticosteroids and autoimmune diseases are. RA harms bone through inflammatory cytokines (IL-6, TNF-α, RANKL drive remodelling, p222) as well as through steroid treatment."
     objective: "Drug causes of secondary osteoporosis include glucocorticoids, heparin and anticonvulsants; beta blockers are not one."
     src: { page: 222, quote: "Secondary Osteoporosis\n  Caused by:\n  Endocrine disorders (e.g., hyperthyroidism, Cushing's).\n  Medications (e.g., glucocorticoids, heparin, anticonvulsants).\n  Malabsorption syndromes.\n  Chronic illnesses (e.g., RA, CKD)." }
     status: unverified
@@ -922,10 +969,12 @@ items:
     options: ["500–700 mg/day", "800–1000 mg/day", "1000–1200 mg/day", "1500 mg/day"]
     answer: 2
     why:
-      - "Wrong: 500–700 mg/day is below the book's range."
-      - "Wrong: 800–1000 is the vitamin D range in IU/day, not the calcium dose (p224)."
+      - "Wrong: 500–700 mg/day is below the book's 1000–1200 mg/day (p224) and too little to maintain bone in older adults."
+      - "Wrong: 800–1000 is the book's vitamin D dose in IU/day (p224), not the calcium dose in mg; mixing the two is the trap."
       - "Correct. The book's non-pharmacological treatment gives calcium 1000–1200 mg/day (diet plus supplements if needed) with vitamin D 800–1000 IU/day (p224)."
-      - "Wrong: 1500 mg/day is above the book's range."
+      - "Wrong: 1500 mg/day is above the book's range (p224); more calcium adds no proven bone benefit."
+    explanation:
+      - "The book's non-pharmacologic treatment (p224) pairs **calcium 1000–1200 mg/day** (diet plus supplements if needed) with **vitamin D 800–1000 IU/day** (adjusted to the 25(OH)D level), weight-bearing and resistance exercise, fall prevention, and stopping smoking with alcohol under 2 drinks a day. Calcium and vitamin D are the base on which every drug works; the numbers are close, so remember the units: **mg for calcium, IU for vitamin D**."
     objective: "In osteoporosis give calcium 1000–1200 mg/day and vitamin D 800–1000 IU/day."
     src: { page: 224, quote: "A. Non-Pharmacologic Treatment\n  Calcium intake: 1000–1200 mg/day (diet + supplements if needed).\n  Vitamin D: 800–1000 IU/day (adjust based on 25(OH)D levels)." }
     status: unverified
@@ -937,10 +986,12 @@ items:
     options: ["Alendronate", "Raloxifene", "Teriparatide", "Denosumab"]
     answer: 3
     why:
-      - "Wrong: alendronate is a bisphosphonate that inhibits osteoclast-mediated resorption directly (p224), not via RANKL."
-      - "Wrong: raloxifene is a SERM acting on estrogen receptors (p226)."
-      - "Wrong: teriparatide is a PTH analogue that stimulates osteoblasts (p227)."
+      - "Wrong: alendronate is a bisphosphonate that inhibits osteoclast-mediated resorption directly (p224), not through RANKL."
+      - "Wrong: raloxifene is a SERM acting on estrogen receptors: agonist in bone, antagonist in breast and uterus (p226)."
+      - "Wrong: teriparatide is a PTH 1–34 analogue that stimulates osteoblasts (p227), an anabolic, not a RANKL blocker."
       - "Correct. Denosumab (Prolia 60 mg SC every 6 months) is a monoclonal antibody to RANKL that blocks osteoclast formation and survival (p225)."
+    explanation:
+      - "RANKL (RANK ligand), made by osteoblasts and stromal cells, binds RANK on osteoclast precursors and is the signal that makes osteoclasts form, activate and survive; the book lists it among the cytokines that drive remodelling (p222). **Denosumab** (Prolia 60 mg SC every 6 months) is a **monoclonal antibody to RANKL**, so it **inhibits osteoclast formation and survival** (p225). That is also why its effect wears off quickly when it stops (p226)."
     objective: "Denosumab is an anti-RANKL monoclonal antibody."
     src: { page: 225, quote: "2. Denosumab\n  (Prolia – 60 mg SC every 6 months).\n  Mechanism: Monoclonal antibody to RANKL → inhibits osteoclast formation and survival." }
     status: unverified
@@ -952,10 +1003,12 @@ items:
     options: ["Hypoglycemia", "Hyponatremia", "Osteonecrosis of the jaw", "Atrial fibrillation"]
     answer: 2
     why:
-      - "Wrong: hypoglycaemia is not a bisphosphonate effect in the book."
-      - "Wrong: hyponatraemia is not a bisphosphonate effect in the book."
+      - "Wrong: hypoglycaemia is not a bisphosphonate side effect (p225)."
+      - "Wrong: hyponatraemia is not a bisphosphonate side effect (p225)."
       - "Correct. Rare but serious effects of long-term bisphosphonates are osteonecrosis of the jaw and atypical femoral fractures (p225)."
-      - "Wrong: atrial fibrillation is not the book's answer."
+      - "Wrong: atrial fibrillation is not in the book's side-effect list (p225); its rare long-term effects are ONJ and atypical femoral fractures."
+    explanation:
+      - "The book's bisphosphonate side effects (p225): **GI irritation** with oral forms, **flu-like symptoms** with IV forms, and, rare with long-term use, **atypical femoral fractures** and **osteonecrosis of the jaw (ONJ)**. Bisphosphonates bind bone for years and suppress remodelling; when turnover is suppressed for a long time, micro-damage is not repaired, which underlies both rare effects. ONJ is the only one among the options."
     objective: "Long-term bisphosphonates rarely cause osteonecrosis of the jaw and atypical femoral fractures."
     src: { page: 225, quote: "Side Effects\n  GI irritation (oral forms).\n  Flu-like symptoms (IV).\n  Rare: Atypical femoral fractures, osteonecrosis of the jaw (ONJ)." }
     status: unverified
@@ -967,10 +1020,18 @@ items:
     options: ["Raloxifene", "Teriparatide", "Denosumab", "Alendronate"]
     answer: 1
     why:
-      - "Wrong: raloxifene is an antiresorptive SERM (p226)."
+      - "Wrong: raloxifene is an antiresorptive SERM (estrogen agonist in bone; p226)."
       - "Correct. Teriparatide (PTH 1–34) stimulates osteoblasts to form new bone, an anabolic action (p227); the other options all reduce resorption."
-      - "Wrong: denosumab is an antiresorptive anti-RANKL antibody (p225)."
-      - "Wrong: alendronate is an antiresorptive bisphosphonate (p224)."
+      - "Wrong: denosumab is antiresorptive: an anti-RANKL antibody that stops osteoclast formation (p225)."
+      - "Wrong: alendronate is antiresorptive: a bisphosphonate that inhibits osteoclast resorption (p224)."
+    explanation:
+      - "The book's drugs fall into two groups by what they do to bone:"
+      - table:
+          columns: ["Group", "Drugs (pages)", "Action"]
+          rows:
+            - ["Antiresorptive", "Bisphosphonates (p224), denosumab (p225), raloxifene (p226), HRT (p227)", "Reduce osteoclast resorption"]
+            - ["**Anabolic**", "**Teriparatide** (PTH 1–34), romosozumab (p227)", "**Build new bone** via osteoblasts (romosozumab also lowers resorption)"]
+      - "Teriparatide **stimulates osteoblast activity → new bone formation** (p227). Given daily (20 mcg SC, max 2 years), intermittent PTH favours formation, which is why it is used for severe osteoporosis (T ≤ –3) and multiple vertebral fractures (p227)."
     objective: "Teriparatide (and romosozumab) are anabolic; bisphosphonates, denosumab and raloxifene are antiresorptive."
     src: { page: 227, quote: "5. Anabolic Agents\n  a. Teriparatide (PTH 1–34)\n  Mechanism: Stimulates osteoblast activity → promotes new bone formation." }
     status: unverified
@@ -982,10 +1043,12 @@ items:
     options: ["68-year-old woman", "72-year-old man", "50-year-old woman with recent wrist fracture", "42-year-old woman with no risk factors"]
     answer: 3
     why:
-      - "Wrong choice here: women ≥65 have routine BMD testing (p223)."
-      - "Wrong choice here: men ≥70 have routine BMD testing (p223)."
-      - "Wrong choice here: adults with fragility fractures are tested (p223)."
+      - "Wrong choice here: women ≥65 are tested routinely (p223)."
+      - "Wrong choice here: men ≥70 are tested routinely (p223)."
+      - "Wrong choice here: adults with fragility fractures are tested (p223); a low-trauma wrist (Colles') fracture at 50 is one."
       - "Correct. BMD testing is for women ≥65, men ≥70, younger postmenopausal women with risk factors, fragility fractures and long-term steroids (p223). A 42-year-old with no risk factors meets none."
+    explanation:
+      - "The book's indications for BMD testing (p223): **women ≥65**, **men ≥70**, postmenopausal women <65 with risk factors, **adults with fragility fractures**, and long-term glucocorticoids (≥5 mg prednisone for ≥3 months). A **42-year-old with no risk factors** is usually premenopausal and fits none of them, so screening her is not indicated. The three others each meet one criterion."
     objective: "DEXA is indicated in women ≥65, men ≥70, younger postmenopausal women with risk factors, fragility fractures and long-term steroids."
     src: { page: 223, quote: "3. Indications for BMD Testing\n  Women ≥ 65 years.\n  Men ≥ 70 years.\n  Postmenopausal women < 65 with risk factors.\n  Adults with fragility fractures.\n  Long-term glucocorticoid therapy (≥5 mg prednisone for ≥3 months)." }
     status: unverified
@@ -997,10 +1060,12 @@ items:
     options: ["It is given orally once weekly", "It is contraindicated in patients with vertebral fractures", "It is a monoclonal antibody that inhibits sclerostin", "It suppresses PTH secretion"]
     answer: 2
     why:
-      - "Wrong: romosozumab is 210 mg SC monthly for 12 months (p227), not oral."
-      - "Wrong: vertebral fractures are an indication, not a contraindication; recent MI or stroke is the contraindication (p228)."
+      - "Wrong: romosozumab is 210 mg SC monthly for 12 months (p227); once-weekly oral dosing describes alendronate or risedronate (p225)."
+      - "Wrong: vertebral fractures mark the high-risk patients it is used for (p227–228); its contraindication is recent MI or stroke (p228)."
       - "Correct. Romosozumab is an anti-sclerostin monoclonal antibody with a dual action: more bone formation and less resorption (p227)."
-      - "Wrong: it does not act on PTH secretion; teriparatide is the PTH-based drug."
+      - "Wrong: it does not act on PTH; teriparatide is the PTH 1–34 analogue (p227)."
+    explanation:
+      - "Sclerostin is made by osteocytes and switches off bone formation (it inhibits the Wnt signal in osteoblasts). **Romosozumab** is an **anti-sclerostin monoclonal antibody** with a **dual action: ↑ bone formation + ↓ resorption** (p227). It is given 210 mg SC monthly for 12 months for high-risk postmenopausal osteoporosis, and avoided after recent MI or stroke because of cardiovascular events in some trials (p228)."
     objective: "Romosozumab is an anti-sclerostin antibody (dual action), 210 mg SC monthly for 12 months."
     src: { page: 227, quote: "b. Romosozumab\n  Mechanism: Anti-sclerostin monoclonal antibody → dual action: ↑ bone formation + ↓ resorption.\n  Dose: 210 mg SC monthly for 12 months.\n  Use: High-risk postmenopausal osteoporosis." }
     status: unverified
@@ -1012,10 +1077,12 @@ items:
     options: ["Raloxifene", "Teriparatide", "Bisphosphonates", "Calcitonin"]
     answer: 2
     why:
-      - "Wrong: raloxifene is not first-line for GIOP."
-      - "Wrong: teriparatide is not first-line in the book."
+      - "Wrong: raloxifene is for postmenopausal women at breast cancer risk (p226) and not the GIOP first line; it is not used in men, who also get GIOP."
+      - "Wrong: teriparatide is reserved for severe osteoporosis, multiple vertebral fractures or bisphosphonate failure (p227); it is not first-line for GIOP."
       - "Correct. Bisphosphonates are first-line for glucocorticoid-induced osteoporosis, with lifestyle change and calcium and vitamin D (p228)."
-      - "Wrong: calcitonin is not first-line in the book."
+      - "Wrong: calcitonin is not among the book's osteoporosis drugs; bisphosphonates are first-line (p228)."
+    explanation:
+      - "The book's GIOP rules (p228): risk begins **within 3 months** of starting steroids, everyone on **≥2.5 mg/day prednisone for >3 months** is assessed, **bisphosphonates are first-line**, and lifestyle change with calcium and vitamin D is essential. The drug-selection table says the same: steroid-induced osteoporosis → **oral or IV bisphosphonate** (p228), and bisphosphonate indications include steroid-induced osteoporosis (p225)."
     objective: "Bisphosphonates are first-line for glucocorticoid-induced osteoporosis."
     src: { page: 228, quote: "Glucocorticoid-Induced Osteoporosis (GIOP)\n  Risk begins within 3 months of starting steroids.\n  All patients on ≥2.5 mg/day of prednisone for >3 months should be assessed.\n  Bisphosphonates are first-line therapy for GIOP.\n  Lifestyle changes and calcium/vitamin D supplementation are essential." }
     status: unverified

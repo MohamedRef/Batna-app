@@ -38,11 +38,13 @@ items:
   - Any variable that can be counted as a number
   answer: 0
   why:
-  - "Correct. The slide says the normal distribution describes continuous quantitative variables, such as weight or a test score, whose values can fall anywhere along a scale (slide 3)."
-  - "Wrong: nominal data such as blood group or sex are unordered categories, not a curve of values; they are shown with bar or pie charts."
-  - "Wrong: ordinal data such as stage I-IV are ranked categories, not continuous values."
-  - "Wrong: a count is quantitative but discrete; the slide ties the normal curve to continuous variables."
-  objective: "The normal distribution describes continuous quantitative variables."
+  - "Correct. The slide states that the normal distribution is used to describe **continuous quantitative** variables, such as weight, Hb or an exam score, whose values can fall anywhere along a scale and so form a smooth curve (slide 3)."
+  - "Nominal data such as blood group or sex are unordered categories; they have no scale to form a curve and are shown with bar or pie charts."
+  - "Ordinal data such as disease stage are ranked categories, not values on a continuous scale."
+  - "A count is quantitative but discrete (whole numbers only); the slide ties the normal curve to continuous variables."
+  explanation:
+  - "The normal curve is a smooth, bell-shaped curve of values along a continuous scale measured in SD units (slide 4). It is also the base of the analytic statistical tests, which is why checking whether a continuous variable is normally distributed matters before choosing a test (slide 3)."
+  objective: "The normal distribution describes continuous quantitative variables and underlies the analytic statistical tests."
   src:
     page: 3
     quote: Normal Distribution is used to describe continuous quantitative variables.
@@ -105,10 +107,12 @@ items:
   - The median lies at +1 SD
   answer: 0
   why:
-  - "Correct. The normal curve is perfectly symmetrical about its centre, so the mean, median and mode coincide at its peak (slide 11)."
-  - "Wrong: the mean lies right of the median in a positively skewed distribution, not a normal one."
-  - "Wrong: the mode left of the mean is also positive skew; in a normal curve they coincide."
-  - "Wrong: the median splits the values in half, so it is at the centre, not at +1 SD."
+  - "Correct. The normal curve is a theoretically perfect frequency polygon, **symmetrical** about its centre, so the mean, median and mode all **coincide in the centre**, at its peak (slide 11)."
+  - "The mean lies to the right of the median in a positively (right) skewed distribution, where the long right tail pulls the mean."
+  - "The mode lying left of the mean is also positive skew; in a normal curve all three coincide."
+  - "The median splits the values in half, which in a symmetrical curve is the centre, not +1 SD."
+  explanation:
+  - "In a symmetrical curve the highest point (mode), the half-way point (median) and the balance point (mean) are the same place. Only skew separates them: in positive skew mean > median > mode, in negative skew mode > median > mean (slides 11 and 26)."
   objective: "In a normal distribution the mean, median and mode coincide at the centre."
   src:
     page: 11
@@ -150,11 +154,13 @@ items:
   - "It ends at ±2 SD, where 95% of the values lie"
   answer: 0
   why:
-  - "Correct. The slide calls the normal curve a symmetrical bell-shaped curve of infinite range: its tails come closer and closer to the base line but never touch it (slide 11)."
-  - "Wrong: about 99.7% lies within ±3 SD, so a small share lies beyond it; the curve does not stop there."
-  - "Wrong: the theoretical curve does not stop at any observed value."
-  - "Wrong: about 5% of values lie beyond ±2 SD, so the curve continues past it."
-  objective: "The normal curve has an infinite range: its tails never touch the base line."
+  - "Correct. The slide calls the normal curve a symmetrical bell-shaped curve of **infinite range**: its tails come ever closer to the base line but never touch it (slide 11)."
+  - "About 99.7% lies within ±3 SD, so about 0.13% still lies beyond each end; the curve does not stop at ±3 SD (slide 28)."
+  - "The theoretical curve is not bounded by any observed value; real data stop, the curve does not."
+  - "About 5% of values lie beyond ±2 SD, so the curve continues well past it."
+  explanation:
+  - "The percentages shrink rapidly away from the mean (34.1%, 13.6%, 2.15%, then 0.13% beyond 3 SD), but they never reach zero, which is what 'infinite range' means. This is why extreme values beyond ±3 SD are possible but rare (slides 11 and 28)."
+  objective: "The normal curve has an infinite range: its tails approach the base line but never touch it."
   src:
     page: 11
     quote: 2 It takes the form of a symmetrical bell-shaped curve of infinite range.
@@ -201,11 +207,21 @@ items:
   - 47.7%
   answer: 0
   why:
-  - "Correct. The figure shows 34.1% of values between the mean and 1 SD on each side, so 34.1% lies between the mean and +1 SD (slide 4)."
-  - "Wrong: 68% is the whole band from −1 to +1 SD, both sides together."
-  - "Wrong: 13.6% lies between +1 and +2 SD."
-  - "Wrong: 47.7% is from the mean to +2 SD (34.1 + 13.6)."
-  objective: "34.1% of values lie between the mean and 1 SD on each side."
+  - "Correct. The figure shows **34.1%** of values between the mean and 1 SD on each side, so 34.1% lies between the mean and +1 SD (slide 4)."
+  - "68% is the whole band from −1 to +1 SD, both halves together (34.1 + 34.1)."
+  - "13.6% is the next band out, between +1 and +2 SD."
+  - "47.7% is from the mean to +2 SD (34.1 + 13.6)."
+  explanation:
+  - "The areas of the normal curve, band by band on one side (the other side is the mirror image) (slides 4 and 28):"
+  - table:
+      columns: ["Band", "Share of values"]
+      rows:
+      - ["Mean to 1 SD", "**34.1%**"]
+      - ["1 to 2 SD", "13.6%"]
+      - ["2 to 3 SD", "2.15%"]
+      - ["Beyond 3 SD", "0.13%"]
+  - "Adding both sides gives the empirical rule: ±1 SD ≈ 68%, ±2 SD ≈ 95%, ±3 SD ≈ 99.7%."
+  objective: "34.1% of values lie between the mean and 1 SD on each side, so ±1 SD holds about 68%."
   src:
     page: 4
     quote: |-
@@ -224,11 +240,13 @@ items:
   - 2.3%
   answer: 0
   why:
-  - "Correct. The figure shows 13.6% of values in each band between 1 and 2 SD, so 13.6% lies between +1 and +2 SD (slide 9)."
-  - "Wrong: 34.1% lies between the mean and +1 SD."
-  - "Wrong: 27.2% is both bands together (−2 to −1 and +1 to +2 SD)."
-  - "Wrong: about 2.3% (2.15% + 0.13%) lies beyond +2 SD, not between 1 and 2 SD."
-  objective: "13.6% of values lie between 1 and 2 SD on each side."
+  - "Correct. The figure shows **13.6%** of values in each band between 1 and 2 SD, so 13.6% lies between +1 and +2 SD (slide 9)."
+  - "34.1% lies between the mean and +1 SD, the band next to the centre."
+  - "27.2% is both 1–2 SD bands together (−2 to −1 and +1 to +2)."
+  - "About 2.3% (2.15% + 0.13%) lies beyond +2 SD, not between 1 and 2 SD."
+  explanation:
+  - "Worked from the empirical rule: ±2 SD holds about 95% and ±1 SD about 68%, so the two bands between 1 and 2 SD hold 95 − 68 = 27%, about **13.6%** on each side (slides 9 and 11)."
+  objective: "13.6% of values lie between 1 and 2 SD on each side of the mean."
   src:
     page: 9
     quote: |-
@@ -250,11 +268,19 @@ items:
   - 50%
   answer: 0
   why:
-  - "Correct. By the empirical rule about 68% of values lie within ±1 SD, about 95% within ±2 SD and about 99.7% within ±3 SD (slide 11)."
-  - "Wrong: 68% is within ±1 SD."
-  - "Wrong: 99.7% is within ±3 SD (rounded to 99% on slide 11)."
-  - "Wrong: 50% is the share on each side of the mean."
-  objective: "About 95% of values lie within ±2 SD of the mean."
+  - "Correct. By the empirical rule about 68% of values lie within ±1 SD, about **95% within ±2 SD** and about 99.7% within ±3 SD (slides 11 and 14)."
+  - "68% is within ±1 SD."
+  - "99.7% is within ±3 SD (rounded to 99% on slide 11)."
+  - "50% is the share on each side of the mean, not a band of ±2 SD."
+  explanation:
+  - "Adding the bands: 13.6 + 34.1 + 34.1 + 13.6 = 95.4%, about **95%** (slide 28). The empirical rule (slides 11 and 14):"
+  - table:
+      columns: ["Range", "Share of values"]
+      rows:
+      - ["Mean ± 1 SD", "About 68%"]
+      - ["**Mean ± 2 SD**", "**About 95%**"]
+      - ["Mean ± 3 SD", "About 99.7% (99% on slide 11)"]
+  objective: "About 68%, 95% and 99.7% of values lie within ±1, ±2 and ±3 SD of the mean."
   src:
     page: 11
     quote: |-
@@ -275,11 +301,13 @@ items:
     - "225 to 235 mg/dL"
   answer: 0
   why:
-    - "Correct. About 95% of values lie within ±2 SD of the mean: 230 − 2 × 10 = 210 and 230 + 2 × 10 = 250 (slide 11; Biostatistics Revision)."
-    - "Wrong: 220 to 240 is ±1 SD, which holds about 68%. It would be the answer for 'about two-thirds of the population'."
-    - "Wrong: 200 to 260 is ±3 SD, which holds about 99.7% (99% on slide 11)."
-    - "Wrong: 225 to 235 is only ±0.5 SD, far less than 95% of the population."
-  objective: "About 95% of a normal population lies within mean ± 2 SD (230 ± 20 = 210 to 250); mean ± 1 SD holds about 68%."
+  - "Correct. About 95% of values lie within **±2 SD** of the mean: 230 − 2 × 10 = **210** and 230 + 2 × 10 = **250** mg/dL (slide 11)."
+  - "220 to 240 is ±1 SD, which holds about 68%; it would be the answer for 'about two-thirds of the population'."
+  - "200 to 260 is ±3 SD, which holds about 99.7% (99% on slide 11)."
+  - "225 to 235 is only ±0.5 SD, far less than 95% of the population."
+  explanation:
+  - "Turn the percentage into a number of SDs, then into units: 95% → ±2 SD → 2 × 10 = 20 mg/dL either side of 230, so **210 to 250 mg/dL**. The same population gives 220–240 for 68% and 200–260 for 99.7% (slides 11 and 15)."
+  objective: "About 95% of a normal population lies within mean ± 2 SD (230 ± 20 = 210 to 250 mg/dL)."
   src: { page: 11, quote: "3 Approximately,\n68% of the scores fall between ± 1 SD\n95% of the scores fall between ± 2 SD\n99% of the scores fall between ± 3 SD" }
   status: unverified
   tags: [revision, numbers]
@@ -294,11 +322,13 @@ items:
   - "About 0.13% of the values"
   answer: 0
   why:
-  - "Correct. The figure gives 2.15% between +2 and +3 SD and 0.13% beyond +3 SD, so about 2.3% lies above +2 SD. The rounder \"2.5%\" is half of the 5% outside ±2 SD by the 95% rule (slides 4, 28)."
-  - "Wrong: 5% is both tails beyond ±2 SD together; one tail holds about half of that."
-  - "Wrong: 13.6% lies between +1 and +2 SD."
-  - "Wrong: 0.13% is only the tail beyond +3 SD (slide 28)."
-  objective: "About 2.3% of values (2.15% + 0.13%) lie above +2 SD."
+  - "Correct. The figure gives 2.15% between +2 and +3 SD and 0.13% beyond +3 SD, so about **2.3%** lies above +2 SD. The rounder '2.5%' is half of the 5% outside ±2 SD by the 95% rule (slides 4 and 28)."
+  - "5% is both tails beyond ±2 SD together; one tail holds about half of that."
+  - "13.6% lies between +1 and +2 SD, below +2 SD."
+  - "0.13% is only the tail beyond +3 SD (slide 28)."
+  explanation:
+  - "Worked: above +2 SD = (2 to 3 SD) + (beyond 3 SD) = 2.15% + 0.13% = **2.28% ≈ 2.3%**. Check from the other side: 50% lies above the mean, and 34.1% + 13.6% = 47.7% of that is below +2 SD, leaving 50 − 47.7 = 2.3% (slide 28)."
+  objective: "About 2.3% of values (2.15% + 0.13%) lie above +2 SD, half of the roughly 5% outside ±2 SD."
   src:
     page: 4
     quote: |-
@@ -408,11 +438,19 @@ items:
   - 75 and 95
   answer: 0
   why:
-  - "Correct. About 95% of values lie within ±2 SD: 75 − 2 × 10 = 55 and 75 + 2 × 10 = 95 (slide 15)."
-  - "Wrong: 65 to 85 is ±1 SD, which holds about 68%."
-  - "Wrong: 45 to 105 is ±3 SD, which holds about 99.7%."
-  - "Wrong: 75 to 95 is only the upper half of the band, about 47.5%."
-  objective: "The 95% range is mean ± 2 SD."
+  - "Correct. About 95% of values lie within **±2 SD**: 75 − 2 × 10 = **55** and 75 + 2 × 10 = **95**, the slide's own interpretation (slide 15)."
+  - "65 to 85 is ±1 SD, which holds about 68% of students."
+  - "45 to 105 is ±3 SD, which holds about 99.7%."
+  - "75 to 95 is only the upper half of the 95% band, about 47.5%."
+  explanation:
+  - "The slide applies the empirical rule to Mohamed's exam (mean 75, SD 10) (slide 15):"
+  - table:
+      columns: ["Range", "Scores", "Students"]
+      rows:
+      - ["Mean ± 1 SD", "65 to 85", "68%"]
+      - ["**Mean ± 2 SD**", "**55 to 95**", "**95%**"]
+      - ["Mean ± 3 SD", "45 to 105", "99.7%"]
+  objective: "The 95% range is mean ± 2 SD: with mean 75 and SD 10, 55 to 95."
   src:
     page: 15
     quote: 95% of students scored between 55 and 95.
@@ -429,11 +467,13 @@ items:
   - Below the mean
   answer: 0
   why:
-  - "Correct. Mean + 1 SD = 85 and mean + 2 SD = 95; 87 lies between them, so it is more than one SD above the mean (slide 15)."
-  - "Wrong: within one SD is 65 to 85; 87 is past 85."
-  - "Wrong: mean + 2 SD is 95, which 87 has not reached."
-  - "Wrong: 87 is above the mean of 75."
-  objective: "Locate a value by comparing it with mean ± 1, 2 and 3 SD."
+  - "Correct. Mean + 1 SD = 85 and mean + 2 SD = 95; 87 lies between them, so it is **more than one SD above the mean**, the slide's own conclusion. His Z-score is (87 − 75)/10 = +1.2 (slides 15 and 17)."
+  - "Within one SD is 65 to 85; 87 is already past 85."
+  - "Mean + 2 SD is 95, which 87 has not reached."
+  - "87 is above the mean of 75, so it cannot be below it."
+  explanation:
+  - "Mark the SD steps on the scale: 65, **75**, 85, 95, 105 (slide 16). 87 falls in the band from 85 to 95, between +1 and +2 SD. In Z terms, 12 points above the mean ÷ 10 points per SD = **1.2 SD** (slide 17)."
+  objective: "Locate a value by comparing it with mean ± 1, 2 and 3 SD; 87 with mean 75 and SD 10 is 1.2 SD above the mean."
   src:
     page: 15
     quote: The student who scored an 87 would be at more than one standard deviation above the mean score.
@@ -450,11 +490,13 @@ items:
   - About 2.5%
   answer: 0
   why:
-  - "Correct. Above +1 SD lie 13.6% + 2.3% (2.15% + 0.13%) ≈ 16%, which is half of the 32% outside ±1 SD (slide 16)."
-  - "Wrong: about 34% lies between 75 and 85 (the mean to +1 SD)."
-  - "Wrong: 32% is outside ±1 SD on both sides together."
-  - "Wrong: this is roughly the share above 95 (+2 SD), about 2.3%, not above 85."
-  objective: "About 16% of values lie above +1 SD."
+  - "Correct. 85 is mean + 1 SD. Above it lie 13.6% + 2.15% + 0.13% ≈ **16%**, which is half of the 32% outside ±1 SD (slide 16)."
+  - "About 34% lies between 75 and 85, the mean to +1 SD, not above 85."
+  - "32% is outside ±1 SD on both sides together (below 65 and above 85)."
+  - "About 2.3% (rounded to 2.5%) is the share above 95, +2 SD, not above 85."
+  explanation:
+  - "Worked two ways (slides 16 and 28): adding the upper bands, 13.6 + 2.15 + 0.13 ≈ **16%**; or from the empirical rule, 100 − 68 = 32% lie outside ±1 SD, and half of them, **16%**, lie above +1 SD."
+  objective: "About 16% of values lie above +1 SD (half of the 32% outside ±1 SD)."
   src:
     page: 16
     quote: 45 | 55 | 65 | 75 | 85 | 95 | 105
@@ -493,11 +535,13 @@ items:
   - Equal to the mean
   answer: 0
   why:
-  - "Correct. Z = (X − mean) ÷ SD, so any value below the mean gives a negative Z-score (slide 22)."
-  - "Wrong: a value above the mean gives a positive Z."
-  - "Wrong: Z is negative for every value below the mean, like Fares's −3.6 on slide 20."
-  - "Wrong: a value equal to the mean gives Z = 0."
-  objective: "A negative Z-score means the value is below the mean."
+  - "Correct. Z = (X − mean) ÷ SD, so any value **below the mean** gives a negative difference and a **negative Z-score**; it tells how many SDs below the mean the value lies (slide 22)."
+  - "A value above the mean gives a positive Z, like Mohamed's +1.2."
+  - "Z is negative for every value below the mean, like Fares's −3.6 (slide 20); it is not an error."
+  - "A value equal to the mean gives Z = 0."
+  explanation:
+  - "The **sign** of Z gives the direction (above or below the mean) and its **size** gives the distance in SD units. On the slide, Ahmed's 71 gives (71 − 75)/10 = −0.4, slightly below average, and Fares's 39 gives −3.6, extremely below (slides 20 and 22)."
+  objective: "A negative Z-score means the value lies below the mean; its size is the distance in SDs."
   src:
     page: 22
     quote: |-
@@ -516,11 +560,13 @@ items:
     - "+6.5"
   answer: 0
   why:
-    - "Correct. Z = (X − mean)/SD = (130 − 120)/20 = 10/20 = +0.5: his reading lies half an SD above the mean. Subtract the mean from the value, not the other way round (slide 17; Biostatistics Revision)."
-    - "Wrong: −0.5 comes from reversing the subtraction (120 − 130). A value above the mean always has a positive Z; −0.5 would fit a reading of 110."
-    - "Wrong: +10 is the raw difference in mmHg; it has not been divided by the SD, so it is not in SD units."
-    - "Wrong: 6.5 is 130 divided by 20 without subtracting the mean first."
-  objective: "Z = (value − mean) / SD; a value above the mean gives a positive Z (130 with mean 120, SD 20 → +0.5)."
+  - "Correct. Z = (X − mean)/SD = (130 − 120)/20 = 10/20 = **+0.5**: his reading lies half an SD above the mean (slide 17)."
+  - "−0.5 comes from reversing the subtraction (120 − 130). A value above the mean always has a positive Z; −0.5 would fit a reading of 110."
+  - "+10 is the raw difference in mmHg; it has not been divided by the SD, so it is not in SD units."
+  - "6.5 is 130 divided by 20 without subtracting the mean first."
+  explanation:
+  - "Two steps: subtract the mean from the value (130 − 120 = +10 mmHg), then divide by the SD to convert to SD units (10/20 = **+0.5**). A Z of 0.5 is an ordinary value, well inside ±2 (slides 17 and 23)."
+  objective: "Z = (value − mean) / SD; 130 mmHg with mean 120 and SD 20 gives Z = +0.5."
   src: { page: 17, quote: "Formula for Z-score: Z = (Xi - X̄) / s" }
   status: unverified
   tags: [revision, numbers]
@@ -623,10 +669,20 @@ items:
   - Slightly above average
   answer: 0
   why:
-  - "Correct. On the slide's scale a Z of +1.2 is well above average but not unusual (the slide's answer D). Unusual starts beyond 2 and extreme beyond 3 (slide 21)."
-  - "Wrong: unusual needs a Z beyond 2, like Sarah's +2.4."
-  - "Wrong: extreme needs a Z beyond 3."
-  - "Wrong: slightly is for a small Z near 0, like Ahmed's −0.4 (slightly below)."
+  - "Correct. On the slide's scale a Z of +1.2 is **well above average** but not unusual: the slide's answer is D. Unusual starts beyond 2 and extreme beyond 3 (slides 17, 20 and 21)."
+  - "Unusually above average needs a Z over 2, like Sarah's 99 (Z = +2.4)."
+  - "Extremely above average needs a Z over 3; on the slide, extreme is Fares's 39 (Z = −3.6), extremely below."
+  - "Slightly is for a small Z near 0, like Ahmed's 71 (Z = −0.4, slightly below average)."
+  explanation:
+  - "The slide reads each Z by its size (slides 18 and 20):"
+  - table:
+      columns: ["Student", "Score", "Z = (X − 75)/10", "Interpretation"]
+      rows:
+      - ["Ahmed", "71", "−0.4", "Slightly below average"]
+      - ["**Mohamed**", "**87**", "**+1.2**", "**Well above average**"]
+      - ["Sarah", "99", "+2.4", "Unusually above average"]
+      - ["Fares", "39", "−3.6", "Extremely below average"]
+  - "Z beyond ±2 is unusual; beyond ±3 is extreme and should be investigated as a potential outlier (slide 18)."
   objective: "Z between 1 and 2 is well above (or below) average; beyond 2 is unusual; beyond 3 is extreme."
   src:
     page: 21
@@ -704,11 +760,13 @@ items:
   - Drop it from the data without checking
   answer: 0
   why:
-  - "Correct. A Z beyond ±3 is an extreme observation, which the slide says should be investigated as a potential outlier (slide 18)."
-  - "Wrong: ordinary values lie within ±2."
-  - "Wrong: unusual is between 2 and 3 SD; −3.4 is beyond 3."
-  - "Wrong: the slide says investigate, not delete; an outlier may be a real value or an error."
-  objective: "A Z-score beyond ±3 is extreme and should be investigated as a potential outlier."
+  - "Correct. A Z beyond ±3 is an **extreme** observation, which the slide says **should be investigated as a potential outlier** (slide 18)."
+  - "Ordinary values lie within ±2, about 95% of all values; −3.4 is far outside."
+  - "Unusual is a Z between 2 and 3 (over 2 or under −2); −3.4 is beyond 3."
+  - "The slide says investigate, not delete: an outlier may be a measurement or entry error, or a real and important value."
+  explanation:
+  - "On the normal curve only about 0.13% of values lie beyond 3 SD on each side (slide 28), so a Z of −3.4 is very rare. The slide grades Z as ordinary (within ±2), unusual (beyond ±2) and extreme (beyond ±3, a **potential outlier**) (slides 18 and 23). Checking it tells you whether it is a lab or recording error or a true abnormal result."
+  objective: "A Z-score beyond ±3 is extreme and should be investigated as a potential outlier, not silently dropped."
   src:
     page: 18
     quote: Extreme observations would have Z-scores over 3 or under -3 and should be investigated as potential outliers.
@@ -725,11 +783,19 @@ items:
   - "Above 0 only (about 50% of the values)"
   answer: 0
   why:
-  - "Correct. The slide's figure marks Z-scores from −2 to +2 as ordinary values, about 95% of all values; beyond them lie unusual (2 to 3) and extreme (beyond 3) values (slide 23)."
-  - "Wrong: ±1 holds only about 68%; the ordinary band reaches ±2."
-  - "Wrong: values between 2 and 3 on either side are unusual, not ordinary."
-  - "Wrong: ordinary values lie on both sides of the mean."
-  objective: "Z-scores between −2 and +2 are ordinary values."
+  - "Correct. The slide's figure marks Z-scores from **−2 to +2 as ordinary values**, about 95% of all values; beyond them lie unusual values (2 to 3) and extreme values, the potential outliers (beyond 3) (slide 23)."
+  - "±1 holds only about 68%; the ordinary band reaches ±2."
+  - "Values between 2 and 3 SD on either side are unusual, not ordinary."
+  - "Ordinary values lie on both sides of the mean; a Z below 0 is just below average."
+  explanation:
+  - "The Z bands on slide 23:"
+  - table:
+      columns: ["Z-score", "Label", "Share of values"]
+      rows:
+      - ["**−2 to +2**", "**Ordinary**", "**About 95%**"]
+      - ["2 to 3 (either side)", "Unusual", "About 2.15% each side"]
+      - ["Beyond 3 (either side)", "Extreme, potential outlier", "About 0.13% each side"]
+  objective: "Z-scores between −2 and +2 are ordinary values (about 95%); beyond ±2 is unusual and beyond ±3 extreme."
   src:
     page: 23
     quote: |-
@@ -766,11 +832,13 @@ items:
   - It cannot be compared without the full data
   answer: 0
   why:
-  - "Correct. Z-scores put scores from different exams on the same SD scale: Ali (70 − 60) ÷ 5 = +2.0, Mona (80 − 70) ÷ 10 = +1.0, so Ali did better relative to his class (slide 17)."
-  - "Wrong: raw scores from different exams with different means and SDs cannot be compared directly."
-  - "Wrong: 10 points is 2 SD on Ali's exam but only 1 SD on Mona's."
-  - "Wrong: the mean and SD are enough to compare with Z-scores."
-  objective: "Z-scores compare values from distributions with different means and SDs."
+  - "Correct. Z-scores put scores from different exams on the **same SD scale**: Ali (70 − 60) ÷ 5 = **+2.0**, Mona (80 − 70) ÷ 10 = **+1.0**, so Ali did better relative to his class (slide 17)."
+  - "Raw scores from exams with different means and SDs cannot be compared directly; Mona's 80 is only 1 SD above her class."
+  - "Both are 10 points above their mean, but 10 points is 2 SD on Ali's exam and only 1 SD on Mona's."
+  - "The mean and SD of each exam are enough; the Z-score is designed for exactly this comparison."
+  explanation:
+  - "A Z-score answers 'how many SDs above or below the mean?' (slide 17), which removes the units and the spread of each exam. Ali's +2.0 is at the edge of the unusual band, beating about 97.7% of his class; Mona's +1.0 beats about 84% of hers (slides 18 and 28)."
+  objective: "Z-scores compare values from distributions with different means and SDs: the larger Z is the better relative standing."
   src:
     page: 17
     quote: How many standard deviations a particular data point is above or below the mean?
@@ -788,11 +856,13 @@ items:
   - Skewed to the right
   answer: 0
   why:
-  - "Correct. With the same mean, the curve with the smallest variance has its values packed close to the mean, so it is the tallest and narrowest (slide 24)."
-  - "Wrong: the flattest, widest curve has the largest variance (σ² = 5.0)."
-  - "Wrong: a shift left comes from a smaller mean, such as μ = −2."
-  - "Wrong: a normal curve stays symmetrical whatever its variance."
-  objective: "A smaller variance gives a taller, narrower normal curve."
+  - "Correct. With the same mean, the curve with the **smallest variance** has its values packed close to the mean, so it is the **tallest and narrowest** (slide 24)."
+  - "The flattest, widest curve has the largest variance (σ² = 5.0)."
+  - "A shift to the left comes from a smaller mean, such as the slide's μ = −2 curve, not from a smaller variance."
+  - "A normal curve stays symmetrical whatever its variance; skew is a different shape."
+  explanation:
+  - "Two numbers fix a normal curve: the **mean** sets its position on the axis and the **variance (SD²)** sets its width (slide 24). The area under every curve is the same (100%), so a narrower curve must be taller."
+  objective: "The mean sets a normal curve's position and the variance its width: a smaller variance gives a taller, narrower curve."
   src:
     page: 24
     quote: |-
@@ -868,11 +938,20 @@ items:
   - Median > mean > mode
   answer: 0
   why:
-  - "Correct. In positive (right) skew the long right tail pulls the mean furthest right, the mode stays at the peak, and the median lies between: mean > median > mode (slide 26)."
-  - "Wrong: mean = median = mode is a normal, symmetrical distribution."
-  - "Wrong: mode > median > mean is negative (left) skew."
-  - "Wrong: in a skewed curve the median always lies between the mean and the mode."
-  objective: "Positive skew: mean > median > mode; negative skew: the reverse."
+  - "Correct. In positive (right) skew the long right tail pulls the **mean** furthest right, the **mode** stays at the peak, and the **median** lies between: mean > median > mode (slide 26)."
+  - "Mean = median = mode is a normal, symmetrical distribution."
+  - "Mode > median > mean is negative (left) skew, where the long left tail pulls the mean down."
+  - "In a skewed curve the median always lies between the mean and the mode."
+  explanation:
+  - "The order on the slide's three curves (slide 26):"
+  - table:
+      columns: ["Shape", "Long tail", "Order on the axis (left → right)"]
+      rows:
+      - ["Negatively skewed", "Left", "Mean, median, mode"]
+      - ["Normal", "None", "Mean = median = mode"]
+      - ["**Positively skewed**", "**Right**", "**Mode, median, mean**"]
+  - "The mean moves towards the tail because it uses every value, including the extreme ones; the mode stays at the peak. Income and hospital stay are typical right-skewed data."
+  objective: "Positive skew: mean > median > mode; negative skew: mode > median > mean."
   src:
     page: 26
     quote: 'Positively skewed: Mode | Median | Mean'
@@ -889,11 +968,13 @@ items:
   - Bimodal
   answer: 0
   why:
-  - "Correct. Skew is named after the tail: a long tail to the left with the peak on the right is negative (left-hand) skew (slide 26)."
-  - "Wrong: positive skew has the long tail to the right."
-  - "Wrong: a normal curve is symmetrical with no long tail."
-  - "Wrong: there is one peak, so it is not bimodal."
-  objective: "Skew is named after the direction of the long tail."
+  - "Correct. Skew is named after the **tail**, not the peak: a long tail to the left with the peak on the right is **negative (left-hand) skew** (slide 26)."
+  - "Positive skew has the peak on the left and the long tail stretching to the right."
+  - "A normal curve is symmetrical, with no long tail on either side."
+  - "There is one peak, so it is not bimodal."
+  explanation:
+  - "The common trap is to name the skew after where the bulk of the data sits. Follow the tail instead: tail to the left (negative direction) = negative skew, where the mean is dragged to the left of the median and mode (slides 25 and 26)."
+  objective: "Skew is named after the direction of the long tail: tail to the left is negative skew."
   src:
     page: 26
     quote: |-
@@ -976,11 +1057,18 @@ items:
   - N
   answer: 0
   why:
-  - "Correct. Sample statistics use Latin letters (x̄, s², s) and population parameters use Greek letters, so the sample standard deviation is s (slide 27)."
-  - "Wrong: σ is the population standard deviation."
-  - "Wrong: μ is the population mean."
-  - "Wrong: N is the population count."
-  objective: "s is the sample SD; σ the population SD."
+  - "Correct. Sample statistics use Latin letters (n, x̄, s², **s**) and population parameters Greek letters, so the sample standard deviation is **s** (slide 27)."
+  - "σ (sigma) is the population standard deviation."
+  - "μ (mu) is the population mean."
+  - "N is the population count; the sample count is n."
+  explanation:
+  - "The slide's symbol pairs (slide 27):"
+  - table:
+      columns: ["", "Count", "Mean", "Variance", "SD"]
+      rows:
+      - ["Population", "N", "μ", "σ²", "σ"]
+      - ["Sample", "n", "x̄", "s²", "**s**"]
+  objective: "s is the sample SD and s² the sample variance; σ and σ² are the population values."
   src:
     page: 27
     quote: |-

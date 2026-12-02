@@ -224,7 +224,7 @@ pub(crate) fn explain_blocks(explanation: &[batna_core::content::Explain]) -> Ve
         .iter()
         .map(|b| match b {
             Explain::Para(p) => study_ui::ExplainBlock::Para(p.clone()),
-            Explain::Table { table } => {
+            Explain::Table(batna_core::content::TableBlock { table }) => {
                 study_ui::ExplainBlock::Table { columns: table.columns.clone(), rows: table.rows.clone() }
             }
         })

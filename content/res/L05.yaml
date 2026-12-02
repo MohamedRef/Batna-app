@@ -28,7 +28,15 @@ items:
       - "Wrong: the unexposed group is the comparison group of a cohort study."
       - "Wrong: an RCT always has a control arm; 'controlled' is in its name."
       - "Wrong: the RCT has a control group, so 'both' cannot be right."
-    objective: "On the lecture's design chart, cross-sectional studies sit with the descriptive designs that have no comparison group; case-control, cohort and RCTs all have one."
+    explanation:
+      - "Slide 4's chart sorts designs with two questions. First: **does the investigator assign the exposure?** Yes = experimental (RCTs, community and laboratory trials, which always have a control arm). No = observational. Then, for observational studies: **is there a comparison group?**"
+      - table:
+          columns: ["Comparison group? (slide 4)", "Branch", "Designs"]
+          rows:
+            - ["**No**", "**Descriptive**", "Correlational, case series, case reports, **cross-sectional**"]
+            - ["Yes", "Analytic", "Case-control (controls), cohort (unexposed group)"]
+      - "So in the lecture's chart the cross-sectional study is the one listed without a comparison group; this is the book's answer to the question."
+    objective: "On the lecture's design chart, cross-sectional studies sit with the descriptive designs that have no comparison group; case-control, cohort and RCTs all have one (slide 4)."
     src: { page: 4, quote: "Overview of Epidemiologic Study Designs:\n  EXPERIMENTAL: Random allocation of study subjects; Investigator assigns treatment or exposure:\n    Randomized Control Trials\n    Community Trials\n    Laboratory Trials\n  OBSERVATIONAL: Investigators study people and exposures \"in nature\". Comparison Group?\n    NO, DESCRIPTIVE: Correlational; Case Series; Case Reports; Cross-Sectional\n    YES, ANALYTIC: Case-Control; Cohort" }
     status: unverified
     update: { text: "The slide's chart files cross-sectional studies under descriptive designs, so keep that answer here. A cross-sectional survey becomes analytic when it compares exposed with unexposed people and computes a prevalence ratio (res.L04 cross-sectional comparative; res.L08 prevalence-ratio problems).", ref: "Dr Eman Anwar revision, 2026; Rothman, Modern Epidemiology, 3rd ed., 2008" }
@@ -178,7 +186,9 @@ items:
       - "Correct. Smoking is associated with the exposure (coffee drinkers smoke more) and independently causes the disease, so it can create or distort the coffee-cancer association. Slide 25 calls such a factor a confounder."
       - "Wrong: the outcome is pancreatic cancer."
       - "Wrong: coffee does not cause smoking; the two simply occur together. A factor on the causal path from exposure to disease is not a confounder."
-    objective: "A confounder is linked to the exposure and independently causes the disease, distorting the exposure-disease association."
+    explanation:
+      - "A **confounder** is a third factor that is **associated with the exposure** and is an **independent cause (risk factor) of the disease**, without lying on the causal path between them (slide 25). Both conditions hold for smoking: coffee drinkers **smoke more**, and smoking **causes pancreatic cancer** on its own. So coffee drinkers will show more pancreatic cancer even if coffee does nothing; the apparent coffee effect may be smoking in disguise. Comparing coffee drinkers and non-drinkers **within** smokers and within non-smokers would reveal the true coffee effect."
+    objective: "A confounder is associated with the exposure and independently causes the disease (not on the causal path), so it distorts the exposure-disease association (slide 25)."
     src: { page: 25, quote: "Coffee (Exposure) → Pancreatic Cancer (Disease), with Smoking (Confounder) linked to both" }
     status: unverified
   - id: res.L05.016
@@ -218,7 +228,17 @@ items:
       - "Correct. Slide 26 says population-based controls (for example from a registry) are the most representative of the general population, though they cost more time, money and energy."
       - "Wrong: best-friend controls resemble the cases in habits, which risks overmatching."
       - "Wrong: siblings share genes and environment with the cases, which again risks overmatching."
-    objective: "Population-based controls are the most representative control source, at the cost of time and money."
+    explanation:
+      - "Slide 26 weighs each source of controls:"
+      - table:
+          columns: ["Source", "Advantage", "Drawback"]
+          rows:
+            - ["Hospital", "Easily identified, available, cooperative, less recall bias", "Not typical of the general population; more risk factors"]
+            - ["**Population-based (registry)**", "**Most representative of the general population**; generally healthy", "Time, money, energy"]
+            - ["Neighbourhood / random dialling", "Similar to cases in residence", "Non-cooperation, security issues"]
+            - ["Best friend / sibling", "Accessible, cooperative, similar to cases", "Not representative; overmatching"]
+      - "The question asks only about representativeness, and that is the population-based control's defining strength."
+    objective: "Population-based (registry) controls are the most representative control source, at the cost of time, money and energy (slide 26)."
     src: { page: 26, quote: "Selection of controls: Sources\n| Source | Advantage | Disadvantage |\n|---|---|---|\n| Hospital based | Easily identified. Available for interview. More willing to cooperate. Tend to give complete and accurate information (↓recall bias). | Not typical of general population. Possess more risk factors for disease. Some diseases may share risk factors with disease under study (whom to exclude???) |\n| Population based (registry cases) | Most representative of the general population. Generally healthy. | Time, money, energy. Opportunity of exposure may not be same as that of cases (locⁿ, occu.) |\n| Neighbourhood controls/ Telephone exchange random dialing | Controls and cases similar in residence. Easier than sampling the population. | Non cooperation. Security issues. Not representative of general population. |\n| Best friend control/ Sibling control | Accessible, Cooperative. Similar to cases in most | Overmatching. |" }
     status: unverified
   - id: res.L05.019
@@ -279,7 +299,15 @@ items:
       - "Wrong: 160/40 = 4 is the odds of exposure among cases only; it still has to be divided by the controls' odds (90/110)."
       - "Correct. Odds ratio = ad/bc = (160 × 110)/(90 × 40) = 17,600/3,600 = 4.89 (slide 34). It reads: the odds of drinking alcohol are 4.89 times greater among those with laryngeal cancer than among those without."
       - "Wrong: 0.20 inverts the ratio (bc/ad)."
-    objective: "The odds ratio of a case-control study is ad/bc, the odds of exposure in cases divided by the odds in controls."
+    explanation:
+      - "In a case-control study, the **odds ratio** is the odds of exposure among cases divided by the odds of exposure among controls = **ad/bc** (slide 32). Lay out the table (slide 34):"
+      - table:
+          columns: ["", "Cases", "Controls"]
+          rows:
+            - ["Alcohol", "a = 160", "b = 90"]
+            - ["No alcohol", "c = 40", "d = 110"]
+      - "**Worked:** odds in cases = 160/40 = 4.0; odds in controls = 90/110 = 0.818; OR = 4.0 ÷ 0.818 = **4.89**, the same as ad/bc = (160 × 110)/(90 × 40) = 17,600/3,600 = 4.89. The odds of alcohol use are 4.89 times greater among those with laryngeal cancer than among those without (slide 34)."
+    objective: "The odds ratio of a case-control study is ad/bc, the odds of exposure in cases divided by the odds in controls ((160 × 110)/(90 × 40) = 4.89)."
     src: { page: 34, quote: "Example: Alcohol Consumption and Laryngeal Cancer\n| | Cases | Controls |\n|---|---|---|\n| Alcohol | 160 | 90 |\n| No Alcohol | 40 | 110 |\n| Total | 200 | 200 |\nOdds ratio = 160 x 110 / 90 x 40 = 4.89\nInterpretation: The odds of alcohol consumption are 4.89 times greater among those with laryngeal cancer than the odds of alcohol consumption among those without laryngeal cancer." }
     status: unverified
     tags: [numbers]
@@ -305,7 +333,10 @@ items:
       - "Wrong: 0.80 is not any ratio of these cells."
       - "Wrong: 1.50 is 30/20, the odds of exposure in the diseased only."
       - "Correct. Odds ratio = ad/bc = (30 × 30)/(20 × 20) = 900/400 = 2.25 (slide 35): the exposure is more common among the diseased, so it behaves as a risk factor."
-    objective: "Odds ratio = ad/bc; an OR above 1 means the exposure is more common among cases."
+    explanation:
+      - "Place the cells: a = 30 (factor present, diseased), b = 20 (present, non-diseased), c = 20 (absent, diseased), d = 30 (absent, non-diseased) (slide 35)."
+      - "**Worked:** OR = ad/bc = (30 × 30)/(20 × 20) = 900/400 = **2.25**. Check with odds: exposure odds in the diseased = 30/20 = 1.5; in the non-diseased = 20/30 = 0.667; 1.5 ÷ 0.667 = 2.25. An OR above 1 means the factor is more common among the diseased, so it behaves as a risk factor. The traps: 1.5 stops at the cases' odds, and 0.44 is bc/ad, the ratio upside down."
+    objective: "Odds ratio = ad/bc ((30 × 30)/(20 × 20) = 2.25); an OR above 1 means the exposure is more common among cases."
     src: { page: 35, quote: "The table below summarizes the findings of a case-control study.\n| Risk factor | Diseased | Non-diseased |\n|---|---|---|\n| Present | 30 | 20 |\n| Absent | 20 | 30 |\nThe Odd's ratio equals:\n  A. 0.44\n  B. 0.80\n  C. 1.50\n  D. 2.25" }
     status: unverified
     tags: [book-question, numbers]
@@ -341,7 +372,9 @@ items:
       - "This statement is correct: a case-control study starts from the disease and looks back to the exposure (backward directionality, slide 13)."
       - "This statement is correct: the temporal sequence of exposure and outcome is not clear (slide 36)."
       - "Correct (it is the incorrect statement). Cases are chosen for one disease, so a case-control study cannot study several outcomes; that is an advantage of the cohort design (slide 36)."
-    objective: "A case-control study examines many exposures for one outcome; studying several outcomes needs a cohort."
+    explanation:
+      - "A case-control study **starts from the disease** and looks back for exposures (backward directionality, slide 13). That one fact explains its strengths and limits on slide 36: because cases are chosen for **one disease**, you can ask about **many exposures** but **cannot study multiple outcomes**; because exposure is reconstructed after the disease, the **temporal relationship is not clear**. Studying several outcomes of one exposure needs a design that starts from the exposure, the cohort (slide 63: \"can give information about more than one disease outcome\")."
+    objective: "A case-control study examines many exposures for one outcome; studying several outcomes needs a cohort (slides 36, 63)."
     src: { page: 36, quote: "Advantages and disadvantages of case-control studies\n| Advantages | Disadvantages |\n|---|---|\n| Cheap, easy and quick studies | Subject to bias (selection, recall, misclassification) |\n| Multiple exposures can be examined | Direct incidence estimation is not possible |\n| Rare diseases and diseases with long latency can be studied | Temporal relationship is not clear |\n| Suitable when randomization is unethical (e.g., alcohol and pregnancy outcome) | Multiple outcomes cannot be studied |\n| | If the incidence of exposure is high, it is difficult to show the difference between cases and controls |\n| | Relative and attributable risk cannot be estimated |" }
     status: unverified
     tags: [book-question, high-yield]
@@ -362,7 +395,17 @@ items:
       - "An advantage on slide 36, and the classic reason to choose the design."
       - "Correct (the exception). A case-control study starts from cases, so it has no population at risk and cannot give incidence or an exact relative risk; the odds ratio only approximates the RR (slide 36)."
       - "An advantage: when assigning the exposure would be unethical (for example alcohol in pregnancy), a case-control study can still look at it."
-    objective: "Case-control studies cannot estimate relative risk accurately; they give an odds ratio that approximates it."
+    explanation:
+      - "Slide 36 lists the trade-offs of case-control studies:"
+      - table:
+          columns: ["Advantages", "Disadvantages"]
+          rows:
+            - ["Cheap, easy and quick", "Subject to bias (selection, recall, misclassification)"]
+            - ["Multiple exposures can be examined", "Direct incidence estimation not possible"]
+            - ["Rare diseases and long latency can be studied", "Temporal relationship not clear; multiple outcomes cannot be studied"]
+            - ["Suitable when randomization is unethical (alcohol and pregnancy)", "**Relative and attributable risk cannot be estimated**"]
+      - "The researcher fixes how many cases and controls to enroll, so there is no population at risk and no incidence. Without incidence there is no true RR; the design gives the **odds ratio**, which only approximates the RR (well when the disease is rare)."
+    objective: "Case-control studies cannot estimate relative or attributable risk directly; they give an odds ratio that approximates the RR (slide 36)."
     src: { page: 36, quote: "Advantages and disadvantages of case-control studies\n| Advantages | Disadvantages |\n|---|---|\n| Cheap, easy and quick studies | Subject to bias (selection, recall, misclassification) |\n| Multiple exposures can be examined | Direct incidence estimation is not possible |\n| Rare diseases and diseases with long latency can be studied | Temporal relationship is not clear |\n| Suitable when randomization is unethical (e.g., alcohol and pregnancy outcome) | Multiple outcomes cannot be studied |\n| | If the incidence of exposure is high, it is difficult to show the difference between cases and controls |\n| | Relative and attributable risk cannot be estimated |" }
     status: unverified
     tags: [book-question]
@@ -444,7 +487,9 @@ items:
       - "Correct. Smoking (the exposure) is recorded first, at the prenatal visit, and birth weight (the outcome) is measured later as the pregnancy goes on (slide 46). Exposure first, followed forward to the outcome: a prospective cohort."
       - "Wrong: a case-control study would start from low-birth-weight babies and ask about smoking afterwards."
       - "Wrong: a correlational study uses group-level data, not individual women."
-    objective: "Recording exposure first and following people forward to measure the outcome is a prospective cohort study."
+    explanation:
+      - "The design is decided by **what is measured first**. Here the **exposure** (smoking history) is recorded at the prenatal visit, while the **outcome** (birth weight) has not happened yet; it is measured later, at birth, and correlated with the earlier smoking data (slide 46). Exposure first, then follow forward to an outcome that occurs during the study = **prospective cohort**. Reverse the order, starting from low-birth-weight babies and asking about smoking, and it becomes case-control."
+    objective: "Recording exposure first and following people forward to measure a later outcome is a prospective cohort study (slide 46)."
     src: { page: 46, quote: "The association between low birth weight and maternal smoking during pregnancy can be studied by obtaining smoking histories from women at the time of the prenatal visit, and then correlating birth weight (outcome) with smoking histories (exposure). What type of study is this?\n  A. Clinical trial\n  B. Cross-sectional\n  C. Prospective cohort\n  D. Case-control\n  E. Correlation" }
     status: unverified
     tags: [book-question]
@@ -508,7 +553,16 @@ items:
       - "Correct. RR = Ie/Io (slide 53). An RR above 1 means the incidence among the exposed is higher than among the unexposed, so the factor is a risk factor."
       - "Wrong: no relationship means RR = 1."
       - "Wrong: the higher incidence with the factor is the correct reading."
-    objective: "RR above 1 means higher incidence in the exposed (risk factor); RR = 1 means no association; below 1, protective."
+    explanation:
+      - "The **relative risk** = incidence in the exposed ÷ incidence in the unexposed (Ie/Io). Slide 53 reads it in three bands:"
+      - table:
+          columns: ["RR (slide 53)", "Meaning"]
+          rows:
+            - ["**> 1**", "**Risk factor: incidence higher in the exposed**"]
+            - ["= 1", "No association"]
+            - ["< 1", "Protective factor: incidence lower in the exposed"]
+      - "For example, Ie = 10% and Io = 5% gives RR = 2: the exposed develop the disease twice as often."
+    objective: "RR above 1 means higher incidence in the exposed (risk factor); RR = 1, no association; RR below 1, protective (slide 53)."
     src: { page: 53, quote: "Interpreting the value of RR\n| Relative risk | Meaning |\n|---|---|\n| > 1 | Risk factor |\n| = 1 | No association |\n| < 1 | Protective factor |" }
     status: unverified
     tags: [book-question]
@@ -525,7 +579,10 @@ items:
       - "Wrong: AR is the difference of the incidences, 0.09; 0.9 is the attributable risk percent written as a fraction."
       - "Wrong: 0.1 is Io/Ie, the RR turned upside down."
       - "Wrong: these use raw counts instead of incidences."
-    objective: "In a cohort, RR = Ie/Io and attributable risk = Ie − Io."
+    explanation:
+      - "From slide 54's table: smokers a = 20 with cancer, b = 180 without (200); non-smokers c = 2, d = 198 (200)."
+      - "**Worked:** Ie = 20/200 = 0.10; Io = 2/200 = 0.01. **RR** = Ie/Io = 0.10/0.01 = **10**: smokers are 10 times as likely to develop lung cancer. **AR** = Ie − Io = 0.10 − 0.01 = **0.09**, i.e. 90 extra cases per 1000 smokers due to smoking. RR measures the **strength** of the association; AR measures the **excess risk** that removing the exposure would prevent. (The ARP, (Ie − Io)/Ie = 0.9 = 90%, is a different measure.)"
+    objective: "In a cohort, RR = Ie/Io (0.10/0.01 = 10) and attributable risk = Ie − Io (0.09, or 90 per 1000)."
     src: { page: 54, quote: "| Smoking | Lung cancer YES + | Lung cancer NO - | Total |\n|---|---|---|---|\n| YES + (Exposed) | 20 (a) | 180 (b) | 200 (a+b) |\n| NO - (Not exposed) | 2 (c) | 198 (d) | 200 (c+d) |\nFind out RR and AR for above data" }
     status: unverified
     tags: [book-question, numbers]
@@ -577,7 +634,10 @@ items:
       - "Wrong: 36.3% is Io/Ie, the share of the risk NOT due to the exposure."
       - "Correct. ARP = (Ie − Io)/Ie × 100 = (0.344 − 0.125)/0.344 × 100 = 63.7% (slide 61): about two-thirds of the deaths among infants with a low Apgar score are attributable to it."
       - "Wrong: 275% is the relative risk (2.75) written as a percentage."
-    objective: "Attributable risk percent = (Ie − Io)/Ie × 100: the share of the exposed group's risk due to the exposure."
+    explanation:
+      - "The **attributable risk percent** is the share of the exposed group's risk that is due to the exposure, the part that would disappear if the exposure were removed (slide 59): ARP = (Ie − Io)/Ie × 100."
+      - "**Worked:** Ie (Apgar 0-3) = 0.344; Io (Apgar 4-6) = 0.125. Ie − Io = 0.219. ARP = 0.219/0.344 × 100 = **63.7%** (slide 61). So almost two-thirds of the first-year deaths among severely asphyxiated newborns are related to the low Apgar score; birth asphyxia is a major contributor but not the sole cause. The traps: 21.9 is the AR itself, 36.3% is Io/Ie, and 2.75 is the RR."
+    objective: "Attributable risk percent = (Ie − Io)/Ie × 100 ((0.344 − 0.125)/0.344 = 63.7%): the share of the exposed group's risk due to the exposure."
     src: { page: 61, quote: "For the Apgar score–infant mortality data, the attributable risk percent is ARP = (0.344 - 0.125) / 0.344 X 100 = 63.7%\nAlmost two thirds of the total risk of infant mortality for newborns who weigh more than 2500 g and have 10-minute Apgar scores of 0–3 (exposed) is related to an Apgar score below the 4–6 level.\nThe attributable risk percent typically is used as an indicator of the public health impact of exposure.\nThese data suggest that birth asphyxia is a major contributor (63.7%) to, but not the sole cause of, infant mortality among severely asphyxiated children." }
     status: unverified
     tags: [numbers]
@@ -696,7 +756,18 @@ items:
       - "Wrong: a disease with a long latent period is also best studied by case-control, which avoids years of follow-up."
       - "Correct. Slide 64 names a rare exposure as the situation where the cohort is best: you start from the few people who are exposed (for example to an industrial chemical) and follow them."
       - "Wrong: several risk factors for one disease is a case-control strength."
-    objective: "A cohort study is best for a rare exposure; a case-control study is best for a rare disease or long latency."
+    explanation:
+      - "Slide 64 compares the two designs by type of investigation:"
+      - table:
+          columns: ["Situation (slide 64)", "Case-control", "Cohort"]
+          rows:
+            - ["Rare disease", "Best", "-"]
+            - ["Disease with long latent period", "Best", "-"]
+            - ["**Rare exposure**", "-", "**Best**"]
+            - ["Multiple outcomes", "-", "Best"]
+            - ["Several risk factors", "Best", "-"]
+      - "Each design starts from what is scarce. A case-control study starts from the few **cases**; a cohort starts from the few **exposed** people (for example workers exposed to an industrial chemical) and follows them, which a case-control study could not do because almost no cases would have the exposure."
+    objective: "A cohort study is best for a rare exposure (and multiple outcomes); a case-control study is best for a rare disease, long latency or several risk factors (slide 64)."
     src: { page: 64, quote: "Comparing case control to cohort\n| | Case control | Cohort |\n|---|---|---|\n| Logistic of the study: Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation: Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |" }
     status: unverified
     tags: [high-yield]
@@ -764,7 +835,9 @@ items:
       - "This statement is correct: a cohort starts with people exposed (and not exposed) to the suspected cause."
       - "This statement is correct: following people forward gives incidence rates and the relative risk."
       - "This statement is correct: cohorts are time consuming and expensive."
-    objective: "A cohort study proceeds from exposure to outcome and gives incidence and relative risk; outcome-to-exposure is case-control."
+    explanation:
+      - "Slide 63 contrasts the two designs line by line. A **cohort** proceeds **from cause to effect**: it starts with people exposed (and not exposed) to the suspected cause, tests whether disease occurs more often in the exposed, needs larger numbers and long follow-up, is **expensive**, and yields **incidence rates, relative risk and attributable risk**. A **case-control** study proceeds **from effect to cause**: it starts with the disease. \"From outcome to exposure\" is therefore the case-control direction, and the incorrect statement about a cohort."
+    objective: "A cohort study proceeds from exposure to outcome and yields incidence and relative risk; outcome-to-exposure is the case-control direction (slide 63)."
     src: { page: 63, quote: "| Case Control Studies | Cohort Studies |\n|---|---|\n| Proceeds from effect to cause | Proceeds from cause to effect |\n| Starts with the disease | Starts with people exposed to the risk factor or suspected cause |\n| Tests whether the suspected cause occurs more frequently in those with disease than those without disease | Tests whether disease occurs more frequently in those exposed than in those not exposed |\n| Usually the 1st approach to the testing of hypothesis, but also useful for exploratory studies | Reserved for the testing of precisely formulated hypothesis |\n| Involves fewer study subjects | Involves larger number of subjects |\n| Yields results relatively quickly | Long follow-up, delayed results |\n| Suitable for study of rare diseases | Inappropriate when disease or exposure under investigation is rare |\n| Generally, yields only estimate of relative risk (Odds ratio) | Yields incidence rates, relative risk, attributable risk |\n| Cannot yield information about disease other than that under study | Can give information about more than one disease outcome |\n| Relatively inexpensive | Expensive |" }
     status: unverified
     tags: [book-question, high-yield]
@@ -785,7 +858,9 @@ items:
       - "Correct. The groups are formed by past exposure from old records (1995) and traced forward to the present outcome (leukaemia). Slide 66 calls this a retrospective (historical) cohort: both exposure and outcome have already happened when the study starts."
       - "Wrong: in a prospective cohort exposure is assessed now and the outcomes lie in the future."
       - "Wrong: exposure and outcome are not measured at one point in time."
-    objective: "Selecting groups by past exposure from records and tracing them to the present outcome is a retrospective (historical) cohort."
+    explanation:
+      - "A **retrospective (historical, noncurrent) cohort** is one in which the **outcomes have all occurred before the investigation starts**: the investigator goes back to **past records** (employment, medical) to select the study groups, then **traces them forward** from the date on the records, usually to the present (slide 66). Here the groups are formed by **benzene exposure in 1995 records** and followed to **leukaemia today**. The direction is still cause to effect, which makes it a cohort; only the timing is historical. A case-control study would start from leukaemia cases instead."
+    objective: "Selecting groups by past exposure from records and tracing them forward to an outcome that has already occurred is a retrospective (historical) cohort (slide 66)."
     src: { page: 66, quote: "Retrospective Cohort Study:\n  A retrospective cohort study is one in which the outcome have all occurred before the start of investigation.\n  Investigator goes back to the past to select study group from existing records of the past employment, medical and other records and traces them forward through time from the past date fixed on the records usually to the present.\n  Known with the name of Historical Cohort and noncurrent cohort" }
     status: unverified
   # --- Calculators (research calculators, PR #405) ---
@@ -911,7 +986,9 @@ items:
       - "Correct. Siblings share the family history that is being studied, so cases and controls are alike in the exposure and its effect is hidden. Slide 26 lists overmatching as the drawback of best-friend and sibling controls."
       - "Wrong: slide 26 lists sibling controls as accessible and cooperative."
       - "Wrong: adding more controls does not fix a control source that shares the exposure."
-    objective: "Choosing controls who share the exposure under study (siblings for family history) causes overmatching."
+    explanation:
+      - "Slide 26 lists best-friend and sibling controls as accessible, cooperative and **similar to cases in most respects**, and gives their drawbacks: not representative of the general population, and **overmatching**. Overmatching means the controls are made so similar to the cases that they also share the **exposure under study**. Siblings share the **same family history** as the case by definition, so cases and controls cannot differ on it and its association with the disease is hidden (the OR is pulled toward 1)."
+    objective: "Choosing controls who share the exposure under study (siblings when family history is the exposure) causes overmatching and hides the association (slide 26)."
     src: { page: 26, quote: "Selection of controls: Sources\n| Source | Advantage | Disadvantage |\n|---|---|---|\n| Hospital based | Easily identified. Available for interview. More willing to cooperate. Tend to give complete and accurate information (↓recall bias). | Not typical of general population. Possess more risk factors for disease. Some diseases may share risk factors with disease under study (whom to exclude???) |\n| Population based (registry cases) | Most representative of the general population. Generally healthy. | Time, money, energy. Opportunity of exposure may not be same as that of cases (locⁿ, occu.) |\n| Neighbourhood controls/ Telephone exchange random dialing | Controls and cases similar in residence. Easier than sampling the population. | Non cooperation. Security issues. Not representative of general population. |\n| Best friend control/ Sibling control | Accessible, Cooperative. Similar to cases in most | Overmatching. |" }
     status: unverified
     tags: [lecturer, revision]
@@ -928,7 +1005,10 @@ items:
       - "Wrong: 3 is the ratio of the proportions exposed (60% ÷ 20%), not the odds ratio."
       - "Correct. OR = (a/c) ÷ (b/d) = (60/40) ÷ (20/80) = ad/bc = (60 × 80)/(20 × 40) = 6 (slide 32)."
       - "Wrong: 0.17 is bc/ad, the cross-products upside down."
-    objective: "Odds ratio = (odds of exposure in cases) ÷ (odds in controls) = ad/bc."
+    explanation:
+      - "Odds are the probability of an event occurring over the probability of it not occurring (slide 32): odds of exposure in cases = a/c; in controls = b/d; OR = (a/c) ÷ (b/d) = **ad/bc**."
+      - "**Worked:** a = 60 exposed cases, c = 40 unexposed cases, b = 20 exposed controls, d = 80 unexposed controls. Odds in cases = 60/40 = 1.5; odds in controls = 20/80 = 0.25; OR = 1.5 ÷ 0.25 = **6** (= (60 × 80)/(20 × 40) = 4800/800). The trap of 3 divides the proportions exposed (60% ÷ 20%), which is not an odds ratio."
+    objective: "Odds ratio = (odds of exposure in cases) ÷ (odds in controls) = ad/bc ((60 × 80)/(20 × 40) = 6)."
     src: { page: 32, quote: "ODDS: the probability of an event (exposure) occurring to the probability of the event not occurring\n  CASES: a/a+c divided by c/a+c = a/c\n  CONTROLS: b/b+d divided by d/b+d = b/d\nODDS RATIO: ratio of the odds of exposure among the cases to the odds of exposure among the controls = ad/bc" }
     status: unverified
     tags: [revision, numbers]
@@ -945,7 +1025,10 @@ items:
       - "Wrong: 10 is the relative risk, Ie/Io."
       - "Correct. ARP = (Ie − Io)/Ie × 100 = (0.10 − 0.01)/0.10 × 100 = 90% (slide 59): 90% of the smokers' lung cancer risk is due to smoking."
       - "Wrong: 91% divides by the wrong denominator; ARP divides the difference by Ie."
-    objective: "Attributable risk percent divides the risk difference by the incidence in the exposed (Ie)."
+    explanation:
+      - "The **ARP** is the percent of the incidence in the **exposed** that is due to the exposure, the part that would be eliminated if the exposure were eliminated (slide 59): ARP = (Ie − Io)/Ie × 100."
+      - "**Worked:** Ie = 20/200 = 0.10; Io = 2/200 = 0.01. ARP = (0.10 − 0.01)/0.10 × 100 = 0.09/0.10 × 100 = **90%**. So 90% of the lung cancer among these smokers is attributable to smoking. Note how the three measures differ on the same data: RR = 10, AR = 0.09 (9 percentage points), ARP = 90%."
+    objective: "Attributable risk percent divides the risk difference by the incidence in the exposed: (0.10 − 0.01)/0.10 = 90%."
     src: { page: 59, quote: "Attributable Risk Percent (ARP):\n  AR% is the percent of the incidence of a disease in the exposed that is due to the exposure.\n  It is the % of the incidence of a disease in the exposed that would be eliminated if exposure were eliminated.\n  The risk difference is expressed as a percentage of the total risk experienced by the exposed group: AR% = (Ie – Iu) / Ie × 100, or AR% = AR / Ie × 100" }
     status: unverified
     tags: [revision, numbers]
@@ -978,7 +1061,9 @@ items:
       - "Wrong: choosing people by exposure and following them for the disease is a cohort study; it would be the answer if users and non-users of the pills were enrolled first."
       - "Wrong: a random sample of the whole population, with exposure and disease measured at once, describes a cross-sectional survey."
       - "Wrong: age and residence may be used to match controls to cases, but they are not the basis of selection; disease status is."
-    objective: "A case-control study selects participants by disease status (cases vs controls) and then compares their past exposure."
+    explanation:
+      - "Slide 12 defines a case-control study as **the selection of individuals on the basis of whether they do (cases) or do not (controls) have a particular disease**, followed by a comparison of the proportion in each group with a history of the exposure. Here the researchers start from **breast cancer status** (120 with, 240 without) and only then ask about hormone pills: from effect back to cause, the backward directionality of slide 13. Selection by exposure would make it a cohort; one random sample measured once would make it cross-sectional."
+    objective: "A case-control study selects participants by disease status (cases vs controls) and then compares their past exposure (slide 12)."
     src: { page: 12, quote: "Case Control Study, Definition: The selection of individuals on the basis of whether they do (cases) or they do not (control) have a particular disease then compared in respect to the proportion having a history of an exposure or certain characteristic of illness" }
     status: unverified
   - id: res.L05.075
@@ -996,7 +1081,9 @@ items:
       - "Wrong: slide 18 says prevalent cases (already present) may also be used; they are second best, not forbidden."
       - "Wrong: cost is not the reason given; the concern is that the disease changes the exposure being measured."
       - "Wrong: remembering differently from controls is recall bias, a problem of cases in general; the reason for incident cases is that long illness changes the habit itself."
-    objective: "Incident cases are preferred in case-control studies because a long-standing disease can change the very exposure being studied."
+    explanation:
+      - "Slide 18 prefers **new (incident) cases**, with prevalent cases (already present) as a second option. The lecturer's reason: the **disease changes the exposure**. Years after a diagnosis of angina, patients have often **stopped smoking**, changed diet and started exercising, so their present habits no longer reflect the exposure that came before the disease. Long-standing (prevalent) cases are also survivors, so they may differ from all cases. New cases are measured closest to the time the disease began, when their exposure is still as it was."
+    objective: "Incident cases are preferred in case-control studies because a long-standing disease can change the very exposure being studied (slide 18)."
     src: { page: 18, quote: "Selection of Cases:\n  Preferably new cases or incident cases\n  Prevalent cases (cases already present)" }
     status: unverified
     tags: [lecturer]

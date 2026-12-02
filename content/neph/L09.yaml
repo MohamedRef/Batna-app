@@ -2256,3 +2256,17 @@ items:
     back: "Chronic rejection: chronic fibrosis with accelerated arteriosclerosis, developing over 6 months to years."
     src: { page: 330, quote: "Chronic Rejection :\n– Chronic fibrosis .Accelerated arteriosclerosis-6 months to yrs.CD4, CD8, (Th2) Macrophages Hyperacute and acute cellular rejection respectively." }
     status: unverified
+  - id: neph.L09.186
+    kind: calc
+    topic: pd-types
+    calculator: kt_v_pd
+    stem: "A 55-year-old man on CAPD (height 170 cm, weight 70 kg) drains 10 L in 24 h with a dialysate urea of 60 mg/dL; plasma urea is 80 mg/dL. He passes 0.5 L of urine a day with a urine urea of 400 mg/dL."
+    inputs: { dialysate_urea: 60, plasma_urea: 80, drained_l: 10, urine_urea: 400, urine_l: 0.5, sex: "male", age_years: 55, height_cm: 170, weight_kg: 70 }
+    expect: kt_v_pd.minimum
+    interpret: "Weekly Kt/V about 1.79 (peritoneal 1.35 + residual renal 0.45; V ≈ 39 L by Watson). Below the book's aim of 2 for CAPD (p316) though above the ISPD minimum of 1.7: increase the number, volume or dwell of exchanges and protect residual renal function."
+    src: { page: 316, quote: "AIM: Weekly Kt/V urea of 2 and creatinine clearance of 60 L per w per 1.73m2 in CAPD and slightly higher for APD. Depends on: Number,volume and strength of the exchanges and the dwell time of each exchange." }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book gives the target (weekly Kt/V urea 2 in CAPD) but not the calculation. Kt/V = (dialysate urea ÷ plasma urea × 24-h drained volume × 7) ÷ V, plus the residual renal part, with V from the Watson equation; ISPD 2006 set 1.7 a week as the minimum."
+      ref: "Watson et al., Am J Clin Nutr 1980; ISPD adequacy guidelines 2006"

@@ -727,9 +727,9 @@ items:
     stem: "An 83-year-old woman is brought in because she became suddenly confused and breathless this morning. She denies chest pain. Pulse 52, irregular. What must be excluded first?"
     options:
       - "Acute myocardial infarction"
-      - "Alzheimer-type dementia"
-      - "An acute anxiety attack"
-      - "Idiopathic lung fibrosis"
+      - "Alzheimer-type dementia flare"
+      - "An acute panic or anxiety attack"
+      - "Idiopathic pulmonary fibrosis"
     answer: 0
     why:
       - "Correct. Over 80, MI is often atypical or silent: dyspnea is a very common early sign, with confusion, syncope and conduction defects (p12). Sudden confusion with breathlessness and a slow irregular pulse must be treated as MI until an ECG and troponin exclude it."
@@ -1198,7 +1198,7 @@ items:
     topic: hf-treatment
     stem: "A 69-year-old non-diabetic woman has symptomatic chronic HFrEF. Her doctor says SGLT2 inhibitors are 'only for diabetics'. Per the 2022 AHA/ACC/HFSA guideline in the lecture:"
     options:
-      - "SGLT2i are class 1 to reduce HF hospitalization and CV death, irrespective of diabetes"
+      - "SGLT2i are class 1 to cut HF hospitalization and CV death, with or without diabetes"
       - "SGLT2i are class 1 in HFrEF only when the patient also has type 2 diabetes mellitus"
       - "SGLT2i are class 3 (harm) in elderly HFrEF patients because of their dehydration risk"
       - "SGLT2i are class 2b, to improve symptoms only, without any effect on hospitalization"
@@ -1557,3 +1557,14 @@ items:
     back: "Kerley lines (A and B): interstitial oedema in the interlobular septa. Kerley B lines are one of the classic chest X-ray findings of congestive heart failure. (accepted reading of the lines, not printed in the book)"
     src: { page: 17, quote: "Classic finding of congestive heart failure on chest X-ray\n  Increased heart size-cardiothoracic ratio > 0.50.\n  Large hila with indistinct margins.\n  Prominence of superior pulmonary veins; cephalization of flow.\n  Fluid in interlobar fissures.\n  Pleural effusion.\n  Kerley´s B lines.\n  Alveolar edema.\n  Peribronchial cuffing." }
     status: unverified
+  - id: geri.L01.120
+    kind: calc
+    topic: cad
+    calculator: abi
+    stem: "A 72-year-old smoker has calf pain on walking 200 m. Doppler systolic pressures: dorsalis pedis 90, posterior tibial 96 mmHg; brachial 140 (right) and 136 (left) mmHg."
+    inputs: { dp_mm_hg: 90, pt_mm_hg: 96, brachial_right_mm_hg: 140, brachial_left_mm_hg: 136 }
+    expect: abi.pad
+    interpret: "ABI = 96 ÷ 140 = 0.69, which is 0.9 or below: peripheral arterial disease, in the claudication range (p8). It also marks subclinical cardiovascular disease: treat his cardiovascular risk factors, starting with smoking."
+    src: { page: 8, quote: "How can subclinical cardiovascular disease be measured?\n  Several measures have been developed to determine subclinical atherosclerotic disease:\n    1. CT coronary angiography\n    2. Carotid ultrasound can measure the degree of plaque in the carotid arteries to predict risk of stroke\n    3. Ankle-brachial index (ABI) (normal ratio is > 0.9 – 0.95)" }
+    status: unverified
+    tags: [numbers]

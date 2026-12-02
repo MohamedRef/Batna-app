@@ -1017,7 +1017,7 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-11-24)
+## 11. Current state (2026-12-02)
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -1025,7 +1025,7 @@ Today groups lessons from active courses in compact cards. Progress shows each s
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
-MCQ explanations are UWorld style (2026-12-01, § 10 UWorld-style explanations): the right answer and why, why each other option is wrong, the educational objective, and after a miss the cards behind it; case steps may explain each option too. The content workers are adding `objective` and `why_options` course by course.
+MCQ explanations are UWorld style (2026-12-01, § 10 UWorld-style explanations): the right answer and why, why each other option is wrong, the educational objective, and after a miss the cards behind it; case steps may explain each option too. Every MCQ (2798) has an `objective` and every case step with options has `why_options`.
 
 Wide lessons share horizontal space between choices, sorting bins or lecturer notes; a step's reminders (تحشيشة) and lecturer notes sit in a side column beside it (2026-11-29). Inline page and glossary hints preserve the active step.
 
@@ -1061,6 +1061,8 @@ come from `batna-tools packs build --check` (its last line).
 | Test debt | Merge the duplicate click-test helpers (`testdom.rs`, `test_dom.rs`, `tap_dom.rs`, `testing.rs`); more calculator tests against original-paper examples and cut-offs |
 | Big files | 14 Rust files over 800 lines (`scripts/check-file-sizes.sh`); split each when a PR already changes it a lot (AGENTS.md § Small files) |
 
+Curriculum critic round 2026-12-01 fixed (2026-12-02): 13 content lanes worked every finding of the deep review (reports outside git: `/mnt/project-files/medstudy/critique/round-2026-12-01/`, open decisions in its `NEEDS-MOHAMED.md`). Book errors and contradictions carry `update:` notes, off-book exam topics are tagged `off-book` with an `update:` and a lesson aside «مش في الكتاب», longest-option keys rewritten, orphan hooks given `remind:`, long lessons split. Calculators: fixes (ascitic PMN, Atlanta/Marshall, CHA2DS2-VASc, MELD, FIB-4, King's, BCLC) and 8 new (Lille, R-ISS, DIPSS, ASDAS-CRP, BASDAI, SLEDAI-2K, KFRE, Kt/V PD), 111 in all; every clinical calculator has a `kind: calc` practice item.
+
 ## 12. Resume message
 
 Mohamed can paste this into any new chat or account to continue:
@@ -1075,6 +1077,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 - 2026-12-02. Calculator review fixes (critique round 2026-12-01, `calc.md`): secondary peritonitis needs 2 of Runyon's 3 criteria (or polymicrobial / PMN > 5,000); CHA₂DS₂-VASc rebuilt around stroke risk (Friberg 2012 annual rates, ESC 2020 bands, CHA₂DS₂-VA note, the book's forced-high recent stroke/valvular items, endoscopy reading as a note, Blood area); MELD 3-month mortality and MELD 3.0 note; FIB-4 uses 2.0 at 65 or over and flags under 35; BCLC single nodule > 5 cm is stage A; notes for APRI, BISAP, Baveno VII, SOS EBMT 2016, King's pH and Bernal lactate, Hillier sodium, GBS ≥ 7; µmol/L hints; new `modified_marshall`, `lille`, `r_iss`, `dipss`, `asdas_crp`, `basdai`, `sledai_2k`, `kfre`, `kt_v_pd` (111 calculators); every band has a DD, enforced by tests.
 
+- 2026-12-02. Curriculum critic round 2026-12-01 fixed across all courses (§ 11): updates for book errors, off-book exam topics flagged, calculator fixes + 8 new calculators + a practice item per calculator, every MCQ and case step explained UWorld style.
 - 2026-12-01. MCQ explanations are UWorld style: the right answer ✓ and his pick ✗ with every option's why line, the new `objective` («الهدف التعليمي»), and after a miss «اللي ورا الغلطة» (ported from Steps); case steps take `why_options`; both reach the Anki back. The why list and objective come from study-libs `study_ui` (§ 10 UWorld-style explanations).
 - 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).
 - 2026-12-01. the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.

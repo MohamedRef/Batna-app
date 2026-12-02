@@ -585,3 +585,14 @@ items:
     update:
       text: "Not in the book. Injection-site lipohypertrophy affects many insulin users and causes erratic absorption, glucose variability and unexplained hypoglycaemia. Inspect and palpate sites at every visit; teach systematic rotation, no needle reuse and short (4 mm pen) needles; moving to healthy tissue often needs a dose reduction (commonly about 10–20%) with close monitoring."
       ref: "FIT (Forum for Injection Technique) recommendations 2016; ADA Standards of Care in Diabetes 2025, section 9"
+  - id: dm.L10.043
+    kind: calc
+    topic: biphasic
+    calculator: premixed_insulin
+    stem: "A 58-year-old man with type 2 diabetes is not controlled on once-daily basal insulin and will start biphasic (premixed) insulin twice daily. Weight 84 kg."
+    inputs: { weight_kg: 84 }
+    expect: premixed_insulin.dose
+    interpret: "Starting dose 0.3 U/kg = 25 U a day: about 17 U before breakfast (2/3) and 8 U before dinner (1/3) (p128). Titrate by fasting and post-prandial glucose; he must eat 3 meals and not skip one."
+    src: { page: 128, quote: "Biphasic Twice-daily Regimen:\n  1. Indications:\n    1. Type 2 diabetics not controlled on a once-daily regimen.\n  1. Guidelines:\n    1. Starting daily dose = 0.3 U/Kg body weight.\n    2. Give 2/3 of the total daily dose before breakfast and 1/3 before dinner.\n    3. Titrate the dose according to FBG and PPG.\nDisadvantages of Biphasic Twice-daily Regimen:\n  1. Not flexible.\n  2. Must have 3 meals a day.\n  3. You cannot skip a meal.\n  4. Difficult to adjust dose if there is a significant variation in the CHO component of the meal.\n  5. Difficult to adjust dose if there is a sudden increase in physical activity." }
+    status: unverified
+    tags: [numbers]

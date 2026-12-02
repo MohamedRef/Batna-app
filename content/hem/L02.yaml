@@ -1006,3 +1006,17 @@ items:
       - "B12 versus folate": ["Serum folate fluctuates with meals; RBC folate stays low", "MMA and homocysteine are both sensitive to B12 lack; MMA is more specific"]
     src: { page: 15, quote: "Aplastic anaemia: Complete Blood Count:\n  ↓ in at least two cell lines and often all three.\n  Mild macrocytosis of RBCs\n  Other morphologic abnormalities, blasts and other immature cells must be absent.\n  The reticulocyte count is ↓." }
     status: unverified
+  - id: hem.L02.077
+    kind: calc
+    topic: reticulocytes
+    calculator: rpi
+    stem: "A 60-year-old man has anaemia with haematocrit 25% and a reticulocyte count of 6%."
+    inputs: { retic_pct: 6, hct_pct: 25 }
+    expect: rpi.low
+    interpret: "Corrected reticulocytes = 6 × 25/45 = 3.3%; with a maturation time of 2 days at Hct 25%, RPI = 1.7, below 2: underproduction (p14), despite the 'high' raw count. Sort by MCV next and check iron, B12 and folate."
+    src: { page: 14, quote: "The first distinction to be made is whether the primary cause of the anemia is failure of the BM to produce sufficient no. of erythrocytes or accelerated loss or destruction of erythrocytes.\nTwo methods are employed to determine whether BM's response to the anaemia is appropriate:\n  Absolute reticulocyte count (ARC)\n  ↑Absolute reticulocyte count: = reticulocytes (%) X RBC count/mm3\n  Reticulocyte Production Index (RPI):\nAnemia\n  RI <2%: UNDERPRODUCTION\n    low MCV: microcytic anemia\n    normal MCV: normocytic anemia\n    high MCV: macrocytic anemia\n  RI >2%: INCREASED DESTRUCTION or LOSS\n    ↑ LDH, ↑ bilirubin, ↓ haptoglobin: hemolysis\n    s/s of bleeding: recent acute blood loss" }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book names the reticulocyte production index and its 2% cut-off but not the formula: RPI = reticulocyte % × (Hct ÷ 45) ÷ maturation time (1 day at Hct ≥ 40%, 1.5 at 35–39, 2 at 25–34, 2.5 at 15–24, 3 below 15)."
+      ref: "Hillman & Finch, Red Cell Manual"

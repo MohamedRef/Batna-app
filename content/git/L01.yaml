@@ -2530,3 +2530,14 @@ items:
     objective: "Rumination (effortless postprandial regurgitation without retching) is a GERD mimic that does not respond to PPIs."
     src: { page: 2, quote: "The Symptoms of GERD are Nonspecific and may Overlap Or Be Confused With Those Of Other Disorders Such As\n  Rumination\n  Achalasia\n  Eosinophilic Esophagitis (EoE)\n  Reflux Hypersensitivity\n  Functional heartburn, Cardiac or Pulmonary Disease" }
     status: unverified
+  - id: git.L01.223
+    kind: calc
+    topic: kyoto
+    calculator: kyoto_gastritis
+    stem: "A 45-year-old man has endoscopy for dyspepsia. Mild atrophy (Kimura-Takemoto CII), no intestinal metaplasia, folds under 5 mm, no nodularity, and severe diffuse redness with loss of the collecting venules in the body."
+    inputs: { atrophy: "mild", intestinal_metaplasia: "none", enlarged_folds: false, nodularity: false, diffuse_redness: "severe" }
+    expect: kyoto_gastritis.current
+    interpret: "Kyoto score 3 (atrophy 1, diffuse redness 2): a score of 2 or more indicates current H. pylori infection (p16). Confirm with a biopsy-based or non-invasive test and give eradication therapy."
+    src: { page: 16, quote: "Table 2: The Kyoto classification score.\n| Endoscopic finding | Score | Grade | Finding |\n|---|---|---|---|\n| Mucosal atrophy | 0 | None | C0-CI according to Kimura Takemoto classification |\n| | 1 | Mild | CII-CIII |\n| | 2 | Severe | OI-OIII |\n| Intestinal metaplasia | 0 | None | None |\n| | 1 | Mild | Within the antrum |\n| | 2 | Severe | Up to the corpus |\n| Enlarged folds | 0 | Negative | < 5 mm gastric fold width |\n| | 1 | Positive | ≥ 5 mm gastric fold width |\n| Nodularity | 0 | Negative | None |\n| | 1 | Positive | Small nodules in the antrum |\n| Diffuse redness | 0 | None | None |\n| | 1 | Mild | Mild translucency of collecting venules in the body |\n| | 2 | Severe | Severe translucency of collecting venules in the body |\nA score of 0 indicates no Helicobacter pylori (H. pylori) infection, a score of ≥ 2 indicates current H. pylori infection, and a score of ≥ 4 indicates higher risk of gastric cancer risk." }
+    status: unverified
+    tags: [numbers]

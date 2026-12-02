@@ -1219,3 +1219,14 @@ items:
     objective: "In PsA, psoriasis precedes arthritis in up to 80% (usually by 5–10 years); simultaneous onset and joints-first are each 10–15%."
     src: { page: 330, quote: "The skin lesions of psoriasis usually appear before the arthritis in up to 80% and typically by 5-10 years." }
     status: unverified
+  - id: rheum.L20.105
+    kind: calc
+    topic: diagnosis
+    calculator: caspar
+    stem: "A 41-year-old man with plaque psoriasis on his elbows has swollen DIP joints and knee pain. His nails show pitting. Rheumatoid factor is negative; hand X-rays show no new bone formation."
+    inputs: { inflammatory_disease: true, psoriasis: "current", nail_lesions: true, rf_negative: true }
+    expect: caspar.met
+    interpret: "Inflammatory articular disease plus 4 points (current psoriasis 2, nail dystrophy 1, RF negative 1), which is 3 or more: classified as psoriatic arthritis by CASPAR (specificity 98.7%, p334)."
+    src: { page: 334, quote: "Caspar Criteria (2006)\nInflammatory articular disease (joint,spine or entheseal)with 3 or more points from the following:\n  Skin psoriasis: present - 2 / previously present -1\n  Family history, patient not affected – 1\n  Nail lesions: onycholysis, pitting, hyperkeratosis – 1\n  Dactylitis: present or past, documented by a rheumatologist – 1\n  Rheumatoid factor: negative by any method except for latex – 1\n  Juxta-articular bone formation: distinct from osteophytes – 1\n  (Specificity 98.7% and sensitivity 91.4%)." }
+    status: unverified
+    tags: [numbers]

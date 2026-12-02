@@ -2536,3 +2536,42 @@ items:
     back: "Glomerulosclerosis, tubular atrophy, interstitial (tubulointerstitial) fibrosis and vascular sclerosis. The unlabelled one is tubular atrophy: the small tubules lying in the scarred interstitium."
     src: { page: 34, quote: "Pathology of CKD\n  Glomerulosclerosis\n  Tubular atrophy\n  Interstitial fibrosis\n  Vascular sclerosis" }
     status: unverified
+  - id: neph.L02.188
+    kind: calc
+    topic: egfr
+    calculator: ckd_epi_2021
+    stem: "A 70-year-old man with hypertension has a stable serum creatinine of 1.6 mg/dL on two tests 4 months apart."
+    inputs: { creatinine_mg_dl: 1.6, age_years: 70, sex: "male" }
+    expect: ckd_epi_2021.g3a
+    interpret: "CKD-EPI 2021 eGFR about 46 mL/min/1.73 m²: G3a (45–59), mildly to moderately decreased. Lasting more than 3 months it is CKD; stage it fully with the urine ACR."
+    src: { page: 29, quote: "| Age | GFR threshold for diagnosis of CKD |\n|---|---|\n| <40 years | < 75 mL/min |\n| 40-65 years | < 60 mL/min |\n| >65 years | < 45 mL/min |\nExamples of eGFR calculation: CKD-Epi 2021 updated formula\n| | Creatinine 1.3 mg/dl | Creatinine 4.5 mg/dl |\n|---|---|---|\n| Male 24 yrs old | 78.7 ml/min/1.73m2 | 17.7 ml/min/1.73m2 |\n| Male 60 yrs old | 62.9 ml/min/1.73m2 | 14.2 ml/min/1.73m2 |\n| Female 24 yrs old | 58.9 ml/min/1.73m2 | 13.3 ml/min/1.73m2 |\n| Female 60 yrs old | 47.1 ml/min/1.73m2 | 10.6 ml/min/1.73m2 |" }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book gives worked examples of the race-free CKD-EPI 2021 equation (p29) but not the equation itself: eGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^−1.200 × 0.9938^age (× 1.012 if female), κ 0.7/0.9 and α −0.241/−0.302 for women/men."
+      ref: "Inker et al., NEJM 2021"
+  - id: neph.L02.189
+    kind: calc
+    topic: staging
+    calculator: kdigo_ckd
+    stem: "A 63-year-old woman with type 2 diabetes has had an eGFR of 52 mL/min/1.73 m² and a urine albumin:creatinine ratio of 120 mg/g for 6 months."
+    inputs: { egfr: 52, acr_mg_g: 120 }
+    expect: kdigo_ckd.high
+    interpret: "G3a A2: orange, high risk of progression and cardiovascular events on the KDIGO heat map (p32). Treat, and check eGFR and ACR twice a year."
+    src: { page: 32, quote: "2.1. Monitoring/yr for progression of CKD\nCKD is classified based on: Cause (C); GFR (G); Albuminuria (A)\n| GFR categories (ml/min/1.73 m2) | Description and range | | A1: Normal to mildly increased (< 30 mg/g; < 3 mg/mmol) | A2: Moderately increased (30–299 mg/g; 3–29 mg/mmol) | A3: Severely increased (≥ 300 mg/g; ≥ 30 mg/mmol) |\n|---|---|---|---|---|---|\n| G1 | Normal or high | ≥ 90 | Screen 1 | Treat 1 | Treat 3 |\n| G2 | Mildly decreased | 60–89 | Screen 1 | Treat 1 | Treat 3 |\n| G3a | Mildly to moderately decreased | 45–59 | Treat 1 | Treat 2 | Treat 3 |\n| G3b | Moderately to severely decreased | 30–44 | Treat 2 | Treat 3 | Treat 3 |\n| G4 | Severely decreased | 15–29 | Treat* 3 | Treat* 3 | Treat 4+ |\n| G5 | Kidney failure | < 15 | Treat 4+ | Treat 4+ | Treat 4+ |\nGreen: Low risk (if no other markers of kidney disease, no CKD); Yellow: Moderately increased risk; Orange: High risk; Red: Very high risk" }
+    status: unverified
+    tags: [numbers]
+  - id: neph.L02.190
+    kind: calc
+    topic: risk
+    calculator: kfre
+    stem: "A 67-year-old man with CKD from diabetic kidney disease has a stable eGFR of 32 mL/min/1.73 m² and a urine ACR of 450 mg/g."
+    inputs: { age_years: 67, sex: "male", egfr: 32, acr_mg_g: 450 }
+    expect: kfre.refer
+    interpret: "KFRE 4-variable: 5-year kidney failure risk about 18% (2-year about 5%). A 5-year risk of 3–5% or more means referral to nephrology (KDIGO 2024, p35–36); the 2-year risk is below the 10% for multidisciplinary care."
+    src: { page: 35, quote: "2.2. Risk prediction in people with CKD\n  Use of kidney failure risk equation (KFRE) to estimate risk of kidney failure and to guide referral in CKD G3-5\n  • May not be valid for use in those with CKD G1–G2" }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book names the KFRE (p35) but does not print it. The 4-variable equation uses age, sex, eGFR and ACR, with the non-North American calibration (baseline survival 0.9832 at 2 years and 0.9365 at 5 years)."
+      ref: "Tangri et al., JAMA 2011 and 2016; KDIGO CKD guideline 2024"

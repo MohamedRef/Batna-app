@@ -330,7 +330,7 @@ items:
       - "Renal angina is a risk-stratification concept for predicting AKI in critically ill patients."
       - "AKD describes kidney dysfunction lasting 7–90 days after an insult."
     objective: "Azotaemia is a raised BUN and creatinine without symptoms; uraemia is the symptomatic syndrome."
-    src: { page: 103, quote: "Accumulation of nitrogenous waste" }
+    src: { page: 103, quote: "Azotemia vs uremia\nAzotemia:\n- Accumulation of nitrogenous waste\nUremia:\n- Symptomatic AKI (eg MS changes, loss of appetite, tremors)" }
     status: unverified
   # ---------- p103-106: etiology ----------
   - id: neph.L05.030
@@ -1742,5 +1742,16 @@ items:
     expect: "15%"
     interpret: "(450 × 2.4) ÷ (80 × 90) × 100 = 15%. Below 35%, so prerenal (p109), even though the diuretic pushed the FENa up."
     src: { page: 109, quote: "Distinguishing Prerenal azotemia and ATN\n| Parameter | Prerenal AKI | Acute Tubular Necrosis |\n| Urinary sediment | Normal/Hyaline casts | Epithelial cell casts |\n| Urine specific gravity | >1.020 | <1.020 |\n| Urine sodium (mmol/L) | <20 | >40 |\n| FENa | <1% | >2% |\n| FEurea | <35% | >50% |\n| Urine osmolality (mOsmol/kg H2O) | >500 | <350 |\n| Urine-Plasma creatinine ratio | >40 | <10 |\n| Plasma BUN-creatinine ratio | >20 | <15 |" }
+    status: unverified
+    tags: [numbers]
+  - id: neph.L05.139
+    kind: calc
+    topic: indices
+    calculator: bun_creatinine
+    stem: "A 78-year-old woman has had vomiting and diarrhoea for 3 days and looks dry. BUN 56 mg/dL, serum creatinine 2.0 mg/dL."
+    inputs: { bun_mg_dl: 56, creatinine_mg_dl: 2.0 }
+    expect: bun_creatinine.prerenal
+    interpret: "BUN:creatinine = 28, above 20: suggests prerenal azotemia (p109). Confirm with the FENa (< 1%) and urine sodium, restore volume, and stop NSAIDs and hold ACE inhibitors, ARBs and diuretics."
+    src: { page: 109, quote: "Distinguishing Prerenal azotemia and ATN\n| Parameter | Prerenal AKI | Acute Tubular Necrosis |\n|---|---|---|\n| Urinary sediment | Normal/Hyaline casts | Epithelial cell casts |\n| Urine specific gravity | >1.020 | <1.020 |\n| Urine sodium (mmol/L) | <20 | >40 |\n| FENa | <1% | >2% |\n| FEurea | <35% | >50% |\n| Urine osmolality (mOsmol/kg H2O) | >500 | <350 |\n| Urine-Plasma creatinine ratio | >40 | <10 |\n| Plasma BUN-creatinine ratio | >20 | <15 |" }
     status: unverified
     tags: [numbers]

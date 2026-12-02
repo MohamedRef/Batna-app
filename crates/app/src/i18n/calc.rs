@@ -234,7 +234,9 @@ pub fn blurb(calc: &str) -> Option<&'static str> {
         "cha2ds2_vasc" => "خطر السكتة في الـ AF ومين ياخد مسيّل، وخطر الجلطات لو المسيّل اتوقف قبل المنظار",
         "lille" => "الـ alcoholic hepatitis بيستجيب للستيرويد ولا لأ في اليوم السابع",
         "modified_marshall" => "فشل الأعضاء في الـ pancreatitis: التنفس والكلى والدورة الدموية",
-        "r_iss" => "مرحلة الـ multiple myeloma من الـ β2-microglobulin والألبومين والـ LDH والجينات",
+        "r_iss" => {
+            "مرحلة الـ multiple myeloma من الـ \u{2066}β2-\u{2060}microglobulin\u{2069} والألبومين والـ LDH والجينات"
+        }
         "dipss" => "توقّع الـ myelofibrosis في أي وقت من المرض، مش بس عند التشخيص",
         "asdas_crp" => "نشاط الـ ankylosing spondylitis من الأعراض والـ CRP",
         "basdai" => "نشاط الـ ankylosing spondylitis من 6 أسئلة للعيان",

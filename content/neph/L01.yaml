@@ -1861,3 +1861,14 @@ items:
     interpret: "Calculated osmolality 285, so a gap of 35: an unmeasured osmole; with visual symptoms think methanol (fomepizole or ethanol ± dialysis)."
     src: { page: 20, quote: "Osmolal gap is defined as the difference between the measured and calculated serum osmolality. Generally, the measured osmolality is 10 mOsm higher than the calculated osmolality. Values >10 mOsm represent the presence of an osmolal gap." }
     status: unverified
+  - id: neph.L01.162
+    kind: calc
+    topic: normals
+    calculator: aa_gradient
+    stem: "A 40-year-old woman has sudden dyspnoea after a long flight. Arterial gases on room air: PaO2 62 mmHg, PaCO2 30 mmHg."
+    inputs: { fio2: 0.21, pao2_mm_hg: 62, pco2_mm_hg: 30, age_years: 40 }
+    expect: aa_gradient.high
+    interpret: "PAO2 = 713 × 0.21 − 1.25 × 30 ≈ 112; A-a gradient ≈ 50 mmHg against an expected ≤ 14 (age/4 + 4): raised. The hypoxia comes from the lung itself (V/Q mismatch, here likely pulmonary embolism), not from hypoventilation."
+    src: { page: 14, quote: "Arterial Blood Gas Analysis\n| ABG Parameter | ABG result | |\n|---|---|---|\n| pO2 | 80-100 | Normal |\n| | < 80 | Hypoxia |\nPAO2 = [713 x FiO2] – [pCO2 x 1.25]\nA-a gradient = PAO2 – PaO2 = Age/4 + 4" }
+    status: unverified
+    tags: [numbers]

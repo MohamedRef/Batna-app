@@ -1442,3 +1442,17 @@ items:
     update:
       text: "The 2014 European guideline (ESE/ESICM/ERBP) limits the rise to 10 mmol/L in the first 24 h and 8 mmol/L in each later 24 h. For long-term SIADH it advises against vasopressin receptor antagonists and demeclocycline: fluid restriction first, then urea or a low-dose loop diuretic with oral NaCl. In the exam give the book's answers."
       ref: "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP) 2014"
+  - id: neph.L06.118
+    kind: calc
+    topic: hyperna-treat
+    calculator: free_water_deficit
+    stem: "An 80-year-old woman from a nursing home is drowsy after a week of poor intake. Weight 50 kg, serum sodium 160 mEq/L, haemodynamically stable. Water is to be given by nasogastric tube."
+    inputs: { na_meq_l: 160, weight_kg: 50, sex: "female", elderly: true, fluid: "water" }
+    expect: free_water_deficit.volume
+    interpret: "TBW = 50 × 0.45 = 22.5 L; deficit = 22.5 × (160/140 − 1) ≈ 3.2 L of water. Replace it slowly over 48–72 hours (p134) plus ongoing losses, no faster than 10 mmol/L a day in chronic hypernatraemia."
+    src: { page: 134, quote: "Volume of replacement fluid needed to correct the water deficit is determined by using the concentration of sodium in the replacement fluid. The replacement volume can be determined as follows:\n  Replacement volume (in L) = TBW deficit × 1+ [1-(Na concentration in replacement fluid in mEq/L 154 mEq/L)].\n  This volume has to be replaced slowly over 48-72 hours.\n    If increase Na is acute (<24 hours), can be reversed quickly.\n      Correct at 1mmol/L/h." }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book does not print the deficit formula. The usual one is water deficit = TBW × (Na/140 − 1), with TBW = weight × 0.6 (men), 0.5 (women and older men) or 0.45 (older women)."
+      ref: "Adrogué & Madias, NEJM 2000"

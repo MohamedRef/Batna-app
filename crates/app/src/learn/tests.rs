@@ -839,7 +839,7 @@ fn the_search_finds_a_word_inside_lessons_and_cards() {
         marks.iter().map(|m| m.text.clone()).collect::<Vec<_>>()
     );
     let rows = |d: &Dom| d.find_in(is("sr-full"), |e| e.tag == "li" && !e.has_class("sr-item")).len();
-    assert_eq!(rows(&d), found.lessons.len());
+    assert_eq!(rows(&d), found.lessons.len().min(20));
     // More than twenty page by twenty.
     d.input(|e| e.tag == "input" && e.attr("type") == Some("search"), "rituximab");
     let n = d.read(|| crate::search::find("rituximab").unwrap().lessons.len());

@@ -439,7 +439,7 @@ items:
       - "Serum free light chain ratio ≥ 100"
       - "Clonal bone marrow plasma cells ≥ 60%"
     pass: 4
-    hook: "الـ myeloma-defining events 4 «CRAB + MRI + رقمين 100 و60»: CRAB feature واحدة أو أكتر، أكتر من focal lesion على MRI، serum free light chain ratio 100 أو أكتر، وclonal plasma cells 60% أو أكتر."
+    hook: "SLIM (4) للـ myeloma-defining events: Sixty (clonal plasma cells 60% أو أكتر)، Light chain ratio 100 أو أكتر، Imaging (أكتر من focal lesion على MRI)، والـ M = أي CRAB feature."
     src: { page: 181, quote: "Updated IMWG Criteria\n| MGUS | Smoldering Multiple Myeloma | Multiple Myeloma |\n| M protein < 3 g/dL | M protein ≥ 3 g/dL (serum) or ≥ 500 mg/24 hrs (urine) | Underlying plasma cell proliferative disorder |\n| Clonal plasma cells in BM < 10% | Clonal plasma cells in BM 10% to 60% | > 10% clonal plasma cells (for diagnosis) |\n| No myeloma defining events | No other myeloma defining events | AND 1 or more myeloma-defining events: ≥ 1 CRAB* feature; > 1 MRI focal lesion; Serum free light chain ratio ≥ 100; Clonal plasma cells in BM ≥ 60%† |" }
     status: unverified
     tags: [high-yield]
@@ -836,7 +836,7 @@ items:
     prompt: Other features of POEMS syndrome.
     points: [Lymphadenopathy, Organomegaly, Diabetes mellitus, "Gynaecomastia and impotence (male)", "Amenorrhoea (female)", Hypertrichosis, Hyperpigmentation]
     pass: 4
-    hook: "POEMS كمان 7: «غدد، أعضاء كبيرة، سكر، ثدي وضعف عند الراجل، الدورة تقف عند الست، شعر زيادة، وجلد غامق»."
+    hook: "POEMS كمان 7 (تفاصيل الـ O والـ E والـ S): O = «غدد وأعضاء كبيرة»، E = «سكر، ثدي وضعف عند الراجل، الدورة تقف عند الست»، S = «شعر زيادة وجلد غامق»."
     src: { page: 187, quote: "Other features: lymphadenopathy, organomegaly, diabetes mellitus, male gynaecomastia and impotence, female amenorrhoea, hypertrichosis and hyperpigmentation." }
     status: unverified
   - id: hem.L11.093
@@ -905,11 +905,12 @@ items:
     options: [Smoldering myeloma, MGUS, Multiple myeloma, Non-secretory myeloma, POEMS syndrome]
     answer: 0
     why:
-      - "Correct: M-protein ≥ 3 g/dL and 10-60% plasma cells with no myeloma-defining events."
-      - "MGUS needs M-protein < 3 g/dL and < 10% plasma cells."
-      - "Myeloma needs at least one myeloma-defining event; he has none."
+      - "Correct. An M protein of 3.4 g/dL with 15% clonal plasma cells and normal calcium, kidneys, Hb and bones is smouldering myeloma (p182). Its course is like MGUS, so chemotherapy is not given until it progresses."
+      - "MGUS needs an M protein below 3 g/dL and fewer than 10% plasma cells. It would fit a small paraprotein with a near-normal marrow."
+      - "Myeloma needs at least one myeloma-defining event (CRAB or SLIM); he has none."
       - "Non-secretory myeloma has no M component in serum or urine."
-      - "POEMS has < 5% marrow plasma cells and a low-level paraprotein."
+      - "POEMS has fewer than 5% marrow plasma cells, a low-level paraprotein and neuropathy."
+    objective: "Smouldering myeloma is an M protein of 3 g/dL or more and/or 10–60% clonal marrow plasma cells without any myeloma-defining event."
     src: { page: 182, quote: "Asymptomatic (Smoldering) myeloma\n  M-protein value of > 3 g/dL\n  > 10% bone marrow plasma cells" }
     status: unverified
     tags: [book-question]
@@ -924,10 +925,11 @@ items:
       - "Pruritus, organomegaly, endocrinopathy, M protein, and skin changes"
     answer: 0
     why:
-      - "Correct: S is skin changes (hyperpigmentation, hypertrichosis)."
-      - "S is skin, not skeletal, even though the lesions are osteosclerotic."
-      - "P is polyneuropathy, not plasmacytoma."
-      - "P is polyneuropathy, not pruritus."
+      - "Correct. The book spells POEMS as polyneuropathy, organomegaly, endocrinopathy, M protein and skin changes (hyperpigmentation, hypertrichosis) (p187)."
+      - "The S is skin changes; the bone lesions are osteosclerotic but are not the S."
+      - "The P is polyneuropathy, the leading feature, not plasmacytoma."
+      - "The P is polyneuropathy, not pruritus."
+    objective: "POEMS syndrome is polyneuropathy, organomegaly, endocrinopathy, M protein and skin changes, linked to osteosclerotic plasma cell lesions."
     src: { page: 187, quote: "Polyneuropathy, organomegaly, endocrinopathy, M protein and skin changes (POEMS)." }
     status: unverified
     tags: [book-question]
@@ -942,10 +944,11 @@ items:
       - "Renal artery stenosis from hyperviscosity and atheroma, with small kidneys and renovascular hypertension"
     answer: 0
     why:
-      - "Correct: the book's major causes are dehydration, hypercalcaemia and light-chain cast precipitation."
-      - "Not listed as a cause of myeloma renal failure in the lecture."
+      - "Correct. The book's major causes of myeloma renal failure are dehydration, hypercalcaemia and light-chain casts in the distal and collecting tubules (p179). This is why the book keeps urine output at 3 L/day."
+      - "Immune-complex glomerulonephritis is not one of the causes listed in the lecture."
       - "Plasma cell infiltration of the kidney is not among the listed causes."
-      - "Vascular causes are not part of myeloma kidney."
+      - "Renovascular disease is not part of myeloma kidney."
+    objective: "Renal failure in myeloma is mainly caused by dehydration, hypercalcaemia and monoclonal light chains precipitating as casts in the distal and collecting tubules."
     src: { page: 179, quote: "The major causes of renal failure are dehydration, and hypercalcemia, precipitated monoclonal light chains in the distal and collecting tubules." }
     status: unverified
   - id: hem.L11.103
@@ -955,11 +958,12 @@ items:
     options: [Normal alkaline phosphatase, Markedly raised alkaline phosphatase, Low ESR, Microcytic hypochromic anaemia, Low total protein]
     answer: 0
     why:
-      - "Correct: ALP is usually normal in myeloma (lytic lesions without osteoblastic response)."
-      - "A high ALP points more to metastatic or osteoblastic bone disease."
-      - "ESR is almost always high in myeloma."
+      - "Correct. The book says ALP is usually normal in myeloma (p180). Osteoclasts destroy bone without new bone formation, unlike metastases that provoke osteoblasts."
+      - "A high ALP points to osteoblastic disease such as prostate metastases."
+      - "The ESR is almost always high in myeloma."
       - "The anaemia is normocytic normochromic in 70%."
-      - "Total protein is normal or raised."
+      - "Total protein is normal or raised from the paraprotein."
+    objective: "In myeloma the serum alkaline phosphatase is usually normal despite lytic lesions and hypercalcaemia, because there is no osteoblastic response."
     src: { page: 180, quote: "Serum alkaline phosphatase is usually normal." }
     status: unverified
     tags: [high-yield]
@@ -970,10 +974,11 @@ items:
     options: [Multiple myeloma, Smoldering myeloma, MGUS, Solitary plasmacytoma]
     answer: 0
     why:
-      - "Correct: clonal marrow plasma cells ≥ 60% is a myeloma-defining event regardless of other features."
-      - "Smoldering allows 10-60% plasma cells only."
-      - "MGUS needs < 10% plasma cells."
-      - "Solitary plasmacytoma needs a marrow not consistent with myeloma."
+      - "Correct. The updated IMWG criteria count ≥60% clonal plasma cells as a myeloma-defining event regardless of other features (p181), so 65% is myeloma."
+      - "Smouldering myeloma allows 10–60% plasma cells only."
+      - "MGUS needs fewer than 10% plasma cells."
+      - "Solitary plasmacytoma needs a marrow that is not consistent with myeloma."
+    objective: "Clonal marrow plasma cells of 60% or more are a myeloma-defining event, so they make the diagnosis of myeloma even without CRAB features."
     src: { page: 181, quote: "Updated IMWG Criteria\n| MGUS | Smoldering Multiple Myeloma | Multiple Myeloma |\n| M protein < 3 g/dL | M protein ≥ 3 g/dL (serum) or ≥ 500 mg/24 hrs (urine) | Underlying plasma cell proliferative disorder |\n| Clonal plasma cells in BM < 10% | Clonal plasma cells in BM 10% to 60% | > 10% clonal plasma cells (for diagnosis) |\n| No myeloma defining events | No other myeloma defining events | AND 1 or more myeloma-defining events: ≥ 1 CRAB* feature; > 1 MRI focal lesion; Serum free light chain ratio ≥ 100; Clonal plasma cells in BM ≥ 60%† |" }
     status: unverified
     tags: [high-yield]
@@ -984,10 +989,11 @@ items:
     options: [Streptococcus pneumoniae, Pneumocystis jirovecii, Mycobacterium tuberculosis, Aspergillus fumigatus]
     answer: 0
     why:
-      - "Correct: encapsulated organisms predominate because of immune paresis and poor antibody response."
-      - "Pneumocystis is a T-cell (cell-mediated) defect organism."
-      - "TB is not the typical myeloma infection."
-      - "Aspergillus follows prolonged severe neutropenia, not the antibody defect."
+      - "Correct. Repeated pneumonia in IgG myeloma fits encapsulated bacteria, which predominate because normal antibody production is suppressed (p179)."
+      - "Pneumocystis reflects a T-cell defect, as in HIV or long-term steroids."
+      - "Tuberculosis is not the typical myeloma infection."
+      - "Aspergillus follows long, severe neutropenia, not an antibody defect."
+    objective: "Infections in myeloma are mostly respiratory and caused by encapsulated organisms such as Streptococcus pneumoniae, because of immune paresis and poor antibody responses."
     src: { page: 179, quote: "Upper respiratory tract and sinus infections are the most common\nencapsulated organisms such as Streptococcus pneumoniae predominate" }
     status: unverified
   - id: hem.L11.106
@@ -997,10 +1003,11 @@ items:
     options: [Radiculopathy, Peripheral neuropathy, Stroke, Meningeal myelomatosis]
     answer: 0
     why:
-      - "Correct: from nerve compression by an expanding vertebral lesion or collapsed bone."
-      - "Peripheral neuropathy occurs (from amyloidosis) but is less frequent."
-      - "Not described as a complication in the lecture."
-      - "Not described in the lecture."
+      - "Correct. The book names radiculopathy as the most frequent neurological complication, from nerve root compression by vertebral disease (p179)."
+      - "Peripheral neuropathy occurs, for example with amyloidosis, but is less frequent."
+      - "Stroke is not described as a myeloma complication in the lecture."
+      - "Meningeal myelomatosis is not described in the lecture."
+    objective: "Radiculopathy from nerve compression by an expanding vertebral lesion or collapsed bone is the most frequent neurological complication of myeloma."
     src: { page: 179, quote: "Radiculopathy (the most frequent neurologic complication). It results from compression of the nerve by the expansion of the vertebral lesion or by the collapse of bone. usually in the thoracic or lumbosacral area. Peripheral neuropathy due to amyloidosis." }
     status: unverified
   - id: hem.L11.107
@@ -1010,10 +1017,11 @@ items:
     options: [Stage III, Stage II, Stage I, Cannot be staged without albumin]
     answer: 0
     why:
-      - "Correct: β2-M ≥ 5.5 plus high LDH or high-risk cytogenetics = R-ISS III."
-      - "Stage II is anything that is not I or III."
-      - "Stage I needs β2-M < 3.5, normal LDH and no high-risk cytogenetics."
-      - "Albumin only matters for stage I; stage III is defined without it."
+      - "Correct. β2-M 6.1 mg/L with a high LDH and t(4;14) meets stage III (p183)."
+      - "Stage II is anything that is neither I nor III."
+      - "Stage I needs β2-M below 3.5, normal LDH and no high-risk cytogenetics."
+      - "Albumin matters only for stage I; stage III is defined without it."
+    objective: "R-ISS stage III myeloma is β2-microglobulin ≥5.5 mg/L plus either a high LDH or high-risk cytogenetics (t(4;14), t(14;16), del(17p))."
     src: { page: 183, quote: "Revised ISS Staging System\n| Stage | Criteria |\n| 1 | Serum albumin = 3.5 g/dL AND β2-M = 3.5 mg/L; Normal LDH; No t(4;14), t(14;16), or del(17p) |\n| 2 | Not stage I or III |\n| 3 | β2-M = 5.5 mg/dL PLUS High LDH, OR t(4;14), t(14;16), or del(17p) |" }
     status: unverified
     tags: [high-yield]
@@ -1024,10 +1032,11 @@ items:
     options: ["Elevated β2-microglobulin", Raised serum calcium, Serum M-protein level, Number of lytic lesions]
     answer: 0
     why:
-      - "Correct: β2-microglobulin, which is also the backbone of ISS."
+      - "Correct. The lecture calls a raised β2-microglobulin the most powerful mass-related prognostic factor (p184); cytogenetics is the most important overall."
       - "Calcium is a CRAB feature, not the strongest mass-related prognostic factor."
-      - "Not named as a prognostic factor in the lecture."
-      - "Not named as a prognostic factor in the lecture."
+      - "The M-protein level is not named as a prognostic factor in the lecture."
+      - "The number of lytic lesions is not named as a prognostic factor."
+    objective: "Among prognostic factors related to plasma cell mass, an elevated β2-microglobulin is the most powerful, and it is the backbone of ISS staging."
     src: { page: 184, quote: "Elevated β2-microglobulin most powerful prognostic factor, The hemoglobin level, presence of circulating plasma cells, Renal function impairment, The level of C-reactive protein (CRP)" }
     status: unverified
   - id: hem.L11.109
@@ -1041,10 +1050,11 @@ items:
       - "Observation until progression, then VRd and an ASCT if still fit"
     answer: 0
     why:
-      - "Correct: t(14;16) is high risk (mSMART), so KRd then ASCT then PI-based maintenance."
-      - "This is the standard- or intermediate-risk plan."
-      - "MPT is for unfit patients."
-      - "Observation is for smoldering myeloma, not active disease."
+      - "Correct. t(14;16) is high risk by mSMART, and the book's plan for fit high-risk patients is KRd, ASCT and proteasome-inhibitor maintenance (p185)."
+      - "VRd then ASCT then lenalidomide is the standard- or intermediate-risk plan."
+      - "Reduced-dose MPT is for patients unfit for transplant."
+      - "Observation is for smouldering myeloma, not active disease."
+    objective: "Fit, high-risk myeloma (for example t(14;16)) gets KRd for 3–4 cycles, then ASCT, then proteasome-inhibitor maintenance."
     src: { page: 185, quote: "In standard-risk and intermediate-risk patients eligible for ASCT, VRd as initial therapy for 3–4 cycles, followed by ASCT and lenalidomide maintenance therapy. In high-risk patients, KRd as initial therapy for 3–4 cycles followed by ASCT and then maintenance with a proteasome inhibitor based regimen." }
     status: unverified
     tags: [high-yield]
@@ -1055,11 +1065,12 @@ items:
     options: ["t(11;14)", "t(4;14)", "del(17p)", "t(14;16)", "Hypodiploidy"]
     answer: 0
     why:
-      - "Correct: t(11;14), t(6;14) and hyperdiploidy are standard risk."
-      - "High risk."
-      - "High risk (FISH del 17p)."
-      - "High risk."
-      - "High risk."
+      - "Correct. t(11;14) is a standard-risk finding in the mSMART table (p185)."
+      - "t(4;14) is high risk."
+      - "del(17p) is high risk."
+      - "t(14;16) is high risk."
+      - "Hypodiploidy is high risk."
+    objective: "In mSMART, t(11;14), t(6;14) and hyperdiploidy are standard risk; t(4;14), t(14;16), del(17p) and hypodiploidy are high risk."
     src: { page: 185, quote: "Table 1: Mayo Stratification of Myeloma and Risk-Adapted Therapy (mSMART) Classification of Symptomatic Multiple Myeloma*\n| High Risk (25% of Patients) | Standard Risk (75% of Patients) |\n| FISH: Deletion of 17p; t(4;14); t(14;16) | All others including: Hyperdiploid; t(11;14); t(6;14) |\n| Cytogenetic Deletion 13 | |\n| Cytogenetic Hypodiploidy† | |\n| Plasma Cell Labelling Index ≥ 3%† | |" }
     status: unverified
   - id: hem.L11.111
@@ -1069,11 +1080,12 @@ items:
     options: [CD38, BCMA, SLAMF7, GPRC5D, CD20]
     answer: 0
     why:
-      - "Correct: daratumumab and isatuximab are anti-CD38."
+      - "Correct. The book lists daratumumab and isatuximab as anti-CD38 antibodies (p186). CD38 is highly expressed on myeloma cells."
       - "BCMA is the target of belantamab, teclistamab, elranatamab and CAR-T."
       - "SLAMF7 is the target of elotuzumab."
       - "GPRC5D is the target of talquetamab."
-      - "CD20 is rituximab's target (lymphoma)."
+      - "CD20 is the target of rituximab in lymphoma."
+    objective: "Daratumumab and isatuximab are anti-CD38 antibodies; elotuzumab targets SLAMF7, and belantamab and the BCMA bispecifics target BCMA."
     src: { page: 186, quote: "Table 22.5: Treatment of myeloma\n| Modality | Examples or indications |\n| Corticosteroids | Dexamethasone, prednisolone, prednisone |\n| Alkylating agents | Cyclophosphamide, melphalan |\n| Proteasome inhibitors | Bortezomib, carfilzomib, ixazomib (oral) |\n| Immunomodulators (IMID) | Lenalidomide, pomalidomide, thalidomide |\n| Monoclonal antibodies / Bi-specific antibodies | Daratumumab, isatuximab (both anti-CD38), elotuzumab (anti-SLAM7); belantamab-mafodotin (anti-BCMA); Teclistamab, elranatamab (both anti-CD3, anti-BCMA); talquetamab (anti-CD3, anti-GPRC5D) |\n| Nuclear export | Selinexor |\n| BCL2 inhibitor | Venetoclax |\n| Cell therapy | Autologous SCT; CAR-T cells (ide-cel, ciltacel) anti-BCMA or other myeloma antigens |\n| Radiotherapy | External beam therapy used for painful local lytic lesions or spinal cord/nerve root compression; unstable lesions at risk for fracture, e.g. femoral neck may also require orthopaedic surgery |\n| Plasmapheresis | Used for acute treatment of hyperviscosity, and for monoclonal gammopathies with clinical consequences, e.g. acquired coagulation factor inhibitors, severe neuropathy |\n| Supportive care | Bisphosphonates, e.g. pamidronate, zoledronic acid; denosumab (RANKL inhibitor); Intravenous immunoglobulin for patients with low gamma globulins and recurrent infection; Haemodialysis for severe renal failure |" }
     status: unverified
   - id: hem.L11.112
@@ -1087,10 +1099,11 @@ items:
       - "Serum β2-microglobulin and albumin for staging before any treatment"
     answer: 0
     why:
-      - "Correct: non-secretory myeloma; the M protein is identified within the plasma cells."
+      - "Correct. With myeloma features and 30% marrow plasma cells but no serum or urine M component, this is non-secretory myeloma, confirmed by showing the M protein within the plasma cells (p187)."
       - "Waiting does not diagnose a non-secretory clone."
-      - "Shows bone disease, not clonality."
-      - "A prognostic marker, not diagnostic."
+      - "A skeletal survey shows bone disease but not clonality."
+      - "β2-microglobulin and albumin give prognosis, not diagnosis."
+    objective: "Non-secretory myeloma has no M component in serum or urine; the diagnosis is confirmed by finding the M protein inside plasma cells by immunoperoxidase or immunofluorescence."
     src: { page: 187, quote: "Identification of an M protein in the plasma cells by immunoperoxidase or immunofluorescence methods." }
     status: unverified
   - id: hem.L11.113
@@ -1100,10 +1113,11 @@ items:
     options: [Extramedullary plasmacytoma, Solitary plasmacytoma of bone, Non-secretory myeloma, Plasma cell leukaemia]
     answer: 0
     why:
-      - "Correct: soft-tissue plasma cell tumour, typically in the upper respiratory tract."
-      - "That one sits in bone (spine or long bones)."
-      - "Non-secretory myeloma is systemic marrow disease."
-      - "PCL needs > 20% plasma cells in the blood."
+      - "Correct. A nasal mass of monoclonal plasma cells with no M protein, normal bones and no organ damage is extramedullary plasmacytoma (p188)."
+      - "Solitary plasmacytoma of bone arises in bone, usually the spine or long bones."
+      - "Non-secretory myeloma is a systemic marrow disease."
+      - "Plasma cell leukaemia needs over 20% plasma cells in the blood."
+    objective: "Extramedullary plasmacytoma is a soft-tissue plasma cell tumour, usually in the upper respiratory tract (nasal cavity, sinuses, nasopharynx, larynx), without systemic myeloma."
     src: { page: 188, quote: "The tumor is located in the upper respiratory tract especially in the nasal cavity and sinuses, nasopharynx, and larynx, in the gastrointestinal tract" }
     status: unverified
   - id: hem.L11.114
@@ -1117,10 +1131,11 @@ items:
       - Bisphosphonate and local radiotherapy
     answer: 0
     why:
-      - "Correct: MGUS; about 1% a year progress, so follow up."
+      - "Correct. An IgG M protein of 1.2 g/dL with 4% plasma cells and no damage is MGUS, which the book follows without treatment (p181)."
       - "VRd is for active myeloma."
       - "Chemotherapy is not indicated for MGUS."
-      - "No bone disease to treat."
+      - "There is no bone disease to treat."
+    objective: "MGUS (M protein <3 g/dL, <10% plasma cells, no end-organ damage) needs no treatment, only long-term follow-up, as about 1% progress each year."
     src: { page: 181, quote: "Typically asymptomatic\n  No abnormal physical findings (end-organ damage)\n  No treatment; long term follow-up" }
     status: unverified
   - id: hem.L11.115
@@ -1130,10 +1145,11 @@ items:
     options: ["Metastatic carcinoma such as hypernephroma", "Multiple myeloma with a single lesion", "Smoldering (asymptomatic) myeloma", "MGUS with a bone lesion"]
     answer: 0
     why:
-      - "Correct: lytic lesion without an M component suggests metastasis (e.g. hypernephroma)."
-      - "Myeloma usually has an M component (80% show a peak)."
-      - "Smoldering needs an M-protein ≥ 3 g/dL."
-      - "MGUS needs an M-protein."
+      - "Correct. The book lists metastatic carcinoma such as hypernephroma in the differential, with a lytic lesion and no M component (p182)."
+      - "Myeloma usually shows an M component; electrophoresis shows a peak in 80%."
+      - "Smouldering myeloma needs an M protein or marrow plasma cells, and no bone lesion."
+      - "MGUS by definition has an M protein and no bone lesions."
+    objective: "A lytic bone lesion without an M component in serum or urine suggests metastatic carcinoma, such as hypernephroma, rather than myeloma."
     src: { page: 182, quote: "Metastatic carcinoma, such as hypernephroma\n  No M component is found in the serum or urine\n  A lytic lesion is identified" }
     status: unverified
   # ---------- cases ----------
@@ -1147,20 +1163,40 @@ items:
         options: [Multiple myeloma, Metastatic prostate cancer, Primary hyperparathyroidism, Osteoporotic fracture]
         answer: 0
         why: "Bone pain, anaemia, renal impairment and hypercalcaemia with rouleaux and normal alkaline phosphatase (ALP) fit myeloma (CRAB)."
+        why_options:
+          - "Correct: bone pain, anaemia, renal impairment and hypercalcaemia with rouleaux and normal ALP fit myeloma."
+          - "Prostate metastases are osteoblastic and raise ALP."
+          - "Hyperparathyroidism does not cause anaemia, rouleaux or a very high ESR."
+          - "An osteoporotic fracture does not explain the anaemia, renal failure and calcium."
       - reveal: "Serum electrophoresis shows an IgG M-spike. Marrow: 35% clonal plasma cells. X-ray: punched-out lytic lesions in the skull."
         question: Does he meet the IMWG criteria for myeloma?
         options: ["Yes: > 10% clonal plasma cells plus CRAB features", "No: marrow clonal plasma cells must be ≥ 60% first", "No: he needs a whole-body MRI before any diagnosis", "No: with CRAB features this is still smoldering myeloma"]
         answer: 0
         why: "> 10% clonal plasma cells plus at least one myeloma-defining event (he has all four CRAB features). Smoldering myeloma by definition has no CRAB features."
+        why_options:
+          - "Correct: more than 10% clonal plasma cells plus CRAB features is myeloma."
+          - "The 60% figure is needed only without CRAB features."
+          - "MRI is needed only when lesions are not otherwise shown."
+          - "Smouldering myeloma has no CRAB features."
       - reveal: "β2-microglobulin 6.2 mg/L, LDH normal, FISH: t(11;14). Albumin 3.1 g/dL."
         question: R-ISS stage and mSMART risk?
         options: ["R-ISS II, standard risk", "R-ISS III, high risk", "R-ISS I, standard risk", "R-ISS III, standard risk"]
         answer: 0
         why: "β2-M ≥ 5.5 but no high lactate dehydrogenase (LDH) and no high-risk cytogenetics, so not III and not I: stage II. t(11;14) is standard risk."
+        why_options:
+          - "Correct: β2-M ≥5.5 without high LDH or high-risk cytogenetics is stage II; t(11;14) is standard risk."
+          - "Stage III needs a high LDH or high-risk cytogenetics."
+          - "Stage I needs β2-M below 3.5 and albumin ≥3.5 g/dL."
+          - "Stage III needs a high LDH or high-risk cytogenetics."
       - question: "His calcium is 11.8 mg/dL with dehydration. First step?"
         options: ["IV rehydration 3-6 L/day, then loop diuretic and IV bisphosphonate", "Oral calcium restriction only, with no IV fluid or bisphosphonate given", "Thiazide diuretic to increase urinary calcium loss, with oral fluids", "Immediate ASCT before the calcium is corrected, to treat the cause"]
         answer: 0
         why: "The book's order: rehydration (3-6 L/day IV), loop diuretics, IV pamidronate or zoledronate."
+        why_options:
+          - "Correct: rehydrate with 3–6 L/day IV, then loop diuretics and an IV bisphosphonate."
+          - "Calcium restriction alone does not correct hypercalcaemia."
+          - "Thiazides raise calcium."
+          - "Transplant comes later; the calcium must be corrected first."
     src: { page: 185, quote: "Hypercalcaemia: rehydration (3-6L/day IV), loop diuretics, IV bisphosphonate, (pamidronate or zoledronate)" }
     status: unverified
   - id: hem.L11.117
@@ -1173,15 +1209,30 @@ items:
         options: [POEMS syndrome, Multiple myeloma with amyloidosis, Plasma cell leukaemia, Waldenström macroglobulinaemia]
         answer: 0
         why: "Polyneuropathy, organomegaly, endocrinopathy, M protein and skin changes."
+        why_options:
+          - "Correct: polyneuropathy, organomegaly, endocrinopathy, M protein and skin changes are POEMS."
+          - "Myeloma would cause CRAB features, which are absent."
+          - "Plasma cell leukaemia needs plasma cells in the blood."
+          - "Waldenström is an IgM disease with hyperviscosity."
       - reveal: "Marrow shows 3% plasma cells. Skeletal survey shows a sclerotic lesion in the pelvis."
         question: How do you confirm it?
         options: ["Biopsy of the osteosclerotic lesion showing monoclonal plasma cells", "Repeat the marrow aspirate and trephine until clonal plasma cells exceed 10%", "Serum β2-microglobulin and albumin for the staging system alone", "Nerve conduction studies alone, without any tissue diagnosis"]
         answer: 0
         why: "POEMS marrow has < 5% plasma cells; diagnosis is monoclonal plasma cells at biopsy of an osteosclerotic lesion."
+        why_options:
+          - "Correct: POEMS is confirmed by monoclonal plasma cells in a biopsy of the osteosclerotic lesion."
+          - "POEMS marrow usually has fewer than 5% plasma cells."
+          - "Staging tests do not confirm the diagnosis."
+          - "Nerve studies show neuropathy but not the clone."
       - question: Which finding is unusual in POEMS?
         options: [Hypercalcaemia and renal insufficiency, Hyperpigmentation of the skin, Amenorrhoea or impotence (endocrinopathy), Lymphadenopathy and organomegaly]
         answer: 0
         why: "Low-level paraprotein: hypercalcaemia and renal insufficiency rarely occur."
+        why_options:
+          - "Correct: with a low-level paraprotein, hypercalcaemia and renal insufficiency are rare in POEMS."
+          - "Hyperpigmentation is a typical skin change."
+          - "Endocrinopathy is part of the syndrome."
+          - "Lymphadenopathy and organomegaly are typical."
     src: { page: 187, quote: "Identification of monoclonal plasma cells obtained at biopsy of an osteosclerotic lesion." }
     status: unverified
   - id: hem.L11.118
@@ -1194,15 +1245,30 @@ items:
         options: ["Marrow examination and skeletal imaging to look for plasma cell % and end-organ damage", "Start VRd (bortezomib, lenalidomide, dexamethasone) now, before the paraprotein rises further", "Reassure her and arrange no follow-up at all, since she has no symptoms or bone pain", "Plasmapheresis to remove the paraprotein and bring the total protein back to normal"]
         answer: 0
         why: "International Myeloma Working Group (IMWG) classification needs the M-protein, marrow plasma cell % and myeloma-defining events."
+        why_options:
+          - "Correct: IMWG classification needs the marrow plasma cell percentage and a search for end-organ damage."
+          - "Treatment is not given before classification."
+          - "A paraprotein needs classification and follow-up."
+          - "Plasmapheresis is for acute hyperviscosity."
       - reveal: "Marrow: 6% clonal plasma cells. Skeletal survey normal."
         question: Diagnosis?
         options: [MGUS, Smoldering myeloma, Multiple myeloma, Solitary plasmacytoma]
         answer: 0
         why: "M-protein < 3 g/dL, plasma cells < 10%, no myeloma-defining events."
+        why_options:
+          - "Correct: M protein below 3 g/dL, plasma cells below 10% and no damage is MGUS."
+          - "Smouldering myeloma needs ≥3 g/dL or ≥10% plasma cells."
+          - "Myeloma needs a myeloma-defining event."
+          - "Solitary plasmacytoma needs a single tumour."
       - question: What does she need?
         options: ["No treatment; long-term follow-up (about 1% a year progress)", "Lenalidomide maintenance for two years to delay progression to myeloma", "Radiotherapy to the marrow to clear the plasma cell clone", "Erythropoietin injections to prevent anaemia from developing"]
         answer: 0
         why: "Monoclonal gammopathy of undetermined significance (MGUS): no treatment, long-term follow-up; risk of progression to multiple myeloma (MM), Waldenström macroglobulinaemia (WM) or light-chain amyloidosis (AL) about 1% per year."
+        why_options:
+          - "Correct: MGUS needs no treatment and long-term follow-up, as about 1% progress each year."
+          - "Maintenance is for treated myeloma."
+          - "Radiotherapy is for plasmacytoma or painful bone lesions."
+          - "She is not anaemic."
     src: { page: 181, quote: "1% progress to MM, WM, AL or other lymphoproliferative disorder per annum." }
     status: unverified
   # ---------- book questions (essays) ----------
@@ -1272,7 +1338,7 @@ items:
       - "It excludes myeloma, which always has a serum band"
       - "IgD myeloma, the commonest class"
       - "MGUS, since there is no serum paraprotein"
-      - "IgG myeloma, which only shows light chains in urine"
+      - "IgG myeloma, which shows its light chains only in the urine"
     answer: 0
     why:
       - "Correct. The book says the paraprotein may be accompanied by urinary light chains (Bence Jones protein, kappa or lambda), and in about 20% there is no paraprotein in the serum, only light chains in the urine (p177)."
@@ -1288,8 +1354,8 @@ items:
     topic: supportive
     stem: "A 70-year-old with myeloma is confused and dehydrated; calcium is 3.6 mmol/L. What is the book's treatment order for his hypercalcaemia?"
     options:
-      - "IV rehydration 3–6 L/day, then loop diuretics and an IV bisphosphonate"
-      - "A thiazide diuretic, then oral bisphosphonate"
+      - "IV fluids 3–6 L/day, then loop diuretic and IV bisphosphonate"
+      - "A thiazide diuretic first, then an oral bisphosphonate once she drinks"
       - "Fluid restriction to 1 L/day with oral calcium"
       - "IV bisphosphonate alone with no fluids"
       - "Local radiotherapy 8–20 Gy to the spine"
@@ -1323,3 +1389,17 @@ items:
     objective: "In myeloma with Bence Jones proteinuria, keep a high urine output of about 3 L/day to prevent renal failure; plasmapheresis is for acute renal failure and dialysis for symptomatic azotaemia."
     src: { page: 184, quote: "High urine output (3 L/day) to prevent renal failure in patients with Bence Jones proteinuria." }
     status: unverified
+  - id: hem.L11.126
+    kind: calc
+    topic: prognosis
+    calculator: r_iss
+    stem: "A 71-year-old man with newly diagnosed symptomatic multiple myeloma has β2-microglobulin 6.1 mg/L, albumin 3.0 g/dL and a raised LDH. FISH shows no high-risk abnormality."
+    inputs: { beta2m_mg_l: 6.1, albumin_g_dl: 3.0, ldh_high: true, high_risk_cytogenetics: false }
+    expect: r_iss.3
+    interpret: "ISS III (β2-microglobulin ≥ 5.5 mg/L) with a high LDH: R-ISS stage III, high risk (5-year overall survival about 40%). Treat with induction and autologous transplant if eligible, with supportive care (p183–184)."
+    src: { page: 183, quote: "Revised ISS Staging System" }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book's slide prints the R-ISS with \"=\" for the cut-offs and β2-microglobulin in mg/dL. R-ISS: stage I = ISS I (β2M < 3.5 mg/L and albumin ≥ 3.5 g/dL) with normal LDH and standard-risk FISH; stage III = ISS III (β2M ≥ 5.5 mg/L) with high LDH or high-risk FISH [del(17p), t(4;14), t(14;16)]; stage II = the rest. The R2-ISS (2022) adds 1q gain."
+      ref: "Palumbo et al., J Clin Oncol 2015; D'Agostino et al., J Clin Oncol 2022"

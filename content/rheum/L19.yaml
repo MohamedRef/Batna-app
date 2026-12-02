@@ -1425,3 +1425,28 @@ items:
     objective: "SLE is driven by increased apoptosis with defective clearance of apoptotic material, which exposes nuclear antigens."
     src: { page: 314, quote: "Increased apoptosis and defective clearance of apoptotic material are characteristic of the mouse-model of lupus and human SLE." }
     status: unverified
+  - id: rheum.L19.114
+    kind: calc
+    topic: criteria
+    calculator: sle_acr_1997
+    stem: "A 22-year-old woman has a malar rash that worsens in the sun, painful swollen wrists and knees, and a platelet count of 70 × 10⁹/L. ANA and anti-dsDNA are positive."
+    inputs: { malar_rash: true, photosensitivity: true, arthritis: true, haematological: true, immunological: true, ana: true }
+    expect: sle_acr_1997.met
+    interpret: "6 of the 11 ACR 1997 criteria (malar rash, photosensitivity, arthritis, haematological, immunological, ANA), which is 4 or more: classified as SLE (p322). Next measure activity and screen the kidneys (urine protein and sediment)."
+    src: { page: 322, quote: "Classification criteria for diagnosis of SLE (>4 of 11)\nMalar rash.\nDiscoid rash.\nPhotosensitivity.\nOral ulcers.\nArthritis.\nSerositis.\nRenal disorder.\n  Proteinuria > 0.5g.\n  Cells &/or casts.\nNeurological disorder.\n  Seizure or psychosis.\nHaematologic disorder.\n  Haemolytic anaemia.\n  Leukopenia, lymphopenia.\n  Thrombocytopenia.\nImmunological disorder.\n  Anti-DNA, anti-Sm.\n  Anti-cardiolipin.\nANA positivity." }
+    status: unverified
+    tags: [numbers]
+  - id: rheum.L19.115
+    kind: calc
+    topic: nonrenal
+    calculator: sledai_2k
+    stem: "A 29-year-old woman with SLE has, over the last 10 days, arthritis of both wrists and knees and a new inflammatory malar rash. C3 is low and anti-dsDNA has risen. Urine, blood count and neurology are normal."
+    inputs: { arthritis: true, rash: true, low_complement: true, anti_dsdna: true }
+    expect: sledai_2k.moderate
+    interpret: "SLEDAI-2K 10 (arthritis 4, rash 2, low complement 2, anti-dsDNA 2): 7–12 is moderate disease by the book's grading (p324). Treat with glucocorticoids plus methotrexate, azathioprine or mycophenolate on top of hydroxychloroquine."
+    src: { page: 324, quote: "*Mild disease: constitutional symptoms; mild arthritis; rash ≤9% body surface area; PLT 50–100 × 109/L; SLEDAI ≤6; BILAG C or ≤1 BILAG B manifestation.\n*Moderate disease: moderate-severe arthritis 'RA-like'; rash 9%-18% BSA; PLTs 20-50×109/L; serositis; SLEDAI 7–12; ≥2 BILAG B manifestations.\n*Severe disease: major organ threatening disease (cerebritis, myelitis, pneumonitis, mesenteric vasculitis); thrombocytopenia with PLTs <20 × 109/L;TTP-like disease or acute hemophagocytic syndrome; rash>18% BSA; SLEDAI >12; ≥1 BILAG A manifestations." }
+    status: unverified
+    tags: [numbers]
+    update:
+      text: "The book grades severity by the SLEDAI (≤ 6 mild, 7–12 moderate, > 12 severe) but does not print the item weights; they are from SLEDAI-2K (8 for CNS and vasculitis items, 4 for arthritis, myositis and renal items, 2 for rash, mucosal, serosal and serology items, 1 for fever and cytopenias)."
+      ref: "Gladman et al., J Rheumatol 2002"

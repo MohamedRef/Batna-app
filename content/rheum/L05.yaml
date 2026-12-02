@@ -64,11 +64,20 @@ items:
       - "Hypersensitivity; the antigen is an allergen"
     answer: 0
     why:
-      - "Correct. When lymphocytes are functionally inactivated or killed the result is tolerance, and antigens that induce it are tolerogenic (p78). Self antigens are normally tolerogenic."
-      - "Activation followed by an immune response is the outcome with immunogenic antigens such as microbes (p78)."
-      - "In ignorance the lymphocytes do not react in any way (p78); they are neither activated nor inactivated."
-      - "Hypersensitivity is a harmful immune response (L03), the opposite of inactivation."
-    objective: "Inactivation or killing of lymphocytes by an antigen is tolerance, and such antigens are tolerogenic."
+      - "Correct. When lymphocytes that meet an antigen are functionally inactivated or killed, the result is tolerance, and antigens that induce it are called tolerogenic (p78). Self antigens are normally tolerogenic or ignored."
+      - "Activation leads to an immune response, and antigens that cause it are immunogenic (p78). It would be the answer for lymphocytes meeting a microbe, which is normally immunogenic."
+      - "In ignorance the lymphocytes do not react in any way and simply ignore the antigen (p78). It would be the answer if the cells were neither activated nor inactivated."
+      - "Hypersensitivity is an exaggerated immune response that damages tissue (p52), the opposite of inactivation. It would be the answer for an allergen provoking an IgE response."
+    explanation:
+      - "When lymphocytes meet the antigen their receptors recognise, the book gives **three possible outcomes** (p78):"
+      - table:
+          columns: ["Outcome", "What happens to the lymphocytes", "Antigen is called"]
+          rows:
+            - ["Activation", "Activated, immune response follows", "Immunogenic (normally microbes)"]
+            - ["**Tolerance**", "**Functionally inactivated or killed**", "**Tolerogenic** (normally self antigens)"]
+            - ["Ignorance", "No reaction of any kind", "Ignored"]
+      - "Self antigens normally induce tolerance or are ignored; autoimmunity is what happens when this fails (p78–79)."
+    objective: "Inactivation or killing of lymphocytes by an antigen is tolerance, and antigens that induce it are tolerogenic; antigens that activate them are immunogenic."
     src: { page: 78, quote: "Tolerance: The lymphocytes may be functionally inactivated or killed resulting in tolerance; antigens that induce tolerance are said to be tolerogenic" }
     status: unverified
   - id: rheum.L05.006
@@ -105,11 +114,13 @@ items:
       - "Raising antibody titres after vaccination"
     answer: 0
     why:
-      - "Correct. The book says tolerance strategies are being tested to treat allergic and autoimmune diseases and to prevent rejection of organ transplants (p78): all three are unwanted immune responses."
-      - "Cancer vaccines aim to break tolerance to tumour antigens, the opposite goal."
-      - "Clearing a viral infection needs an immune response, not tolerance."
-      - "Vaccination aims for a strong immunogenic response, the opposite of tolerance."
-    objective: "Inducing tolerance is being tested for allergy, autoimmunity and transplant rejection, where the immune response itself is the problem."
+      - "Correct. The book says strategies for inducing tolerance are being tested to treat allergic and autoimmune diseases and to prevent the rejection of organ transplants (p78). In each, the immune response itself is the problem, so switching it off specifically is the goal."
+      - "Cancer vaccines aim to break tolerance to tumour antigens and provoke a stronger response, the opposite goal. Tolerance induction would help the tumour."
+      - "Clearing an acute viral infection needs an immunogenic response; microbes are normally immunogenic (p78). Inducing tolerance would let the virus persist."
+      - "Vaccination aims for a strong immunogenic response with high antibody titres. Inducing tolerance to the vaccine antigen would defeat its purpose."
+    explanation:
+      - "Tolerance is **specific unresponsiveness to an antigen induced by exposing lymphocytes to that antigen** (p82). The book explains why it matters (p78): self antigens normally induce it, and if we learn how to induce tolerance to a particular antigen we can **prevent or control unwanted immune reactions**. The three targets it names are **allergic disease, autoimmune disease and transplant rejection** (p78), all conditions where a specific response must be switched off without suppressing the whole immune system."
+    objective: "Inducing antigen-specific tolerance is being tested to treat allergy and autoimmunity and to prevent transplant rejection, where the immune response itself is the problem."
     src: { page: 78, quote: "Strategies for inducing tolerance are being tested to treat allergic and autoimmune diseases and to prevent the rejection of organ transplantation." }
     status: unverified
   # ---------- p79: principles ----------
@@ -208,12 +219,14 @@ items:
     options: [Negative selection, Anergy, Activation-induced cell death, Suppression by regulatory T cells, Ignorance]
     answer: 1
     why:
-      - "Negative selection is central tolerance in the thymus and the cell dies by apoptosis (p79); it would be the answer for an immature T cell there."
-      - "Correct. Anergy is the functional inactivation of T cells that recognise antigen without adequate levels of costimulators (p79). The cell survives but can no longer respond, which is exactly what happened in the lymph node."
-      - "Activation-induced cell death eliminates the cell (p80); it would be the answer if repeated activation had killed it."
-      - "Treg suppression acts on the cell from outside (p80); it would be the answer if another T cell were holding it back."
-      - "In ignorance the lymphocyte does not react at all (p78); here it reacted and was switched off."
-    objective: "Anergy is functional inactivation of a T cell that recognises antigen without adequate costimulation."
+      - "Negative selection is the principal mechanism of central tolerance: immature T cells that recognise self antigen with high avidity in the thymus die by apoptosis (p79). It would be the answer for an immature thymocyte, not a mature T cell in a lymph node that survives."
+      - "Correct. Anergy is the functional inactivation of T lymphocytes that recognise antigen without adequate levels of the costimulators needed for activation (p79). The APC lacks B7, so the T cell gets signal 1 without signal 2 and survives but cannot respond."
+      - "Activation-induced cell death eliminates the self-reactive T cell by apoptosis after repeated activation (p80). It would be the answer if the cell had died, but here it survives."
+      - "Regulatory T cells suppress other self-reactive lymphocytes from outside (p80). It would be the answer if another T cell were holding this one back, not a missing costimulator."
+      - "In ignorance the lymphocyte does not react at all (p78). Here the T cell did recognise the peptide and was switched off, which is anergy."
+    explanation:
+      - "T-cell activation needs **two signals**: antigen recognised by the TCR, and **costimulators** (such as B7 on the antigen-presenting cell). Recognition **without adequate costimulation** does not activate the cell; it makes it **anergic**, functionally inactivated but alive (p79). Self antigens on resting tissue cells come without costimulators, so this is a key **peripheral** tolerance mechanism. The book's three peripheral outcomes are anergy (alive, unresponsive), deletion by activation-induced cell death (dead) and suppression by regulatory T cells (held back) (p79–80)."
+    objective: "Anergy is functional inactivation of a mature T cell that recognises antigen without adequate costimulation: the cell survives but can no longer respond."
     src: { page: 79, quote: "Anergy is the functional inactivation of T lymphocytes that occurs when these cells recognize antigens with out adequate levels of the co stimulators that are needed for T cell activation." }
     status: unverified
   - id: rheum.L05.020
@@ -228,12 +241,20 @@ items:
       - Peripheral ignorance (no response)
     answer: 2
     why:
-      - "Anergy inactivates the cell without killing it (p79); it would be the answer if the cell survived unresponsive."
-      - "Changing receptor specificity is a central B-cell mechanism in the bone marrow (p80)."
-      - "Correct. Repeated activation of mature T cells by self antigens triggers apoptosis that deletes the self-reactive cell, which the book calls activation-induced cell death (p80). It is a peripheral mechanism acting on mature cells."
-      - "Negative selection happens to immature T cells in the thymus (p79), not mature cells in the periphery."
-      - "Ignorance means the lymphocyte does not react at all (p78)."
-    objective: "Deletion of mature self-reactive T cells after repeated activation is activation-induced cell death."
+      - "Anergy inactivates the T cell without killing it, after recognition without costimulators (p79). It would be the answer if the cell survived unresponsive."
+      - "Changing receptor specificity is a central B-cell mechanism in the bone marrow (p80). It does not apply to mature T cells in the periphery."
+      - "Correct. Repeated activation of mature T cells by self antigens, or recognition without second signals, triggers apoptosis that eliminates (deletes) the self-reactive cells; the book calls this activation-induced cell death (p80). It is a peripheral mechanism acting on mature cells."
+      - "Negative selection deletes immature T cells in the thymus during central tolerance (p79), not mature T cells in the periphery. It would be the answer for a thymocyte that binds self antigen strongly."
+      - "Ignorance means the lymphocyte does not react at all (p78). Here the cell was repeatedly activated and then died."
+    explanation:
+      - "Two processes kill self-reactive T cells by apoptosis, and they differ by **site and maturity**:"
+      - table:
+          columns: ["Process", "Cell", "Site", "Trigger"]
+          rows:
+            - ["Negative selection (central)", "Immature T cell", "Thymus", "High-avidity recognition of self antigen (p79)"]
+            - ["**Activation-induced cell death (peripheral deletion)**", "**Mature T cell**", "**Peripheral tissues**", "**Repeated activation by self antigen** or recognition without second signals (p80)"]
+      - "The stem's 'mature' T cell and 'repeated stimulation' point to activation-induced cell death."
+    objective: "Apoptotic deletion of mature self-reactive T cells after repeated activation by self antigen is activation-induced cell death, a peripheral tolerance mechanism."
     src: { page: 80, quote: "Deletion Repeated activation of mature T lymphocytes by self antigens or recognition of self antigens without second signals, triggers pathways of apoptosis that result in elimination (deletion) of the self reactive lymphocytes, this process is called activation-induced cell death." }
     status: unverified
   # ---------- p80: B-cell tolerance ----------
@@ -271,12 +292,20 @@ items:
     options: [Become a regulatory cell, Change its receptor specificity, Undergo class switching, Migrate to the thymus, Become anergic in the marrow only]
     answer: 1
     why:
-      - "Regulatory cells in this lecture are T cells (p80); it would be the answer for a self-reactive T cell."
-      - "Correct. An immature B cell that interacts strongly with self antigen in the bone marrow is either killed (negative selection) or changes its receptor specificity (p80). Changing the receptor lets it survive without self-reactivity."
-      - "Class switching is a helper-T-dependent response event, not a tolerance mechanism in the lecture."
-      - "B cells mature in the bone marrow; the thymus is the site of central T-cell tolerance (p79)."
-      - "The book places B-cell anergy in peripheral lymphoid tissues (p80), not in the marrow."
-    objective: "Central B-cell tolerance: immature self-reactive B cells are killed or change their receptor specificity."
+      - "Regulatory cells in this lecture are T cells: some self-reactive T lymphocytes develop into regulatory cells that suppress others (p80). It would be the answer for a self-reactive T cell, not a B cell in the marrow."
+      - "Correct. When immature B lymphocytes interact strongly with self antigens in the bone marrow, they are either killed (negative selection) or change their receptor specificity (p80). A new receptor that no longer binds self lets the cell survive safely."
+      - "Class switching changes the antibody's heavy-chain class during a helper T-cell-driven response, not its specificity, and it is not a tolerance mechanism in the lecture. It would not remove self-reactivity."
+      - "B cells mature in the bone marrow; the thymus is the site of central T-cell tolerance (p79). It would be the answer for where immature T cells are tested against self."
+      - "The book places B-cell anergy in peripheral lymphoid tissues, for mature B cells meeting high concentrations of self antigen (p80). Immature B cells in the marrow are killed or change their receptor."
+    explanation:
+      - "The book's B-cell tolerance has a central and a peripheral arm (p80):"
+      - table:
+          columns: ["Arm", "Cell and site", "Outcome"]
+          rows:
+            - ["**Central**", "**Immature B cell in the bone marrow** binding self antigen strongly", "**Killed (negative selection) or changes receptor specificity**"]
+            - ["Peripheral", "Mature B cell meeting high concentrations of self antigen in peripheral lymphoid tissue", "Becomes anergic"]
+      - "Changing receptor specificity (receptor editing) is unique to the developing B cell: it re-arranges its receptor genes so that the new receptor no longer recognises self, then survives."
+    objective: "Central B-cell tolerance: immature B cells that bind self antigen strongly in the bone marrow are either killed or change their receptor specificity."
     src: { page: 80, quote: "When immature B lymphocytes interact strongly with self antigens in the bone marrow, the B cells are either killed (negative selection) or they change receptor specificity." }
     status: unverified
   # ---------- p80-81: genetics ----------
@@ -356,10 +385,12 @@ items:
       - "Immune-complex drug reactions"
     answer: 0
     why:
-      - "Correct. The book states that the strongest HLA associations are with T-cell-mediated autoimmune diseases (p82). HLA molecules present peptides to T cells, so the link makes sense."
-      - "Antibody-mediated diseases also have HLA links, but the book names T-cell-mediated disease as strongest."
-      - "Complement deficiencies are inherited defects of complement genes, not HLA associations."
-      - "Drug immune-complex reactions are not described in the book as HLA-linked."
+      - "Correct. The book's take-home message is that many genes contribute to autoimmunity, and the strongest associations are between HLA genes and various T-cell-mediated autoimmune diseases (p82). HLA (MHC) molecules present peptides to T cells, so the allele shapes which self peptides T cells see."
+      - "Antibody-mediated diseases can have HLA links too, but the book names T-cell-mediated autoimmune disease as the strongest association (p82). It would be the answer only if the question asked about any HLA link."
+      - "Complement deficiencies are inherited defects in complement genes, not HLA disease associations. They would be the answer for a question about inherited complement loss predisposing to infection or lupus."
+      - "Immune-complex drug reactions are not described in the lecture as HLA-linked. They would belong to type III hypersensitivity (L03), not to the genetics of autoimmunity."
+    explanation:
+      - "Of the many susceptibility genes, **MHC (HLA) genes are the most important** (p80), and the book states that **the strongest associations are between HLA genes and T-cell-mediated autoimmune diseases** (p82). The reason is functional: HLA molecules hold the peptides that T cells recognise, so a particular allele can present a self peptide in a way that escapes tolerance. The increased incidence of a disease in carriers of an allele is called the **relative risk** (p81)."
     objective: "HLA associations are strongest in T-cell-mediated autoimmune diseases, because HLA molecules present antigen to T cells."
     src: { page: 82, quote: "Many genes contribute to the development of autoimmunity. The strongest associations are between HLA genes and various T cell mediated autoimmune diseases." }
     status: unverified
@@ -374,11 +405,21 @@ items:
       - Pemphigus vulgaris
     answer: 2
     why:
-      - "Rheumatoid arthritis has a relative risk of 4 in the table (p81)."
-      - "IDDM with DR3/DR4 has a relative risk of 25 (p81), high but not the highest."
-      - "Correct. In the lecture's HLA table, ankylosing spondylitis with HLA-B27 has a relative risk of 90 (p81), far above the others. Relative risk is the higher incidence in carriers of the allele than in people lacking it."
-      - "Pemphigus vulgaris with DR4 has a relative risk of 14 (p81)."
-    objective: "Ankylosing spondylitis with HLA-B27 has the highest relative risk (90) in the lecture's HLA table."
+      - "Rheumatoid arthritis has a relative risk of 4 in the lecture's table (p81), the lowest of the four. It would never be the answer for the highest relative risk."
+      - "IDDM with DR3/DR4 has a relative risk of 25 (p81), high but well below ankylosing spondylitis. It would be the answer for the second highest."
+      - "Correct. In the lecture's HLA table, ankylosing spondylitis with HLA-B27 has a relative risk of 90 (p81), far above the others. Relative risk is how much more often the disease occurs in carriers of the allele than in people lacking it."
+      - "Pemphigus vulgaris with DR4 has a relative risk of 14 (p81). It would be the answer for the third highest."
+    explanation:
+      - "**Relative risk of HLA disease association** is the increased incidence of a disease in people who inherit a particular HLA allele compared with people lacking it (p81). The lecture's table:"
+      - table:
+          columns: ["Disease", "HLA allele", "Relative risk (p81)"]
+          rows:
+            - ["**Ankylosing spondylitis**", "**B27**", "**90**"]
+            - ["IDDM (type 1 diabetes)", "DR3/DR4", "25"]
+            - ["Pemphigus vulgaris", "DR4", "14"]
+            - ["Rheumatoid arthritis", "An HLA-DR allele", "4"]
+      - "B27 is a class I allele, yet it gives by far the strongest association, which is why HLA-B27 testing is used when ankylosing spondylitis is suspected."
+    objective: "Ankylosing spondylitis with HLA-B27 has the highest relative risk (90) in the lecture's HLA table, ahead of IDDM (25), pemphigus vulgaris (14) and RA (4)."
     src: { page: 81, quote: "Relative risk of developing Ankylosing B27 90 autoimmune disease in spondylitis individuals who inherit Rheumatoid particular HLA allele(s) arthritis DR2 4 compared to individuals IDDM DR3/DR4 25 lacking these alleles DR4 14 Pemphigus vulgaris" }
     status: unverified
   # ---------- p81-82: infections and summary ----------
@@ -418,12 +459,14 @@ items:
       - "Activation-induced cell death of T cells"
     answer: 0
     why:
-      - "Correct. Eye and testis antigens are normally sequestered from the immune system; injury releases them and can initiate an autoimmune reaction against the tissue (p81). The injury exposed eye antigens, and the response then attacked the other eye."
-      - "HLA-B27 is the ankylosing spondylitis allele (p81); it would be the answer for inflammatory back pain."
-      - "Central tolerance never saw these hidden antigens; the trigger is their release, not a marrow failure."
-      - "Ignorance means no response at all (p78), the opposite of what happened."
-      - "Activation-induced cell death removes self-reactive T cells (p80); it protects against autoimmunity."
-    objective: "Injury can release normally sequestered antigens (eye, testis) and trigger autoimmunity."
+      - "Correct. Eye and testis antigens are normally sequestered and not seen by the immune system; injury that releases them may initiate an autoimmune reaction against the tissue (p81). The penetrating injury exposed eye antigens, and the response then attacked the uninjured eye too (sympathetic ophthalmia)."
+      - "HLA-B27 is the ankylosing spondylitis allele (p81), also linked to anterior uveitis, but it does not explain inflammation that follows injury to the other eye. It would be the answer for inflammatory back pain with recurrent uveitis."
+      - "Central tolerance never met these hidden antigens, because they are sequestered (p81); the trigger is their release by injury, not a failure in the marrow. Central B-cell failure would not explain the timing after trauma."
+      - "Ignorance means lymphocytes do not react at all (p78), the opposite of what happened. Sequestration normally keeps the eye antigens 'ignored'; injury ended that."
+      - "Activation-induced cell death removes self-reactive T cells (p80) and so protects against autoimmunity. It cannot cause the inflammation."
+    explanation:
+      - "Tolerance is learned only to antigens the lymphocytes meet. **Sequestered antigens** in the **eye and testis** are normally hidden from the immune system, so no tolerance to them is built (p81). When injury (or infection) **releases** them, they are seen as foreign and an autoimmune response begins (p81). Because the uninjured eye carries the same antigens, it is attacked too, weeks later, the time needed to mount the response. The book's other infection-related routes are activating self-reactive lymphocytes, aberrant costimulator expression and cross-reactions between microbial and self antigens (p81–82)."
+    objective: "Injury or infection can release normally sequestered antigens (eye, testis) to which no tolerance exists, triggering autoimmunity against the tissue."
     src: { page: 81, quote: "Infections may also injure tissues and release antigens that are normally sequestrated from the immune system. Example of some sequestrated antigens (eye & testis) are normally not seen by the immune system, release of these antigens may initiate an autoimmune reaction against the tissue.\n  Take home message." }
     status: unverified
   - id: rheum.L05.036

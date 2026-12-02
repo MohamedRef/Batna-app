@@ -1075,8 +1075,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows that page's lesson pictures (up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-img` in `hover.js`; Mohamed).
 - 2026-12-02. Calculator review fixes (critique round 2026-12-01, `calc.md`): secondary peritonitis needs 2 of Runyon's 3 criteria (or polymicrobial / PMN > 5,000); CHA₂DS₂-VASc rebuilt around stroke risk (Friberg 2012 annual rates, ESC 2020 bands, CHA₂DS₂-VA note, the book's forced-high recent stroke/valvular items, endoscopy reading as a note, Blood area); MELD 3-month mortality and MELD 3.0 note; FIB-4 uses 2.0 at 65 or over and flags under 35; BCLC single nodule > 5 cm is stage A; notes for APRI, BISAP, Baveno VII, SOS EBMT 2016, King's pH and Bernal lactate, Hillier sodium, GBS ≥ 7; µmol/L hints; new `modified_marshall`, `lille`, `r_iss`, `dipss`, `asdas_crp`, `basdai`, `sledai_2k`, `kfre`, `kt_v_pd` (111 calculators); every band has a DD, enforced by tests.
-
 - 2026-12-02. Curriculum critic round 2026-12-01 fixed across all courses (§ 11): updates for book errors, off-book exam topics flagged, calculator fixes + 8 new calculators + a practice item per calculator, every MCQ and case step explained UWorld style.
 - 2026-12-01. MCQ explanations are UWorld style: the right answer ✓ and his pick ✗ with every option's why line, the new `objective` («الهدف التعليمي»), and after a miss «اللي ورا الغلطة» (ported from Steps); case steps take `why_options`; both reach the Anki back. The why list and objective come from study-libs `study_ui` (§ 10 UWorld-style explanations).
 - 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens (review finding on #1495).

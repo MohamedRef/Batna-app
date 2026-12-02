@@ -2,7 +2,7 @@
 //! original UTF-8 text so bold, highlighted and bidirectional runs survive.
 use crate::content::Library;
 use crate::i18n::book as tx;
-use batna_core::lesson::Span;
+use batna_core::lesson::{Span, StepBody};
 use dioxus::prelude::*;
 use regex::Regex;
 use std::{collections::BTreeSet, ops::Range, sync::OnceLock};
@@ -19,6 +19,21 @@ fn reference_pattern() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"(?i)\b(?:(?:ال)?صفحات|(?:ال)?صفحة|ص|(?:ال)?سلايد(?:ات)?|slides?|pages?|pp?\.)[ \t]*([0-9٠-٩۰-۹]+)(?:\s*[-–—]\s*([0-9٠-٩۰-۹]+))?\b").unwrap())
 }
+
+/// A word for a picture (شكل، صورة، رسمة، figure) just before a citation:
+/// "بص على شكل ص 5" points at the page's figure, not only its text.
+fn figure_word() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)(?:شكل|أشكال|اشكال|صور[ةه]?|رسم[ةه]?|figures?|fig\.?|diagrams?|pictures?|images?)\W*$",
+        )
+        .unwrap()
+    })
+}
+
+/// The most pictures one citation shows.
+const MAX_FIGURES: usize = 3;
 
 fn number(s: &str) -> Option<u32> {
     s.chars().try_fold(0u32, |n, c| {
@@ -46,6 +61,43 @@ fn slice(spans: &[Span], range: Range<usize>) -> Vec<Span> {
 }
 
 impl Source {
+    /// The lesson pictures on pages `lo..=hi` (as `data:` URLs), when the
+    /// words just before the citation name a figure. Held back with the
+    /// quote while the answer is still hidden.
+    fn figures(&self, lo: u32, hi: u32, preceding: &[Span]) -> Vec<String> {
+        if self.held.is_some_and(|held| held()) {
+            return Vec::new();
+        }
+        let before: String = preceding.iter().map(|s| s.text.as_str()).collect();
+        let tail: String = {
+            let chars: Vec<char> = before.chars().collect();
+            chars[chars.len().saturating_sub(24)..].iter().collect()
+        };
+        if !figure_word().is_match(tail.trim_end()) {
+            return Vec::new();
+        }
+        let lib = Library::get();
+        let scope = crate::pagesheet::scope(lib, &self.id);
+        let mut seen = BTreeSet::new();
+        let mut out = Vec::new();
+        for (id, file) in &lib.lessons {
+            if !crate::pagesheet::in_scope(lib, &scope, id) {
+                continue;
+            }
+            for step in file.lessons.iter().flat_map(|l| &l.steps) {
+                if let StepBody::Figure { image: Some(p), .. } = &step.body
+                    && step.page.is_some_and(|n| (lo..=hi).contains(&n))
+                    && !p.data.is_empty()
+                    && seen.insert(p.file.as_str())
+                    && out.len() < MAX_FIGURES
+                {
+                    out.push(p.data.clone());
+                }
+            }
+        }
+        out
+    }
+
     fn excerpt(&self, lo: u32, hi: u32, preceding: &[Span]) -> String {
         let lib = Library::get();
         if self.held.is_some_and(|held| held()) {
@@ -124,15 +176,16 @@ pub(super) fn line(spans: Vec<Span>, source: Option<&Source>, button: bool) -> E
         }
         let before = slice(&spans, end..matched.start());
         let hint = source.excerpt(lo, hi, &before);
+        let pictures = source.figures(lo, hi, &before).join(" ");
         parts.push(super::text::runs(before));
         let label = matched.as_str();
         parts.push(if button {
             rsx! { button { class: "inline-ref", r#type: "button", "data-inline-hint": "true", "data-peek": hint.clone(),
-                aria_label: "{label}", "aria-description": hint, bdi { "{label}" } } }
+                "data-peek-img": pictures, aria_label: "{label}", "aria-description": hint, bdi { "{label}" } } }
         } else {
             // A Line is also used inside answer buttons. Keep its text valid
             // inside a control and let the enclosing button handle activation.
-            rsx! { span { class: "inline-ref", "data-peek": hint, bdi { "{label}" } } }
+            rsx! { span { class: "inline-ref", "data-peek": hint, "data-peek-img": pictures, bdi { "{label}" } } }
         });
         end = matched.end();
     }
@@ -173,5 +226,16 @@ mod tests {
         );
         assert!(!excerpt.contains(tx::INLINE_PAGE_PASSAGES) && !excerpt.contains("unrelated step quote"));
         assert_eq!(context.excerpt(u32::MAX, u32::MAX, &[]), tx::NO_INLINE_QUOTE);
+    }
+
+    #[test]
+    fn a_figure_citation_brings_the_page_pictures() {
+        let context = Source { id: "hem.L01.lesson2".into(), page: Some(7), quote: None, held: None };
+        let named = batna_core::lesson::spans("ليه مباشرة في الـ sinusoids؟ بص على شكل ");
+        let pictures = context.figures(5, 5, &named);
+        assert_eq!(pictures.len(), 1, "the marrow stroma figure on p5");
+        assert!(pictures[0].starts_with("data:image/"));
+        // A plain page citation stays text only.
+        assert!(context.figures(5, 5, &batna_core::lesson::spans("زي ما في ")).is_empty());
     }
 }

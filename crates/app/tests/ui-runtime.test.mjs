@@ -298,6 +298,19 @@ function hoverHarness() {
   };
 }
 
+test('a citation that names a figure shows its pictures above the words', () => {
+  const h = hoverHarness();
+  h.chip.dataset.peekImg = 'data:image/webp;base64,AAA data:image/webp;base64,BBB javascript:x';
+  h.tapChip();
+  const pics = h.card.children.filter((c) => c.className === 'peek-img');
+  assert.deepEqual(pics.map((p) => p.src), ['data:image/webp;base64,AAA', 'data:image/webp;base64,BBB']);
+  assert.equal(h.card.children[2].className, 'peek-text', 'the words follow the pictures');
+  h.fire('pointerdown', { target: h.outside, pointerType: 'touch' });
+  delete h.chip.dataset.peekImg;
+  h.tapChip();
+  assert.equal(h.card.children[0].className, 'peek-text', 'a plain citation has no picture');
+});
+
 test('a book quote stays open while a finger scrolls it, then closes a little after', () => {
   const h = hoverHarness();
   h.tapChip();

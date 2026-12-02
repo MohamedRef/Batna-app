@@ -140,7 +140,26 @@ fn body_problems(body: &Body) -> Vec<String> {
                 }
             }
         },
-        Body::Mcq { stem, options, answer, why, .. } => {
+        Body::Mcq { stem, options, answer, why, explanation, .. } => {
+            for block in explanation {
+                match block {
+                    content::Explain::Para(text) if empty(text) => {
+                        p.push("mcq explanation has an empty paragraph".into());
+                    }
+                    content::Explain::Para(text) if text.matches("**").count() % 2 == 1 => {
+                        p.push("mcq explanation has an unclosed ** bold mark".into());
+                    }
+                    content::Explain::Table { table } => {
+                        if table.columns.len() < 2 || table.rows.is_empty() {
+                            p.push("mcq explanation table needs 2+ columns and a row".into());
+                        }
+                        if table.rows.iter().any(|r| r.len() != table.columns.len()) {
+                            p.push("mcq explanation table row width differs from its columns".into());
+                        }
+                    }
+                    content::Explain::Para(_) => {}
+                }
+            }
             if empty(stem) {
                 p.push("mcq stem is empty".into());
             }
@@ -404,6 +423,55 @@ mod tests {
         assert!(msgs.iter().any(|m| m.starts_with("hb.L01.004") && m.contains("marks need an image")));
         assert!(msgs.iter().any(|m| m.starts_with("hb.L01.005") && m.contains("fractions of the picture")));
         // It reads back as written.
+        let back: Lecture = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&l).unwrap()).unwrap();
+        assert_eq!(back, l);
+    }
+
+    #[test]
+    fn an_mcq_explanation_holds_paragraphs_and_even_tables() {
+        let l = lec(&format!(
+            "{HEAD}items:
+  - id: hb.L01.001
+    kind: mcq
+    stem: s
+    options: [a, b, c, d]
+    answer: 0
+    why: [w, x, y, z]
+    explanation:
+      - Classify by **volume** first (p2).
+      - table: {{ columns: [Volume, Urine Na], rows: [[High, Low]] }}
+    objective: o
+    src: {{ page: 2 }}
+    status: unverified
+  - id: hb.L01.002
+    kind: mcq
+    stem: s
+    options: [a, b, c, d]
+    answer: 0
+    why: [w, x, y, z]
+    explanation:
+      - 'An **unclosed mark'
+      - ''
+      - table: {{ columns: [One], rows: [] }}
+      - table: {{ columns: [A, B], rows: [[only one]] }}
+    src: {{ page: 2 }}
+    status: unverified
+"
+        ));
+        let Body::Mcq { explanation, .. } = &l.items[0].body else { panic!() };
+        assert!(matches!(&explanation[0], content::Explain::Para(p) if p.contains("**volume**")));
+        assert!(
+            matches!(&explanation[1], content::Explain::Table { table } if table.rows == [["High", "Low"]])
+        );
+        assert_eq!(explanation[1].text(), "Volume Urine Na High Low");
+        let msgs: Vec<String> = lecture(&l, &Context::default()).iter().map(|p| p.to_string()).collect();
+        assert!(!msgs.iter().any(|m| m.starts_with("hb.L01.001")), "{msgs:#?}");
+        for want in ["unclosed ** bold", "empty paragraph", "2+ columns and a row", "row width differs"] {
+            assert!(
+                msgs.iter().any(|m| m.starts_with("hb.L01.002") && m.contains(want)),
+                "{want}: {msgs:#?}"
+            );
+        }
         let back: Lecture = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&l).unwrap()).unwrap();
         assert_eq!(back, l);
     }

@@ -283,14 +283,15 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
             tags: tags.clone(),
             guid: guid_for(id),
         }],
-        Body::Mcq { stem, options: opts, answer, why, objective } => {
+        Body::Mcq { stem, options: opts, answer, why, explanation, objective } => {
             let order = option_order(id, opts);
             let why = why_lines(&order, why);
             vec![basic(
                 format!("{}<br><br>{}", esc(stem), options(opts, &order)),
                 format!(
-                    "<b>{}</b><br>{why}{}",
+                    "<b>{}</b><br>{}{why}{}",
                     shown_letter(&order, *answer),
+                    explanation_html(explanation),
                     objective_html(objective.as_deref())
                 ),
                 "",
@@ -413,6 +414,46 @@ fn why_lines(order: &[usize], why: &[String]) -> String {
             )
         })
         .collect()
+}
+
+/// An MCQ's teaching explanation before its why lines: paragraphs with
+/// `**bold**` runs and small tables; empty when it has none.
+fn explanation_html(blocks: &[batna_core::content::Explain]) -> String {
+    use batna_core::content::Explain;
+    let rich = |t: &str| {
+        let mut out = String::new();
+        for (i, part) in esc(t).split("**").enumerate() {
+            if i % 2 == 1 {
+                out.push_str(&format!("<b>{part}</b>"));
+            } else {
+                out.push_str(part);
+            }
+        }
+        out
+    };
+    let mut html = String::new();
+    for block in blocks {
+        match block {
+            Explain::Para(p) => html.push_str(&format!("<p>{}</p>", rich(p))),
+            Explain::Table { table } => {
+                html.push_str(r#"<table class="explain">"#);
+                html.push_str("<tr>");
+                for c in &table.columns {
+                    html.push_str(&format!("<th>{}</th>", rich(c)));
+                }
+                html.push_str("</tr>");
+                for row in &table.rows {
+                    html.push_str("<tr>");
+                    for c in row {
+                        html.push_str(&format!("<td>{}</td>", rich(c)));
+                    }
+                    html.push_str("</tr>");
+                }
+                html.push_str("</table>");
+            }
+        }
+    }
+    if html.is_empty() { html } else { format!(r#"<div class="explanation">{html}</div>"#) }
 }
 
 /// An MCQ's educational objective after its why lines; empty when it has none.
@@ -563,8 +604,17 @@ mod tests {
         let mut case_id = String::new();
         for item in &mut lec.items {
             match &mut item.body {
-                Body::Mcq { objective, .. } if mcq_id.is_empty() => {
+                Body::Mcq { explanation, objective, .. } if mcq_id.is_empty() => {
                     *objective = Some("Child-Pugh C <10> means high risk.".into());
+                    *explanation = vec![
+                        batna_core::content::Explain::Para("Score **all five** parts (p12).".into()),
+                        batna_core::content::Explain::Table {
+                            table: batna_core::content::ExplainTable {
+                                columns: vec!["Class".into(), "Points".into()],
+                                rows: vec![vec!["C".into(), "10–15".into()]],
+                            },
+                        },
+                    ];
                     mcq_id = item.id.clone();
                 }
                 Body::Case { steps, .. } if case_id.is_empty() => {
@@ -578,6 +628,11 @@ mod tests {
         let deck = build(std::slice::from_ref(&lec), &Options::default());
         let back = |id: &str| deck.notes.iter().find(|n| n.fields[4] == id).unwrap().fields[1].clone();
         let mcq = back(&mcq_id);
+        assert!(
+            mcq.contains(r#"<div class="explanation"><p>Score <b>all five</b> parts (p12).</p><table class="explain"><tr><th>Class</th><th>Points</th></tr><tr><td>C</td><td>10–15</td></tr></table></div>"#),
+            "{mcq}"
+        );
+        assert!(mcq.find("explanation") < mcq.find(r#"class="why""#).or(mcq.find("objective")), "{mcq}");
         assert!(mcq.ends_with(r#"<div class="objective"><b>Educational objective:</b> Child-Pugh C &lt;10&gt; means high risk.</div>"#), "{mcq}");
         let step = deck
             .notes
@@ -589,12 +644,9 @@ mod tests {
         assert!(step.contains(r#"<div class="why"><b>A</b>: Because of"#), "{step}");
         // Without them the back stays as it was.
         let plain = build(std::slice::from_ref(&fixture()), &Options::default());
-        assert!(
-            plain
-                .notes
-                .iter()
-                .all(|n| !n.fields[1].contains("objective") && !n.fields[1].contains("Because of"))
-        );
+        assert!(plain.notes.iter().all(|n| !n.fields[1].contains("objective")
+            && !n.fields[1].contains("explanation")
+            && !n.fields[1].contains("Because of")));
     }
 
     #[test]

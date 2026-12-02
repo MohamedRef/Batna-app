@@ -98,9 +98,11 @@ pub fn item_text(item: &Item) -> Vec<String> {
             add(&cloze_plain(text));
             extra.iter().for_each(|e| add(e));
         }
-        Body::Mcq { stem, options, why, .. } => {
+        Body::Mcq { stem, options, why, explanation, objective, .. } => {
             add(stem);
             options.iter().chain(why).for_each(|o| add(o));
+            explanation.iter().for_each(|b| add(&b.text()));
+            objective.iter().for_each(|o| add(o));
         }
         Body::Enumerate { prompt, points, hook, .. } => {
             add(prompt);

@@ -302,7 +302,7 @@ pub struct Status {
     /// A preview build: the channel is fixed.
     pub preview: bool,
     /// A newer content pack is downloaded and verified; it opens once he
-    /// is between sessions ([`Updater::apply_content`]) or at the next start.
+    /// is between sessions ([`Updater::finish_content`]) or at the next start.
     pub content_waiting: bool,
     /// This build: version and build number.
     pub version: String,
@@ -318,6 +318,9 @@ pub struct Status {
     /// The channel last picked whose feed isn't published yet: the pick
     /// was refused, and the picker says why (#1351).
     pub unpublished: Option<Channel>,
+    /// The channel just picked, while the switch waits for a content
+    /// download already running to stop: the picker shows it at once.
+    pub switching: Option<Channel>,
     /// Every build's changes seen so far, newest first (changelog.rs).
     pub history: Vec<BuildChanges>,
 }

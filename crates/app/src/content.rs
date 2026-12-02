@@ -1,7 +1,7 @@
 //! The study content built into the app: build.rs packs it
 //! (`batna_core::pack`) and this unpacks it on first use. A newer pack from
 //! the update feed replaces it, at start or live once he is between
-//! sessions ([`Library::reload`]), with no app install.
+//! sessions ([`Library::prepare`]), with no app install.
 
 use std::collections::BTreeMap;
 use std::sync::RwLock;
@@ -57,7 +57,9 @@ impl Library {
         match *lib {
             Some(l) => l,
             None => {
-                let l: &'static Library = Box::leak(Box::new(Library::load()));
+                let (l, look) = Library::open();
+                crate::look::set(look);
+                let l: &'static Library = Box::leak(Box::new(l));
                 *lib = Some(l);
                 l
             }
@@ -68,7 +70,13 @@ impl Library {
     /// Screens built from the old one must be shown again afterwards.
     /// Returns false, changing nothing, once this run has switched
     /// [`MAX_LIVE_RELOADS`] times: the pack then opens at the next start.
-    pub fn reload() -> bool {
+    /// Opens the newest pack again (one the update feed just delivered):
+    /// reading, hashing and decoding it takes seconds on a phone, so this
+    /// runs off the UI thread and leaves the switch itself to
+    /// [`Prepared::install`]. `None`, changing nothing, once this run has
+    /// switched [`MAX_LIVE_RELOADS`] times: the pack then opens at the next
+    /// start.
+    pub fn prepare() -> Option<Prepared> {
         if !may_reload(Library::generation(), MAX_LIVE_RELOADS) {
             static TOLD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
             if !TOLD.swap(true, Ordering::SeqCst) {
@@ -76,12 +84,10 @@ impl Library {
                     "content: {MAX_LIVE_RELOADS} live switches this run; the new pack opens at restart"
                 );
             }
-            return false;
+            return None;
         }
-        let fresh: &'static Library = Box::leak(Box::new(Library::load()));
-        *LIB.write().unwrap_or_else(|e| e.into_inner()) = Some(fresh);
-        GENERATION.fetch_add(1, Ordering::SeqCst);
-        true
+        let (library, look) = Library::open();
+        Some(Prepared { library, look })
     }
 
     /// Changes each time the library is replaced.
@@ -95,7 +101,8 @@ impl Library {
         LIB.read().unwrap_or_else(|e| e.into_inner()).is_some()
     }
 
-    fn load() -> Library {
+    /// The newest pack's library and its stylesheets.
+    fn open() -> (Library, BTreeMap<String, String>) {
         // A newer pack from the update feed wins (checked and decoded
         // there); else the embedded one, which build.rs wrote from types
         // it just parsed, so it can't fail.
@@ -108,10 +115,9 @@ impl Library {
             .unwrap_or_else(|| Pack::decode(built_in).expect("built-in content pack"));
         let program = pack.program_or_fallback();
         let Pack { index, lectures, lessons, look, .. } = pack;
-        crate::look::set(look);
         let lectures = lectures.into_iter().map(|l| (l.lecture.clone(), l)).collect();
         let lessons = lessons.into_iter().map(|l| (l.lecture.clone(), l)).collect();
-        Library { index, lectures, lessons, program }
+        (Library { index, lectures, lessons, program }, look)
     }
 
     /// Every lesson in book order, with its lecture id.
@@ -154,6 +160,22 @@ impl Library {
     pub fn title<'a>(&'a self, id: &'a str) -> &'a str {
         let indexed = self.index.lectures.iter().find(|e| e.id == id).map(|e| e.title.as_str());
         indexed.or_else(|| self.lectures.get(id).map(|l| l.title.as_str())).unwrap_or(id)
+    }
+}
+
+/// A library opened by [`Library::prepare`], not in use yet.
+pub struct Prepared {
+    library: Library,
+    look: BTreeMap<String, String>,
+}
+
+impl Prepared {
+    /// Puts it in use: a pointer swap, quick on the UI thread. Screens built from the old library must be shown again.
+    pub fn install(self) {
+        crate::look::set(self.look);
+        let fresh: &'static Library = Box::leak(Box::new(self.library));
+        *LIB.write().unwrap_or_else(|e| e.into_inner()) = Some(fresh);
+        GENERATION.fetch_add(1, Ordering::SeqCst);
     }
 }
 

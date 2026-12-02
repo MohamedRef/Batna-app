@@ -310,11 +310,16 @@ pub(super) fn UpdatesView(status: Signal<Option<Status>>) -> Element {
                         button {
                             key: "{c.as_str()}",
                             role: "radio",
-                            aria_checked: if s.channel == c { "true" } else { "false" },
-                            disabled: busy,
+                            aria_checked: if s.switching.unwrap_or(s.channel) == c { "true" } else { "false" },
+                            disabled: busy || s.switching.is_some(),
                             onclick: move |_| work(move |u| u.set_channel(c)),
                             {channel_label(c)}
                         }
+                    }
+                }
+                if let Some(c) = s.switching {
+                    p { class: "muted small", role: "status",
+                        "«{channel_label(c)}»: {tx::SWITCHING_CHANNEL}"
                     }
                 }
                 if let Some(c) = s.unpublished {
@@ -701,20 +706,34 @@ pub fn use_content_switch(ui: Ui) {
             // its first screen and run a couple of seconds on it, the
             // crash-loop guard starts counting again (#344).
             let mut loaded_for = 0u32;
+            // The waiting pack, opened in the background ahead of the calm
+            // moment that puts it in use.
+            let mut ready: Option<super::PreparedContent> = None;
             loop {
                 crate::platform::time::sleep(std::time::Duration::from_secs(2)).await;
                 // Count calm time only after the library is genuinely loaded.
                 // Otherwise a slow first render can mark a bad pack as good.
+                // Saving the last good pack re-reads it whole: off the UI
+                // thread, like opening it below.
                 if should_settle_content(crate::content::Library::is_initialized(), loaded_for) {
                     loaded_for += 1;
-                    super::pack_settled();
+                    study_platform::detach("batna-pack-settled", super::pack_settled);
                 }
-                if super::get().is_none() {
+                let Some(u) = super::get() else { continue };
+                let waiting = status.peek().as_ref().is_some_and(|s| s.content_waiting);
+                // Reading, hashing and decoding a pack takes seconds on a
+                // phone: done on the UI thread it froze every button on the
+                // screen (Settings › Updates included) until it finished.
+                if waiting && ready.is_none() {
+                    ready = study_platform::off_thread("batna-content", move || u.prepare_content())
+                        .await
+                        .flatten();
+                }
+                if !should_switch(waiting, *ui.screen.peek(), overlay_open) {
                     continue;
                 }
-                let waiting = status.peek().as_ref().is_some_and(|s| s.content_waiting);
-                if should_switch(waiting, *ui.screen.peek(), overlay_open)
-                    && super::get().is_some_and(|u| u.apply_content())
+                if let Some(prepared) = ready.take()
+                    && u.finish_content(prepared)
                 {
                     if let Some(r) = &review {
                         r.backend.borrow_mut().library_replaced();

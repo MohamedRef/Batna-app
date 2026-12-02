@@ -292,6 +292,19 @@ fn a_channel_with_nothing_published_says_so_and_offers_alpha() {
 }
 
 #[test]
+fn a_channel_pick_shows_at_once_while_the_old_download_stops() {
+    let s = Status { switching: Some(Channel::Beta), ..status(Phase::UpToDate, Mode::Auto) };
+    let page = html(Which::Section, Some(s));
+    assert!(has(&page, &format!("«{}»: {}", tx::BETA, tx::SWITCHING_CHANNEL)), "{page}");
+    // The picked channel is the checked one, not the one still followed.
+    let beta = page.find(&format!(">{}<", tx::BETA)).expect("beta button");
+    let button = &page[page[..beta].rfind("<button").unwrap()..beta];
+    assert!(button.contains("aria-checked=\"true\""), "{button}");
+    let page = html(Which::Section, Some(status(Phase::UpToDate, Mode::Auto)));
+    assert!(!has(&page, tx::SWITCHING_CHANNEL));
+}
+
+#[test]
 fn the_content_half_reports_its_own_check() {
     let mut s = status(Phase::UpToDate, Mode::Auto);
     let page = html(Which::Section, Some(s.clone()));

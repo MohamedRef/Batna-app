@@ -64,6 +64,8 @@ pub const NOT_PUBLISHED: &str = "لسه مفيش ولا نسخة اتنشرت ع
 pub const FOLLOW_ALPHA: &str = "ارجع لألفا";
 /// Under the channel picker, after a pick of an empty channel was refused.
 pub const NOTHING_PUBLISHED_YET: &str = "لسه مفيش نسخ اتنشرت عليها، فالقناة ماتغيّرتش.";
+/// A channel just picked, while the old channel's download stops.
+pub const SWITCHING_CHANNEL: &str = "بيحوّل على القناة دي…";
 pub const LATER: &str = "بعدين";
 pub const WHATS_NEW: &str = "الجديد";
 

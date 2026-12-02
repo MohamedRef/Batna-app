@@ -42,6 +42,7 @@ pub(super) fn status(phase: Phase, mode: Mode) -> Status {
         content_at: None,
         content_check: None,
         unpublished: None,
+        switching: None,
         history: Vec::new(),
     }
 }
@@ -570,6 +571,57 @@ fn a_content_only_update_needs_no_install_and_says_what_came() {
     let again = updater_in(data.path(), &url, info);
     assert_eq!(again.status().content_build, 45);
     assert!(again.status().whats_new().is_empty());
+}
+
+#[test]
+fn a_waiting_pack_opens_off_the_ui_thread_and_only_the_newest_goes_in() {
+    let pack = Pack::new(crate::content::Library::get().index.clone(), Vec::new()).encode();
+    let signer = ed25519_dalek::SigningKey::from_bytes(&[7; 32]);
+    let feed = pack_feed(&signer, 45, Some(40), &pack, Vec::new());
+    let url = serve(feed.path().to_path_buf());
+    let info = BuildInfo { key: Some(signer.verifying_key()), ..build("0.1.0", 40, true) };
+    let (u, data) = updater(&url, info);
+    u.check(false);
+    assert!(u.status().content_waiting);
+    // The slow half runs on a thread of its own (the UI thread stays free).
+    let open = || std::thread::spawn(|| u.prepare_content()).join().unwrap().expect("opened");
+    let prepared = open();
+    assert!(u.status().content_waiting, "opening it changes nothing yet");
+    // Another pack came while it was opening: that one goes in instead.
+    let record = data.path().join("updates").join(PACK_INFO);
+    let kept = fs::read_to_string(&record).unwrap();
+    let mut other: serde_json::Value = serde_json::from_str(&kept).unwrap();
+    other["sha256"] = "00".repeat(32).into();
+    fs::write(&record, other.to_string()).unwrap();
+    assert!(!u.finish_content(prepared));
+    assert!(u.status().content_waiting, "still waiting for the newest");
+    fs::write(&record, kept).unwrap();
+    assert!(u.finish_content(open()));
+    assert!(!u.status().content_waiting);
+    assert_eq!(u.status().content_build, 45);
+}
+
+#[test]
+fn a_download_stops_at_its_next_read_when_told() {
+    // A server that sends its headers, then a byte now and then, forever.
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}/slow", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        if let Ok((mut s, _)) = listener.accept() {
+            use std::io::{Read as _, Write as _};
+            let mut buf = [0u8; 1024];
+            let _ = s.read(&mut buf);
+            let _ = s.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 1000000\r\n\r\n");
+            while s.write_all(b"x").and_then(|()| s.flush()).is_ok() {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+        }
+    });
+    let started = std::time::Instant::now();
+    let stop = || started.elapsed() > Duration::from_millis(300);
+    let got = get_limited_until(&url, 1_000_000, Duration::from_secs(60), Failure::Network, &stop);
+    assert_eq!(got, Err(Failure::Network));
+    assert!(started.elapsed() < Duration::from_secs(10), "stopped, not read to the end");
 }
 
 #[test]

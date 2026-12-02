@@ -94,11 +94,21 @@ items:
       - "IL-6 and IL-23 make them; they act via IL-17"
     answer: 0
     why:
-      - "Correct. Antigen plus TGF-β drives Treg differentiation, and Tregs protect through IL-10 and TGF-β (p174)."
-      - "IL-12 and IFN-γ define the Th1 pathway (L06, p98)."
-      - "IL-4 drives Th2 cells, which make IL-4 and IL-5."
-      - "TGF-β with IL-6 and IL-23 drives Th17 cells, whose signature cytokine is IL-17 (p174)."
-    objective: "Antigen plus TGF-β makes Tregs, which suppress through IL-10 and TGF-β; adding IL-6/IL-23 makes Th17 instead."
+      - "Correct. The book says T reg cells **differentiate under antigen and TGF-β** and have a **protective function through IL-10 and TGF-β** (p174). Both their products dampen other T cells, which is why Tregs regulate inflammation and autoimmunity."
+      - "IL-12, IFN-γ and IL-2 belong to the Th1 pathway; the book lists IFN-γ, TNF and IL-2 as Th1 products that drive cell-mediated inflammation (p174). This would be the answer for the subset behind RA and psoriasis inflammation."
+      - "IL-4, IL-5 and IL-13 are Th2 products that stimulate antibodies and eosinophils (p174). This would be the answer for the subset behind allergic and antibody-driven responses."
+      - "IL-6 and IL-23 (with TGF-β) make Th17 cells, whose signature cytokine is IL-17 (p174). This would be the answer for the subset targeted by secukinumab."
+    explanation:
+      - "The book's T-helper subsets (p173–174):"
+      - table:
+          columns: ["Subset", "Differentiation signal", "Products and effect (book)"]
+          rows:
+            - ["Th1", "IL-12", "IFN-γ, TNF, IL-2; cell-mediated inflammation (RA, psoriasis, PsA); IFN-γ and IL-2 inhibit Th2"]
+            - ["Th2", "IL-4", "IL-4, IL-5, IL-10, IL-13; antibody and eosinophil responses (SLE, SSc, chronic GVHD); IL-4 and IL-10 inhibit Th1"]
+            - ["Th17", "Antigen + **TGF-β, IL-6, IL-23**", "**IL-17**: stimulates keratinocytes, synoviocytes, macrophages, fibroblasts, neutrophils"]
+            - ["T reg", "Antigen + **TGF-β**", "Protective, through **IL-10 and TGF-β**; regulate other T cells"]
+      - "**TGF-β** sits at a fork: with antigen alone it makes **Tregs**; with **IL-6 and IL-23** added it makes **Th17** cells instead. So an inflammatory environment (IL-6) tips naïve cells away from regulation towards IL-17 inflammation. Tregs then suppress through **IL-10 and TGF-β**, and the book notes their possible role in GCA, GPA, RA, SLE and other diseases (p174)."
+    objective: "Antigen plus TGF-β makes Tregs, which suppress through IL-10 and TGF-β; adding IL-6 and IL-23 to TGF-β makes Th17 cells instead."
     src: { page: 174, quote: "T reg cells also differentiate under the influence of antigen and TGF beta, and they have a protective function through IL-10 and TGF beta." }
     status: unverified
   - id: rheum.L10.009
@@ -119,11 +129,13 @@ items:
       - "TGF-β and IL-10 together"
     answer: 0
     why:
-      - "Correct. Secukinumab targets IL-17, the signature cytokine of Th17 cells, and Th17 cells differentiate under TGF-β, IL-6 and IL-23 (p174). Blocking IL-17 or IL-23 therefore hits the same axis."
-      - "IL-4 and IL-10 are Th2 cytokines that inhibit Th1 (p174); they would be the answer for an allergic, Th2 response."
-      - "IFN-γ and IL-2 are Th1 cytokines (p174)."
-      - "TGF-β with IL-10 is the protective T reg pair (p174); it would be the answer for regulatory cells."
-    objective: "Th17 cells, the source of IL-17 targeted by secukinumab, differentiate under TGF-β, IL-6 and IL-23."
+      - "Correct. Secukinumab is a fully human antibody against **IL-17** (p176), the signature cytokine of **Th17 cells**, and Th17 cells differentiate from naïve T cells under **antigen, TGF-β, IL-6 and IL-23** (p174). That is why blocking IL-23 (ustekinumab) and blocking IL-17 (secukinumab) hit the same axis."
+      - "IL-4 and IL-10 are Th2 cytokines that inhibit Th1 cytokine production (p174). They would be the answer for the antibody- and eosinophil-promoting Th2 response."
+      - "IFN-γ and IL-2 are Th1 products that inhibit Th2 proliferation (p174). They would be the answer for the Th1 cell-mediated pathway."
+      - "TGF-β with IL-10 is the protective T reg pair (p174). It would be the answer for regulatory cells, which TGF-β makes when IL-6 and IL-23 are absent."
+    explanation:
+      - "Work backwards from the drug: **secukinumab → IL-17** (p176) → IL-17 is made by **Th17 cells** (p175) → Th17 cells differentiate under **TGF-β, IL-6 and IL-23** (p174). IL-17 amplifies many cytokines and stimulates **keratinocytes, synoviocytes, macrophages, fibroblasts and neutrophils** (p175), which explains why IL-17 blockade works in psoriasis, psoriatic arthritis and ankylosing spondylitis, while its effect in RA is modest (p176)."
+    objective: "Th17 cells, the source of the IL-17 that secukinumab blocks, differentiate under TGF-β, IL-6 and IL-23."
     src: { page: 174, quote: "Th17 cells differentiate from naïve T cells in response to antigen, transforming growth factor (TGF) beta, IL-6, and IL-23." }
     status: unverified
   # ---------- p175: molecules ----------
@@ -176,12 +188,22 @@ items:
       - Certolizumab
     answer: 0
     why:
-      - "Correct. Etanercept is the book's soluble TNF receptor antagonist (p175); the other TNF blockers are monoclonal antibodies or an antibody fragment."
-      - "Infliximab is a chimeric monoclonal antibody (p175)."
-      - "Adalimumab is a monoclonal antibody (p175)."
-      - "Golimumab is a monoclonal antibody (p175)."
-      - "Certolizumab is a monoclonal antibody fragment (p175)."
-    objective: "Etanercept is a soluble TNF receptor; infliximab, adalimumab, golimumab and certolizumab are antibodies or fragments."
+      - "Correct. The book lists **etanercept** as the **soluble receptor antagonist** (p175): a TNF receptor fused to an IgG Fc that mops up TNF in the fluid before it reaches cell receptors. The other TNF blockers are monoclonal antibodies."
+      - "Infliximab is a chimeric human–murine IgG1 **monoclonal antibody** against TNF (p175, p178). It would be the answer for an intravenous chimeric anti-TNF antibody."
+      - "Adalimumab is a **monoclonal antibody** against TNF (p175). It would be the answer for a fully human subcutaneous anti-TNF antibody."
+      - "Golimumab is in the book's monoclonal antibody group (p175). It would be the answer for another human anti-TNF antibody."
+      - "Certolizumab is in the book's monoclonal antibody group (p175); it is a PEGylated antibody fragment rather than a whole antibody, but still antibody-based, not a receptor."
+    explanation:
+      - "The book sorts cytokine-blocking biologics by design (p175):"
+      - table:
+          columns: ["Design", "Book's examples"]
+          rows:
+            - ["**Soluble receptor antagonist**", "**Etanercept**"]
+            - ["Monoclonal antibody to a cytokine or its receptor", "Infliximab, adalimumab, certolizumab, golimumab, secukinumab, ustekinumab"]
+            - ["Cell-surface receptor antagonist proteins", "Anakinra, rilonacept, canakinumab, brodalumab (anti-IL-17 receptor), IL-6 receptor antagonist"]
+            - ["Small molecules (oral)", "Kinase inhibitors such as JAK inhibitors"]
+      - "So etanercept is the odd TNF blocker out: a decoy receptor rather than an antibody. The book also notes that a TNF blocker plus methotrexate beats either alone in RA (p175)."
+    objective: "Etanercept is a soluble TNF receptor (decoy) antagonist; infliximab, adalimumab, golimumab and certolizumab are anti-TNF monoclonal antibodies or fragments."
     src: { page: 175, quote: "Types of therapeutic molecules\n  Soluble receptor antagonists (Etanarcept).\n  Monoclonal antibodies to cytokines or their receptors (Infleximab, Adalimumab, Certolizumab, Golomumab, Secukinumab, and ustekinumab)." }
     status: unverified
   # ---------- p175-176: IL-17, IL-12/23 ----------
@@ -240,11 +262,13 @@ items:
       - "Soluble B lymphocyte stimulator (BLyS)"
     answer: 0
     why:
-      - "Correct. Ustekinumab binds the p40 subunit shared by IL-12 and IL-23 (p176), so it blocks both cytokines and the Th1 and Th17 pathways they drive."
-      - "Binding IL-17 is secukinumab, a fully human IgG1 kappa antibody (p176)."
-      - "Blocking the IL-6 receptor is tocilizumab's mechanism."
-      - "Binding BLyS is belimumab (p177)."
-    objective: "Ustekinumab targets the p40 subunit common to IL-12 and IL-23."
+      - "Correct. Ustekinumab is a human IgG1 kappa antibody that binds the **shared p40 subunit of IL-12 and IL-23** (p176). One target blocks both cytokines, so it interferes with NK-cell activation and CD4 T-cell differentiation (the Th1 and Th17 pathways)."
+      - "Binding IL-17 itself is **secukinumab**, a fully human IgG1 kappa antibody (p176). It would be the answer for the drug acting downstream of IL-23."
+      - "Blocking the IL-6 receptor is the IL-6 receptor antagonist group in the book's list (p175), i.e. tocilizumab. It would be the answer for the drug used as a GCA add-on."
+      - "Binding soluble BLyS is **belimumab**, which stops BLyS stimulating B cells (p177). It would be the answer for the SLE biologic."
+    explanation:
+      - "IL-12 and IL-23 are two-chain cytokines that **share one chain, p40** (IL-12 = p35 + p40; IL-23 = p19 + p40). Ustekinumab binds that shared p40, so it stops **both** cytokines from reaching their receptors (p176). The book lists the effects that are lost: **NK-cell activation, CD4+ T-cell differentiation and activation**, and expression of MCP-1, TNF-α, IP-10 and IL-8. IL-12 drives Th1 and IL-23 sustains Th17, which explains its use in **psoriasis and psoriatic arthritis** (p176)."
+    objective: "Ustekinumab binds the p40 subunit shared by IL-12 and IL-23, blocking both cytokines (Th1 and Th17 pathways)."
     src: { page: 176, quote: "Ustekinumab is a human IgG1 kappa monoclonal antibody that binds to the shared p40 subunit of IL-12 and IL- 23. It is available for use in the treatment of psoriasis and psoriatic arthritis." }
     status: unverified
   - id: rheum.L10.022
@@ -258,11 +282,13 @@ items:
       - Etanercept
     answer: 0
     why:
-      - "Correct. Ustekinumab blocks the shared p40 subunit of IL-12 and IL-23 and is given subcutaneously every 12 weeks after loading, for psoriasis and psoriatic arthritis (p176). It has the longest interval of the options."
-      - "Secukinumab is given monthly after loading (p176)."
-      - "Belimumab is an IV lupus drug given every four weeks (p177)."
-      - "Etanercept is not dosed every 12 weeks."
-    objective: "Ustekinumab (anti-IL-12/23 p40) is given every 12 weeks after loading in psoriasis and psoriatic arthritis."
+      - "Correct. **Ustekinumab** (anti-IL-12/23 p40) is used in psoriasis and psoriatic arthritis and is **given subcutaneously every 12 weeks after several loading doses** (p176), the longest interval among the options."
+      - "Secukinumab (anti-IL-17) also treats psoriasis and psoriatic arthritis, but is given by **monthly** subcutaneous injection after loading (p176). It would be the answer for the monthly anti-IL-17 option."
+      - "Belimumab is an **intravenous** lupus drug given every four weeks after loading (p177). It would be the answer for active SLE, not psoriasis."
+      - "Etanercept is a soluble TNF receptor (p175) given by frequent (weekly) subcutaneous injection, not every 12 weeks. It would be the answer for a TNF blocker, not for the least frequent dosing."
+    explanation:
+      - "Both IL-axis biologics in the lecture treat psoriasis and psoriatic arthritis, so the dosing interval decides (p176): **secukinumab** (anti-IL-17) is **monthly** after loading, **ustekinumab** (anti-p40 of IL-12/23) is **every 12 weeks** after loading. Belimumab, the BLyS antibody, is a four-weekly IV infusion for SLE (p177). For a man who wants the fewest injections, ustekinumab fits."
+    objective: "Ustekinumab (anti-IL-12/23 p40) is given subcutaneously every 12 weeks after loading for psoriasis and psoriatic arthritis; secukinumab is monthly."
     src: { page: 176, quote: "It is administered every 12 weeks by subcutaneous injection after several loading doses." }
     status: unverified
   # ---------- p176-177: B cells ----------
@@ -334,11 +360,13 @@ items:
       - "It inhibits Bruton's tyrosine kinase inside B cells"
     answer: 0
     why:
-      - "Correct. Belimumab is a monoclonal antibody that binds soluble B lymphocyte stimulator (BLyS) and prevents it from stimulating B cells (p177): inhibition, not depletion."
-      - "Depleting CD20-positive B cells is rituximab, the other strategy the book names (p176)."
-      - "IL-6 blockade is tocilizumab, not a B-cell drug in this lecture."
-      - "Bruton's tyrosine kinase is the XLA enzyme (L11); its inhibitors are not taught here."
-    objective: "B-cell therapies either deplete B cells (rituximab, anti-CD20) or block their activating factor BLyS (belimumab)."
+      - "Correct. Belimumab is an anti-BLyS monoclonal antibody that **binds soluble BLyS**, preventing it from binding and stimulating B cells (p177). It **inhibits** B-cell activation and survival rather than killing the cells."
+      - "Binding CD20 and depleting B cells is **rituximab**, the book's B-cell **depletion** example (p176). It would be the answer for the drug used in RA, GPA and MPA."
+      - "Blocking IL-6 receptor signalling is the IL-6 receptor antagonist (tocilizumab) (p175). It would be the answer for an anti-cytokine drug, not a B-cell drug."
+      - "Bruton's tyrosine kinase inhibitors are not taught in this lecture, whose kinase inhibitors are the JAK and Syk inhibitors (p178–179). BTK inhibition would be the answer for a B-cell signalling drug used in lymphoid cancers."
+    explanation:
+      - "The book names **two strategies against B cells** (p176): **depletion** (rituximab, which binds CD20 and removes B cells) and **inhibition of the factors that activate B cells** (belimumab). B lymphocyte stimulator (**BLyS**) is a soluble survival and activation factor for B cells; **belimumab binds soluble BLyS** and stops it reaching its receptor (p177). Without BLyS, autoreactive B cells are not stimulated, which is the rationale in **SLE**. B cells matter beyond antibodies: they present antigen, activate T cells and produce IL-1, IL-6, TNF and other cytokines (p176–177)."
+    objective: "B-cell therapies either deplete B cells (rituximab, anti-CD20) or block their activating factor (belimumab binds soluble BLyS)."
     src: { page: 177, quote: "It is available for use for the treatment of systemic lupus erythematosus and is being studied in other conditions, such as Sjögren syndrome. Belimumab is administered by intravenous infusion every four weeks after therapy is initiated with several more frequent loading doses." }
     status: unverified
   - id: rheum.L10.029
@@ -352,11 +380,13 @@ items:
       - Tofacitinib
     answer: 0
     why:
-      - "Correct. Belimumab is a monoclonal antibody that binds soluble BLyS, a B-cell survival factor, and is available for SLE (p177)."
-      - "Rituximab depletes B cells through CD20 (p177); it would be the answer for an anti-CD20 drug."
-      - "Ustekinumab blocks the p40 subunit of IL-12 and IL-23 (p176)."
-      - "Tofacitinib is an oral JAK inhibitor (p178)."
-    objective: "Belimumab binds soluble BLyS and is used in SLE."
+      - "Correct. **Belimumab** is an anti-BLyS monoclonal antibody that binds soluble BLyS and prevents it from stimulating B cells; it is **available for SLE** and given by IV infusion every four weeks after loading (p177)."
+      - "Rituximab acts on B cells too, but by **depleting** them through CD20 (p176), not by binding BLyS. It would be the answer for an anti-CD20 drug in RA, GPA or MPA."
+      - "Ustekinumab binds the p40 subunit of IL-12 and IL-23 and is used for psoriasis and psoriatic arthritis (p176). It would be the answer for a 12-weekly psoriasis biologic."
+      - "Tofacitinib is an oral small molecule that preferentially inhibits JAK-1 and JAK-3 (p178). It would be the answer for an oral targeted drug in RA."
+    explanation:
+      - "SLE is a B-cell and autoantibody disease (Th2-driven in the book's scheme, p174), so blocking B-cell activation makes sense. **Belimumab** binds **soluble BLyS**, the B lymphocyte stimulator, so B cells are not stimulated (p177). It is the book's SLE biologic, given **intravenously every four weeks** after loading, and is being studied in Sjögren syndrome. Rituximab works on the same cells by a different route, depletion (p176)."
+    objective: "Belimumab binds soluble BLyS (B lymphocyte stimulator) and is the biologic available for active SLE."
     src: { page: 177, quote: "It is available for use for the treatment of systemic lupus erythematosus and is being studied in other conditions, such as Sjögren syndrome. Belimumab is administered by intravenous infusion every four weeks after therapy is initiated with several more frequent loading doses." }
     status: unverified
   # ---------- p177-178: biosimilars ----------
@@ -386,11 +416,13 @@ items:
       - "A synthetic small molecule rather than a protein drug"
     answer: 0
     why:
-      - "Correct. A biosimilar has the same primary amino acid sequence as the reference product and has undergone rigorous analytic and clinical testing against it (p177); a biocopy has not."
-      - "A different sequence would make it a different drug, not a biosimilar."
-      - "Lack of comparison studies is exactly what defines the biocopy, not the biosimilar."
-      - "Biosimilars are biotherapeutic products (WHO definition, p177), not small molecules."
-    objective: "A biosimilar shares the reference product's primary amino acid sequence and has passed rigorous comparative testing."
+      - "Correct. A biosimilar, unlike a biomimic or biocopy, has the **same primary amino acid sequence** as the reference product and has undergone **rigorous analytic and clinical testing against it** (p177). The testing is what earns the WHO definition: similar in quality, safety and efficacy."
+      - "A different primary sequence would make it a different molecule, not a copy of the reference. Biosimilars must match the sequence (p177)."
+      - "This describes the biocopy or biomimic: a product marketed in some countries **without** rigorous comparison studies (p177). It would be the answer for what a biosimilar is not."
+      - "Biosimilars are **biotherapeutic products** (proteins), per the WHO definition (p177). A synthetic small molecule copy would be a generic drug, not a biosimilar."
+    explanation:
+      - "Biologics are large proteins made in living cells, so even a copy with the same sequence can differ in folding or glycosylation; it cannot be assumed identical the way a small-molecule generic can. The WHO therefore defines a biosimilar as a biotherapeutic product **similar in quality, safety and efficacy** to a licensed reference (p177), and the book adds the two conditions that separate it from a biomimic or biocopy: the **same primary amino acid sequence** and **rigorous analytic and clinical comparison** with the reference. A 2016 review of 19 studies supported the efficacy and safety of biosimilar TNF inhibitors (p177)."
+    objective: "A biosimilar has the reference product's primary amino acid sequence and has passed rigorous analytic and clinical comparison with it; a biocopy has not."
     src: { page: 177, quote: "A biosimilar, unlike a \"biomimic\" or \"biocopy,\" which are medications marketed in some countries, has the same primary amino acid sequence as the reference product and has undergone rigorous analytic and clinical testing in comparison with its reference product." }
     status: unverified
   - id: rheum.L10.032
@@ -425,11 +457,13 @@ items:
       - "A fully human anti-IL-6 receptor antibody"
     answer: 0
     why:
-      - "Correct. The book gives infliximab-dyyb as an example of a biosimilar: CT-P13, an IgG1 chimeric human–murine monoclonal antibody (p178)."
-      - "A soluble TNF receptor is etanercept's design (L01), not infliximab's."
-      - "JAK inhibitors are oral small molecules, taught under kinase inhibitors in this lecture."
-      - "An anti-IL-6 receptor antibody is tocilizumab's class, not an anti-TNF biosimilar."
-    objective: "Infliximab-dyyb (CT-P13) is a biosimilar chimeric IgG1 anti-TNF monoclonal antibody."
+      - "Correct. The book's biosimilar example is **infliximab-dyyb (CT-P13)**, an **IgG1 chimeric human–murine monoclonal antibody** (p178), approved for RA, ankylosing spondylitis, psoriatic arthritis, psoriasis, Crohn disease and ulcerative colitis."
+      - "A soluble TNF receptor is etanercept's design (p175), not infliximab's. It would be the answer for an etanercept biosimilar."
+      - "An oral small-molecule JAK inhibitor is tofacitinib (p178). Small molecules are made by traditional chemistry and are not biosimilars."
+      - "Anti-IL-6 receptor blockade is a different class (the IL-6 receptor antagonist, p175). Infliximab targets TNF."
+    explanation:
+      - "**Infliximab-dyyb** is the book's worked example of a biosimilar (p178): **CT-P13**, an **IgG1 chimeric human–murine monoclonal antibody** against TNF, the same molecule as the reference infliximab, available in South Korea since 2012 and approved for the same indications (RA, AS, PsA, psoriasis, Crohn disease, ulcerative colitis). The suffix (-dyyb) is how US naming marks a biosimilar of the reference drug. Biosimilars of etanercept, adalimumab and rituximab also exist (p178)."
+    objective: "Infliximab-dyyb (CT-P13) is a biosimilar of infliximab: a chimeric human–murine IgG1 anti-TNF monoclonal antibody."
     src: { page: 178, quote: "Infliximab-dyyb – Infliximab-dyyb is an example of a biosimilar. The immunoglobulin G1 (IgG1) chimeric human–murine monoclonal antibody, CT-P13, now termed \"infliximab-dyyb\" in the United States," }
     status: unverified
   # ---------- p178-179: kinase inhibitors ----------
@@ -520,11 +554,18 @@ items:
       - "They cure the disease after one course"
     answer: 0
     why:
-      - "Correct. The book's main practical advantage of kinase inhibitors is that they can be given orally (p178), unlike injected biologics."
-      - "No drug in this class is free of monitoring; the book lists adverse effects such as neutropenia and raised liver enzymes for fostamatinib (p179)."
-      - "Suppressing immune signalling carries an infection risk."
-      - "They control, not cure, immune-mediated disease."
-    objective: "Kinase inhibitors (e.g. tofacitinib, JAK-1/3) are oral targeted drugs, their main practical advantage over biologics."
+      - "Correct. The book states the advantage plainly: kinase inhibitors **can be orally administered** (p178). They are small molecules made by traditional chemistry that block cytoplasmic tyrosine kinases such as JAK, whereas biologics are proteins that must be injected or infused."
+      - "Monitoring is still needed: the book lists infections, liver test abnormalities, **neutropenia, hyperlipidaemia** and a possible rise in creatinine for tofacitinib (p178). 'No monitoring' would be true of no drug in this class."
+      - "The book says tofacitinib's safety resembles that of biologic DMARDs, **including an increased risk of infections** (p178). Suppressing cytokine signalling always carries infection risk."
+      - "Kinase inhibitors control the signs and symptoms of RA (p178); they do not cure immune-mediated disease after a course."
+    explanation:
+      - "Cytokine receptors signal into the cell through **Janus kinases (JAK)**, cytoplasmic tyrosine kinases (p175, p178). Small molecules that block JAK therefore blunt many cytokines at once, and because they are small they are absorbed from the gut: the book's stated **advantage is oral administration** (p178). The class in the lecture:"
+      - table:
+          columns: ["Drug", "Target", "Book's cautions"]
+          rows:
+            - ["Tofacitinib", "JAK-1 and JAK-3 (preferentially)", "Infection, liver tests, neutropenia, hyperlipidaemia, possible creatinine rise"]
+            - ["Fostamatinib (R788)", "Syk", "Neutropenia, hypertension, diarrhoea, raised liver enzymes"]
+    objective: "Kinase inhibitors such as tofacitinib (JAK-1/3) are oral small molecules, their main practical advantage over injected biologics, but they still need monitoring."
     src: { page: 178, quote: "An advantage of these agents is that they can be orally administered." }
     status: unverified
   - id: rheum.L10.044
@@ -538,11 +579,13 @@ items:
       - A rising serum creatinine level
     answer: 0
     why:
-      - "Correct. The book notes that apremilast use has been associated with more reports of depression (p179). In a patient who already has depression, that is the main concern."
-      - "Neutropenia is listed for tofacitinib and the Syk inhibitor (p178–179)."
-      - "Hyperlipidaemia is a tofacitinib concern (p178)."
-      - "A raised creatinine is listed for tofacitinib (p178)."
-    objective: "Apremilast has been associated with depression."
+      - "Correct. The book notes that **apremilast has been associated with an increase in reports of depression** (p179). In a patient who already has depression, that is the main concern, even though his early non-erosive PsA with dactylitis and comorbidity is exactly the book's apremilast profile."
+      - "Neutropenia is listed for tofacitinib (p178) and the Syk inhibitor fostamatinib (p179), not for apremilast. It would be the answer if the question were about a JAK or Syk inhibitor."
+      - "Hyperlipidaemia is a tofacitinib concern (p178). It would be the answer for a JAK inhibitor."
+      - "A possible rise in serum creatinine is listed for tofacitinib (p178). It would be the answer for a JAK inhibitor, not apremilast."
+    explanation:
+      - "**Apremilast** is an oral **phosphodiesterase-4 inhibitor** that suppresses many pro-inflammatory mediators (p179). The book places it in **early non-erosive psoriatic arthritis with enthesitis or dactylitis and multiple comorbidities**, which fits this man, at 20 or 30 mg twice daily. Its adverse effects (p179): mild early GI upset and headache that settle, **unexplained weight loss** that may force stopping, and **more reports of depression**. His existing depression is therefore the reason to hesitate."
+    objective: "Apremilast (oral PDE4 inhibitor for early non-erosive PsA) has been associated with depression and weight loss, so pre-existing depression argues against it."
     src: { page: 179, quote: "Use of Aprimilast has also been associated with an increase in reports of depression." }
     status: unverified
   - id: rheum.L10.045

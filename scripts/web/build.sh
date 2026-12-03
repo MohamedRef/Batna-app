@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Batna web app (docs/WEB.md) into target/web/batna: a static
-# site (index.html, batna.js, batna_bg.wasm, content.pack, sw.js) any static
+# site (index.html, batna.js, batna_bg.wasm, pack/0.., sw.js) any static
 # host can serve.
 #   scripts/web/build.sh            release build
 #   scripts/web/build.sh --dev      faster, unoptimised
@@ -42,15 +42,19 @@ if [[ $profile != dev ]] && command -v wasm-opt >/dev/null; then
   wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int --enable-reference-types \
     "$out/batna_bg.wasm" -o "$out/batna_bg.wasm"
 fi
-cp "$pack" "$out/content.pack"
-cp web/index.html web/manifest.webmanifest web/_headers "$out/"
+cp web/manifest.webmanifest web/_headers "$out/"
 cp assets/export/desktop/256x256.png "$out/icon-256.png"
 cp assets/export/desktop/512x512.png "$out/icon-512.png"
 # Ship the update UI from the same study-shell revision as the app.
 shell_manifest=$(cargo metadata --format-version 1 --filter-platform wasm32-unknown-unknown |
   python3 -c 'import json,sys; print(next(p["manifest_path"] for p in json.load(sys.stdin)["packages"] if p["name"] == "study-shell"))')
 shell_web="$(dirname "$shell_manifest")/web"
-cp "$shell_web/web-update.mjs" "$shell_web/web-update.css" "$out/"
+cp "$shell_web/web-update.mjs" "$shell_web/web-update.css" "$shell_web/web-pack.mjs" "$out/"
+# Cloudflare's static-assets Workers refuse any file over 25 MiB, and the
+# pack outgrew that on 2026-12-02: it ships as pack/0, pack/1, ... (20 MiB
+# each), which index.html fetches in parallel and joins (study-shell).
+parts=$(python3 "$shell_web/split-pack.py" "$pack" "$out")
+sed "s|__PACK_PARTS__|$parts|" web/index.html > "$out/index.html"
 # The service worker keeps exactly this build's files: its name is their
 # hash, so any change makes a new worker the browser installs in the background.
 files=$(cd "$out" && find . -type f ! -name _headers ! -name index.html | sed 's|^\./||' | sort)

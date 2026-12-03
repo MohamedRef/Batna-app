@@ -148,7 +148,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
 | `mac.yml` | nightly 02:17 UTC + manual (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
 | `cloud-e2e-regression.yml` | PR only when `crates/server/tests/e2e.mjs` or this file changes + manual | full local Worker e2e (fake Google, two devices) |
-| `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` |
+| `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` (every file must stay under Cloudflare's 25 MiB asset limit: the content pack goes in 20 MiB parts) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
@@ -1087,6 +1087,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` / `web-pack.mjs`, study-libs #62): `content.pack` reached 25.4 MiB and Cloudflare static assets refuse files over 25 MiB, so every web deploy since 2026-12-02 21:09 UTC had failed.
 - 2026-12-02. Settings › Updates no longer freezes while new lessons come in: the pack opens off the UI thread (`study_platform::off_thread`), and a channel pick shows at once and stops the old channel's content download (§ 10; Mohamed).
 - 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows that page's lesson pictures (up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-img` in `hover.js`; Mohamed).
 - 2026-12-02. Calculator review fixes (critique round 2026-12-01, `calc.md`): secondary peritonitis needs 2 of Runyon's 3 criteria (or polymicrobial / PMN > 5,000); CHA₂DS₂-VASc rebuilt around stroke risk (Friberg 2012 annual rates, ESC 2020 bands, CHA₂DS₂-VA note, the book's forced-high recent stroke/valvular items, endoscopy reading as a note, Blood area); MELD 3-month mortality and MELD 3.0 note; FIB-4 uses 2.0 at 65 or over and flags under 35; BCLC single nodule > 5 cm is stage A; notes for APRI, BISAP, Baveno VII, SOS EBMT 2016, King's pH and Bernal lactate, Hillier sodium, GBS ≥ 7; µmol/L hints; new `modified_marshall`, `lille`, `r_iss`, `dipss`, `asdas_crp`, `basdai`, `sledai_2k`, `kfre`, `kt_v_pd` (111 calculators); every band has a DD, enforced by tests.

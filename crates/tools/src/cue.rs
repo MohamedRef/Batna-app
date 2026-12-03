@@ -20,6 +20,9 @@
 //! the cue in place ("one of the two long ones"); this count still sees it.
 //! The fix is to give every wrong option the key's shape, not one of them.
 //!
+//! The single stand-out measure (#1377) asks how often picking a visibly
+//! longest option wins, compared with guessing among those same questions.
+//!
 //! ```text
 //! batna-tools cue [--all]                  share per kind and lecture, highest first (--all lists every lecture)
 //! batna-tools cue --kind K [--all]         one kind: mcq, case, check or lesson-case
@@ -157,11 +160,35 @@ impl Pair {
     }
 }
 
+/// Accuracy and matched random-guess baseline for visibly longest options.
+#[derive(Debug, Default)]
+struct SingleCue {
+    wins: usize,
+    eligible: usize,
+    expected_wins: f64,
+}
+
+impl SingleCue {
+    fn add(&mut self, options: &[String], answer: usize) {
+        if let Some(correct) = key_is_standout(options, answer) {
+            self.wins += usize::from(correct);
+            self.eligible += 1;
+            self.expected_wins += 1.0 / options.len() as f64;
+        }
+    }
+
+    fn rates(&self) -> (f64, f64) {
+        let per_cent = 100.0 / self.eligible.max(1) as f64;
+        (self.wins as f64 * per_cent, self.expected_wins * per_cent)
+    }
+}
+
 /// Per-kind, per-lecture counts, and the cued questions themselves.
 #[derive(Debug, Default)]
 pub struct Tally {
     pub counts: BTreeMap<(Kind, String), Count>,
     pub pairs: BTreeMap<Kind, Pair>,
+    singles: BTreeMap<Kind, SingleCue>,
     pub cued: Vec<(String, Cued)>,
     /// Per lecture, the options of its printed questions (`option_set`).
     printed: BTreeMap<String, Vec<BTreeSet<String>>>,
@@ -208,6 +235,16 @@ pub fn key_in_long_pair(options: &[String], answer: usize) -> Option<bool> {
     stands_out.then(|| order[..2].contains(&answer))
 }
 
+/// If exactly one option visibly stands out, does picking it give the key?
+fn key_is_standout(options: &[String], answer: usize) -> Option<bool> {
+    if options.len() < 3 || answer >= options.len() {
+        return None;
+    }
+    let (index, longest) = options.iter().map(|o| len(o)).enumerate().max_by_key(|&(_, n)| n)?;
+    let runner_up = options.iter().enumerate().filter(|(i, _)| *i != index).map(|(_, o)| len(o)).max()?;
+    (longest * 4 >= runner_up * 5 && longest >= runner_up + PAIR_MARGIN).then_some(index == answer)
+}
+
 impl Tally {
     /// Counts one question; options shorter than two are not a question.
     fn one(
@@ -222,6 +259,7 @@ impl Tally {
         if options.len() < 2 {
             return;
         }
+        self.singles.entry(kind).or_default().add(options, answer);
         let pair = self.pairs.entry(kind).or_default();
         pair.total += 1;
         match key_in_long_pair(options, answer) {
@@ -363,6 +401,18 @@ impl Tally {
         )
     }
 
+    fn single_summary(&self, kind: Kind) -> String {
+        let label = kind.label();
+        let Some(cue) = self.singles.get(&kind).filter(|c| c.eligible > 0) else {
+            return format!("single stand-out option: no eligible {label}");
+        };
+        let (win, chance) = cue.rates();
+        format!(
+            "single stand-out option: {win:.1}% correct ({} of {} {label}; random choice {chance:.1}%)",
+            cue.wins, cue.eligible
+        )
+    }
+
     /// A kind's share and its five highest lectures.
     pub fn summary(&self, kind: Kind) -> String {
         let all = self.overall(kind);
@@ -437,6 +487,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<String, Vec<String>> {
     for kind in kinds {
         out.push(tally.summary(kind));
         out.push(tally.pair_summary(kind));
+        out.push(tally.single_summary(kind));
         for (l, c) in tally.ranked(kind, min) {
             out.push(format!("{}\t{l}\t{}/{}\t{:.0}%", kind.name(), c.longest, c.total, c.percent()));
         }
@@ -450,6 +501,48 @@ mod tests {
 
     fn s(v: &[&str]) -> Vec<String> {
         v.iter().map(|x| x.to_string()).collect()
+    }
+
+    #[test]
+    fn single_standout_requires_both_margins_and_no_tie() {
+        let clear = s(&["x", "01234567890123456789", "012345678901"]);
+        assert_eq!(key_is_standout(&clear, 1), Some(true));
+        assert_eq!(key_is_standout(&clear, 0), Some(false));
+        assert_eq!(key_is_standout(&clear, 3), None);
+        assert_eq!(key_is_standout(&clear[..2], 1), None);
+        assert_eq!(key_is_standout(&s(&["tiny", "12345678", "123456789012345"]), 2), None);
+        let small_ratio = vec!["a".repeat(47), "b".repeat(39), "c".repeat(32)];
+        assert_eq!(key_is_standout(&small_ratio, 0), None);
+        let tie = vec!["a".repeat(20), "b".repeat(20), "c".repeat(5)];
+        assert_eq!(key_is_standout(&tie, 0), None);
+    }
+
+    #[test]
+    fn single_standout_baseline_uses_only_eligible_questions() {
+        let mut cue = SingleCue::default();
+        cue.add(&s(&["the longest option", "a", "b"]), 0);
+        cue.add(&s(&["the longest option", "a", "b", "c"]), 1);
+        cue.add(&s(&["xx", "yy", "zz"]), 0);
+        assert_eq!((cue.wins, cue.eligible), (1, 2));
+        let (win, chance) = cue.rates();
+        assert_eq!(win, 50.0);
+        assert!((chance - (1.0 / 3.0 + 1.0 / 4.0) * 50.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn stand_out_choice_does_not_beat_chance_by_over_five_points() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let tally = tally(&root).expect("content tally");
+        for kind in Kind::ALL {
+            let cue = &tally.singles[&kind];
+            assert!(cue.eligible > 0, "no eligible {}", kind.label());
+            let (win, chance) = cue.rates();
+            assert!(
+                win <= chance + 5.0,
+                "choosing the stand-out option wins {win:.1}% vs {chance:.1}% chance in {} (#1377)",
+                kind.label()
+            );
+        }
     }
 
     #[test]

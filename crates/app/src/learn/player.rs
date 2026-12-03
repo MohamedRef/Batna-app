@@ -42,6 +42,36 @@ fn save_pos(id: &str, pos: &Attempt) -> bool {
 const SWIPE_JS: &str = include_str!("swipe.js");
 
 mod context_progress;
+#[cfg(test)]
+mod opening_tests;
+
+/// Restores or previews the lesson before any step decides Check or Continue.
+fn opening_attempt(lesson: &Lesson, preview: Option<usize>) -> Attempt {
+    let id = &lesson.id;
+    let n = lesson.steps.len();
+    // Consume the jump even if a screenshot preview takes priority.
+    let jump = super::take_at();
+    // After a reset whose time is ahead of this clock, a new attempt
+    // still starts after it (#1353).
+    let now = crate::reset::stamp(id);
+    if let Some(s) = preview {
+        return Attempt { at: s.saturating_sub(1).min(n), ..Attempt::new(n, now) };
+    }
+    let saved: Option<Attempt> = crate::store::shared()
+        .place(&pos_key(id))
+        // A place started before a reset of its course is left behind.
+        .filter(|a: &Attempt| crate::reset::counts_at(id, a.started_ms));
+    let restored = Attempt::restore(lesson, saved, mark(id).map(|m| m.done_ms), now);
+    if let Some(step) = jump {
+        // A book page or «اشرحهولي» is a look, not a new place to resume.
+        return if n > 0 { Attempt { at: step.min(n - 1), ..restored } } else { restored };
+    }
+    // A normal opening becomes the place Today's lesson button reopens.
+    if restored.at < n {
+        super::last::put(id, restored.at, false);
+    }
+    restored
+}
 
 #[component]
 pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
@@ -50,39 +80,10 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     crate::parts::use_focus_mode(true);
     let n = lesson.steps.len();
     let id = lesson.id.clone();
-    // Opened at a step only to look (a book page, «اشرحهولي»): that isn't
-    // where he is studying, so it doesn't become his last place.
-    let peek = use_hook(|| super::AT.peek().is_some());
-    // The saved attempt, restored before any step decides Check or Continue.
     let start = use_hook(|| {
-        // After a reset whose time is ahead of this clock, a new attempt
-        // still starts after it (#1353).
-        let now = crate::reset::stamp(&id);
         // BATNA_LESSON_STEP=4 opens at that step (1-based), for screenshots.
         let preview = std::env::var("BATNA_LESSON_STEP").ok().and_then(|s| s.parse::<usize>().ok());
-        if let Some(s) = preview {
-            return Attempt { at: s.saturating_sub(1).min(n), ..Attempt::new(n, now) };
-        }
-        let saved: Option<Attempt> = crate::store::shared()
-            .place(&pos_key(&id))
-            // A place started before a reset of its course is left behind.
-            .filter(|a: &Attempt| crate::reset::counts_at(&id, a.started_ms));
-        let restored = Attempt::restore(&lesson, saved, mark(&id).map(|m| m.done_ms), now);
-        // Opened at a step (a book page, «اشرحهولي»): show it without saving.
-        match super::take_at() {
-            Some(k) if n > 0 => Attempt { at: k.min(n - 1), ..restored },
-            _ => restored,
-        }
-    });
-    // He is here now, on whichever device: Today's lesson button on the
-    // others opens this lesson (`last.rs`).
-    use_hook({
-        let (id, first) = (id.clone(), start.at);
-        move || {
-            if first < n && !peek {
-                super::last::put(&id, first, false);
-            }
-        }
+        opening_attempt(&lesson, preview)
     });
     let sigs = use_hook(|| lesson.steps.iter().map(|s| sig(&s.body)).collect::<Vec<_>>());
     let mut attempt = use_signal(|| start.clone());

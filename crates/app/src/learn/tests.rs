@@ -1152,8 +1152,13 @@ fn a_jump_to_another_lesson_offers_the_way_back_to_the_step_he_left() {
     assert_eq!(count(&d), format!("3/{n}"));
     assert!(!shows(&d, "study-return"), "nothing to go back to yet");
 
+    let prior = d.read(|| {
+        super::last::put(&a.id, 2, false);
+        super::last::get().unwrap()
+    });
     d.click(|e| e.has_class("t-jump"));
     assert_eq!(d.read(|| OPEN.peek().clone()), Some(b.id.clone()));
+    assert_eq!(d.read(super::last::get), Some(prior), "the jump must not replace Today's lesson");
     let bar = d.find(|e| e.has_class("study-return")).remove(0);
     assert!(bar.text.contains(crate::i18n::returns::BACK), "{}", bar.text);
     assert!(norm(&bar.text).contains(&norm(&a.title)), "{}", bar.text);

@@ -412,6 +412,13 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     `the_long_pair_stays_under_its_ceiling` fails above `Kind::pair_ceiling`
     (2026-11-19: MCQs 1.1%, case steps 0.0%, lesson checks 1.3%, lesson
     mini-cases 0.0%). All four kinds are done for the nine courses (#1366).
+    A third count, the single stand-out (#1377): where exactly one option is
+    clearly longest (at least 25% and `PAIR_MARGIN` characters longer than
+    the next), how often picking it wins against guessing on those same
+    questions. `cue` prints it per kind; `stand_out_choice_does_not_beat_chance_by_over_five_points`
+    fails when it beats chance by more than five points (2026-12-03: MCQs
+    15.5% vs 22.1%, case steps 15.2% vs 25.0%, lesson checks 23.7% vs
+    25.2%, lesson mini-cases 21.4% vs 26.1%).
     What is left (25 MCQs, 20 lesson checks) repeats a
     question, a list or example titles the book prints, so it stays as
     printed. A weaker, separate signal is still open: where one option alone
@@ -1088,6 +1095,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-03. `batna-tools cue` also measures the single stand-out option (#1377): picking the one clearly longest option wins MCQs 15.5% (chance 22.1%), case steps 15.2% (25.0%), lesson checks 23.7% (25.2%), lesson mini-cases 21.4% (26.1%), all at or under chance; a test fails if any kind beats chance by over five points. No question changed.
 - 2026-12-03. Nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` / `web-pack.mjs`, study-libs #62): `content.pack` reached 25.4 MiB and Cloudflare static assets refuse files over 25 MiB, so every web deploy since 2026-12-02 21:09 UTC had failed.
 - 2026-12-02. Settings › Updates no longer freezes while new lessons come in: the pack opens off the UI thread (`study_platform::off_thread`), and a channel pick shows at once and stops the old channel's content download (§ 10; Mohamed).

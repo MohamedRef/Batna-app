@@ -149,6 +149,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `mac.yml` | nightly 02:17 UTC + manual (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
 | `cloud-e2e-regression.yml` | PR only when `crates/server/tests/e2e.mjs` or this file changes + manual | full local Worker e2e (fake Google, two devices) |
 | `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` (every file must stay under Cloudflare's 25 MiB asset limit: the content pack goes in 20 MiB parts) |
+| `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
@@ -1087,6 +1088,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-03. Nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` / `web-pack.mjs`, study-libs #62): `content.pack` reached 25.4 MiB and Cloudflare static assets refuse files over 25 MiB, so every web deploy since 2026-12-02 21:09 UTC had failed.
 - 2026-12-02. Settings › Updates no longer freezes while new lessons come in: the pack opens off the UI thread (`study_platform::off_thread`), and a channel pick shows at once and stops the old channel's content download (§ 10; Mohamed).
 - 2026-12-02. An inline page citation that names a figure («بص على شكل ص 5», figure, صورة, رسمة just before it) shows that page's lesson pictures (up to 3, same course or lecture) above the text in its card (`inline_ref::figures`, `data-peek-img` in `hover.js`; Mohamed).

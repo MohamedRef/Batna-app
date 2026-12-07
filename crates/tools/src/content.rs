@@ -505,7 +505,10 @@ mod tests {
         assert!(cli(root, &["new-item", "hb.L01"]).unwrap_err()[0].starts_with("usage:"));
         std::fs::remove_file(root.join("fixtures/content/sample.yaml")).unwrap();
         assert!(cli(root, &["new-item", "hb.L01", "card"]).unwrap_err()[0].contains("sample.yaml"));
-        assert!(cli(root, &["rename"]).unwrap_err()[0].contains("next-id | new-item | diff | changes | preflight"));
+        assert!(
+            cli(root, &["rename"]).unwrap_err()[0]
+                .contains("next-id | new-item | diff | changes | preflight")
+        );
     }
 
     #[test]

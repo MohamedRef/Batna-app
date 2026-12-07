@@ -438,7 +438,7 @@ The book PDFs, their extracted page text and page images are copyrighted and
 | `book/LNN.txt` | hepatology text by printed page (printed p = PDF p + 4) |
 | `courses/<id>/text/LNN.txt` | other courses: `=== book page N (PDF page M) ===` blocks + tesseract OCR of image pages |
 | `courses/<id>/img/pNNN.jpg` | page images at 200 dpi |
-| `courses/res/slides/*.pdf` | research slide decks (`src.page` = slide number). A lecture taught as several decks is one merged PDF (`res-L09.pdf` = budget 1–14 + ethics 15–85 + plagiarism 86–141; `res-L13.pdf` = writing a paper 1–53 + Vancouver 54–120); the original files are in `slides/originals/` |
+| `courses/res/slides/*.pdf` | research slide decks (`src.page` = slide number). A lecture taught as several decks is one merged PDF (`res-L09.pdf` = budget 1–14 + ethics 15–85 + plagiarism 86–141; `res-L13.pdf` = writing a paper 1–53 + Vancouver 54–120; `res-L08.pdf` = problems 1–63 + Dr Sahar's full revision deck 64–183, the file she sent when the revision video lost its screen sharing); the original files are in `slides/originals/` |
 | `../Lecture N ….pdf`, `../Dr Sahar Revision.pdf`, `../Revision Dr Eman Anwar.pdf`, `../Biostatistics Revision.pdf`, `../Revision Dr Heba.pdf` (project-folder root) | enriched lecture copies: frames of the recorded lecture (video slide numbering, not the deck's), then Arabic study notes of what the lecturer said (text layer: `pdftotext` + NFKC). Facts only said in the talk cite the slide being discussed and carry the tag `lecturer`; revision questions carry `revision` |
 | `anki/batna.apkg` | the latest Anki export |
 | `book-issues.md` | errors found in the book |
@@ -1095,6 +1095,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-07. res.L08 now holds Dr Sahar's full revision deck as slides 64–183 (the old `Dr Sahar Revision.pdf` had only the last 54 video frames): 35 new items (`revision`, spoken points `lecturer`), lessons 7–10 (descriptive, cross-sectional, case-control, the nine biases and cohort) with 14 slide figures; repeated slides are skipped with the lecture they are taught in.
 - 2026-12-03. `batna-tools cue` also measures the single stand-out option (#1377): picking the one clearly longest option wins MCQs 15.5% (chance 22.1%), case steps 15.2% (25.0%), lesson checks 23.7% (25.2%), lesson mini-cases 21.4% (26.1%), all at or under chance; a test fails if any kind beats chance by over five points. No question changed.
 - 2026-12-03. Nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` / `web-pack.mjs`, study-libs #62): `content.pack` reached 25.4 MiB and Cloudflare static assets refuse files over 25 MiB, so every web deploy since 2026-12-02 21:09 UTC had failed.

@@ -92,6 +92,13 @@ pub const CONTENT_CURRENT: &str = "معاك آخر محتوى";
 pub const CONTENT_NEW: &str = "فيه محتوى جديد نزل، وهيفتح لوحده أول ما تخلّص اللي بتذاكره";
 pub const CONTENT_FAILED: &str = "مقدرش يجيب المحتوى الجديد دلوقتي، هيجرّب تاني بعدين";
 pub const CONTENT_FETCHING: &str = "بيجيب الدروس والأسئلة الجديدة…";
+/// Under it, while a content file downloads: "بينزل صور الدروس (1 من 2)".
+pub const CONTENT_DOWNLOADING: &str = "بينزل";
+pub const CONTENT_PART_TEXT: &str = "نص الدروس والأسئلة";
+pub const CONTENT_PART_PICTURES: &str = "صور الدروس";
+pub const CONTENT_PART_WHOLE: &str = "المحتوى كله";
+pub const OF: &str = "من";
+pub const CONTENT_PICTURES_KEPT: &str = "الصور اللي عندك هي هي، فبينزل النص بس.";
 
 // Mode and channel.
 pub const MODE: &str = "إزاي يتحدّث";
@@ -138,6 +145,9 @@ pub fn notice_more(n: usize) -> String {
 // The "what's new" sheet (crates/app/src/update/sheet.rs).
 pub const WHATS_NEW_ASK: &str = "إيه الجديد؟";
 pub const HISTORY: &str = "سجل التغييرات";
+/// The content row's sheet: only what changed in the lessons, by course.
+pub const LESSONS_NEWS: &str = "الجديد في الدروس";
+pub const LESSONS_EMPTY: &str = "لسه مفيش دروس اتضافت أو اتغيّرت متسجّلة. هتظهر هنا مع أول تحديث للدروس.";
 pub const HISTORY_EMPTY: &str = "لسه مفيش تغييرات متسجّلة. هتظهر هنا مع أول تحديث.";
 pub const UPDATED_TITLE: &str = "باطنة اتحدّثت";
 /// A content-only update: the app itself didn't change (#336).

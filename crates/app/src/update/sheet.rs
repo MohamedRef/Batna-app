@@ -18,7 +18,7 @@
 //! Adapted from kabar-app main: `crates/app/src/update/sheet.rs` (one
 //! language, Batna's colours and buttons).
 
-use batna_core::update::{BuildChanges, ChangeKind};
+use batna_core::update::{APP, BuildChanges, ChangeKind};
 use dioxus::prelude::*;
 
 use super::changelog::{self, between, civil, day_of, label, tally};
@@ -40,6 +40,9 @@ pub enum SheetMode {
     Updated,
     /// Every build so far (Settings › Updates).
     History,
+    /// Only what changed in the lessons and lectures, by course: the
+    /// content row of Settings › Updates («الجديد في الدروس»).
+    Lessons,
 }
 
 /// Opens and closes the sheet; provided once in the shell.
@@ -88,9 +91,25 @@ const HISTORY_FIRST: usize = 1;
 /// The full history labels every release after the newest as "Earlier".
 /// An update offer instead leaves the installed build above that separator.
 fn earlier_divider(shown: &[(bool, BuildChanges)], mode: SheetMode, installed_key: &str) -> Option<usize> {
-    shown
+    shown.iter().position(|(earlier, build)| *earlier && (is_log(mode) || build.key() != installed_key))
+}
+
+/// A changelog to read (all of it, or the lessons'), not an update.
+fn is_log(mode: SheetMode) -> bool {
+    matches!(mode, SheetMode::History | SheetMode::Lessons)
+}
+
+/// The builds that changed lessons or lectures, each with only those lines
+/// (a line scoped to a course or opening a lesson or lecture), newest first.
+pub(super) fn lessons_only(history: &[BuildChanges]) -> Vec<BuildChanges> {
+    history
         .iter()
-        .position(|(earlier, build)| *earlier && (mode == SheetMode::History || build.key() != installed_key))
+        .filter_map(|b| {
+            let changes: Vec<_> =
+                b.changes.iter().filter(|c| c.group().is_some_and(|g| g != APP)).cloned().collect();
+            (!changes.is_empty()).then(|| BuildChanges { changes, ..b.clone() })
+        })
+        .collect()
 }
 
 pub(super) fn kind_label(k: ChangeKind) -> &'static str {
@@ -301,6 +320,11 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
                 let (top, rest) = s.history.split_at(s.history.len().min(HISTORY_FIRST));
                 (tx::HISTORY.to_owned(), top.to_vec(), None, None, rest.to_vec())
             }
+            SheetMode::Lessons => {
+                let lessons = lessons_only(&s.history);
+                let (top, rest) = lessons.split_at(lessons.len().min(HISTORY_FIRST));
+                (tx::LESSONS_NEWS.to_owned(), top.to_vec(), None, None, rest.to_vec())
+            }
         };
     let earlier: Vec<BuildChanges> =
         earlier.into_iter().filter(|e| !top.iter().any(|t| t.key() == e.key())).collect();
@@ -362,7 +386,7 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
         let flipped = open_builds.read().iter().any(|k| k == key);
         (first_open.as_deref() == Some(key)) != flipped
     };
-    let summary_builds = if m == SheetMode::History { Vec::new() } else { top.clone() };
+    let summary_builds = if is_log(m) { Vec::new() } else { top.clone() };
     let pills = tally(summary_builds.iter());
     let show_earlier = (*earlier_shown.read()).min(earlier.len());
     let shown: Vec<(bool, BuildChanges)> = top
@@ -473,7 +497,13 @@ pub(super) fn SheetView(status: Signal<Option<Status>>) -> Element {
                     super::filter::HistoryFilter { history: s.history.clone() }
                 }
                 if empty {
-                    p { class: "muted", {if m == SheetMode::History { tx::HISTORY_EMPTY } else { tx::NO_DETAILS }} }
+                    p { class: "muted",
+                        {match m {
+                            SheetMode::History => tx::HISTORY_EMPTY,
+                            SheetMode::Lessons => tx::LESSONS_EMPTY,
+                            _ => tx::NO_DETAILS,
+                        }}
+                    }
                 }
                 ol { class: "us-timeline", hidden: searching,
                     for (i, (is_earlier, b)) in shown.into_iter().enumerate() {

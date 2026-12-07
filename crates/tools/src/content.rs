@@ -10,12 +10,18 @@
 //!   edits or removes, per lecture, as devices will see it.
 //! - `content preflight [--base REF]` runs every check a content change has
 //!   to pass and prints one table.
+//! - `content changes --base-pack FILE --head-pack FILE` prints, as JSON
+//!   "what's new" lines, which lectures and lessons a content update adds
+//!   or changes, per course; each line opens its lesson or lecture. The
+//!   content feed (`.github/workflows/content-feed.yml`) tells these in
+//!   the app's «الجديد في الدروس» instead of the app's own notes.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use batna_core::content::{Item, Lecture};
 use batna_core::pack::Pack;
+use batna_core::update::{Change, ChangeKind, UpdateNotes};
 
 type Res<T> = Result<T, Vec<String>>;
 
@@ -47,8 +53,17 @@ pub fn run(root: &Path, args: &[String]) -> Res<String> {
             };
             Ok(diff(&base, &head))
         }
+        Some("changes") => {
+            let base = base_pack(root, args)?;
+            let file = crate::flag(args, "--head-pack").ok_or_else(|| vec!["give --head-pack FILE".to_owned()])?;
+            let bytes = std::fs::read(file).map_err(|e| vec![format!("{file}: {e}")])?;
+            let head = Pack::decode(&bytes).map_err(|e| vec![format!("{file}: {e}")])?;
+            serde_json::to_string_pretty(&changes(&base, &head)).map_err(|e| vec![e.to_string()])
+        }
         Some("preflight") => preflight(root, crate::flag(args, "--base").unwrap_or("origin/main")),
-        _ => Err(vec!["usage: batna-tools content <next-id | new-item | diff | preflight> (docs/AUTHORING.md)".into()]),
+        _ => Err(vec![
+            "usage: batna-tools content <next-id | new-item | diff | changes | preflight> (docs/AUTHORING.md)".into(),
+        ]),
     }
 }
 
@@ -212,6 +227,91 @@ pub fn diff(base: &Pack, head: &Pack) -> String {
         "| Lecture | Items added / changed / removed | Lessons added / changed / removed |\n|---|---|---|\n",
     );
     out.push_str(&rows.join("\n"));
+    out
+}
+
+/// A "what's new" line stays under the sheet's 160 characters.
+const LINE_MAX: usize = 150;
+
+fn line(kind: ChangeKind, ar_eg: String, open: &str) -> Change {
+    let ar_eg = if ar_eg.chars().count() > LINE_MAX {
+        let mut cut: String = ar_eg.chars().take(LINE_MAX - 1).collect();
+        cut.push('…');
+        cut
+    } else {
+        ar_eg
+    };
+    let mut c = Change::new(kind, UpdateNotes { en: String::new(), ar_eg });
+    c.scope = Some(batna_core::program::course_of(open).to_owned());
+    c.open = Some(open.to_owned());
+    c
+}
+
+/// What a content update brings, as lines the "what's new" sheet groups by
+/// course: a new lecture, each new or changed lesson by its title, and per
+/// lecture how many cards and questions were added or changed. Lectures in
+/// index order, lessons in lecture order; nothing removed is told (ids are
+/// retired, never deleted, `docs/CONTENT-IDS.md`).
+pub fn changes(base: &Pack, head: &Pack) -> Vec<Change> {
+    let json = |x: &Item| serde_json::to_string(x).unwrap_or_default();
+    let title = |id: &str| {
+        head.index.lectures.iter().find(|e| e.id == id).map_or_else(|| id.to_owned(), |e| e.title.clone())
+    };
+    let old_items: BTreeMap<&str, BTreeMap<&str, String>> = base
+        .lectures
+        .iter()
+        .map(|l| (l.lecture.as_str(), l.items.iter().map(|i| (i.id.as_str(), json(i))).collect()))
+        .collect();
+    let old_lessons: BTreeMap<&str, String> = base
+        .lessons
+        .iter()
+        .flat_map(|f| f.lessons.iter())
+        .map(|l| (l.id.as_str(), serde_json::to_string(l).unwrap_or_default()))
+        .collect();
+    let had_lecture = |id: &str| {
+        old_items.get(id).is_some_and(|m| !m.is_empty()) || base.lessons.iter().any(|f| f.lecture == id)
+    };
+    let mut out = Vec::new();
+    for entry in &head.index.lectures {
+        let id = entry.id.as_str();
+        let items =
+            head.lectures.iter().find(|l| l.lecture == id).map(|l| l.items.as_slice()).unwrap_or_default();
+        let lessons =
+            head.lessons.iter().find(|f| f.lecture == id).map(|f| f.lessons.as_slice()).unwrap_or_default();
+        if items.is_empty() && lessons.is_empty() {
+            continue;
+        }
+        if !had_lecture(id) {
+            out.push(line(ChangeKind::New, format!("محاضرة جديدة: {}", title(id)), id));
+            for l in lessons {
+                out.push(line(ChangeKind::New, format!("درس جديد: {}", l.title), &l.id));
+            }
+            continue;
+        }
+        for l in lessons {
+            match old_lessons.get(l.id.as_str()) {
+                None => out.push(line(ChangeKind::New, format!("درس جديد: {}", l.title), &l.id)),
+                Some(old) if *old != serde_json::to_string(l).unwrap_or_default() => {
+                    out.push(line(ChangeKind::Improved, format!("اتحدّث: {}", l.title), &l.id));
+                }
+                Some(_) => {}
+            }
+        }
+        let empty = BTreeMap::new();
+        let old = old_items.get(id).unwrap_or(&empty);
+        let added = items.iter().filter(|i| !old.contains_key(i.id.as_str())).count();
+        let changed = items.iter().filter(|i| old.get(i.id.as_str()).is_some_and(|o| *o != json(i))).count();
+        if added > 0 {
+            out.push(line(ChangeKind::New, format!("كروت وأسئلة جديدة في {}: {added}", title(id)), id));
+        }
+        if changed > 0 {
+            out.push(line(
+                ChangeKind::Improved,
+                format!("كروت وأسئلة اتظبطت في {}: {changed}", title(id)),
+                id,
+            ));
+        }
+    }
     out
 }
 
@@ -405,7 +505,10 @@ mod tests {
         assert!(cli(root, &["new-item", "hb.L01"]).unwrap_err()[0].starts_with("usage:"));
         std::fs::remove_file(root.join("fixtures/content/sample.yaml")).unwrap();
         assert!(cli(root, &["new-item", "hb.L01", "card"]).unwrap_err()[0].contains("sample.yaml"));
-        assert!(cli(root, &["rename"]).unwrap_err()[0].contains("next-id | new-item | diff | preflight"));
+        assert!(
+            cli(root, &["rename"]).unwrap_err()[0]
+                .contains("next-id | new-item | diff | changes | preflight")
+        );
     }
 
     #[test]
@@ -497,6 +600,48 @@ mod tests {
         base.lectures[0].items[0].status = batna_core::content::Status::Unverified;
         let out = diff(&base, &head);
         assert!(out.contains(&format!("| {first} | 1 / ")), "{out}");
+    }
+
+    #[test]
+    fn content_changes_name_lessons_and_count_items_per_lecture() {
+        let mut head = crate::ids::pack_at(&root()).unwrap();
+        // One lecture with lessons is enough.
+        let file = head.lessons.iter().find(|f| f.lessons.len() >= 2).unwrap().clone();
+        let id = file.lecture.clone();
+        head.lessons = vec![file];
+        head.lectures.retain(|l| l.lecture == id);
+        assert!(changes(&head, &head).is_empty(), "nothing changed, nothing to tell");
+
+        let mut base = head.clone();
+        let new_lesson = base.lessons[0].lessons.pop().unwrap();
+        base.lessons[0].lessons[0].title.push_str(" (old)");
+        base.lectures[0].items.pop();
+        base.lectures[0].items[0].tags.push("an older tag".into());
+        let lines = changes(&base, &head);
+        let text: Vec<&str> = lines.iter().map(|c| c.text.ar_eg.as_str()).collect();
+        assert!(text.contains(&format!("درس جديد: {}", new_lesson.title).as_str()), "{text:?}");
+        let changed = &head.lessons[0].lessons[0];
+        assert!(text.contains(&format!("اتحدّث: {}", changed.title).as_str()), "{text:?}");
+        assert!(
+            text.iter().any(|t| t.starts_with("كروت وأسئلة جديدة في ") && t.ends_with(": 1")),
+            "{text:?}"
+        );
+        assert!(
+            text.iter().any(|t| t.starts_with("كروت وأسئلة اتظبطت في ") && t.ends_with(": 1")),
+            "{text:?}"
+        );
+        let course = batna_core::program::course_of(&id);
+        assert!(lines.iter().all(|c| c.group() == Some(course)), "every line sits under its course");
+        assert!(lines.iter().any(|c| c.open.as_deref() == Some(new_lesson.id.as_str())));
+
+        // A lecture the base never had: one line for it, one per lesson.
+        let mut empty = head.clone();
+        empty.lectures.clear();
+        empty.lessons.clear();
+        let lines = changes(&empty, &head);
+        assert!(lines[0].text.ar_eg.starts_with("محاضرة جديدة: "), "{:?}", lines[0]);
+        assert_eq!(lines.len(), 1 + head.lessons[0].lessons.len());
+        assert!(lines.iter().all(|c| c.text.ar_eg.chars().count() <= LINE_MAX));
     }
 
     #[test]

@@ -152,6 +152,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
+| `content-feed.yml` | push to main touching `content/**` + manual (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; `docs/RELEASE.md` §5) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
 
 Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
@@ -192,10 +193,15 @@ Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
   `docs/RELEASE.md` §1.
 - Channels: `batna-preview` (CI, every 4 h), `batna-alpha`, `batna-beta`,
   `batna-stable` (feed tags: never rename, installed apps read them).
+- **New content needs no release (Mohamed, 2026-12-07):** after a merge that
+  changes `content/`, `content-feed.yml` publishes a content-only feed on
+  stable, beta and alpha (the released app's tools build the pack, the app
+  files are carried over, «الجديد في الدروس» lists the changed lessons). Only
+  app code needs a release. `docs/RELEASE.md` §5.
 - **Beta is published since 2026-11-21** (`v2026.11.19`, Mohamed: «طلع
-  بيتا»); a beta release also updates the alpha feed. **Stable is not
-  published yet** (no `batna-stable` release; starting it waits on
-  Mohamed). A 404 feed is
+  بيتا»); a beta release also updates the alpha feed. **Stable is published
+  since 2026-12-02** (`v2026.12.3`; each app now releases on stable as soon
+  as its work merges, Mohamed 2026-12-02). A 404 feed is
   `Failure::NotPublished`, not a network failure: picking a channel probes
   its `update.json` first and a 404 refuses the pick (`Status::unpublished`,
   a note under the picker); a device already on an empty channel sees
@@ -1094,6 +1100,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-12-07. New content reaches stable, beta and alpha without a release: `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `batna-tools content changes` (lessons and lectures added or changed). Settings › Updates shows the content download (which part, size, percent), and the content row opens «الجديد في الدروس», only the course lines by build.
 
 - 2026-12-07. res.L08 now holds Dr Sahar's full revision deck as slides 64–183 (the old `Dr Sahar Revision.pdf` had only the last 54 video frames): 35 new items (`revision`, spoken points `lecturer`), lessons 7–10 (descriptive, cross-sectional, case-control, the nine biases and cohort) with 14 slide figures; repeated slides are skipped with the lecture they are taught in.
 - 2026-12-03. `batna-tools cue` also measures the single stand-out option (#1377): picking the one clearly longest option wins MCQs 15.5% (chance 22.1%), case steps 15.2% (25.0%), lesson checks 23.7% (25.2%), lesson mini-cases 21.4% (26.1%), all at or under chance; a test fails if any kind beats chance by over five points. No question changed.

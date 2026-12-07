@@ -292,6 +292,31 @@ pub enum ContentCheck {
     /// of the check already shows).
     Fetching,
 }
+/// Which file of a content update is downloading.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContentPart {
+    /// The lessons' and questions' text (the pack's text part).
+    Text,
+    /// The lessons' pictures (the pack's pictures part).
+    Pictures,
+    /// The whole pack in one file (a feed without parts, or a fallback).
+    Whole,
+}
+
+/// How far a content download is (Settings › Updates shows it).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContentProgress {
+    pub part: ContentPart,
+    /// Bytes of this file so far, and its signed size.
+    pub done: u64,
+    pub total: u64,
+    /// This file's place among the files this update downloads (1-based).
+    pub step: u8,
+    pub steps: u8,
+    /// The pictures this device has are the feed's: only the text comes.
+    pub pictures_kept: bool,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Status {
     pub off: Option<Off>,
@@ -315,6 +340,8 @@ pub struct Status {
     /// What the last check found for the lessons and questions, apart from
     /// the app's own `phase` (Settings shows both).
     pub content_check: Option<ContentCheck>,
+    /// The content file downloading right now, and how far it is.
+    pub content_progress: Option<ContentProgress>,
     /// The channel last picked whose feed isn't published yet: the pick
     /// was refused, and the picker says why (#1351).
     pub unpublished: Option<Channel>,

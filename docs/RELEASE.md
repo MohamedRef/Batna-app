@@ -242,6 +242,29 @@ instead of its own separate path filter. Any unknown path, including
 build. Content-only eligibility never bypasses validation, signing, or feed
 verification. Changing these rules requires adjusting the classifier tests.
 
+**Content on the release channels (Mohamed, 2026-12-07).** Stable, beta
+and alpha get new content without a release too: after a merge that changes
+`content/`, `.github/workflows/content-feed.yml` runs study-libs'
+`content-feed` action. For each feed it checks out the commit the feed's app
+was released from (tag `v<version>`), puts today's `content/` in it, and runs
+that commit's `batna-tools validate`, `ids check --base-pack <live pack>` and
+`packs build`, so the pack is one the installed app reads and its stylesheets
+are that app's own. A different pack becomes a content-only feed: the APK and
+Batna.app are carried (`--carry`), the build is `main`'s commit count, the
+`commit` stays the release's (so the next release's "what's new" still counts
+`changes/` from it), and file names carry the build. The history entry is
+`batna-tools content changes` (new lectures, each new or changed lesson by
+its title, and per lecture how many cards and questions were added or
+changed), which Settings › Updates › «الدروس والأسئلة والشكل» lists by course
+as «الجديد في الدروس». Content the released tools refuse waits for the next
+release; nothing is published while Release runs, or if the feed changed
+while the job ran. Run it by hand with "Dry run" to see what it would publish.
+
+While a pack downloads, Settings › Updates shows which file (the text, the
+pictures, or the whole pack, "1 من 2"), its size, megabytes so far and the
+percentage; when this device already has the feed's pictures it says only the
+text comes.
+
 **Content-only feeds.** When everything merged since the build on the
 preview feed is under `content/index.yaml`, `content/program.yaml`, a course
 folder such as `content/hb/`, `content/lessons/`,

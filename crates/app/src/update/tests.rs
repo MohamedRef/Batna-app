@@ -41,6 +41,7 @@ pub(super) fn status(phase: Phase, mode: Mode) -> Status {
         content_build: 0,
         content_at: None,
         content_check: None,
+        content_progress: None,
         unpublished: None,
         switching: None,
         history: Vec::new(),
@@ -619,8 +620,12 @@ fn a_download_stops_at_its_next_read_when_told() {
     });
     let started = std::time::Instant::now();
     let stop = || started.elapsed() > Duration::from_millis(300);
-    let got = get_limited_until(&url, 1_000_000, Duration::from_secs(60), Failure::Network, &stop);
+    let seen = std::sync::atomic::AtomicU64::new(0);
+    let got = get_limited_until(&url, 1_000_000, Duration::from_secs(60), Failure::Network, &stop, &|n| {
+        seen.store(n, std::sync::atomic::Ordering::SeqCst);
+    });
     assert_eq!(got, Err(Failure::Network));
+    assert!(seen.load(std::sync::atomic::Ordering::SeqCst) > 0, "each read tells how far it is");
     assert!(started.elapsed() < Duration::from_secs(10), "stopped, not read to the end");
 }
 

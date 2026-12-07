@@ -1,6 +1,7 @@
 //! Synced (LWW) settings that screens keep in globals for speed: the plan,
 //! course statuses, sounds, reminders, the bank's finished papers, the
-//! pinned calculators and whether weak-fact marks show. Anything that
+//! pinned calculators, whether weak-fact marks show and the study timer
+//! (its lesson time per device and whether it shows). Anything that
 //! changes the store from outside this run (a sync from another device, a
 //! restore, an import) must call [`reload`],
 //! or the next local save would write the stale copy back with a newer
@@ -19,4 +20,5 @@ pub fn reload() {
     crate::courses::reload();
     crate::calc::reload();
     crate::weak::reload();
+    crate::learn::timer::reload();
 }

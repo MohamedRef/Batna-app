@@ -253,3 +253,23 @@ pub const PLACE_UNSAVED: &str = "ما عرفتش أحفظ مكانك في الد
 
 pub const OUTSIDE_BOOK_MARKER: &str = "(مش في الكتاب)";
 pub const OUTSIDE_BOOK_LEGEND: &str = "◇ إضافة من خارج الكتاب";
+
+// The study timer in the lesson bar (learn/timer.rs).
+pub const TIMER_NAME: &str = "عدّاد المذاكرة";
+pub const TIMER_SITTING: &str = "في الدرس ده:";
+pub const TIMER_TODAY: &str = "ذاكرت النهارده:";
+pub const TIMER_GOAL: &str = "هدفك اليومي:";
+pub const TIMER_LEFT: &str = "فاضل لهدفك:";
+pub const TIMER_DONE: &str = "وصلت لهدف النهارده";
+pub const TIMER_DONE_SHORT: &str = "وصلت للهدف";
+pub const TIMER_PAUSES: &str = "بيقف لوحده لما تسيب التطبيق أو تبعد عنه شوية.";
+pub const TIMER_HIDE: &str = "اخفي العدّاد";
+pub const TIMER_SHOW: &str = "اظهر العدّاد";
+/// The pill's minutes, short ("25 د").
+pub fn timer_short(minutes: u32) -> String {
+    format!("{minutes} د")
+}
+/// The pill's quiet second part ("فاضل 35").
+pub fn timer_left_short(minutes: u32) -> String {
+    format!("فاضل {minutes}")
+}

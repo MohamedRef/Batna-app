@@ -339,6 +339,63 @@ fn the_content_half_reports_its_own_check() {
 }
 
 #[test]
+fn a_content_download_shows_which_file_its_size_and_how_far() {
+    let mut s = status(Phase::UpToDate, Mode::Auto);
+    s.content_check = Some(ContentCheck::Fetching);
+    let mb = 1024 * 1024;
+    s.content_progress = Some(ContentProgress {
+        part: ContentPart::Pictures,
+        done: 4 * mb,
+        total: 16 * mb,
+        step: 1,
+        steps: 2,
+        pictures_kept: false,
+    });
+    let page = html(Which::Section, Some(s.clone()));
+    assert!(has(&page, tx::CONTENT_FETCHING) && has(&page, tx::CONTENT_PART_PICTURES), "{page}");
+    assert!(has(&page, "16.0") && has(&page, "25%"), "size and percent: {page}");
+    assert!(has(&page, tx::CONTENT_ROW_FETCHING), "{page}");
+    assert!(!has(&page, tx::CONTENT_PICTURES_KEPT));
+
+    // The pictures this device has are the feed's: only the text comes.
+    s.content_progress = Some(ContentProgress {
+        part: ContentPart::Text,
+        done: 0,
+        total: mb,
+        step: 1,
+        steps: 1,
+        pictures_kept: true,
+    });
+    let page = html(Which::Section, Some(s.clone()));
+    assert!(has(&page, tx::CONTENT_PART_TEXT) && has(&page, tx::CONTENT_PICTURES_KEPT), "{page}");
+
+    // Once the check is over, no bar is left behind.
+    s.content_check = Some(ContentCheck::New);
+    assert!(!has(&html(Which::Section, Some(s)), tx::CONTENT_PART_TEXT));
+}
+
+#[test]
+fn the_lessons_sheet_lists_only_course_lines_by_build() {
+    let mut s = status(Phase::UpToDate, Mode::Auto);
+    let mut lesson = change(ChangeKind::New, "درس جديد: الحصبة");
+    lesson.open = Some("hb.L01.lesson9".into());
+    let mut app = change(ChangeKind::Improved, "زرار أوضح");
+    app.scope = Some("settings".into());
+    s.history = vec![
+        build_changes(45, vec![lesson.clone(), app.clone()], true),
+        build_changes(44, vec![app.clone()], false),
+    ];
+    let only = super::sheet::lessons_only(&s.history);
+    assert_eq!(only.len(), 1, "a build with no lesson line is left out");
+    assert_eq!(only[0].changes, vec![lesson]);
+    let page = html(Which::Sheet(SheetMode::Lessons), Some(s.clone()));
+    assert!(has(&page, tx::LESSONS_NEWS) && has(&page, "الحصبة"), "{page}");
+    assert!(!has(&page, "زرار أوضح"), "the app's own lines stay in the changelog: {page}");
+    s.history = vec![build_changes(44, vec![app], false)];
+    assert!(has(&html(Which::Sheet(SheetMode::Lessons), Some(s)), tx::LESSONS_EMPTY));
+}
+
+#[test]
 fn a_content_update_in_use_names_its_build_and_is_new_until_seen() {
     let mut s = status(Phase::UpToDate, Mode::Auto);
     s.content_build = 45;

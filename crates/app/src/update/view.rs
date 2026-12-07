@@ -10,7 +10,7 @@ use study_update_ui::{TransferLabels, TransferProgress, TransferProgressView};
 
 use super::sheet::{SheetMode, UpdateSheetNav};
 use super::stage::{Act, ActLabel, Stage, stage};
-use super::{ContentCheck, Failure, Mode, Off, Offer, Phase, Status, Updater};
+use super::{ContentCheck, ContentPart, ContentProgress, Failure, Mode, Off, Offer, Phase, Status, Updater};
 use crate::i18n::update as tx;
 use crate::settings::{DeviceOnly, Section, SettingsNav};
 use crate::{Screen, Ui};
@@ -144,7 +144,7 @@ pub(super) fn UpdatesView(status: Signal<Option<Status>>) -> Element {
             }
         }
     };
-    let content_mode = if content_news { SheetMode::Updated } else { SheetMode::History };
+    let content_mode = if content_news { SheetMode::Updated } else { SheetMode::Lessons };
     // Always a line under the content row, so he sees where the lessons
     // stand: a content-only update ahead of the app, the app's own lessons,
     // and a newer pack on its way.
@@ -210,6 +210,9 @@ pub(super) fn UpdatesView(status: Signal<Option<Status>>) -> Element {
                         {content_sub}
                         if fetching {
                             " · " {tx::CONTENT_ROW_FETCHING}
+                            if let Some(p) = s.as_ref().and_then(|s| s.content_progress) {
+                                " " bdi { dir: "ltr", "{p.done * 100 / p.total.max(1)}%" }
+                            }
                         }
                     }
                 }
@@ -372,6 +375,7 @@ fn ContentResult(status: Status) -> Element {
         (false, Some(ContentCheck::Fetching)) => ("", tx::CONTENT_FETCHING),
         (false, None) => return rsx! {},
     };
+    let progress = status.content_progress.filter(|_| status.content_check == Some(ContentCheck::Fetching));
     // The same box as the app's half above, so the two read as a pair.
     rsx! {
         div { class: "update-state", role: "status", aria_live: "polite",
@@ -379,7 +383,36 @@ fn ContentResult(status: Status) -> Element {
                 strong { {tx::RESULT_CONTENT} ": " }
                 strong { "{mark}" {line} }
             }
+            if let Some(p) = progress {
+                ContentProgressView { progress: p }
+            }
         }
+    }
+}
+
+/// Which content file is coming, its place among them and its size, then
+/// the bar: "بينزل صور الدروس (1 من 2) · 12.4 ميجا".
+#[component]
+fn ContentProgressView(progress: ContentProgress) -> Element {
+    let part = match progress.part {
+        ContentPart::Text => tx::CONTENT_PART_TEXT,
+        ContentPart::Pictures => tx::CONTENT_PART_PICTURES,
+        ContentPart::Whole => tx::CONTENT_PART_WHOLE,
+    };
+    let (step, steps) = (progress.step, progress.steps);
+    let size = megabytes(progress.total);
+    rsx! {
+        p { class: "muted small ur-part",
+            {tx::CONTENT_DOWNLOADING} " " {part}
+            if steps > 1 {
+                " (" bdi { dir: "ltr", "{step}" } " " {tx::OF} " " bdi { dir: "ltr", "{steps}" } ")"
+            }
+            " · " bdi { dir: "ltr", "{size}" }
+        }
+        if progress.pictures_kept {
+            p { class: "muted small ur-part", {tx::CONTENT_PICTURES_KEPT} }
+        }
+        DownloadProgress { done: progress.done, total: progress.total }
     }
 }
 

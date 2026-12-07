@@ -120,6 +120,7 @@ impl Updater {
             content_build,
             content_at,
             content_check: None,
+            content_progress: None,
             unpublished: None,
             switching: None,
             history,
@@ -460,7 +461,8 @@ impl Updater {
                     match self.joined_parts(m, &asset, epoch) {
                         Some(bytes) => bytes,
                         None => {
-                            let bytes = self.fetch(&asset, epoch).map_err(|e| (false, e))?;
+                            let whole = Progress { part: ContentPart::Whole, step: 1, steps: 1, kept: false };
+                            let bytes = self.fetch(&asset, epoch, whole).map_err(|e| (false, e))?;
                             check_download(&asset, bytes.len() as u64, &sha256_hex(&bytes))
                                 .map_err(|e| (false, e.to_string()))?;
                             bytes
@@ -496,6 +498,7 @@ impl Updater {
             };
             write_json(&self.dir, PACK_INFO, &info).map_err(|e| (false, e))
         })();
+        self.tx.send_if_modified(|s| s.content_progress.take().is_some());
         match result {
             Ok(()) => {
                 self.tx.send_modify(|s| s.content_waiting = true);
@@ -512,11 +515,34 @@ impl Updater {
     }
 
     /// One feed file, up to its signed size. A channel switch since
-    /// `epoch` stops it.
-    fn fetch(&self, asset: &UpdateAsset, epoch: u64) -> Result<Vec<u8>, String> {
+    /// `epoch` stops it. Settings follows it through `content_progress`,
+    /// told again each whole percent.
+    fn fetch(&self, asset: &UpdateAsset, epoch: u64, at: Progress) -> Result<Vec<u8>, String> {
         let url = format!("{}/{}", self.feed_url(), asset.file);
         let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
-        get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), Failure::Network, &stop)
+        let total = asset.size.max(1);
+        let progress = |done: u64| ContentProgress {
+            part: at.part,
+            done: done.min(total),
+            total,
+            step: at.step,
+            steps: at.steps,
+            pictures_kept: at.kept,
+        };
+        self.tx.send_modify(|s| s.content_progress = Some(progress(0)));
+        let received = |done: u64| {
+            self.tx.send_if_modified(|s| {
+                let new = progress(done);
+                let moved = s.content_progress.is_none_or(|old| {
+                    old.part != new.part || old.done * 100 / old.total != new.done * 100 / new.total
+                });
+                if moved {
+                    s.content_progress = Some(new);
+                }
+                moved
+            });
+        };
+        get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), Failure::Network, &stop, &received)
             .map_err(|f| format!("{f:?}"))
     }
 
@@ -531,18 +557,22 @@ impl Updater {
         if text.size.saturating_add(pictures.size) > 2 * MAX_PACK_BYTES {
             return None;
         }
-        let get = |a: &UpdateAsset| -> Result<Vec<u8>, String> {
-            let bytes = self.fetch(a, epoch)?;
+        let get = |a: &UpdateAsset, at: Progress| -> Result<Vec<u8>, String> {
+            let bytes = self.fetch(a, epoch, at)?;
             check_download(a, bytes.len() as u64, &sha256_hex(&bytes)).map_err(|e| e.to_string())?;
             Ok(bytes)
         };
         let result = (|| -> Result<Vec<u8>, String> {
             let kept = parts::kept_pictures(&self.dir, pictures);
+            // Pictures first (the bigger file), then the text; with the
+            // pictures kept, the text is the only file.
+            let steps = if kept.is_some() { 1 } else { 2 };
             let pictures_bytes = match &kept {
                 Some(bytes) => bytes.clone(),
-                None => get(pictures)?,
+                None => get(pictures, Progress { part: ContentPart::Pictures, step: 1, steps, kept: false })?,
             };
-            let joined = batna_core::pack::join_parts(&get(text)?, &pictures_bytes)?;
+            let text_at = Progress { part: ContentPart::Text, step: steps, steps, kept: kept.is_some() };
+            let joined = batna_core::pack::join_parts(&get(text, text_at)?, &pictures_bytes)?;
             check_download(full, joined.len() as u64, &sha256_hex(&joined))
                 .map_err(|_| "the parts don't join into the signed pack".to_string())?;
             if kept.is_none() {
@@ -944,4 +974,13 @@ impl Updater {
             let _ = fs::remove_file(e.path());
         }
     }
+}
+
+/// Where a content file sits in its download, for [`ContentProgress`].
+#[derive(Clone, Copy)]
+struct Progress {
+    part: ContentPart,
+    step: u8,
+    steps: u8,
+    kept: bool,
 }

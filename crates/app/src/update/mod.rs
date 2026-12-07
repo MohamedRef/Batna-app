@@ -36,7 +36,8 @@ mod model;
 pub(crate) use model::notes_of;
 use model::*;
 pub use model::{
-    ContentCheck, Failure, Mode, Notice, Off, Offer, Phase, Prefs, Status, build_number, notice,
+    ContentCheck, ContentPart, ContentProgress, Failure, Mode, Notice, Off, Offer, Phase, Prefs, Status,
+    build_number, notice,
 };
 
 /// A waiting content pack opened off the UI thread
@@ -535,11 +536,12 @@ fn get_small(url: &str, channel: Channel) -> Result<Vec<u8>, Failure> {
 /// A 404 answers `missing`; any other status but 200 is a network failure.
 #[cfg(not(target_arch = "wasm32"))]
 fn get_limited(url: &str, limit: u64, timeout: Duration, missing: Failure) -> Result<Vec<u8>, Failure> {
-    get_limited_until(url, limit, timeout, missing, &|| false)
+    get_limited_until(url, limit, timeout, missing, &|| false, &|_| {})
 }
 
 /// [`get_limited`] that gives up (a network failure) as soon as `stop`
-/// says so, checked between reads.
+/// says so, checked between reads, and tells `received` the bytes so far
+/// after each read.
 #[cfg(not(target_arch = "wasm32"))]
 fn get_limited_until(
     url: &str,
@@ -547,6 +549,7 @@ fn get_limited_until(
     timeout: Duration,
     missing: Failure,
     stop: &dyn Fn() -> bool,
+    received: &dyn Fn(u64),
 ) -> Result<Vec<u8>, Failure> {
     let mut res = agent(url, timeout).get(url).call().map_err(|_| Failure::Network)?;
     match res.status().as_u16() {
@@ -563,7 +566,10 @@ fn get_limited_until(
         }
         match reader.read(&mut buf) {
             Ok(0) => return Ok(bytes),
-            Ok(n) => bytes.extend_from_slice(&buf[..n]),
+            Ok(n) => {
+                bytes.extend_from_slice(&buf[..n]);
+                received(bytes.len() as u64);
+            }
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
             Err(_) => return Err(Failure::Network),
         }
@@ -583,6 +589,7 @@ fn get_limited_until(
     _timeout: Duration,
     _missing: Failure,
     _stop: &dyn Fn() -> bool,
+    _received: &dyn Fn(u64),
 ) -> Result<Vec<u8>, Failure> {
     Err(Failure::Network)
 }

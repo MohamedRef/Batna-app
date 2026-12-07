@@ -6,7 +6,7 @@
 //! update keygen [--public-out FILE] [--force]
 //! update manifest --channel C [--version V] [--build N] [--commit SHA]
 //!                 --asset PLATFORM=PATH … [--notes-en T] [--notes-ar-eg T] [--out DIR]
-//!                 [--previous FEED/update.json] [--changes] [--carry PLATFORM …]
+//!                 [--previous FEED/update.json] [--changes | --lines FILE] [--carry PLATFORM …]
 //! update changes [--since COMMIT]          what the next build's "what's new" says
 //! update changes --gate BASE               fails unless HEAD adds a line (CI, #320)
 //! update channels [--version V] [--channel C] the feeds a release goes to
@@ -38,6 +38,10 @@
 //!   is (same file, same build): a content-only feed carries the app over,
 //!   so devices get the new pack without installing anything. Its history
 //!   entry is marked `content_only`.
+//! - `--lines FILE` makes this build's entry from a JSON list of lines
+//!   instead of `changes/`: the content feed passes what
+//!   `batna-tools content changes` found (the lessons and lectures the pack
+//!   adds or changes), so «الجديد في الدروس» names them.
 //!
 //! Adapted from kabar-app main: `crates/tools/src/update.rs` (clap and
 //! anyhow swapped for this crate's plain argument handling).
@@ -135,10 +139,23 @@ fn run_inner(root: &Path, args: &[String], secret: Option<String>) -> Res<String
                 })
                 .collect::<Res<Vec<_>>>()?;
             let mut entry = None;
-            if args.iter().any(|a| a == "--changes") {
-                let since = previous.as_ref().and_then(|m| m.commit.as_deref());
-                let found = changes::collect(root, since)?;
-                eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+            let lines = flag(args, "--lines");
+            if lines.is_some() || args.iter().any(|a| a == "--changes") {
+                let found = match lines {
+                    Some(file) => {
+                        let found: Vec<batna_core::update::Change> =
+                            serde_json::from_str(&read_text(Path::new(file))?)
+                                .map_err(|e| format!("--lines {file}: {e}"))?;
+                        eprintln!("{} line(s) from {file}", found.len());
+                        found
+                    }
+                    None => {
+                        let since = previous.as_ref().and_then(|m| m.commit.as_deref());
+                        let found = changes::collect(root, since)?;
+                        eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+                        found
+                    }
+                };
                 if notes == UpdateNotes::default() {
                     notes = changes::notes_from(&found);
                 }
@@ -329,11 +346,12 @@ pub fn write_manifest(
             UpdatePlatform::MacosArm64 | UpdatePlatform::MacosX86_64 => "Batna",
             UpdatePlatform::AndroidArm64 => "batna",
         };
-        // Preview builds all share one version, so the build number keeps
-        // each file name unique: replacing a live file mid-upload would hand
+        // Preview builds all share one version, and so do a release and the
+        // content-only feeds on top of it, so the build number keeps each
+        // file name unique: replacing a live file mid-upload would hand
         // devices still holding the old feed a 404 or a hash mismatch.
         let file = match channel {
-            Channel::Preview => {
+            _ if channel == Channel::Preview || !carried.is_empty() => {
                 format!("{stem}-{version}-b{build}-{}.{}", platform.as_str(), platform.extension())
             }
             _ => format!("{stem}-{version}-{}.{}", platform.as_str(), platform.extension()),
@@ -718,6 +736,25 @@ mod tests {
             "batna-content-0.1.1-alpha.0-b45-content.pack"
         );
         assert_eq!((m.build, m.ui_build), (45, Some(40)), "the look fits the app it carries");
+
+        // The content feed's entry is the lessons it brings (`--lines`).
+        let lines = dir.path().join("lines.json");
+        fs::write(&lines, r#"[{"kind":"new","ar_eg":"درس جديد: س","scope":"hb","open":"hb.L01.lesson9"}]"#)
+            .unwrap();
+        let third = dir.path().join("third").display().to_string();
+        let lines_arg = lines.display().to_string();
+        feed("46", &third, &["--previous", &previous, "--carry", "android-arm64", "--lines", &lines_arg])
+            .unwrap();
+        let t: UpdateManifest =
+            serde_json::from_slice(&fs::read(format!("{third}/{MANIFEST_FILE}")).unwrap()).unwrap();
+        let entry = &t.history[0];
+        assert!(entry.content_only && entry.build == 46, "{entry:?}");
+        assert_eq!(entry.changes[0].open.as_deref(), Some("hb.L01.lesson9"));
+        fs::write(&lines, "not json").unwrap();
+        assert!(
+            feed("47", &third, &["--previous", &previous, "--carry", "android-arm64", "--lines", &lines_arg])
+                .is_err()
+        );
 
         // The preview workflow verifies the feed it uploads: the carried APK
         // is on the release, not in the folder (Kabar preview run 355).

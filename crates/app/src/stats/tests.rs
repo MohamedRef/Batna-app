@@ -188,7 +188,8 @@ fn the_screen_opens_on_the_tab_asked_for() {
         rsx! { crate::browser_fixture::Shell { screen: crate::Screen::Stats, focus: false, Stats {} } }
     }
     for (tab, selected, shows) in [
-        (None, tx::TAB_PROGRESS, tx::SUMMARY),
+        (None, crate::i18n::time::TAB, "td-tiles"),
+        (Some(Tab::Progress), tx::TAB_PROGRESS, tx::SUMMARY),
         (Some(Tab::Mistakes), tx::TAB_MISTAKES, tx::MISTAKES_TITLE),
         (Some(Tab::Plan), tx::TAB_PLAN, crate::i18n::plan::SETUP_TITLE),
     ] {

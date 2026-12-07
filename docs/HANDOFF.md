@@ -521,6 +521,21 @@ Add a bullet here when a PR adds something a later agent must know.
   last 3 minutes; going idle keeps the first minute. Hidden is the synced
   `study_timer` setting.
 
+- **Study time dashboard** (2026-12-07, Mohamed): Stats opens on «وقتي»
+  (shared `study_ui::TimeDashboard` + `study_ui::time_stats`, study-libs #68;
+  `stats/time.rs`). Lesson-page time is kept per lesson and local hour, one
+  synced setting per device and study day (`study_log.<device>.<day>`, a
+  `DayLog`; the old `study_time.<device>` today total is carried over once);
+  answers come from the review log (`history()`, a reset's older answers
+  too). Tiles open what they show (today → Today, goal days → the plan,
+  streak → the calendar, total → the day chart), a bar or calendar cell
+  opens that day's panel, courses open to lectures. Goal streak: one rest
+  day a week keeps it, today never breaks it, a broken streak is never
+  shown. Progress' minutes and study days count lesson time, and its
+  activity card opens «وقتي». Screenshots: `BATNA_STATS_DEMO=1
+  APP_BROWSER_FIXTURES=<dir> cargo test -p batna-app --no-default-features
+  export_time_fixture -- --ignored`.
+
 - The reader header shows the lesson's position in its lecture. Its switch
   displays completed versus assigned lessons from the same agenda as Today.
   The exercise step meter stays independent. Mixed-direction explanation
@@ -1114,6 +1129,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-07. Study time dashboard «وقتي» in Stats: per-lesson, per-hour lesson time synced per device and day, streak, comparisons, courses, hours and feedback (study-libs #68, `stats/time.rs`; Mohamed).
 - 2026-12-07. The Android preview APK no longer runs on a schedule (Mohamed: releases carry every change now); it runs by hand only. `release.yml` now saves the `batna-android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07. Lesson bar study timer: today's minutes toward the planner's daily minutes and what is left, hideable (synced), pauses in the background and when idle (study-libs #66 `StudyTimer`, `learn/timer.rs`; Mohamed).
 - 2026-12-07. New content reaches stable, beta and alpha without a release: `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `batna-tools content changes` (lessons and lectures added or changed). Settings › Updates shows the content download (which part, size, percent), and the content row opens «الجديد في الدروس», only the course lines by build.

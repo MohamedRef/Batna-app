@@ -142,7 +142,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 |---|---|---|
 | `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` job (fmt, clippy, tests, content, ids, What's new file) + Android arm64 clippy. Main only: the Study perf diagnostics into the job summary (§ 10), web wasm build, Worker build + cloud e2e. |
 | `coverage.yml` | every 4 h on main (skips if unchanged) + manual | line-coverage floor (94%). Red run → fix in its own PR. |
-| `batna-android-preview.yml` | every 4 h (skips if main unchanged) + manual | signed preview APK → `batna-preview` release + feed |
+| `batna-android-preview.yml` | manual only (schedule off since 2026-12-07: releases carry every change) | signed preview APK → `batna-preview` release + feed |
 | `settings-browser.yml`, `screens-browser.yml` | every 4 h + manual; PR only when the test file changes | Playwright checks of Settings / screens on the web build |
 | `lesson-figures.yml` | PRs that touch `content/lessons/**` (+ manual) | the `figures` group of `screens-browser.cjs` alone (`--figures-only`): no drawn label may run past its picture at phone width (#980). Every new or changed figure passes it before merging |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
@@ -191,7 +191,7 @@ Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
   (the old ones are `batna-v1.0.0-alpha.1…3`). `scripts/version.sh` works it
   out; `Cargo.toml` keeps `2026.11.0` and is never bumped by hand. Details:
   `docs/RELEASE.md` §1.
-- Channels: `batna-preview` (CI, every 4 h), `batna-alpha`, `batna-beta`,
+- Channels: `batna-preview` (CI, by hand only since 2026-12-07), `batna-alpha`, `batna-beta`,
   `batna-stable` (feed tags: never rename, installed apps read them).
 - **New content needs no release (Mohamed, 2026-12-07):** after a merge that
   changes `content/`, `content-feed.yml` publishes a content-only feed on
@@ -1076,7 +1076,7 @@ come from `batna-tools packs build --check` (its last line).
 | Area | State |
 |---|---|
 | App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 111 calculators (every band with its meaning, next step and DD), stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
-| Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews every 4 h. The stable feed is not published (the app reads its 404 as "nothing here yet") |
+| Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews by hand only (since 2026-12-07). The stable feed is not published (the app reads its 404 as "nothing here yet") |
 | Content | 9 courses, 141 lectures, 1,059 lessons in 141 lesson files, 15,557 items, 936 lesson pictures (18 MB, book figures and open-licence images; 2026-11-16). 2026-11-13 to 11-15: lesson depth passes, book figures placed in lessons at their pages (#983) and on cards/MCQs/cases (#1154). `res` L01–L20 written and checked against the enriched lecture copies. Approved by Mohamed: none yet (`content/approved.txt` holds no ids) 2026-11-19 review round (#1385): first-mention spell-outs fixed in every course (#1383), every question the 11-16 option rewrite changed read against its page (no key turned wrong), and the lesson text of hb, hem and res checked against the book; printed lesson copies keep the printed options (#1402). 2026-11-21: Dr. Allam's revision course (docs/ALLAM.md) gives 771 video links on 432 lessons and 412 lecturer notes on 263 lessons in eight courses (all but res), every note checked against the book by a separate agent |
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
 | Study resume | Same-process resume, Today Continue and durable checkpoint merged (§ 10); process death not yet tested on a device. Lesson place syncs live and Today reopens it on any device (2026-12-01, § 10 Last place across devices) |
@@ -1114,6 +1114,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-07. The Android preview APK no longer runs on a schedule (Mohamed: releases carry every change now); it runs by hand only. `release.yml` now saves the `batna-android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07. Lesson bar study timer: today's minutes toward the planner's daily minutes and what is left, hideable (synced), pauses in the background and when idle (study-libs #66 `StudyTimer`, `learn/timer.rs`; Mohamed).
 - 2026-12-07. New content reaches stable, beta and alpha without a release: `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `batna-tools content changes` (lessons and lectures added or changed). Settings › Updates shows the content download (which part, size, percent), and the content row opens «الجديد في الدروس», only the course lines by build.
 

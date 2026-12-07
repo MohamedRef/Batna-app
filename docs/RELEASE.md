@@ -77,7 +77,7 @@ workflow that made it (so releases said "build 3" and previews "build 629").
 | Signed release APK | `just apk` | `dist/android/batna.apk` (arm64, not debuggable, R8, versionCode from the build number, §1) |
 | Install on a device | `just devices`, then `just install-android <serial>` | Installs over the previous Batna signed with the same key |
 | Mac app | `just bundle-mac` | `dist/mac/Batna.app`, signed "Batna Code Signing" once that exists |
-| CI preview APK | Every 4 hours when `main` changed, and by hand (`.github/workflows/batna-android-preview.yml`) | `batna-preview.apk` on the `batna-preview` prerelease. Signed with the release keys since 2026-11-02 (§4), so it installs over the alpha and back. It updates itself from the same release (§5). |
+| CI preview APK | By hand only since 2026-12-07 (Mohamed: releases carry every change; it was every 4 hours before) (`.github/workflows/batna-android-preview.yml`) | `batna-preview.apk` on the `batna-preview` prerelease. Signed with the release keys since 2026-11-02 (§4), so it installs over the alpha and back. It updates itself from the same release (§5). |
 
 Preview and release APKs carry the same release keys (since 2026-11-02), so
 each installs over the other and keeps your data. Only a preview from before
@@ -143,7 +143,7 @@ public release needs no token and costs nothing.
 
 | Channel | Release tag | Who follows it |
 |---|---|---|
-| Preview | `batna-preview` | `main`, every 4 hours when it changed, or by hand. Signed with the release keys since 2026-11-02, so any build can pick it in Settings › Updates and go back to alpha later. |
+| Preview | `batna-preview` | `main`, by hand only (since 2026-12-07). Signed with the release keys since 2026-11-02, so any build can pick it in Settings › Updates and go back to alpha later. |
 | Alpha | `batna-alpha` | Release builds, from the first alpha on. |
 | Beta | `batna-beta` | Since 2026-11-21 (`v2026.11.19`). A beta also reaches alpha followers. |
 | Stable | `batna-stable` | Later. A stable release reaches everyone. |
@@ -348,7 +348,7 @@ or not reachable), with when it last looked. Then two per-device choices:
 | Choice | Options |
 |---|---|
 | How it updates | **لوحده** (automatic, the default): downloads on Wi-Fi only and installs at a calm moment. **قولّي الأول** (tell me first): says so, and downloads and installs on a tap. **لأ** (off): only on "دوّر على تحديث". |
-| Channel | Preview, alpha, beta or stable, on any build (a preview build starts on preview, a release build on alpha). Preview brings `main` every 4 hours (when it changed); on the Mac it brings content only (no Mac preview build). Going back from preview to alpha offers the next alpha version. |
+| Channel | Preview, alpha, beta or stable, on any build (a preview build starts on preview, a release build on alpha). Preview brings `main` when a preview is built by hand; on the Mac it brings content only (no Mac preview build). Going back from preview to alpha offers the next alpha version. |
 
 When something is ready, a card above the current screen says so, with the
 first two lines of what's new (below) and "إيه الجديد؟". "بعدين" hides it

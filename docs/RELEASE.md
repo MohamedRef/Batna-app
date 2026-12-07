@@ -13,7 +13,7 @@ The first **alpha** (`1.0.0-alpha.1`) was cut on 2026-11-02, when Mohamed
 said go; since 2026-11-08 releases are numbered by the calendar
 (`2026.11.1`, §1). Releases are built and published by the **Release** workflow
 (`.github/workflows/release.yml`, run by hand; §4). The CI *preview* APKs
-(§3) keep coming every 4 hours (when `main` changed) or by hand.
+(§3) are built by hand only (since 2026-12-07).
 
 Adapted from Kabar's `docs/RELEASE.md` on `main`. Batna has its own keys,
 its own feed and its own package (`app.batna`). It never shares anything

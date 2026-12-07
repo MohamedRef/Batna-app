@@ -20,7 +20,7 @@ name: Android preview APK
 #
 # Self-updates: the APK is built for the `preview` channel (its default; the
 # learner can switch to alpha in Settings), and the release carries a signed update.json naming the APK and the content pack, so an
-# installed preview updates itself (and its lectures) from each new build of main.
+# installed preview updates itself (and its lectures) from each build of main started by hand.
 
 # Mohamed, 2026-11-04 (later): not on pull requests either; they jammed the
 # Actions queue. To test-build a branch, run it by hand on that branch.
@@ -41,7 +41,8 @@ permissions:
   contents: read
 
 jobs:
-  # Scheduled runs build only when main moved since the commit the preview
+  # Kept for a schedule that may come back: a scheduled run would build only
+  # when main moved since the commit the preview
   # release carries (and its feed is whole). Pull requests and runs by hand
   # always build.
   changed:

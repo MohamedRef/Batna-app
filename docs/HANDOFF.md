@@ -508,6 +508,19 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Lessons
 
+- **Study timer** (2026-12-07, Mohamed): a quiet timer in the lesson bar
+  (shared `study_ui::StudyTimer`, study-libs #66; `learn/timer.rs`). A thin
+  ring fills toward the planner's `daily_minutes` (the agenda's goal), with
+  today's minutes and «فاضل N» beside it; in a narrow bar (`.ls-bar` is the
+  `study-bar` container) the minutes sit inside the ring, and in focus mode
+  the ring is alone. A press opens a popover card (this lesson, today, goal,
+  left) with «اخفي العدّاد»; hidden, a small clock stays. Today = answer time
+  in the review log + active lesson-page time, one synced setting per device
+  (`study_time.<device>`, `DayTime`; try-it answers come off it, the log has
+  them). The page script counts only visible, focused time with input in the
+  last 3 minutes; going idle keeps the first minute. Hidden is the synced
+  `study_timer` setting.
+
 - The reader header shows the lesson's position in its lecture. Its switch
   displays completed versus assigned lessons from the same agenda as Today.
   The exercise step meter stays independent. Mixed-direction explanation
@@ -1101,6 +1114,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-07. Lesson bar study timer: today's minutes toward the planner's daily minutes and what is left, hideable (synced), pauses in the background and when idle (study-libs #66 `StudyTimer`, `learn/timer.rs`; Mohamed).
 - 2026-12-07. New content reaches stable, beta and alpha without a release: `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `batna-tools content changes` (lessons and lectures added or changed). Settings › Updates shows the content download (which part, size, percent), and the content row opens «الجديد في الدروس», only the course lines by build.
 
 - 2026-12-07. res.L08 now holds Dr Sahar's full revision deck as slides 64–183 (the old `Dr Sahar Revision.pdf` had only the last 54 video frames): 35 new items (`revision`, spoken points `lecturer`), lessons 7–10 (descriptive, cross-sectional, case-control, the nine biases and cohort) with 14 slide figures; repeated slides are skipped with the lecture they are taught in.

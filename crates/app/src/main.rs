@@ -274,6 +274,7 @@ fn App() -> Element {
         style { {study_ui::LESSON_LAYOUT_CSS} }
         style { {study_ui::AGENDA_CSS} }
         style { {study_ui::FOCUS_CSS} }
+        style { {study_ui::STUDY_TIMER_CSS} }
         style { {study_ui::EXPLANATION_CSS} }
         style { {APPEARANCE_CSS.text()} }
         style { {sheet::CSS.text()} }

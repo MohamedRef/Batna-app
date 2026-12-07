@@ -30,6 +30,8 @@ fn root(case: Case) -> Element {
         crate::store::shared().put_place(&player::pos_key(&case.lesson), &attempt).unwrap();
         *OPEN.write() = Some(case.lesson.clone());
         *VIEW.write() = case.view;
+        // The study timer with numbers in it, so its width is checked too.
+        super::timer::preview(25 * 60_000 + 20_000);
         if case.abbr {
             let texts = lesson.steps[case.at].shown_text();
             let course = batna_core::program::course_of(&case.lesson);

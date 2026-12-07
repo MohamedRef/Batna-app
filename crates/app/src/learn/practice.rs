@@ -88,12 +88,13 @@ pub fn TryItems(items: Vec<String>, on_answer: EventHandler<bool>) -> Element {
             let id = item.id.clone();
             let store = store.clone();
             let on_grade = move |grade: Grade| {
+                let took_ms = started().elapsed().as_millis().min(u32::MAX as u128) as u32;
                 let saved = store.0.borrow_mut().record_logged(ReviewEvent {
                     item_id: id.clone(),
                     grade,
                     origin: Origin::Study,
                     at_ms: crate::store::now_ms(),
-                    took_ms: started().elapsed().as_millis().min(u32::MAX as u128) as u32,
+                    took_ms,
                     confidence: None,
                     reason: None,
                 });
@@ -106,6 +107,8 @@ pub fn TryItems(items: Vec<String>, on_answer: EventHandler<bool>) -> Element {
                     return;
                 }
                 save_failed.set(false);
+                // The log counts this answer's time; the lesson timer must not.
+                super::timer::answered_in_lesson(took_ms);
                 if grade == Grade::Again {
                     *again.write() += 1;
                 }

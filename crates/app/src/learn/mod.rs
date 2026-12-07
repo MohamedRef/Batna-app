@@ -23,6 +23,7 @@ mod steps;
 #[cfg(test)]
 pub(crate) mod tests;
 pub(crate) mod text;
+pub(crate) mod timer;
 pub use text::Rich;
 mod tree;
 

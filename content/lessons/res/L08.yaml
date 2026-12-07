@@ -929,3 +929,704 @@ lessons:
       - "Randomization بيتحكم في الـ confounding. Double blind بيمنع observer و subject bias."
       - "Recall bias = المشكلة الكبيرة في case-control. Observer bias = اللي بيقيس عارف."
     practice: [res.L08.048, res.L08.049, res.L08.050, res.L08.051, res.L08.052, res.L08.053]
+  - id: res.L08.lesson7
+    title: "مراجعة د. سحر: الوصفي من الـ case report للـ correlation"
+    hook: "حالة غريبة واحدة في مستشفى ممكن تكون أول خيط لمرض جديد في الدنيا كلها… بس ممكن تكون صدفة."
+    minutes: 8
+    pages: [93, 109]
+    topics: [descriptive]
+    goals:
+      - "تعرف الوصفي بيعمل إيه والتحليلي بيعمل إيه"
+      - "تفرّق بين case report و case series وتعرف حدودهم"
+      - "تقرا الـ scattergram: الاتجاه والقوة، وحدود الـ correlation study"
+    status: unverified
+    steps:
+      - kind: explain
+        page: 93
+        quote: "Types of Epi Studies\nObservational\nDescriptive: Natural history; Allocation of resources; Suggest hypotheses\nAnalytic: Test hypotheses; Assess causation"
+        title: "الملف اللي الدكتورة بعتته"
+        text: |
+          في المراجعة الـ screen sharing وقع، فالدكتورة بعتت الـ deck ده كله للطلبة، وده هو. هنمشي على الأجزاء اللي مكانتش عندك: الوصفي، والـ case-control، والـ cohort بالتفصيل.
+
+          أول فكرة: الدراسات الـ **observational** نوعين:
+
+          - **Descriptive**: بيوصف الـ natural history، بيساعد في توزيع الموارد (allocation of resources)، و==بيقترح hypotheses==.
+          - **Analytic**: ==بيختبر الـ hypotheses== وبيقيّم الـ causation.
+
+          ليه؟ لأن الوصفي مفيهوش comparison group يقارن بيها، فيقدر يلمّح بس، مايقدرش يثبت.
+      - kind: figure
+        page: 93
+        title: "شريحة 93: الوصفي بيقترح، والتحليلي بيختبر"
+        image: { file: res/L08-s93-types-epi.webp, book: true }
+        alt: "Black slide titled Types of Epi Studies, Observational. Left column Descriptive: natural history, allocation of resources, suggest hypotheses (circled). Right column Analytic: test hypotheses (circled), assess causation."
+        caption: |
+          الدكتورة **دوّرت** على كلمتين بس في الشريحة:
+
+          - تحت **Descriptive**: ==Suggest hypotheses==.
+          - تحت **Analytic**: ==Test hypotheses==.
+
+          اللي تاخده: لو السؤال قال «generate / suggest a hypothesis» يبقى وصفي، ولو قال «test» يبقى تحليلي.
+      - kind: explain
+        page: 94
+        quote: "Characteristics of Descriptive Epidemiologic Studies\n  Answer who, where, when?\n  First step for analytic studies\n  Observe a new emerging disease\n  Formulate Hypothesis\n  Allocate resources\n  Economic"
+        title: "الوصفي بيعمل 6 حاجات"
+        text: |
+          - بيجاوب **who, where, when**: مين اتصاب، فين، وإمتى.
+          - ==أول خطوة للـ analytic==: من غير وصف مفيش hypothesis تتختبر.
+          - بيلاحظ **مرض جديد** بيظهر (new emerging disease).
+          - بيعمل **hypothesis**.
+          - بيوجّه الموارد (allocate resources): الخدمة تروح فين.
+          - **Economic**: رخيص لأنه غالبًا على data موجودة أو عيّنة واحدة.
+      - kind: explain
+        page: 97
+        quote: "Case Series\nWhen a case report expands to a no. of patients\nExample\n  May suggest the emergence of a new disease\n  Formulate a hypothesis\n  Suggest risk factors\n  Possibility to change to analytic"
+        title: "Case report ← case series"
+        text: |
+          **Case report** = تقرير مفصّل عن حالة واحدة **غير عادية**.
+
+          لما الحالة تكرر في كذا عيان يبقى ==case series==، وده يقدر:
+
+          - يلمّح لظهور **مرض جديد**.
+          - يطلّع **hypothesis** ويقترح **risk factors**.
+          - ==يتحوّل لـ analytic== لو جبنا له comparison group.
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: لما الحالات المتشابهة تكتر بيبقى case series، بس غياب الـ ==comparison group== بيمنع إن الوصف يبقى إثبات للسبب."
+      - kind: reveal
+        page: 98
+        quote: "Limitations of Case Report and Case Series\n  Coincidence\n  False suggestion\n  Do not test hypothesis"
+        prompt: "دكتور شاف 3 عيانين خدوا نفس الدوا وجالهم نفس الطفح. ليه ماينفعش يقول إن الدوا هو السبب؟"
+        answer: |
+          لأن عنده 3 مشاكل الـ case report والـ case series:
+
+          - **Coincidence**: ممكن يكون صدفة.
+          - **False suggestion**: الملاحظة ممكن توحي بعلاقة مش موجودة.
+          - ==Do not test hypothesis==: مفيش مجموعة مقارنة (ناس خدت الدوا ومجالهاش طفح، وناس ماخدتهوش)، فمفيش اختبار أصلًا.
+      - kind: explain
+        page: 99
+        quote: "Correlation Studies\nUse data from entire population to compare:\n  Disease frequencies between different groups during the same period of time\nor\n  In the same population at different points of time"
+        title: "الـ correlation study: بيانات شعوب مش أفراد"
+        text: |
+          الـ ==correlation (ecological) study== بياخد data عن **population كاملة** ويقارن بطريقتين:
+
+          - **بين groups مختلفة في نفس الفترة**: دولة بدولة.
+          - **نفس الـ population في أوقات مختلفة**: البلد دي سنة 1950 قدّام نفسها سنة 2000.
+
+          وحدة التحليل **الجماعة**، مش الشخص.
+      - kind: figure
+        page: 100
+        title: "شريحة 100: اللحمة والـ colon cancer بين الدول"
+        image: { file: res/L08-s100-meat-colon.webp, book: true }
+        alt: "Scatter plot: colon cancer incidence per 100,000 women on the vertical axis against per caput daily meat consumption in grams on the horizontal axis. Each point is a country; Nigeria, Japan and Colombia sit low on the left, Canada, USA and New Zealand high on the right."
+        caption: |
+          كل **نقطة = دولة**، مش شخص:
+
+          - المحور الأفقي: متوسط استهلاك اللحمة للفرد في اليوم (grams).
+          - المحور الرأسي: incidence الـ colon cancer في الستات.
+          - تحت شمال: Nigeria و Japan. فوق يمين: USA و Canada و New Zealand.
+
+          اللي تاخده: ده النوع الأول، ==بين groups مختلفة في نفس الفترة==، والعلاقة **موجبة**.
+      - kind: figure
+        page: 103
+        title: "شريحة 103: نفس البلد عبر السنين"
+        image: { file: res/L08-s103-heart-trend.webp, book: true }
+        alt: "Line chart of age-standardized death rates from heart disease among men aged 30 or more, 1950 to 2002. Lines for USA, Australia, UK and Canada peak around 1970 and fall steadily; the Russian Federation line rises sharply after 1980; Brazil stays low."
+        caption: |
+          هنا كل **خط = دولة** متتبَّعة من 1950 لـ 2002:
+
+          - USA و Australia و UK و Canada: الوفيات من أمراض القلب **نازلة** من بعد 1970.
+          - **Russian Federation**: طالعة بشدة بعد 1980.
+
+          اللي تاخده: ده النوع التاني، ==نفس الـ population في أوقات مختلفة== (time trend).
+      - kind: figure
+        page: 104
+        title: "شريحة 104: الـ scattergram و r"
+        image: { file: res/L08-s104-scattergram-r.webp, book: true }
+        alt: "Three small scattergrams: points on a rising line labelled r = +1, perfect positive correlation; points on a falling line labelled r = -1, perfect negative correlation; points scattered around a flat line labelled r = 0, no correlation."
+        caption: |
+          العلاقة بين متغيرين بتترسم في **scattergram**:
+
+          - خط طالع والنقط عليه بالظبط: ==r = +1== (perfect positive).
+          - خط نازل: **r = −1** (perfect negative).
+          - نقط متبعترة حوالين خط مسطّح: **r = 0** (no correlation).
+      - kind: figure
+        page: 105
+        title: "شريحة 105: الاتجاه حاجة والقوة حاجة"
+        image: { file: res/L08-s105-scatter-magnitude.webp, book: true }
+        alt: "Four scattergrams with fitted lines. A: points scattered around a flat line. B: points tight around a rising line. C: points spread widely around a falling line. D: points spread widely around a rising line. Legend: A correlation coefficient of zero, B positive of high magnitude, C negative of low magnitude, D positive of low magnitude."
+        caption: |
+          اقرا أي scattergram على خطوتين:
+
+          1. **الميل** بيدّي الإشارة: طالع = موجب، نازل = سالب، مسطّح = صفر.
+          2. **بُعد النقط عن الخط** بيدّي القوة: لازقة فيه = high magnitude، متبعترة = low.
+
+          فـ **A** صفر، **B** موجب قوي، **C** ==سالب ضعيف==، **D** موجب ضعيف.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: القوة بالقيمة المطلقة لـ r مش بميل الخط، لأن الميل بيتغير مع scale المحاور، والصفر معناه مفيش ==linear== correlation بس."
+      - kind: figure
+        page: 106
+        title: "شريحة 106: وصّل الـ scattergrams"
+        image: { file: res/L08-s106-scatter-match.webp, book: true }
+        alt: "Five scattergrams labelled A to E beside a list: 1 high positive correlation, 2 low positive correlation, 3 correlation of zero, 4 high negative correlation. A: points drifting down loosely. B: widely scattered points rising slightly. C: points close to a falling line. D: points close to a rising line. E: points in a flat band."
+        caption: |
+          الشريحة بتطلب توصيل 5 رسومات بـ 4 أوصاف، ومفيش إجابة مطبوعة. القراية المقبولة (مش في السلايد):
+
+          - **D** نقطه لازقة في خط طالع: high positive.
+          - **B** متبعترة وطالعة شوية: low positive.
+          - **E** شريط مسطّح: zero.
+          - **C** لازقة في خط نازل: ==high negative==.
+          - **A** نازلة بس متبعترة: سالب ضعيف، ومالهاش وصف في القايمة.
+      - kind: match
+        page: 106
+        quote: "Match the scattergrams shown below:\nA B C D E\n1. High positive correlation\n2. Low positive correlation\n3. Correlation of zero\n4. High negative correlation"
+        prompt: "وصّل شكل النقط بالوصف:"
+        pairs:
+          - ["Points close to a rising line", "High positive correlation"]
+          - ["Points widely scattered around a rising line", "Low positive correlation"]
+          - ["Points in a flat band", "Correlation of zero"]
+          - ["Points close to a falling line", "High negative correlation"]
+        why: "الميل بيقول الإشارة، والقرب من الخط بيقول القوة."
+      - kind: explain
+        page: 108
+        quote: "Examples\n  Per capita cigarette consumption and cancer lung (+)\n  Decline in cancer cervix and increase in screening (-)\n  Meat consumption and cancer colon (+)\n  Pork consumption and cancer breast (+)"
+        title: "أمثلة الدكتورة بالإشارة"
+        text: |
+          - استهلاك السجاير للفرد و lung cancer: **(+)**.
+          - زيادة الـ screening و **نقص** cancer cervix: ==(−)==، كل ما الـ screening يزيد السرطان يقل.
+          - اللحمة و colon cancer: **(+)**.
+          - لحم الخنزير (pork) و breast cancer: **(+)**.
+      - kind: explain
+        page: 109
+        quote: "Limitations\n  1. Inability to link a particular exposure to a particular individual.\n  2. Represent average rather than actual exposure\n  2. Cannot test a hypothesis\n  3. Inability to control confounding factors"
+        title: "حدود الـ correlation study"
+        text: |
+          - ==مش بيربط exposure بشخص معيّن==: الدولة اللي بتاكل لحمة كتير مش معناها إن اللي جالهم colon cancer هم اللي أكلوها.
+          - بيمثّل **متوسط** مش الـ exposure الحقيقي: قسمة اللحمة على السكان مش معناها إن كل واحد أكل الكمية دي.
+          - **مايختبرش hypothesis**.
+          - مايقدرش يتحكّم في الـ **confounding factors**: عوامل تانية بتلخبط العلاقة بين الـ exposure والمرض.
+        lecturer:
+          - tone: analogy
+            text: "من شرح د. سحر في المراجعة: لو قسمت استهلاك سلعة على عدد السكان هيطلعلك ==متوسط== للفرد، ومحدش فعلًا استهلك الرقم ده بالظبط."
+      - kind: check
+        page: 109
+        quote: "Limitations\n  1. Inability to link a particular exposure to a particular individual.\n  2. Represent average rather than actual exposure\n  2. Cannot test a hypothesis\n  3. Inability to control confounding factors"
+        question: "Countries with higher meat consumption have more colon cancer. Why can't we conclude that the people who ate more meat got the cancer?"
+        options:
+          - "The data are group averages, not each person's own exposure"
+          - "The correlation coefficient is far too weak to mean anything"
+          - "The colon cancer rates were measured before the meat intake was"
+          - "Meat intake is a rare exposure that needs a cohort study instead"
+        answer: 0
+        why:
+          - "صح: الـ correlation study بيربط متوسطات جماعات، فمايقدرش يربط الـ exposure بالشخص اللي اتصاب (شريحة 109)."
+          - "الرسمة (شريحة 100) بتبيّن علاقة موجبة واضحة؛ المشكلة مش في القوة."
+          - "السؤال مافيهوش أي حاجة عن الترتيب الزمني."
+          - "أكل اللحمة مش exposure نادر، والمشكلة هنا في مستوى التحليل."
+      - kind: try
+        items: [res.L08.062, res.L08.064, res.L08.065, res.L08.066]
+    recap:
+      - "الوصفي بيقترح hypotheses، والتحليلي بيختبرها."
+      - "Case report/series: coincidence، false suggestion، ومايختبرش hypothesis."
+      - "Correlation: بين groups في نفس الوقت، أو نفس الـ population عبر الزمن."
+      - "الميل = الإشارة، وقرب النقط من الخط = القوة."
+    practice: [res.L08.060, res.L08.061, res.L08.062, res.L08.063, res.L08.064, res.L08.065, res.L08.066]
+  - id: res.L08.lesson8
+    title: "مراجعة د. سحر: الـ cross-sectional وأول خيوط الأمراض"
+    hook: "صورة فوتوغرافية للناس في يوم واحد: بتوريك مين عيان دلوقتي… بس مش بتقولك مين اتعب الأول."
+    minutes: 7
+    pages: [112, 122]
+    topics: [descriptive]
+    goals:
+      - "تعرف الـ cross-sectional بيقيس إيه وإمتى"
+      - "تحفظ مزاياه و5 عيوبه"
+      - "تعرف أشهر الـ early leads اللي طلعت من دراسات وصفية"
+    status: unverified
+    steps:
+      - kind: explain
+        page: 112
+        quote: "Examples\n  IHD and Physical exercise.\n  Obesity and DM\n  Thrombophlebitis and OCP\nFlow chart"
+        title: "الـ exposure والمرض في نفس اللحظة"
+        text: |
+          الـ ==cross-sectional (prevalence) study==: الـ exposure والمرض بيتقاسوا **في نفس الوقت** (simultaneously).
+
+          أمثلة الدكتورة:
+
+          - **IHD** والرياضة.
+          - السمنة والـ **DM**.
+          - الـ thrombophlebitis وحبوب منع الحمل (**OCP**).
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: في مثال السكر والوزن العيّنة بتتقسم ==4 خانات== حسب وجود الـ exposure والمرض، وكونك سألت عن exposure قديم مش بيخلّي الدراسة case-control."
+      - kind: figure
+        page: 119
+        title: "شريحة 119: العيّنة بتتقسم 4 في لحظة واحدة"
+        image: { file: res/L08-s119-cs-e-d.webp, book: true }
+        alt: "Tree: Population leads to Selected sample, which splits into four boxes: risk factor and disease present, risk factor and no disease, no risk factor and disease present, no risk factor and no disease. Under them in red: E+ D+, E+ D-, E- D+, E- D-."
+        caption: |
+          نفس شجرة الـ cross-section اللي في درس الـ 2x2، بس الدكتورة كتبت تحتها **الرموز بالأحمر**:
+
+          - **E+ D+** و **E+ D−** و **E− D+** و **E− D−**.
+
+          اللي تاخده: الـ 4 خانات دي هي ==a و b و c و d== بالترتيب، وبتتعرف كلها في يوم واحد، فاللي يطلع **prevalence** مش incidence.
+      - kind: explain
+        page: 113
+        quote: "Advantages\n  Quick, easy and cheap\n  Reveals the distribution of health and disease\n  Direct case finding\n  Estimates prevalence in relation to exposure\n  Shows case load\n  Provides information for planning and evaluation of health services\n  Formulate Hypothesis.\n  Testing hypothesis when the exposure is present since birth"
+        title: "مزاياه الـ 8"
+        text: |
+          - **سريع وسهل ورخيص**.
+          - بيكشف **توزيع** الصحة والمرض.
+          - **Direct case finding**: بيلاقي حالات ماكانتش متشخّصة.
+          - بيقدّر الـ **prevalence** حسب الـ exposure.
+          - بيوري الـ **case load**: حجم الشغل على الخدمة.
+          - بيدّي معلومات لـ **planning و evaluation** للخدمات.
+          - بيطلّع **hypothesis**.
+          - و==بيختبر hypothesis لو الـ exposure موجود من الولادة==.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: الحالة اللي اكتشفتها يوم المسح مش ==new case== لمجرد إنك لقيتها النهارده؛ ممكن تكون موجودة من قبلها."
+      - kind: reveal
+        page: 113
+        quote: "Advantages\n  Quick, easy and cheap\n  Reveals the distribution of health and disease\n  Direct case finding\n  Estimates prevalence in relation to exposure\n  Shows case load\n  Provides information for planning and evaluation of health services\n  Formulate Hypothesis.\n  Testing hypothesis when the exposure is present since birth"
+        prompt: "الـ cross-sectional عادةً مايختبرش hypothesis. ليه لو الـ exposure موجود من الولادة (زي الـ blood group) يقدر؟"
+        answer: |
+          مشكلته الأساسية إنه مش عارف **مين سبق مين**. لو الـ exposure موجود ==من الولادة== يبقى أكيد سبق المرض، فالـ temporal relationship اتحلّت لوحدها. (السبب ده التفسير المقبول، والسلايد بيذكر القاعدة بس.)
+      - kind: explain
+        page: 114
+        quote: "Disadvantages\n  Rare conditions\n  Acute diseases\n  Load of events that recur\n  Survivor bias\n  Temporal relationship"
+        title: "عيوبه الـ 5: صورة مش فيلم"
+        text: |
+          - **Rare conditions**: في يوم واحد هتلاقي حالات قليلة جدًا.
+          - **Acute diseases**: بتيجي وتخلص قبل ما الصورة تتاخد.
+          - **Load of events that recur**: النوبات المتكررة مش بتتعد كلها.
+          - ==Survivor bias==: اللي مات أو خف بدري مش موجود يوم المسح.
+          - **Temporal relationship**: مش عارف الـ exposure سبق المرض ولا العكس.
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: في الربو أو الصرع النوبات والزيارات بتتكرر لنفس الشخص، فعدّ المرضى لوحده مش بيحسب ==كل الزيارات==، والحالات اللي بتطوّل بتتمثّل أكتر."
+      - kind: check
+        page: 114
+        quote: "Disadvantages\n  Rare conditions\n  Acute diseases\n  Load of events that recur\n  Survivor bias\n  Temporal relationship"
+        question: "A one-day survey finds fewer people with a rapidly fatal cancer than expected, because many died before the survey. Which disadvantage of cross-sectional studies is this?"
+        options:
+          - "Survivor bias"
+          - "Recall bias"
+          - "Load of events that recur"
+          - "Acute diseases"
+        answer: 0
+        why:
+          - "صح: اللي ماتوا قبل يوم المسح مش في الصورة، فاللي فاضل هم اللي عاشوا (شريحة 114)."
+          - "الـ recall bias فرق في التذكّر بين المجموعات، مش ناس ناقصة."
+          - "ده عن النوبات اللي بتتكرر لنفس الشخص."
+          - "الـ acute diseases بتخلص بسرعة، بس هنا الناس ماتت مش خفّت؛ الاسم اللي على السلايد للي ماتوا هو survivor bias."
+      - kind: figure
+        page: 122
+        title: "شريحة 122: أول خيوط جات من دراسات وصفية"
+        image: { file: res/L08-s122-early-leads.webp, book: true }
+        alt: "Table titled Early Leads from Descriptive Studies with two columns, clinical observation and underlying association: hepatocellular carcinoma in young women with high-dose oral contraceptives; blindness in newborns with high ambient oxygen in incubators; Kaposi's sarcoma in young men with HIV-1 infection; cataracts, heart defects and deafness in newborns with maternal rubella in pregnancy."
+        caption: |
+          الشمال **الملاحظة الإكلينيكية**، واليمين **العلاقة** اللي طلعت وراها:
+
+          - HCC في ستات صغيرين ← **OCP بجرعة عالية**.
+          - عمى في المواليد ← ==oxygen عالي في الحضّانات==.
+          - Kaposi's sarcoma في رجالة صغيرين ← **HIV-1**.
+          - cataract وعيوب قلب وصمم في المواليد ← **rubella** في الأم أثناء الحمل.
+
+          اللي تاخده: كل دي بدأت بـ case reports و case series (وصفي)، وبعدين اتختبرت بدراسات تحليلية.
+      - kind: table
+        page: 122
+        quote: "Early Leads from Descriptive Studies\n| Clinical observation | Underlying association |\n|---|---|\n| Hepatocellular carcinoma in young women | Exposure to high-dose oral contraceptives |\n| Blindness in newborns | High ambient oxygen concentrations in incubators |\n| Kaposi's sarcoma in young men | Infection with HIV-1 |\n| Cataracts, heart defects, and deafness in newborns | Maternal infection with rubella during pregnancy |"
+        title: "افتكر العلاقة"
+        columns: [Clinical observation, Underlying association]
+        rows:
+          - [HCC in young women, High-dose oral contraceptives]
+          - [Blindness in newborns, High oxygen in incubators]
+          - [Kaposi's sarcoma in young men, HIV-1 infection]
+          - ["Cataracts, heart defects, deafness in newborns", Maternal rubella in pregnancy]
+        hide: [[0, 1], [1, 1], [2, 1], [3, 1]]
+      - kind: try
+        items: [res.L08.068, res.L08.069, res.L08.072, res.L08.073]
+    recap:
+      - "Cross-sectional = الـ exposure والمرض في نفس اللحظة، فبيدّي prevalence."
+      - "بيختبر hypothesis بس لو الـ exposure من الولادة."
+      - "عيوبه: rare، acute، recurrent events، survivor bias، temporal relationship."
+      - "عمى المواليد ← oxygen الحضّانة؛ Kaposi ← HIV؛ rubella ← cataract وقلب وصمم."
+    practice: [res.L08.067, res.L08.068, res.L08.069, res.L08.070, res.L08.071, res.L08.072, res.L08.073]
+  - id: res.L08.lesson9
+    title: "مراجعة د. سحر: الـ case-control خطوة بخطوة"
+    hook: "بتبدأ من العيّان وترجع بالزمن تسأل: كنت بتعمل إيه؟ والمشكلة إن الذاكرة مش دايمًا أمينة."
+    minutes: 9
+    pages: [129, 148]
+    topics: [case-control]
+    goals:
+      - "تعرف مكان الـ case-control في الهرم والخريطة"
+      - "تختار الـ cases والـ controls صح، وتعرف الـ hospital controls بتعمل إيه في الـ bias"
+      - "تحسب الـ exposure rate والـ OR وتفرّق بينهم"
+    status: unverified
+    steps:
+      - kind: figure
+        page: 129
+        title: "شريحة 129: هرم الأدلة، «Important»"
+        image: { file: res/L08-s129-hierarchy.webp, book: true }
+        alt: "Pyramid titled Hierarchy of study designs in determining causality (strength of evidence), with a red Important burst. From top: meta-analysis, systematic review, randomized controlled trial, non-randomized controlled trial, prospective cohort, retrospective cohort, cross-sectional, case series, case report, opinionated review, expert opinion. An arrow on the right runs from weakest evidence at the bottom to strongest at the top."
+        quote: "Hierarchy of study designs in determining causality (Strength of evidence)\nImportant\nStrongest evidence\nMeta-analysis\nSystematic review\nRandomized controlled trial\nNon-randomized controlled trial\nProspective cohort\nRetrospective cohort\nCross-sectional\nCase series\nCase report\nOpinionated review\nExpert opinion\nWeakest evidence"
+        caption: |
+          الدكتورة حاطة عليها **Important**. من فوق لتحت:
+
+          - **Meta-analysis** و systematic review.
+          - **RCT** وبعده non-randomized controlled trial.
+          - ==Prospective cohort== فوق retrospective cohort.
+          - Cross-sectional، ثم case series و case report.
+          - وفي القاع opinionated review و expert opinion.
+
+          اللي تاخده: كل ما تنزل الدليل على الـ causation يضعف؛ والـ cohort فوق الـ cross-sectional لأنه عارف مين سبق مين.
+      - kind: figure
+        page: 130
+        title: "شريحة 130: سؤالين بيحددوا نوع الدراسة"
+        image: { file: res/L08-s130-overview.webp, book: true }
+        alt: "Flow chart titled Overview of Epidemiologic Study Designs. Experimental (random allocation; investigator assigns treatment or exposure): randomized control trials, community trials, laboratory trials. Observational (investigators study people and exposures in nature) leads to the question Comparison group? No leads to Descriptive: correlational, case series, case reports, cross-sectional. Yes leads to Analytic: case-control, cohort."
+        quote: "Overview of Epidemiologic Study Designs\nEXPERIMENTAL: Random allocation of study subjects; Investigator assigns treatment or exposure: Randomized Control Trials; Community Trials; Laboratory Trials\nOBSERVATIONAL: Investigators study people and exposures \"in nature\"\nComparison Group? NO: DESCRIPTIVE: Correlational; Case Series; Case Reports; Cross-Sectional. YES: ANALYTIC: Case-Control; Cohort"
+        caption: |
+          اسأل سؤالين:
+
+          1. **الباحث هو اللي حدد الـ exposure؟** آه ← **Experimental** (RCT، community، laboratory trials). لأ، بيتفرّج عليه «in nature» ← **Observational**.
+          2. **فيه comparison group؟** لأ ← **Descriptive**. آه ← ==Analytic==: case-control و cohort.
+        lecturer:
+          - tone: analogy
+            text: "من شرح د. سحر في المراجعة: نبتتين زي بعض، الباحثة حطت واحدة في الشمس وواحدة في الضل؛ هي اللي ==حددت الـ exposure==، يبقى intervention. والتدخل مش لازم يبقى دوا: طريقة تعليم أو تثقيف صحي تدخل برضه."
+      - kind: explain
+        page: 133
+        quote: "Case Control Study\n  Definition\n  The selection of individuals on the basis of whether they do (cases) or they do not (control) have a particular disease then compared in respect to the proportion having a history of an exposure or certain characteristic of illness"
+        title: "التعريف: نبدأ بالمرض"
+        text: |
+          الـ ==case-control==: بنختار الناس على أساس **المرض**: عندهم (cases) أو معندهمش (controls). وبعدين نقارن **نسبة اللي عندهم history of exposure** في المجموعتين.
+
+          الـ controls ممكن يكون عندهم مرض تاني؛ المهم إنهم **مايكونش عندهم المرض اللي بندرسه**.
+      - kind: figure
+        page: 139
+        title: "شريحة 139: رسمة الـ case-control"
+        image: { file: res/L08-s139-cc-diagram.webp, book: true }
+        alt: "Diagram titled Diagram of a case-control study. On the right a study population box. Two boxes in the middle, cases (disease) and controls (no disease), each linked back to two boxes on the left, factor present and factor absent. Below, a time line labelled past on the left and present on the right, a thick pink arrow pointing left, and a yellow arrow marking Study begins here at the present."
+        caption: |
+          اقراها من **اليمين للشمال**:
+
+          - يمين: **Study population**، ومنها **Cases (disease)** و **Controls (no disease)**.
+          - كل مجموعة بنسأل فيها: **factor present** ولا **factor absent**؟
+          - تحت: **Study begins here** عند الـ present، والسهم الوردي ==رايح للـ past==.
+      - kind: reveal
+        page: 135
+        quote: "Case Control Study\nb. Population\n  - allows the description of the entire picture of the disease in the population\n  - avoid selection bias\n  - more difficult\n  - expensive"
+        prompt: "تجيب الـ cases منين: من المستشفى ولا من المجتمع كله؟ إيه تمن كل اختيار؟"
+        answer: |
+          - **Hospital** (hospital-based case-control): ==أسهل وأرخص==، بس الـ cases دول اللي وصلوا لخدمة معيّنة.
+          - **Population**: بيوري ==الصورة كاملة للمرض في المجتمع== ويتجنب الـ selection bias، بس أصعب وأغلى.
+      - kind: explain
+        page: 136
+        quote: "Case Control Study\n3-Selection of control\n  a- Matching: By certain confounding factors e.g. age and sex\n  b- Sources: Hospitals, relatives, spouses, friends, neighbors or general population.\n  c- Size: Equal but if less than 50, therefore 2, 3 or 4 times"
+        title: "الخطوات: cases ← controls ← exposure ← تحليل"
+        text: |
+          1. **اختيار الـ cases**: diagnostic criteria أو case definition واضح.
+          2. **مصدرهم**: **Hospital** (أسهل وأرخص) أو **Population** (بيوري الصورة كاملة ويتجنب الـ selection bias، بس أصعب وأغلى).
+          3. **اختيار الـ controls**: ==matching== على confounders زي السن والنوع؛ من المستشفى أو الأقارب أو الأزواج أو الأصحاب أو الجيران أو عامة الناس؛ والعدد **زي الـ cases**، ولو الـ cases أقل من 50 خد 2 أو 3 أو 4 أضعاف.
+          4. **تقييم الـ exposure**: interview، questionnaire، records.
+          5. **التحليل**: tabulation، exposure rate، odds ratio.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: ماتعملش ==matching== على العامل اللي عايز تدرسه، لأنك كده بتلغيه. الأقارب بيقللوا الفرق الوراثي، والأصحاب الاجتماعي، والجيران البيئي."
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: المكسب من زيادة الـ controls بيقل بعد حوالي ==4 لكل case==، والشاهد الخامس مش بيبوّظ الدراسة؛ والعدد المناسب بيتبع حجم الأثر والـ power والتكلفة."
+      - kind: explain
+        page: 137
+        quote: "Hospital controls\n  ↓ Recall bias\n  ↓ Selection bias\n  ↓ Non response bias\n  ↑ Admission diagnosis bias\n  ↑ Volunteer bias"
+        title: "Hospital controls: 3 تحت و 2 فوق"
+        text: |
+          الـ ==hospital controls== صفقة:
+
+          - **بيقللوا** recall bias و selection bias و non-response bias.
+          - **بيزوّدوا** admission diagnosis bias و volunteer bias.
+
+          ليه؟ (التفسير المقبول، والسلايد بيدّي الأسهم بس) العيان في المستشفى بيدوّر في ذاكرته زي الـ case، وجاي من نفس الخدمة، وسهل توصله ويرد. بس اللي في المستشفى بيدخّن ويشرب وتعبان أكتر من الناس العادية، فمش بيمثّل المجتمع.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: سبب دخول المستشفى ممكن يكون مرتبط بالـ exposure نفسه، فقرب المكان ==مش ضمان== إن الـ bias اتشال."
+      - kind: check
+        page: 137
+        quote: "Hospital controls\n  ↓ Recall bias\n  ↓ Selection bias\n  ↓ Non response bias\n  ↑ Admission diagnosis bias\n  ↑ Volunteer bias"
+        question: "Which bias do hospital controls raise, according to Dr Sahar's slide?"
+        options:
+          - "Admission diagnosis bias"
+          - "Recall bias of the cases"
+          - "Non-response bias in a survey"
+          - "Selection bias of the sample"
+        answer: 0
+        why:
+          - "صح: اللي في المستشفى بيدخّنوا ويشربوا وتعبانين أكتر، فمش بيمثّلوا الناس (شريحة 137 و 154)."
+          - "الـ recall bias بيقل: العيان بيدوّر في ذاكرته زي الـ case."
+          - "الـ non-response بيقل: سهل توصله وبيتعاون."
+          - "الـ selection bias بيقل لأنهم من نفس الخدمة اللي جت منها الـ cases."
+      - kind: explain
+        page: 138
+        quote: "Case Control Study\n4-Assessment of exposure\n  By interview, questionnaires and studying records\n5-Analysis and interpretation of results\n  - Tabulation\n  - Exposure rate\n  - Estimation of Odds ratio\n  Examples"
+        title: "تقييم الـ exposure: إمتى بالظبط؟"
+        text: |
+          الـ exposure بيتقاس بـ **interview** أو **questionnaire** أو **records**، وبعدها التحليل: tabulation ← exposure rate ← ==odds ratio==.
+
+          المشكلة: إنت بتسأل عن **الماضي**، والعيّان النهارده مش زي ما كان قبل المرض.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: المرض بيغيّر السلوك؛ بعد التشخيص الناس بتبطّل سجاير وتغيّر أكلها. حدّد ==فترة الـ exposure== اللي قبل المرض وقيسها بنفس الطريقة في المجموعتين."
+      - kind: explain
+        page: 140
+        quote: "For example, In a study of the causes of neonatal death:\n  The investigator will first select the 'cases' (children who died within the first month of life) and 'controls' (children who survived their first month of life).\n  He then interviews their mothers to compare the history of these two groups of children, to determine whether certain risk factors are more prevalent among the children who died than among those who survived."
+        title: "مثال: أسباب وفيات حديثي الولادة"
+        text: |
+          - **Cases**: أطفال ماتوا في ==أول شهر==.
+          - **Controls**: أطفال عدّوا أول شهر.
+          - الباحث بيعمل **interview مع الأمهات** ويقارن الـ history: هل risk factors معيّنة أكتر عند اللي ماتوا؟
+      - kind: figure
+        page: 141
+        title: "شريحة 141: Backwards directionality"
+        image: { file: res/L08-s141-backward.webp, book: true }
+        alt: "Black slide titled Backwards Directionality. A green time arrow runs from Exposure on the left to Outcome/Disease on the right. Below, two rows start from the outcome: a red Yes box and a blue No box, each with a purple arrow pointing back left to a question mark. Caption: case-control studies."
+        caption: |
+          الزمن رايح يمين (exposure ← outcome)، بس الـ case-control ==بيمشي عكسه==:
+
+          - بنبدأ من **Yes** (عنده المرض) و **No** (معندوش).
+          - والسهم البنفسجي راجع للـ **?**: كان معرّض ولا لأ؟
+      - kind: figure
+        page: 144
+        title: "شريحة 144: الـ OR في case-control لدوا"
+        image: { file: res/L08-s144-retro-cc-or.webp, book: true }
+        alt: "Diagram titled Retrospective case-control study. On the right a population box with two circles: ADR present (cases) and ADR absent (controls). A grey arrow labelled retrospective analysis points left to four ovals a, b, c, d: numbers exposed and not exposed to the drug. Below, red text defines the odds ratio as the odds of exposure among cases against the odds of exposure among controls, and a formula: OR equals a over a plus c divided by c over a plus c, over b over b plus d divided by d over b plus d, which equals ad over bc."
+        quote: "Retrospective case-control study\na, b, c, d = numbers exposed and not exposed to the drug among ADR present (Cases) and ADR absent (Control); Retrospective analysis; Population\nThe Odds Ratio (OR) is a measure of the strength of association between the risk factor (exposure to the drug) and the disease or outcome (presence of a suspected adverse reaction), and is measured as odds of exposure among the cases against the odds of exposure among the controls.\nOR = [a/(a+c)] / [c/(a+c)] divided by [b/(b+d)] / [d/(b+d)] = ad/bc"
+        caption: |
+          مثال لـ adverse drug reaction (ADR):
+
+          - يمين: الـ **cases** (عندهم ADR) والـ **controls** (معندهمش).
+          - السهم **Retrospective analysis** راجع لـ a و b و c و d: خدوا الدوا ولا لأ.
+          - تحت: الـ OR = ==odds الـ exposure في الـ cases ÷ odds الـ exposure في الـ controls==.
+          - المعادلة: الـ (a+c) و الـ (b+d) بيتشالوا، فيفضل **ad/bc**.
+      - kind: explain
+        page: 143
+        quote: "Exposure rates\n  Rate of exposure among cases = a / a + c\n  Rate of exposure among controls = b / b + d\n  If there is statistical association\n  Odds Ratio = a d / b c"
+        title: "Exposure rate حاجة و odds حاجة"
+        text: |
+          - **Exposure rate في الـ cases** = a/(a+c)، وفي الـ controls = b/(b+d).
+          - ==OR = ad/bc== (لو فيه statistical association).
+
+          مثال السجاير والـ CHD (a 60، b 20، c 40، d 80): الـ exposure rate في الـ cases 60/100 = **60%**، وفي الـ controls 20/100 = **20%**.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: قسمة النسبتين (60% ÷ 20%) = 3، بس الـ odds 60/40 و 20/80 وقسمتهم = ==6==. الـ OR بيقسم odds مش proportions؛ واقرا عناوين الصفوف والأعمدة قبل ما تحفظ شكل القطرين."
+      - kind: check
+        page: 143
+        quote: "Exposure rates\n  Rate of exposure among cases = a / a + c\n  Rate of exposure among controls = b / b + d\n  If there is statistical association\n  Odds Ratio = a d / b c"
+        question: "Cases: 60 smokers, 40 non-smokers. Controls: 20 smokers, 80 non-smokers. What is the odds ratio?"
+        options: ["6", "3", "0.6", "1.5"]
+        answer: 0
+        why:
+          - "صح: (60 × 80) ÷ (20 × 40) = 4800 ÷ 800 = 6."
+          - "ده 60% ÷ 20%: قسمة الـ exposure rates، مش الـ odds."
+          - "ده 60% في الـ cases مكتوبة كرقم عشري، مش OR."
+          - "ده 60 ÷ 40: الـ odds في الـ cases لوحدها، من غير ما تقسم على odds الـ controls (20/80)."
+      - kind: explain
+        page: 148
+        quote: "Case control studies\n| Benefits | Limitations |\n|---|---|\n| Rapid, easy & cheap | Not rare exposures |\n| LP disease | No incidence rate |\n| Rare diseases | Bias |\n| Few subjects | |\n| Multiple etiologic factors | |\n| Estimation of risk | |\n| Test hypothesis | |\n| No attrition or ethical problems | |"
+        title: "بيكسب في 8 وبيخسر في 3"
+        text: |
+          **Benefits**: سريع وسهل ورخيص؛ أمراض الـ **latent period** الطويل؛ ==الأمراض النادرة==؛ عدد قليل؛ عوامل سببية كتير مع بعض؛ بيقدّر الـ risk؛ بيختبر hypothesis؛ ومفيش attrition ولا مشاكل أخلاقية.
+
+          **Limitations**: مش للـ **exposures النادرة**؛ ==مفيش incidence rate==؛ والـ **bias**.
+
+          ليه مفيش incidence؟ لأننا اخترنا الناس **حسب المرض**، فنسبة المرض في العيّنة إحنا اللي حددناها.
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: المرض النادر ← case-control أكفأ من إنك تتابع آلاف لحد ما تظهر حالات قليلة. الـ exposure النادر ← cohort على مجموعة معروف إنها ==معرّضة== (زي مهنة معيّنة)."
+      - kind: try
+        items: [res.L08.075, res.L08.076, res.L08.079, res.L08.080]
+    recap:
+      - "Case-control: بنختار حسب المرض ونرجع نسأل عن الـ exposure (backwards)."
+      - "Hospital controls: بيقللوا recall و selection و non-response، وبيزوّدوا admission diagnosis و volunteer."
+      - "ماتعملش matching على العامل اللي بتدرسه."
+      - "OR = ad/bc = نسبة odds، مش نسبة proportions."
+    practice: [res.L08.074, res.L08.075, res.L08.076, res.L08.077, res.L08.078, res.L08.079, res.L08.080, res.L08.081, res.L08.087]
+  - id: res.L08.lesson10
+    title: "مراجعة د. سحر: الـ biases التسعة والـ cohort"
+    hook: "تسع طرق تخلّي الـ case-control يكدب عليك… والـ cohort بيحل معظمها بس بتمن غالي."
+    minutes: 9
+    pages: [150, 171]
+    topics: [bias, cohort]
+    goals:
+      - "تعدّ الـ 9 biases وتعرف كل واحد في سطر"
+      - "تعرف شروط الـ prospective cohort واختيار المقارنة"
+      - "تقارن الـ prospective بالـ retrospective cohort"
+    status: unverified
+    steps:
+      - kind: explain
+        page: 150
+        quote: "Examples\n  1. Misclassification bias\n  2. Prevalence incidence bias\n  3. Selection bias\n  4. Recall bias\n  5. Family information bias\n  6. Survival bias\n  7. Prevarication bias\n  8. Interviewer bias\n  9. Non response/ volunteer bias"
+        title: "تسع biases في الـ case-control"
+        text: |
+          الـ **bias** = أي ==systematic error== في تحديد العلاقة بين الـ exposure والمرض. الدكتورة عدّت 9:
+
+          1. Misclassification
+          2. Prevalence incidence (Neyman)
+          3. Selection
+          4. Recall
+          5. Family information
+          6. Survival
+          7. Prevarication
+          8. Interviewer
+          9. Non-response / volunteer
+      - kind: mnemonic
+        page: 150
+        quote: "Examples\n  1. Misclassification bias\n  2. Prevalence incidence bias\n  3. Selection bias\n  4. Recall bias\n  5. Family information bias\n  6. Survival bias\n  7. Prevarication bias\n  8. Interviewer bias\n  9. Non response/ volunteer bias"
+        word: MPSRFSPIN
+        parts:
+          - { key: M, text: "Misclassification: اتصنّف غلط" }
+          - { key: P, text: "Prevalence incidence (Neyman): قديم بدل جديد" }
+          - { key: S, text: "Selection: اتاخد من خدمة معيّنة" }
+          - { key: R, text: "Recall: فاكر أكتر" }
+          - { key: F, text: "Family information: العيلة حكتله" }
+          - { key: S, text: "Survival: مات قبل ما نسأله" }
+          - { key: P, text: "Prevarication: بيكدب في الدخل والأكل" }
+          - { key: I, text: "Interviewer: السائل بيوجّه" }
+          - { key: N, text: "Non-response / volunteer: مارضيش يشارك أو اتطوّع" }
+      - kind: explain
+        page: 151
+        quote: "Misclassification bias\n  Case? Control?\n  If data is insufficient test hypothesis separately for cases classified as definite, probable or possible"
+        title: "Misclassification: ده case ولا control؟"
+        text: |
+          لو التشخيص مش أكيد ممكن تحط عيّان في المجموعة الغلط. الحل لو الـ data مش كفاية: اختبر الـ hypothesis ==لوحده لكل درجة==: **definite** و **probable** و **possible**. لو العلاقة أقوى في الـ definite، يبقى الـ misclassification كان بيخففها.
+      - kind: explain
+        page: 152
+        quote: "Prevalence Incidence bias (Neyman bias)\n  Prevalent cases reflect the determinants of the development of the disease as well as duration\n  Incident cases reflect the determinants of the development of the disease\nExamples"
+        title: "Neyman: قديم بدل جديد"
+        text: |
+          الـ **incident cases** بتعكس أسباب **ظهور** المرض بس. الـ **prevalent cases** بتعكس أسباب الظهور ==و مدّة المرض== كمان، فعامل بيطوّل العمر مع المرض ممكن يبان كأنه سبب. عشان كده الـ incident cases أحسن في الـ case-control.
+      - kind: table
+        page: 154
+        quote: "Prevarication bias\n  Under or overestimation e.g nutrition and income\nInterviewer bias\n  Over come by double blinding\nAdmission diagnosis bias\n  Hospitalized patients are more likely to be smokers, drinkers and ill they do not represent the population"
+        title: "كل bias في سطر"
+        columns: [Bias, Meaning]
+        rows:
+          - [Selection, Cases use a particular service rather than another]
+          - [Family information, Cases remember more than controls]
+          - [Survival, "How about dead cases?"]
+          - [Prevarication, "Under- or overestimation: nutrition, income"]
+          - [Interviewer, Overcome by double blinding]
+          - [Admission diagnosis, "Inpatients smoke, drink and are ill more: not the population"]
+        hide: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]
+      - kind: check
+        page: 154
+        quote: "Prevarication bias\n  Under or overestimation e.g nutrition and income\nInterviewer bias\n  Over come by double blinding\nAdmission diagnosis bias\n  Hospitalized patients are more likely to be smokers, drinkers and ill they do not represent the population"
+        question: "In Dr Sahar's slides, which bias is overcome by double blinding?"
+        options:
+          - "Interviewer bias"
+          - "Prevarication bias"
+          - "Survival bias"
+          - "Family information bias"
+        answer: 0
+        why:
+          - "صح: لو اللي بيسأل مش عارف مين case ومين control، مش هيوجّه الأسئلة لحد (شريحة 154)."
+          - "الـ prevarication من الشخص اللي بيرد، بيكبّر أو يصغّر الدخل والأكل."
+          - "الـ survival bias عن الـ cases اللي ماتت، والـ blinding مش هيرجّعهم."
+          - "الـ family information من إن الـ case عرف من عيلته أكتر، مش من السائل."
+      - kind: explain
+        page: 156
+        quote: "Prospective Cohort\n  Definition\n  Individuals are defined on the basis of presence or absence of exposure to a suspected factor for a disease. At the time of the study all individuals must be free from the disease under investigation, then they are followed over a period of time to assess the occurrence of that outcome"
+        title: "Prospective cohort: نبدأ بالـ exposure وناس سليمة"
+        text: |
+          الناس بتتقسم حسب **وجود أو غياب الـ exposure**. وقت بداية الدراسة ==كلهم لازم يكونوا free من المرض اللي بندرسه==، وبعدين نتابعهم ونشوف مين هيجيله.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: الخلو المطلوب من ==الـ outcome المدروس== بس. في سؤال الـ HIV والـ toxoplasmosis، الـ HIV هو الـ exposure، والمطلوب إن مفيش حد عنده cerebral toxoplasmosis في الأول."
+      - kind: explain
+        page: 157
+        quote: "Prospective Cohort\n  Definition\n  Steps:\n  1- Selection of cohort\n    - Heterogeneous (internal comparison) e.g smoking\n    - Homogeneous (external comparison) e.g X-ray"
+        title: "Internal ولا external comparison؟"
+        text: |
+          - **Heterogeneous** cohort: فيه معرّضين وغير معرّضين جوّه نفس المجموعة (مدخنين وغير مدخنين) ← ==internal comparison==.
+          - **Homogeneous** cohort: الكل معرّض (عمال الـ X-ray) ← لازم **external comparison** group من برّه.
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: المجموعة الخارجية (مهنة تانية) ممكن تختلف في عوامل غير الـ exposure، ولازم ==تتقيّم==."
+      - kind: explain
+        page: 158
+        quote: "Prospective Cohort\n2-Obtaining exposure data\n  Interviews, questionnaire, medical records, examination or investigation and environmental surveys.\n3-Follow up\n4-Analysis and interpretation\n  - Flow chart\n  - Tabulation\n  - Estimation of risk"
+        title: "Exposure data، متابعة، تحليل"
+        text: |
+          - **Exposure data**: interviews، questionnaire، medical records، examination أو investigation، و==environmental surveys== (زي مستوى الإشعاع أو الملوّث في مكان الشغل).
+          - **Follow up**.
+          - **Analysis**: flow chart، tabulation، estimation of risk.
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: المتابعة مش إنك تستنى للآخر؛ الناس بتنسحب وتنقل والـ exposure بيتغيّر. وماتشجّعش حد يكمّل التدخين ==عشان الدراسة==، وماتمنعش عنه نصيحة أو رعاية."
+      - kind: figure
+        page: 159
+        title: "شريحة 159: Forward directionality"
+        image: { file: res/L08-s159-forward.webp, book: true }
+        alt: "Black slide titled Forward Directionality. A green time arrow runs from Exposure on the left to Outcome/Disease on the right. Below, a red Yes box and a blue No box each with a purple arrow pointing right to a question mark. Caption: cohort studies, clinical trials."
+        caption: |
+          عكس شريحة 141 بالظبط:
+
+          - بنبدأ من الـ exposure: **Yes** و **No**.
+          - والسهم ==رايح لقدّام== للـ **?**: هيجيله المرض ولا لأ.
+          - وتحت: **Cohort studies** و **Clinical trials** الاتنين forward.
+      - kind: explain
+        page: 165
+        quote: "Interpretation of relative risk RR\n  RR = > 1 (x), the exposed to the risk factor are more liable to the disease than the non exposed by x times\n  OR = 1, the exposure has no relationship with the disease\n  OR = < 1 the exposure is protective factor"
+        title: "تصحيح طلبته الدكتورة"
+        text: |
+          شريحة 165 بتشرح الـ **RR**، بس آخر سطرين مكتوب فيهم «OR». الدكتورة قالت ==اقراهم RR==:
+
+          - **RR > 1**: المعرّض أكتر عرضة للمرض بـ x مرة.
+          - **RR = 1**: مفيش علاقة.
+          - **RR < 1**: الـ exposure **protective**.
+      - kind: check
+        page: 164
+        quote: "2-Relative risk\nRR = Incidence among exposed / Incidence among non-exposed = Ie / I0\n3-Attributable risk percent\nARP = (Ie) - (I0) / (Ie) X 100"
+        question: "Smoking and lung cancer: 20 of 200 smokers and 2 of 200 non-smokers develop it. What is the attributable risk percent?"
+        options: ["90%", "10%", "9%", "1%"]
+        answer: 0
+        why:
+          - "صح: Ie = 10%، I0 = 1%، ARP = (10 − 1) ÷ 10 × 100 = 90%."
+          - "ده الـ RR (10)، مكتوب كأنه نسبة مئوية."
+          - "ده الـ risk difference (9 نقط مئوية) من غير ما تقسم على Ie."
+          - "ده الـ I0: الـ incidence في غير المدخنين (2/200)، مش الـ ARP."
+        lecturer:
+          - tone: tip
+            text: "من شرح د. سحر في المراجعة: الـ 90% دي نسبة الحالات ==وسط المدخنين== اللي ترجع للتدخين، مش نسبة كل حالات المجتمع؛ وماتخلطش الـ risk difference بالـ RR ولا بالـ OR."
+      - kind: table
+        page: 171
+        quote: "Comparing prospective to retrospective cohort\n| | prospective | retrospective |\n|---|---|---|\n| Direction | present to future | past to present |\n| Exposure | yes | yes |\n| Outcome | no | yes |\n| Confounding | controlled | not controlled |\n| Attrition | yes | no |\n| Information | complete | incomplete |\n| Time | consuming | quick |\n| Budget | expensive | cheap |"
+        title: "Prospective قدّام retrospective"
+        columns: [Feature, Prospective, Retrospective]
+        rows:
+          - [Direction, Present to future, Past to present]
+          - [Exposure has occurred, "Yes", "Yes"]
+          - [Outcome has occurred, "No", "Yes"]
+          - [Confounding, Controlled, Not controlled]
+          - [Attrition, "Yes", "No"]
+          - [Information, Complete, Incomplete]
+          - [Time, Consuming, Quick]
+          - [Budget, Expensive, Cheap]
+        hide: [[2, 2], [3, 2], [4, 1], [5, 2], [6, 2]]
+      - kind: aside
+        tone: exam
+        page: 171
+        quote: "Comparing prospective to retrospective cohort\n| | prospective | retrospective |\n|---|---|---|\n| Direction | present to future | past to present |\n| Exposure | yes | yes |\n| Outcome | no | yes |\n| Confounding | controlled | not controlled |\n| Attrition | yes | no |\n| Information | complete | incomplete |\n| Time | consuming | quick |\n| Budget | expensive | cheap |"
+        text: |
+          الـ **retrospective cohort** مش case-control: بنكوّن المجموعات ==حسب الـ exposure== من السجلات، ونتتبّع اللي حصل بعده. بيكسب السرعة والرخص ومفيش attrition، وبيدفع التمن: **information ناقصة** و **confounding مش متحكّم فيه**.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: exposure قديم (إشعاع في الطفولة) ==مش لوحده== بيخلّي الدراسة retrospective؛ اسأل الدراسة بدأت منين والنتيجة اتسجّلت إمتى."
+      - kind: try
+        items: [res.L08.082, res.L08.085, res.L08.088, res.L08.093]
+    recap:
+      - "9 biases بالحكاية: اتصنّف غلط، قديم بدل جديد، اتاخد غلط، فاكر أكتر، العيلة حكت، مات، بيكدب، السائل بيوجّه، مارضيش يشارك."
+      - "Neyman: الـ prevalent cases بتعكس الظهور والمدة؛ الـ incident الظهور بس."
+      - "Prospective cohort: كلهم free من الـ outcome المدروس في الأول؛ heterogeneous ← internal، homogeneous ← external."
+      - "شريحة 165: اقرا «OR» RR."
+      - "Retrospective cohort: سريع ورخيص، بس information ناقصة و confounding مش متحكّم فيه."
+    practice: [res.L08.082, res.L08.083, res.L08.084, res.L08.085, res.L08.086, res.L08.088, res.L08.089, res.L08.090, res.L08.091, res.L08.092, res.L08.093, res.L08.094]

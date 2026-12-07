@@ -50,6 +50,7 @@ pub mod stats;
 pub mod study;
 pub mod study_settings;
 pub mod table;
+pub mod time;
 pub mod today;
 pub mod update;
 pub mod verify;

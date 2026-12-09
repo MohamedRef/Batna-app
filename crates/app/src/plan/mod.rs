@@ -241,7 +241,14 @@ fn edited(
         Ok(Some(day))
     };
     let exam = ahead(date)?;
-    let mut course_exams = std::collections::BTreeMap::new();
+    // Courses the card never listed (a sync added them while it was open)
+    // keep their day.
+    let mut course_exams: std::collections::BTreeMap<String, Day> = old
+        .course_exams
+        .iter()
+        .filter(|(c, _)| !course_dates.iter().any(|(id, _)| id == *c))
+        .map(|(c, d)| (c.clone(), *d))
+        .collect();
     for (course, text) in course_dates {
         let kept = old.course_exams.get(course).copied().filter(|d| d.iso() == text.trim());
         let day = match kept {
@@ -315,6 +322,7 @@ pub(crate) fn next_exam(settings: &PlanSettings, today: Day) -> Option<Day> {
 fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Element {
     let mut date = use_signal(|| settings.exam.map(Day::iso).unwrap_or_default());
     let courses = exam_courses(&settings);
+    let saved = settings.course_exams.clone();
     let mut course_dates = use_signal(|| {
         courses
             .iter()
@@ -365,7 +373,7 @@ fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Eleme
                             input {
                                 r#type: "date",
                                 max: "{max}",
-                                value: "{course_dates.read().iter().find(|(c, _)| *c == id).map(|(_, d)| d.clone()).unwrap_or_default()}",
+                                value: "{course_dates.read().iter().find(|(c, _)| *c == id).map(|(_, d)| d.clone()).or_else(|| saved.get(&id).map(|d| d.iso())).unwrap_or_default()}",
                                 oninput: move |e| {
                                     let mut dates = course_dates.write();
                                     match dates.iter_mut().find(|(c, _)| *c == id) {

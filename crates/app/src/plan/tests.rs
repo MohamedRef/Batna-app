@@ -193,9 +193,15 @@ fn the_setup_takes_a_day_per_course() {
     assert_eq!(edited(&old, t, "", &dates(t.plus(-1)), all, 150), Err(tx::PICK_DAY));
     let blank = vec![("res".to_string(), String::new())];
     let ok = edited(&old, t, &t.plus(60).iso(), &blank, all, 150).unwrap();
-    assert!(ok.course_exams.is_empty());
+    assert!(!ok.course_exams.contains_key("res"));
     assert_eq!(ok.exam_for("res.L01"), Some(t.plus(60)));
+    assert_eq!(ok.course_exams.get("hb"), Some(&t.plus(-3)), "a course the card didn't list keeps its day");
     assert_eq!(edited(&PlanSettings::default(), t, "", &blank, all, 150), Err(tx::PICK_DAY));
+    // A course day the card never listed (synced while it was open) stays.
+    let mut synced = PlanSettings::default();
+    synced.course_exams.insert("hem".into(), t.plus(40));
+    let ok = edited(&synced, t, "", &blank, all, 150).unwrap();
+    assert_eq!(ok.course_exams.get("hem"), Some(&t.plus(40)));
 }
 
 #[test]

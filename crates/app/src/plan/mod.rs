@@ -358,15 +358,20 @@ fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Eleme
                 fieldset { class: "field course-exams",
                     legend { {tx::COURSE_DAYS} }
                     p { class: "muted small", {tx::COURSE_DAYS_HINT} }
-                    for (n, (id, short)) in courses.iter().cloned().enumerate() {
+                    // By course id: a sync can change the list while this is open.
+                    for (id, short) in courses.iter().cloned() {
                         label { key: "{id}", class: "course-exam",
                             span { {short} }
                             input {
                                 r#type: "date",
                                 max: "{max}",
-                                value: "{course_dates.read()[n].1}",
+                                value: "{course_dates.read().iter().find(|(c, _)| *c == id).map(|(_, d)| d.clone()).unwrap_or_default()}",
                                 oninput: move |e| {
-                                    course_dates.write()[n].1 = e.value();
+                                    let mut dates = course_dates.write();
+                                    match dates.iter_mut().find(|(c, _)| *c == id) {
+                                        Some(entry) => entry.1 = e.value(),
+                                        None => dates.push((id.clone(), e.value())),
+                                    }
                                     error.set(None);
                                 },
                             }

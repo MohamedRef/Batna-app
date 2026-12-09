@@ -679,6 +679,18 @@ Add a bullet here when a PR adds something a later agent must know.
   those courses' items. A pick with no active course still teaches it, and
   with no active course nothing narrows. Before, the id order put Diabetes
   first and the plan counted all nine courses (150 a day, "tight").
+- **An exam day per course** (Mohamed, 2026-12-09): `PlanSettings::course_exams`
+  (course id → day, in the synced `plan` setting) beside the general `exam`,
+  which covers the courses without their own (`exam_for`). `batna_core::plan`
+  groups courses by exam day and takes new items nearest exam first, each day
+  enough that every group finishes before its own first-pass deadline; each
+  exam has its own final window and second pass (the learn days after the
+  previous exam). Today's lessons follow the same order through study-libs
+  `agendas_with_deadlines` (a lesson's deadline is its course's final
+  window). A plan saved before this field gets `plan::KNOWN_COURSE_EXAMS`
+  (research `res` on 2027-01-04) until he saves course days of his own.
+  The setup card («عدّل الخطة») has a date per active course; the status card
+  lists the exams nearest first; mock and weak-topic days name their courses.
 - **Keyboard** (#740, Anki-style, `crates/app/src/shortcuts/`): Space reveals,
   1–4 grade, Space/Enter = Good after reveal, `Z` = Undo, RTL arrows in
   lessons (Right = back, Left = next when allowed), A–E, Cmd/Ctrl+1–7,
@@ -1071,11 +1083,11 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-02)
+## 11. Current state (2026-12-09)
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
-Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved.
+Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first.
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
@@ -1129,6 +1141,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-09. An exam day per course in the planner; research set to 4 January 2027; the plan and Today's lessons take the nearest exam first (study-libs `agendas_with_deadlines`; Mohamed).
 - 2026-12-07. Study time dashboard «وقتي» in Stats: per-lesson, per-hour lesson time synced per device and day, streak, comparisons, courses, hours and feedback (study-libs #68, `stats/time.rs`; Mohamed).
 - 2026-12-07. The Android preview APK no longer runs on a schedule (Mohamed: releases carry every change now); it runs by hand only. `release.yml` now saves the `batna-android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07. Lesson bar study timer: today's minutes toward the planner's daily minutes and what is left, hideable (synced), pauses in the background and when idle (study-libs #66 `StudyTimer`, `learn/timer.rs`; Mohamed).

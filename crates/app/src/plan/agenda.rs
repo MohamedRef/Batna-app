@@ -1,7 +1,9 @@
 //! Named lesson assignments for Today and the exam planner.
 mod calendar;
 use crate::{Screen, Ui, content::Library};
-use batna_core::assignments::{Agenda, Continue, DayBudget, LessonWork, agendas, continue_lesson};
+use batna_core::assignments::{
+    Agenda, Continue, DayBudget, LessonWork, agendas_with_deadlines, continue_lesson,
+};
 use batna_core::lesson::Lesson;
 use batna_core::plan::{Focus, Plan};
 pub(crate) use calendar::LessonCalendar;
@@ -47,7 +49,20 @@ fn lesson_agendas(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> Vec<Agend
             practice: day.focus != Focus::Rest,
         })
         .collect();
-    agendas(&work, &budgets, |index| lessons[index].3)
+    // Each course's lessons must land before its own exam's final days, so
+    // the nearest exam's lessons come first.
+    let settings = super::SETTINGS.peek().clone();
+    let today = plan.days.first().map(|d| d.day);
+    let deadlines: Vec<usize> = lessons
+        .iter()
+        .map(|(lesson, ..)| match (today, settings.exam_for(&lesson.id)) {
+            (Some(today), Some(exam)) => {
+                today.until(exam.plus(-(settings.final_days as i32))).max(0) as usize
+            }
+            _ => usize::MAX,
+        })
+        .collect();
+    agendas_with_deadlines(&work, &deadlines, &budgets, |index| lessons[index].3)
 }
 
 use crate::i18n::lesson_cards as tx;

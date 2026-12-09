@@ -89,7 +89,8 @@ pub fn TodayRecap(due_left: usize, due_tomorrow: u32) -> Element {
             learned: review.backend.borrow().learned_per_day(7, now_ms()),
             retention,
             weak: stats::weakest_topics(&rows, 3).into_iter().map(|w| w.title).collect(),
-            days_to_exam: crate::plan::SETTINGS.read().exam.map(|e| today.until(e)).filter(|d| *d >= 0),
+            days_to_exam: crate::plan::next_exam(&crate::plan::SETTINGS.read(), today)
+                .map(|e| today.until(e)),
         }
     });
     let week = week.read().clone();

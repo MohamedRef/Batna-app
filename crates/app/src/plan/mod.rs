@@ -1,5 +1,7 @@
-//! The exam planner tab: Mohamed sets the exam day and his study days, and
-//! `batna_core::plan` spreads what's left over the days before it.
+//! The exam planner tab: Mohamed sets the exam days (a general one, and one
+//! per course when its exam has its own day) and his study days, and
+//! `batna_core::plan` spreads what's left over the days before them, the
+//! nearest exam first.
 
 mod agenda;
 pub(crate) use agenda::today_lesson_progress;
@@ -23,17 +25,44 @@ pub(crate) static SETTINGS: GlobalSignal<PlanSettings> = Signal::global(|| {
     if let Some(exam) = std::env::var("BATNA_PLAN_EXAM").ok().and_then(|v| Day::parse(&v)) {
         return PlanSettings { exam: Some(exam), ..PlanSettings::default() };
     }
-    crate::store::shared().setting(KEY).unwrap_or_default()
+    stored()
 });
 
 const KEY: &str = "plan";
+
+/// Course exam days known from the course schedule, used until Mohamed's
+/// plan holds course days of its own (a plan saved before per-course days
+/// has no `course_exams` at all). Mohamed, 2026-12-09: the research exam is
+/// on 4 January 2027.
+pub(crate) const KNOWN_COURSE_EXAMS: &[(&str, i32, u32, u32)] = &[("res", 2027, 1, 4)];
+
+/// The saved plan, with [`KNOWN_COURSE_EXAMS`] filled in when it predates
+/// per-course days. Every device fills in the same days, so nothing needs
+/// saving until he edits the plan.
+fn stored() -> PlanSettings {
+    let raw: Option<serde_json::Value> = crate::store::shared().setting(KEY);
+    seeded(raw)
+}
+
+fn seeded(raw: Option<serde_json::Value>) -> PlanSettings {
+    let has_course_days = raw.as_ref().is_some_and(|v| v.get("course_exams").is_some());
+    let mut s: PlanSettings = raw.and_then(|v| serde_json::from_value(v).ok()).unwrap_or_default();
+    if !has_course_days {
+        for &(course, y, m, d) in KNOWN_COURSE_EXAMS {
+            if let Some(day) = Day::from_ymd(y, m, d) {
+                s.course_exams.entry(course.to_string()).or_insert(day);
+            }
+        }
+    }
+    s
+}
 
 /// Re-reads the plan after a sync or restore (see `crate::synced`).
 pub(crate) fn reload() {
     if std::env::var_os("BATNA_PLAN_EXAM").is_some() {
         return;
     }
-    let fresh: PlanSettings = crate::store::shared().setting(KEY).unwrap_or_default();
+    let fresh = stored();
     if *SETTINGS.peek() != fresh {
         *SETTINGS.write() = fresh;
     }
@@ -54,7 +83,7 @@ pub fn plan_for(data: &StudyData, settings: &PlanSettings) -> Plan {
     let today = data.clock.today();
     let mut progress = stats::progress_at_day_start(&data.lectures, &data.events, &data.marks, data.clock);
     progress.retain(|l| crate::courses::takes_new(&l.id));
-    let span = settings.exam.map_or(0, |e| today.until(e).max(0) as usize);
+    let span = settings.last_exam().map_or(0, |e| today.until(e).max(0) as usize);
     let forecast = data.due_forecast(span);
     plan::plan(settings, PlanInput { today, lectures: &progress, review_forecast: &forecast })
 }
@@ -64,6 +93,7 @@ pub fn plan_for(data: &StudyData, settings: &PlanSettings) -> Plan {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DailyTarget {
     pub plan: Plan,
+    /// The nearest exam still ahead.
     pub exam: Day,
     /// Calendar days until the exam.
     pub days_left: i32,
@@ -92,11 +122,14 @@ impl DailyTarget {
 /// study day is ticked, or once the exam has passed: the review settings'
 /// daily cap rules then.
 pub fn daily_target(data: &StudyData, settings: &PlanSettings) -> Option<DailyTarget> {
-    let exam = settings.exam?;
+    if !settings.has_exam() {
+        return None;
+    }
     let p = plan_for(data, settings);
     if matches!(p.status, PlanStatus::NoExamDate | PlanStatus::NoStudyDays | PlanStatus::ExamDone) {
         return None;
     }
+    let exam = p.exams.first()?.day;
     let done = stats::done_today(&data.lectures, &data.events, &data.marks, data.clock);
     Some(DailyTarget { days_left: data.clock.today().until(exam), plan: p, exam, done })
 }
@@ -124,7 +157,9 @@ thread_local! {
 }
 
 fn target_for(store: &dyn StudyStore, settings: PlanSettings) -> Option<DailyTarget> {
-    settings.exam?;
+    if !settings.has_exam() {
+        return None;
+    }
     // No review context (tests, previews): no cache.
     let Some(review) = try_consume_context::<crate::store::Review>() else {
         return daily_target(&StudyData::load(store), &settings);
@@ -156,7 +191,7 @@ pub fn new_left_today(store: &dyn StudyStore, now_ms: i64) -> usize {
 pub fn Planner(data: Rc<StudyData>) -> Element {
     let mut editing = use_signal(|| false);
     let settings = SETTINGS.read().clone();
-    if settings.exam.is_none() || *editing.read() {
+    if !settings.has_exam() || *editing.read() {
         return rsx! {
             Setup { today: data.clock.today(), settings, on_done: move |_| editing.set(false) }
         };
@@ -168,7 +203,7 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
     now.seen = live.iter().map(|l| l.seen.min(l.total)).sum();
     now.seen_twice = live.iter().map(|l| l.seen_twice.min(l.total)).sum();
     rsx! {
-        StatusCard { p: p.clone(), exam: settings.exam }
+        StatusCard { p: p.clone(), undated: undated(&settings) }
         TodayCard { p: p.clone() }
         LessonAgenda { plan: p.clone() }
         LoadCard { p: p.clone(), cap: settings.review_cap }
@@ -184,40 +219,117 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
 /// The settings after "Save" on the setup card: an exam day after today and
 /// within reach, at least one study day, and the review cap kept in bounds.
 /// `Err` holds the line that says what to fix.
+/// The general day may stay empty when a course has its own; a course day
+/// left empty takes the general one. A course day already past is kept as
+/// it is (that exam is done), a new or changed one must be ahead.
 fn edited(
     old: &PlanSettings,
     today: Day,
     date: &str,
+    course_dates: &[(String, String)],
     weekdays: [bool; 7],
     cap: u32,
 ) -> Result<PlanSettings, &'static str> {
-    let exam = Day::parse(date).filter(|d| *d > today).ok_or(tx::PICK_DAY)?;
-    if !plan::exam_day_ok(today, exam) {
-        return Err(tx::PICK_DAY_FAR);
+    let ahead = |text: &str| -> Result<Option<Day>, &'static str> {
+        if text.trim().is_empty() {
+            return Ok(None);
+        }
+        let day = Day::parse(text.trim()).filter(|d| *d > today).ok_or(tx::PICK_DAY)?;
+        if !plan::exam_day_ok(today, day) {
+            return Err(tx::PICK_DAY_FAR);
+        }
+        Ok(Some(day))
+    };
+    let exam = ahead(date)?;
+    let mut course_exams = std::collections::BTreeMap::new();
+    for (course, text) in course_dates {
+        let kept = old.course_exams.get(course).copied().filter(|d| d.iso() == text.trim());
+        let day = match kept {
+            Some(day) => Some(day),
+            None => ahead(text)?,
+        };
+        if let Some(day) = day {
+            course_exams.insert(course.clone(), day);
+        }
+    }
+    if exam.is_none() && course_exams.is_empty() {
+        return Err(tx::PICK_DAY);
     }
     if !weekdays.contains(&true) {
         return Err(tx::PICK_WEEKDAY);
     }
     Ok(PlanSettings {
-        exam: Some(exam),
+        exam,
+        course_exams,
         weekdays,
         review_cap: cap.clamp(30, plan::MAX_REVIEW_CAP),
         ..old.clone()
     })
 }
 
+/// The courses the setup card offers a day for: those he takes now, with
+/// lectures in the app, plus any that already has one. (id, short name).
+fn exam_courses(settings: &PlanSettings) -> Vec<(String, String)> {
+    let lib = crate::content::Library::get();
+    lib.program
+        .courses
+        .iter()
+        .filter(|c| {
+            settings.course_exams.contains_key(&c.id)
+                || (crate::courses::status(c) == batna_core::program::CourseStatus::Active
+                    && lib.index.lectures.iter().any(|e| batna_core::program::course_of(&e.id) == c.id))
+        })
+        .map(|c| (c.id.clone(), c.short.clone()))
+        .collect()
+}
+
+/// Short names of the courses he takes now that have no exam day at all.
+fn undated(settings: &PlanSettings) -> Vec<String> {
+    exam_courses(settings)
+        .into_iter()
+        .filter(|(id, _)| settings.exam_for(id).is_none())
+        .map(|(_, short)| short)
+        .collect()
+}
+
+/// `ريسيرش، دم` for the courses of one exam day.
+pub(crate) fn course_names(courses: &[String]) -> String {
+    let lib = crate::content::Library::get();
+    courses
+        .iter()
+        .map(|id| lib.program.course(id).map_or(id.clone(), |c| c.short.clone()))
+        .collect::<Vec<_>>()
+        .join("، ")
+}
+
+/// The nearest exam day still ahead of `today` for a course he takes now
+/// (the general day counts for the courses without their own).
+pub(crate) fn next_exam(settings: &PlanSettings, today: Day) -> Option<Day> {
+    let courses = exam_courses(settings);
+    let mut days: Vec<Day> = courses.iter().filter_map(|(id, _)| settings.exam_for(id)).collect();
+    days.extend(settings.exam);
+    days.into_iter().filter(|d| *d >= today).min()
+}
+
 #[component]
 fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Element {
     let mut date = use_signal(|| settings.exam.map(Day::iso).unwrap_or_default());
+    let courses = exam_courses(&settings);
+    let mut course_dates = use_signal(|| {
+        courses
+            .iter()
+            .map(|(id, _)| (id.clone(), settings.course_exams.get(id).map(|d| d.iso()).unwrap_or_default()))
+            .collect::<Vec<_>>()
+    });
     let mut weekdays = use_signal(|| settings.weekdays);
     let mut cap = use_signal(|| settings.review_cap);
     let mut error = use_signal(|| None::<&'static str>);
-    let had_exam = settings.exam.is_some();
+    let had_exam = settings.has_exam();
     let min = today.plus(1).iso();
     let max = today.plus(plan::MAX_DAYS_AHEAD).iso();
     let save = move |_| {
         let mut s = SETTINGS.write();
-        match edited(&s, today, &date.read(), *weekdays.read(), *cap.read()) {
+        match edited(&s, today, &date.read(), &course_dates.read(), *weekdays.read(), *cap.read()) {
             Ok(fresh) => {
                 *s = fresh;
                 save(&s);
@@ -240,6 +352,26 @@ fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Eleme
                         date.set(e.value());
                         error.set(None);
                     },
+                }
+            }
+            if !courses.is_empty() {
+                fieldset { class: "field course-exams",
+                    legend { {tx::COURSE_DAYS} }
+                    p { class: "muted small", {tx::COURSE_DAYS_HINT} }
+                    for (n, (id, short)) in courses.iter().cloned().enumerate() {
+                        label { key: "{id}", class: "course-exam",
+                            span { {short} }
+                            input {
+                                r#type: "date",
+                                max: "{max}",
+                                value: "{course_dates.read()[n].1}",
+                                oninput: move |e| {
+                                    course_dates.write()[n].1 = e.value();
+                                    error.set(None);
+                                },
+                            }
+                        }
+                    }
                 }
             }
             fieldset { class: "field weekdays",
@@ -289,7 +421,7 @@ fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Eleme
 }
 
 #[component]
-fn StatusCard(p: Plan, exam: Option<Day>) -> Element {
+fn StatusCard(p: Plan, undated: Vec<String>) -> Element {
     let message = match p.status {
         PlanStatus::OnTrack => tx::ON_TRACK.to_string(),
         PlanStatus::Snug => tx::SNUG.to_string(),
@@ -309,8 +441,34 @@ fn StatusCard(p: Plan, exam: Option<Day>) -> Element {
     let tight = matches!(p.status, PlanStatus::Tight { .. });
     rsx! {
         crate::ui::Card { class: "plan-status",
-            if let Some(exam) = exam {
-                h2 { "{tx::EXAM_ON}: {long_date(exam)}" }
+            if let Some(first) = p.exams.first() {
+                h2 {
+                    "{tx::EXAM_ON}"
+                    if !first.courses.is_empty() && p.exams.len() > 1 {
+                        " {course_names(&first.courses)}"
+                    }
+                    ": {long_date(first.day)}"
+                }
+            }
+            if p.exams.len() > 1 {
+                // The priority order: the nearest exam first.
+                ol { class: "plan-exams small",
+                    for g in p.exams.iter().cloned() {
+                        li { key: "{g.day.0}",
+                            span { class: "plan-exam-courses",
+                                if g.courses.is_empty() { {tx::GENERAL_EXAM} } else { {course_names(&g.courses)} }
+                            }
+                            " · {short_date(g.day)} · "
+                            span { class: "muted", {tx::days_to(p.days.first().map_or(g.day, |d| d.day).until(g.day))} }
+                            if g.left > 0 {
+                                span { class: "muted", " · {g.left} {tx::NEW_ITEMS}" }
+                            }
+                        }
+                    }
+                }
+            }
+            if !undated.is_empty() {
+                p { class: "muted small", "{tx::UNDATED} {undated.join(\"، \")}" }
             }
             if p.status != PlanStatus::ExamDone {
                 p { class: "muted", {tx::days_left(p.study_days_left as usize)} }
@@ -535,7 +693,14 @@ fn DayLine(d: DayPlan) -> Element {
     let first = d.new_lectures.first().or(d.revisit.first()).cloned();
     let body = rsx! {
         span { class: "plan-date", {short_date(d.day)} }
-        span { class: "plan-focus", {focus_label(d.focus)} }
+        span { class: "plan-focus",
+            {focus_label(d.focus)}
+            if matches!(d.focus, Focus::Mock | Focus::WeakTopics) {
+                if let Some(names) = exam_label(&d) {
+                    " · {names}"
+                }
+            }
+        }
         if d.focus != Focus::Rest {
             DayDetail { d: d.clone() }
         }
@@ -580,6 +745,19 @@ pub(crate) fn DayDetail(d: DayPlan) -> Element {
 pub(crate) fn lecture_list(ids: &[String]) -> String {
     let lib = crate::content::Library::get();
     ids.iter().map(|id| lib.title(id)).collect::<Vec<_>>().join(", ")
+}
+
+/// The courses a final-window day prepares for, when the plan has more
+/// than one exam day (with one, the day speaks for itself).
+fn exam_label(d: &DayPlan) -> Option<String> {
+    let s = SETTINGS.read();
+    let exam = d.exam?;
+    if s.course_exams.values().all(|c| Some(*c) == s.exam) {
+        return None;
+    }
+    let courses: Vec<String> =
+        exam_courses(&s).into_iter().map(|(id, _)| id).filter(|id| s.exam_for(id) == Some(exam)).collect();
+    (!courses.is_empty()).then(|| course_names(&courses))
 }
 
 pub(crate) fn focus_label(f: Focus) -> &'static str {

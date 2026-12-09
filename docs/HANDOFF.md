@@ -1142,6 +1142,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-09. An exam day per course in the planner; research set to 4 January 2027; the plan and Today's lessons take the nearest exam first (study-libs `agendas_with_deadlines`; Mohamed).
+- 2026-12-09. Review follow-up: a course whose exam has passed no longer sets a lesson deadline (its lessons come last); the setup card keys course dates by id.
 - 2026-12-07. Study time dashboard «وقتي» in Stats: per-lesson, per-hour lesson time synced per device and day, streak, comparisons, courses, hours and feedback (study-libs #68, `stats/time.rs`; Mohamed).
 - 2026-12-07. The Android preview APK no longer runs on a schedule (Mohamed: releases carry every change now); it runs by hand only. `release.yml` now saves the `batna-android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07. Lesson bar study timer: today's minutes toward the planner's daily minutes and what is left, hideable (synced), pauses in the background and when idle (study-libs #66 `StudyTimer`, `learn/timer.rs`; Mohamed).

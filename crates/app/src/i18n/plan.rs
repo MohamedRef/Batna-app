@@ -2,7 +2,16 @@ pub const START_HINT: &str = "ابدأ جلسة النهارده";
 pub const PROGRESS_HINT: &str = "افتح التقدّم بالتفصيل";
 pub const DAY_HINT: &str = "افتح محاضرة اليوم ده";
 pub const SETUP_TITLE: &str = "امتحانك إمتى؟";
-pub const EXAM_DAY: &str = "يوم الامتحان";
+pub const EXAM_DAY: &str = "يوم الامتحان (لأي مادة ملهاش يوم لوحدها)";
+pub const COURSE_DAYS: &str = "يوم امتحان كل مادة";
+pub const COURSE_DAYS_HINT: &str =
+    "لو المادة امتحانها في يوم لوحده حطه هنا، والخطة تقدّم الأقرب. سيبه فاضي لو امتحانها في اليوم العام.";
+pub const GENERAL_EXAM: &str = "باقي المواد";
+pub const UNDATED: &str = "مواد لسه ملهاش يوم امتحان، فمش في الخطة:";
+/// "بعد 26 يوم".
+pub fn days_to(n: i32) -> String {
+    format!("بعد {}", super::count::count(n.max(0) as usize, &super::count::DAY))
+}
 pub const DAYS_LABEL: &str = "أيام المذاكرة في الأسبوع";
 pub const CAP_LABEL: &str = "أقصى عدد مراجعات في اليوم";
 pub const SAVE: &str = "اعمل الخطة";

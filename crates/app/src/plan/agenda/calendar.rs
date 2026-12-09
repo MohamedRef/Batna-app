@@ -32,7 +32,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
         *answers.entry(data.clock.day_of(event.at_ms)).or_default() += 1;
     }
     let first = completed.keys().chain(answers.keys()).copied().fold(today, Day::min);
-    let last = settings.exam.unwrap_or(today).max(today);
+    let last = settings.last_exam().unwrap_or(today).max(today);
     let (year, month, _) = first.ymd();
     let start = Day::from_ymd(year, month, 1).unwrap_or(first);
     let (year, month, _) = last.ymd();
@@ -59,7 +59,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
         },
         |date| {
             let day = Day(date);
-            let deadline = settings.exam == Some(day);
+            let deadline = settings.exam == Some(day) || settings.course_exams.values().any(|d| *d == day);
             let (done, reviewed) = counts(day);
             let (assigned, practice) =
                 day_plan(day).map_or((0, false), |(p, a)| (a.portions.len(), p.focus != Focus::Rest));

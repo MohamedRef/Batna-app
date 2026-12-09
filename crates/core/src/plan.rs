@@ -21,6 +21,16 @@
 //!   expected reviews under [`PlanSettings::review_cap`]. Items that don't fit
 //!   spill into the second pass, then the plan says it is tight and how many
 //!   extra study days a week would make it fit.
+//! - **One exam day per course** (Mohamed, 2026-12-09): each course may have
+//!   its own exam day ([`PlanSettings::course_exams`]); a course without one
+//!   uses the general [`PlanSettings::exam`]. Courses whose exams share a day
+//!   form one *exam group*. The nearest exam comes first: new items are taken
+//!   earliest exam first, and each day takes enough to finish every group
+//!   before its own first-pass deadline (earliest-deadline-first pacing). The
+//!   final window and the second pass belong to each group: the days before
+//!   an exam (and after the previous one) are that exam's.
+
+use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
@@ -145,6 +155,11 @@ pub struct PlanSettings {
     pub weekdays: [bool; 7],
     pub review_cap: u32,
     pub final_days: u32,
+    /// Each course's own exam day, by course id (`res` → 2027-01-04). A
+    /// course missing here takes [`PlanSettings::exam`]. Always written,
+    /// even empty, so the app can tell a plan saved before this field.
+    #[serde(default)]
+    pub course_exams: BTreeMap<String, Day>,
 }
 
 fn default_daily_minutes() -> u32 {
@@ -160,6 +175,7 @@ impl Default for PlanSettings {
             weekdays: [true, true, true, true, true, true, false],
             review_cap: DEFAULT_REVIEW_CAP,
             final_days: DEFAULT_FINAL_DAYS,
+            course_exams: BTreeMap::new(),
         }
     }
 }
@@ -172,6 +188,36 @@ impl PlanSettings {
     fn is_study_day(&self, day: Day) -> bool {
         self.weekdays[day.weekday()]
     }
+
+    /// The exam day for a course, lecture or item id: the course's own,
+    /// else the general one.
+    pub fn exam_for(&self, id: &str) -> Option<Day> {
+        let course = id.split_once('.').map_or(id, |(c, _)| c);
+        self.course_exams.get(course).copied().or(self.exam)
+    }
+
+    /// Whether any exam day is set, general or per course.
+    pub fn has_exam(&self) -> bool {
+        self.exam.is_some() || !self.course_exams.is_empty()
+    }
+
+    /// The furthest exam day set, general or per course.
+    pub fn last_exam(&self) -> Option<Day> {
+        self.exam.into_iter().chain(self.course_exams.values().copied()).max()
+    }
+}
+
+/// Courses whose exams fall on one day.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ExamGroup {
+    pub day: Day,
+    /// The first day of this exam's final window.
+    pub final_from: Day,
+    /// Course ids with lectures in the plan, in lecture order. Empty for the
+    /// general exam day when every planned course has its own.
+    pub courses: Vec<String>,
+    /// Items left unseen in these courses.
+    pub left: u32,
 }
 
 /// One lecture's progress, in book order.
@@ -225,6 +271,8 @@ pub struct DayPlan {
     pub revisit: Vec<String>,
     /// Expected reviews: FSRS's forecast plus the plan's own new items.
     pub reviews: u32,
+    /// The exam this day works towards: the nearest one after it.
+    pub exam: Option<Day>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -266,8 +314,10 @@ pub struct Plan {
     pub days: Vec<DayPlan>,
     /// Study days from today to the day before the exam.
     pub study_days_left: u32,
-    /// The first day of the final window, if there is an exam date.
+    /// The first day of the nearest exam's final window.
     pub final_from: Option<Day>,
+    /// The exams still ahead, nearest first: the priority order.
+    pub exams: Vec<ExamGroup>,
     pub total: u32,
     pub seen: u32,
     pub seen_twice: u32,
@@ -287,30 +337,77 @@ impl Plan {
 
 /// Builds the plan. See the module docs for the rules.
 pub fn plan(settings: &PlanSettings, input: PlanInput) -> Plan {
-    let total = input.lectures.iter().map(|l| l.total).sum();
-    let seen = input.lectures.iter().map(|l| l.seen.min(l.total)).sum();
-    let seen_twice = input.lectures.iter().map(|l| l.seen_twice.min(l.total)).sum();
+    let sums = |ls: &[&LectureProgress]| {
+        (
+            ls.iter().map(|l| l.total).sum(),
+            ls.iter().map(|l| l.seen.min(l.total)).sum(),
+            ls.iter().map(|l| l.seen_twice.min(l.total)).sum(),
+        )
+    };
+    let all: Vec<&LectureProgress> = input.lectures.iter().collect();
+    let (total, seen, seen_twice) = sums(&all);
     let mut out = Plan {
         status: PlanStatus::NoExamDate,
         days: Vec::new(),
         study_days_left: 0,
         final_from: None,
+        exams: Vec::new(),
         total,
         seen,
         seen_twice,
     };
-    let Some(exam) = settings.exam else { return out };
-    let exam = exam.min(input.today.plus(MAX_DAYS_AHEAD));
-    out.final_from = Some(exam.plus(-(settings.final_days as i32)));
-    if exam <= input.today {
-        out.status = PlanStatus::ExamDone;
+    if !settings.has_exam() {
         return out;
     }
+    let far = input.today.plus(MAX_DAYS_AHEAD);
+    let exam_of = |id: &str| settings.exam_for(id).map(|e| e.min(far));
+    // The exams still ahead: the general day, and each planned lecture's.
+    let mut days: Vec<Day> = settings
+        .exam
+        .map(|e| e.min(far))
+        .into_iter()
+        .chain(input.lectures.iter().filter_map(|l| exam_of(&l.id)))
+        .filter(|d| *d > input.today)
+        .collect();
+    days.sort();
+    days.dedup();
+    if days.is_empty() {
+        out.status = PlanStatus::ExamDone;
+        out.final_from = settings.exam.map(|e| e.plus(-(settings.final_days as i32)));
+        return out;
+    }
+    let planned: Vec<(&LectureProgress, usize)> = input
+        .lectures
+        .iter()
+        .filter_map(|l| {
+            let e = exam_of(&l.id)?;
+            days.binary_search(&e).ok().map(|g| (l, g))
+        })
+        .collect();
+    let refs: Vec<&LectureProgress> = planned.iter().map(|(l, _)| *l).collect();
+    (out.total, out.seen, out.seen_twice) = sums(&refs);
+    out.exams = days
+        .iter()
+        .enumerate()
+        .map(|(g, &day)| {
+            let mut courses: Vec<String> = Vec::new();
+            for (l, _) in planned.iter().filter(|(_, lg)| *lg == g) {
+                let c = l.id.split_once('.').map_or(l.id.as_str(), |(c, _)| c);
+                if !courses.iter().any(|x| x == c) {
+                    courses.push(c.to_string());
+                }
+            }
+            let left =
+                planned.iter().filter(|(_, lg)| *lg == g).map(|(l, _)| l.total.saturating_sub(l.seen)).sum();
+            ExamGroup { day, final_from: day.plus(-(settings.final_days as i32)), courses, left }
+        })
+        .collect();
+    out.final_from = out.exams.first().map(|g| g.final_from);
     if settings.days_per_week() == 0 {
         out.status = PlanStatus::NoStudyDays;
         return out;
     }
-    let built = build(settings, input, exam);
+    let built = build(settings, input, &planned, &days);
     out.study_days_left = built.days.iter().filter(|d| d.focus != Focus::Rest).count() as u32;
     out.days = built.days;
     out.status = match built.left_over {
@@ -318,7 +415,7 @@ pub fn plan(settings: &PlanSettings, input: PlanInput) -> Plan {
         0 if built.used_second_pass => PlanStatus::Snug,
         0 => PlanStatus::OnTrack,
         left_over if built.learn_days == 0 => PlanStatus::Tight { left_over, fix: TightFix::FinalWindow },
-        left_over => PlanStatus::Tight { left_over, fix: tight_fix(settings, input, exam) },
+        left_over => PlanStatus::Tight { left_over, fix: tight_fix(settings, input, &planned, &days) },
     };
     out
 }
@@ -330,26 +427,48 @@ struct Built {
     used_second_pass: bool,
 }
 
-fn build(settings: &PlanSettings, input: PlanInput, exam: Day) -> Built {
-    let final_from = exam.plus(-(settings.final_days as i32));
-    let mut days: Vec<DayPlan> = (0..input.today.until(exam))
+/// `planned` pairs each lecture with its exam group (an index into `exams`,
+/// which is sorted and holds only days after today).
+fn build(
+    settings: &PlanSettings,
+    input: PlanInput,
+    planned: &[(&LectureProgress, usize)],
+    exams: &[Day],
+) -> Built {
+    let final_from: Vec<Day> = exams.iter().map(|e| e.plus(-(settings.final_days as i32))).collect();
+    let last = *exams.last().expect("at least one exam");
+    // The group each day works towards: the nearest exam after it.
+    let group_of = |day: Day| exams.iter().position(|e| *e > day).unwrap_or(exams.len() - 1);
+    let mut days: Vec<DayPlan> = (0..input.today.until(last))
         .map(|i| {
             let day = input.today.plus(i);
+            let g = group_of(day);
             let focus = if !settings.is_study_day(day) {
                 Focus::Rest
-            } else if day >= final_from {
+            } else if day >= final_from[g] {
                 Focus::Mock // alternated below
             } else {
                 Focus::Learn
             };
-            DayPlan { day, focus, new: 0, new_lectures: Vec::new(), revisit: Vec::new(), reviews: 0 }
+            DayPlan {
+                day,
+                focus,
+                new: 0,
+                new_lectures: Vec::new(),
+                revisit: Vec::new(),
+                reviews: 0,
+                exam: Some(exams[g]),
+            }
         })
         .collect();
 
-    // Final window: mock first, then weak topics, alternating.
-    for (n, d) in days.iter_mut().filter(|d| d.focus == Focus::Mock).enumerate() {
-        if n % 2 == 1 {
-            d.focus = Focus::WeakTopics;
+    // Each final window: mock first, then weak topics, alternating.
+    for &exam in exams {
+        let in_group = |d: &&mut DayPlan| d.focus == Focus::Mock && d.exam == Some(exam);
+        for (n, d) in days.iter_mut().filter(in_group).enumerate() {
+            if n % 2 == 1 {
+                d.focus = Focus::WeakTopics;
+            }
         }
     }
 
@@ -367,33 +486,68 @@ fn build(settings: &PlanSettings, input: PlanInput, exam: Day) -> Built {
         }
     }
 
+    // Learn days in order. Each group's second pass is the end of its own
+    // learn days (those after the previous exam).
     let learn: Vec<usize> = (0..study.len()).filter(|&s| days[study[s]].focus == Focus::Learn).collect();
-    let second = second_pass_days(learn.len());
-    let first = learn.len() - second;
-    for &s in &learn[first..] {
-        days[study[s]].focus = Focus::Revisit;
+    let learn_group: Vec<usize> = learn.iter().map(|&s| group_of(days[study[s]].day)).collect();
+    let mut second = vec![0usize; exams.len()];
+    for (g, n) in second.iter_mut().enumerate() {
+        let own: Vec<usize> = (0..learn.len()).filter(|&k| learn_group[k] == g).collect();
+        *n = second_pass_days(own.len());
+        for &k in &own[own.len() - *n..] {
+            days[study[learn[k]]].focus = Focus::Revisit;
+        }
     }
-
-    // New items in lecture order: lectures already started come first.
-    let mut queue: Vec<(String, u32)> = input
-        .lectures
-        .iter()
-        .filter(|l| l.total > l.seen)
-        .map(|l| (l.id.clone(), l.total - l.seen))
+    // Per group: learn days before its final window (`usable`), and how many
+    // of those come before its own second pass (`first_end`).
+    let usable: Vec<usize> = (0..exams.len())
+        .map(|g| learn.iter().filter(|&&s| days[study[s]].day < final_from[g]).count())
         .collect();
-    queue.sort_by_key(|(id, _)| {
-        let l = input.lectures.iter().position(|l| &l.id == id).unwrap_or(usize::MAX);
-        (input.lectures[l].seen == 0, l)
-    });
-    let mut remaining: u32 = queue.iter().map(|(_, n)| n).sum();
+    let first_end: Vec<usize> = (0..exams.len()).map(|g| usable[g] - second[g]).collect();
+
+    // New items, nearest exam first; within one, lectures already started
+    // come first, then book order.
+    let mut order: Vec<(usize, bool, usize)> = planned
+        .iter()
+        .enumerate()
+        .filter(|(_, (l, _))| l.total > l.seen)
+        .map(|(n, (l, g))| (*g, l.seen == 0, n))
+        .collect();
+    order.sort();
+    let mut queue: Vec<(String, u32, usize)> = order
+        .into_iter()
+        .map(|(g, _, n)| (planned[n].0.id.clone(), planned[n].0.total - planned[n].0.seen, g))
+        .collect();
+    let mut left = vec![0u32; exams.len()];
+    for (_, n, g) in &queue {
+        left[*g] += n;
+    }
+    let mut stranded = 0;
     let mut used_second_pass = false;
     for (k, &s) in learn.iter().enumerate() {
-        if remaining == 0 {
+        // Groups past their last learn day keep what is left.
+        for g in 0..exams.len() {
+            if k >= usable[g] && left[g] > 0 {
+                stranded += left[g];
+                left[g] = 0;
+                queue.retain(|(_, _, qg)| *qg != g);
+            }
+        }
+        if queue.is_empty() {
             break;
         }
-        let in_first = k < first;
-        let days_left = if in_first { first - k } else { learn.len() - k } as u32;
-        let wanted = remaining.div_ceil(days_left);
+        // Enough today that every exam's items (and all earlier exams') fit
+        // in the learn days left before its deadline.
+        let mut wanted = 0;
+        let mut upto = 0;
+        for g in 0..exams.len() {
+            upto += left[g];
+            if k >= usable[g] {
+                continue;
+            }
+            let days_left = if k < first_end[g] { first_end[g] - k } else { usable[g] - k } as u32;
+            wanted = wanted.max(upto.div_ceil(days_left));
+        }
         // A day already at the cap learns nothing new; otherwise every day the
         // new items come back on must stay under it.
         let room = if load[s] >= settings.review_cap {
@@ -406,26 +560,27 @@ fn build(settings: &PlanSettings, input: PlanInput, exam: Day) -> Built {
                 .min()
                 .unwrap_or(settings.review_cap)
         };
-        let new = wanted.min(room);
+        let new = wanted.min(room).min(left.iter().sum());
         if new == 0 {
             continue;
-        }
-        if !in_first {
-            used_second_pass = true;
         }
         for o in REVIEW_LADDER {
             if let Some(l) = load.get_mut(s + o) {
                 *l += new;
             }
         }
-        remaining -= new;
         let d = &mut days[study[s]];
-        d.new = new;
         let mut take = new;
         while take > 0 {
             let Some(head) = queue.first_mut() else { break };
             let n = head.1.min(take);
+            let g = head.2;
+            if k >= first_end[g] {
+                used_second_pass = true;
+            }
             d.new_lectures.push(head.0.clone());
+            d.new += n;
+            left[g] -= n;
             head.1 -= n;
             take -= n;
             if head.1 == 0 {
@@ -433,12 +588,21 @@ fn build(settings: &PlanSettings, input: PlanInput, exam: Day) -> Built {
             }
         }
     }
+    stranded += left.iter().sum::<u32>();
 
     // Second pass: every lecture with items gets one revisit day, in book
-    // order, spread evenly over the second-pass days.
-    let lectures: Vec<&LectureProgress> = input.lectures.iter().filter(|l| l.total > 0).collect();
-    let revisit_days = &learn[first..];
-    if !revisit_days.is_empty() {
+    // order, spread evenly over its own group's second-pass days.
+    for g in 0..exams.len() {
+        let lectures: Vec<&LectureProgress> =
+            planned.iter().filter(|(l, lg)| *lg == g && l.total > 0).map(|(l, _)| *l).collect();
+        let revisit_days: Vec<usize> = learn
+            .iter()
+            .filter(|&&s| days[study[s]].focus == Focus::Revisit && group_of(days[study[s]].day) == g)
+            .copied()
+            .collect();
+        if revisit_days.is_empty() {
+            continue;
+        }
         for (n, l) in lectures.iter().enumerate() {
             let at = n * revisit_days.len() / lectures.len();
             days[study[revisit_days[at]]].revisit.push(l.id.clone());
@@ -448,7 +612,7 @@ fn build(settings: &PlanSettings, input: PlanInput, exam: Day) -> Built {
     for (s, &i) in study.iter().enumerate() {
         days[i].reviews = load[s];
     }
-    Built { days, learn_days: learn.len(), left_over: remaining, used_second_pass }
+    Built { days, learn_days: learn.len(), left_over: stranded, used_second_pass }
 }
 
 fn second_pass_days(learn_days: usize) -> usize {
@@ -464,12 +628,18 @@ fn second_pass_days(learn_days: usize) -> usize {
 /// free weekdays in order (Friday last).
 /// More study days first, then a higher review cap (in steps of 50), and
 /// only what re-planning shows would actually fit.
-fn tight_fix(settings: &PlanSettings, input: PlanInput, exam: Day) -> TightFix {
+fn tight_fix(
+    settings: &PlanSettings,
+    input: PlanInput,
+    planned: &[(&LectureProgress, usize)],
+    exams: &[Day],
+) -> TightFix {
+    let fits = |s: &PlanSettings| build(s, input, planned, exams).left_over == 0;
     let free: Vec<usize> = (0..7).filter(|&w| !settings.weekdays[w]).collect();
     let mut more = settings.clone();
     for (n, w) in free.iter().enumerate() {
         more.weekdays[*w] = true;
-        if build(&more, input, exam).left_over == 0 {
+        if fits(&more) {
             return TightFix::MoreDays(n as u32 + 1);
         }
     }
@@ -477,7 +647,7 @@ fn tight_fix(settings: &PlanSettings, input: PlanInput, exam: Day) -> TightFix {
     let mut cap = (settings.review_cap / 50 + 1) * 50;
     while cap <= MAX_SUGGESTED_CAP {
         higher.review_cap = cap;
-        if build(&higher, input, exam).left_over == 0 {
+        if fits(&higher) {
             return TightFix::HigherCap(cap);
         }
         cap += 50;
@@ -728,5 +898,96 @@ mod tests {
         assert_eq!(p.status, PlanStatus::OnTrack);
         assert!(p.days.iter().all(|d| d.new == 0));
         assert_eq!(p.seen_twice, 40);
+    }
+    #[test]
+    fn each_course_can_have_its_own_exam_day() {
+        let today = day(2026, 12, 9);
+        let research = day(2027, 1, 4);
+        let general = day(2027, 3, 1);
+        let mut s = settings(general);
+        s.course_exams.insert("res".into(), research);
+        assert_eq!(s.exam_for("res.L02.019"), Some(research));
+        assert_eq!(s.exam_for("hb.L01"), Some(general));
+        let lectures = [
+            lecture("hb.L01", 200, 0),
+            lecture("hb.L02", 200, 0),
+            lecture("res.L01", 60, 0),
+            lecture("res.L02", 60, 0),
+        ];
+        let p = plan(&s, PlanInput { today, lectures: &lectures, review_forecast: &[] });
+        assert_eq!(p.status, PlanStatus::OnTrack, "{:?}", p.status);
+        assert_eq!(p.days.len(), today.until(general) as usize);
+        // The nearest exam first.
+        let exams: Vec<(Day, Vec<String>)> = p.exams.iter().map(|g| (g.day, g.courses.clone())).collect();
+        assert_eq!(exams, vec![(research, vec!["res".to_string()]), (general, vec!["hb".to_string()])]);
+        assert_eq!(p.exams[0].left, 120);
+        assert_eq!(p.final_from, Some(research.plus(-10)));
+        // Research is learned first, all of it before its own final window.
+        let order: Vec<&String> = p.days.iter().flat_map(|d| &d.new_lectures).collect();
+        assert_eq!(order.first().map(|s| s.as_str()), Some("res.L01"));
+        let last_res = p.days.iter().rfind(|d| d.new_lectures.iter().any(|l| l.starts_with("res."))).unwrap();
+        assert!(last_res.day < research.plus(-10), "{last_res:?}");
+        // Every new item lands, each course before its own final window.
+        let new: u32 = p.days.iter().map(|d| d.new).sum();
+        assert_eq!(new, 520);
+        for d in &p.days {
+            let final_from = d.exam.unwrap().plus(-10);
+            if d.day >= final_from {
+                assert_eq!(d.new, 0, "{d:?}");
+            }
+            assert!(d.reviews <= 150, "{d:?}");
+        }
+        // Each exam has its own final window and its own second pass.
+        let focus_on = |d: Day| p.days[today.until(d) as usize].focus;
+        assert!(matches!(focus_on(research.plus(-1)), Focus::Mock | Focus::WeakTopics | Focus::Rest));
+        assert!(matches!(focus_on(research.plus(1)), Focus::Learn | Focus::Rest));
+        for l in &lectures {
+            let revisit = p.days.iter().find(|d| d.revisit.contains(&l.id)).expect("revisit");
+            assert_eq!(revisit.exam, Some(s.exam_for(&l.id).unwrap()), "{}", l.id);
+        }
+    }
+
+    #[test]
+    fn a_course_exam_alone_is_enough_and_past_ones_drop_out() {
+        let lectures = [lecture("hb.L01", 50, 0), lecture("res.L01", 50, 10)];
+        let mut s = PlanSettings::default();
+        s.course_exams.insert("res".into(), day(2027, 1, 4));
+        assert!(s.has_exam());
+        // Before the research exam: only research is planned (hb has no day).
+        let p = plan(&s, PlanInput { today: day(2026, 12, 9), lectures: &lectures, review_forecast: &[] });
+        assert_eq!((p.total, p.seen), (50, 10));
+        assert!(p.days.iter().flat_map(|d| &d.new_lectures).all(|l| l == "res.L01"));
+        // After it, nothing is left to plan.
+        let p = plan(&s, PlanInput { today: day(2027, 1, 5), lectures: &lectures, review_forecast: &[] });
+        assert_eq!(p.status, PlanStatus::ExamDone);
+        // With a general day too, hepatology carries on after research.
+        s.exam = Some(day(2027, 3, 1));
+        let p = plan(&s, PlanInput { today: day(2027, 1, 5), lectures: &lectures, review_forecast: &[] });
+        assert_eq!(p.status, PlanStatus::OnTrack);
+        assert_eq!(p.total, 50);
+        assert_eq!(p.exams.len(), 1);
+    }
+
+    #[test]
+    fn a_crowded_early_exam_says_tight() {
+        let today = day(2026, 12, 9);
+        let mut s = settings(day(2027, 6, 1));
+        s.course_exams.insert("res".into(), day(2026, 12, 25));
+        let lectures = [lecture("res.L01", 2_000, 0), lecture("hb.L01", 100, 0)];
+        let p = plan(&s, PlanInput { today, lectures: &lectures, review_forecast: &[] });
+        let PlanStatus::Tight { left_over, .. } = p.status else { panic!("{:?}", p.status) };
+        assert!(left_over > 0 && left_over < 2_000);
+        // The later course still gets all its items.
+        let hb: u32 =
+            p.days.iter().filter(|d| d.new_lectures.iter().any(|l| l == "hb.L01")).map(|d| d.new).sum();
+        assert!(hb >= 100);
+    }
+
+    #[test]
+    fn plans_saved_before_course_exams_still_load() {
+        let old = r#"{"daily_minutes":60,"exam":20838,"weekdays":[true,true,true,true,true,true,false],"review_cap":150,"final_days":10}"#;
+        let s: PlanSettings = serde_json::from_str(old).unwrap();
+        assert!(s.course_exams.is_empty());
+        assert!(serde_json::to_string(&s).unwrap().contains("\"course_exams\":{}"));
     }
 }

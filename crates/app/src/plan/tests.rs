@@ -157,18 +157,56 @@ fn the_setup_checks_the_day_the_weekdays_and_the_cap() {
     let old = PlanSettings::default();
     let all = [true; 7];
     let t = today();
-    assert_eq!(edited(&old, t, "", all, 100), Err(tx::PICK_DAY));
-    assert_eq!(edited(&old, t, "not a date", all, 100), Err(tx::PICK_DAY));
-    assert_eq!(edited(&old, t, &t.iso(), all, 100), Err(tx::PICK_DAY), "today is too soon");
-    assert_eq!(edited(&old, t, &t.plus(plan::MAX_DAYS_AHEAD + 1).iso(), all, 100), Err(tx::PICK_DAY_FAR));
-    assert_eq!(edited(&old, t, &t.plus(30).iso(), [false; 7], 100), Err(tx::PICK_WEEKDAY));
+    assert_eq!(edited(&old, t, "", &[], all, 100), Err(tx::PICK_DAY));
+    assert_eq!(edited(&old, t, "not a date", &[], all, 100), Err(tx::PICK_DAY));
+    assert_eq!(edited(&old, t, &t.iso(), &[], all, 100), Err(tx::PICK_DAY), "today is too soon");
+    assert_eq!(
+        edited(&old, t, &t.plus(plan::MAX_DAYS_AHEAD + 1).iso(), &[], all, 100),
+        Err(tx::PICK_DAY_FAR)
+    );
+    assert_eq!(edited(&old, t, &t.plus(30).iso(), &[], [false; 7], 100), Err(tx::PICK_WEEKDAY));
 
-    let ok = edited(&old, t, &t.plus(30).iso(), all, 5).unwrap();
+    let ok = edited(&old, t, &t.plus(30).iso(), &[], all, 5).unwrap();
     assert_eq!(ok.exam, Some(t.plus(30)));
     assert_eq!(ok.weekdays, all);
     assert_eq!(ok.review_cap, 30, "a cap below 30 is raised");
     assert_eq!(ok.final_days, old.final_days, "the rest is kept");
-    assert_eq!(edited(&old, t, &t.plus(30).iso(), all, 50_000).unwrap().review_cap, plan::MAX_REVIEW_CAP);
+    assert_eq!(
+        edited(&old, t, &t.plus(30).iso(), &[], all, 50_000).unwrap().review_cap,
+        plan::MAX_REVIEW_CAP
+    );
+}
+
+#[test]
+fn the_setup_takes_a_day_per_course() {
+    let t = today();
+    let all = [true; 7];
+    let mut old = PlanSettings::default();
+    old.course_exams.insert("hb".into(), t.plus(-3)); // an exam already past
+    let dates = |res: Day| vec![("res".to_string(), res.iso()), ("hb".to_string(), t.plus(-3).iso())];
+    // A course day alone is enough; a past day he didn't change is kept.
+    let ok = edited(&old, t, "", &dates(t.plus(26)), all, 150).unwrap();
+    assert_eq!(ok.exam, None);
+    assert_eq!(ok.course_exams.get("res"), Some(&t.plus(26)));
+    assert_eq!(ok.course_exams.get("hb"), Some(&t.plus(-3)));
+    // A new course day must be ahead; an empty one takes the general day.
+    assert_eq!(edited(&old, t, "", &dates(t.plus(-1)), all, 150), Err(tx::PICK_DAY));
+    let blank = vec![("res".to_string(), String::new())];
+    let ok = edited(&old, t, &t.plus(60).iso(), &blank, all, 150).unwrap();
+    assert!(ok.course_exams.is_empty());
+    assert_eq!(ok.exam_for("res.L01"), Some(t.plus(60)));
+    assert_eq!(edited(&PlanSettings::default(), t, "", &blank, all, 150), Err(tx::PICK_DAY));
+}
+
+#[test]
+fn an_older_plan_gets_the_known_research_day() {
+    let old = serde_json::json!({"daily_minutes": 60, "exam": null, "weekdays": [true, true, true, true, true, true, true], "review_cap": 150, "final_days": 10});
+    let s = seeded(Some(old));
+    assert_eq!(s.course_exams.get("res"), Day::from_ymd(2027, 1, 4).as_ref());
+    assert!(seeded(None).course_exams.contains_key("res"), "a new plan too");
+    // Once he has saved course days (even none), his choice stands.
+    let mine = serde_json::to_value(PlanSettings::default()).unwrap();
+    assert!(seeded(Some(mine)).course_exams.is_empty());
 }
 
 #[test]
@@ -209,6 +247,7 @@ fn days_list_their_lectures_and_reviews() {
         new_lectures: vec![ids[0].clone()],
         revisit: vec![ids[1].clone()],
         reviews: 3,
+        exam: None,
     };
     let html = dioxus::ssr::render_element(rsx! { DayDetail { d } });
     assert!(html.contains(&format!("12 {} {}", tx::NEW_ITEMS, tx::FROM)), "{html}");

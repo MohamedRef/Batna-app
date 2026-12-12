@@ -149,11 +149,25 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `mac.yml` | nightly 02:17 UTC + manual (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
 | `cloud-e2e-regression.yml` | PR only when `crates/server/tests/e2e.mjs` or this file changes + manual | full local Worker e2e (fake Google, two devices) |
 | `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` (every file must stay under Cloudflare's 25 MiB asset limit: the content pack goes in 20 MiB parts) |
-| `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
 | `content-feed.yml` | push to main touching `content/**` + manual (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; `docs/RELEASE.md` §5) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
+
+Failure alerts: CI, both deploys, coverage, Mac, advisories, both browser
+checks and the WebView regression end with an `Alert if main breaks` job
+(study-libs `failure-alert`): when the workflow fails on main it opens one
+"<workflow> failed on main" issue (or comments on it), and the next pass
+closes it; pull requests, cancelled runs and runs started by hand are left
+alone. It is a job inside each workflow, not a separate `workflow_run`
+workflow, so the Actions list shows real runs only (2026-12-12). A new
+workflow that nobody watches gets the same last job.
+
+Advisory output (big Rust files) goes in the job summary, not in warning
+annotations, so a yellow annotation means something to act on. Actions are
+pinned by commit on Node 24 versions (`actions/upload-artifact` v7,
+`download-artifact` v8, `cache` v6, `setup-gradle` v6 with
+`cache-provider: basic`, the open-source cache).
 
 Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
 `CLOUDFLARE_API_TOKEN` is missing. Check that the step "Deploy" succeeded.
@@ -1141,6 +1155,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-12. Tidy Actions: the separate `alerts.yml` is gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and big-file advisories go in the job summary instead of warning annotations.
 - 2026-12-09. An exam day per course in the planner; research set to 4 January 2027; the plan and Today's lessons take the nearest exam first (study-libs `agendas_with_deadlines`; Mohamed).
 - 2026-12-09. Review follow-up: a course whose exam has passed no longer sets a lesson deadline (its lessons come last); the setup card keys course dates by id.
 - 2026-12-07. Study time dashboard «وقتي» in Stats: per-lesson, per-hour lesson time synced per device and day, streak, comparisons, courses, hours and feedback (study-libs #68, `stats/time.rs`; Mohamed).

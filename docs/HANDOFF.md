@@ -1155,6 +1155,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-12. The new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12. Tidy Actions: the separate `alerts.yml` is gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and big-file advisories go in the job summary instead of warning annotations.
 - 2026-12-09. An exam day per course in the planner; research set to 4 January 2027; the plan and Today's lessons take the nearest exam first (study-libs `agendas_with_deadlines`; Mohamed).
 - 2026-12-09. Review follow-up: a course whose exam has passed no longer sets a lesson deadline (its lessons come last); the setup card keys course dates by id.

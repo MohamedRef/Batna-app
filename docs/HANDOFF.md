@@ -1155,6 +1155,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners.
 - 2026-12-12. The new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12. Tidy Actions: the separate `alerts.yml` is gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and big-file advisories go in the job summary instead of warning annotations.
@@ -1522,8 +1523,8 @@ state; details live in the PR and in § 10.
 - 2026-11-09: lesson reading settings («Aa»: text size, line spacing, line width per device), ported from Steps-app.
 - 2026-11-09: notes (synced `notes` table), weak-fact marks and go to page (Ctrl/⌘+G, per-course books) ported from Steps-app (§ 10 Notes, weak-fact marks, go to page).
 - 2026-11-09: from Steps-app: confidence and error reason on answers (migration 5), sure misses first in the mistakes log with a 2–7 day retest, and a catch-up plan for a review backlog (§ 10 Study signals).
-- 2026-11-09: a release with no new `changes/` lines says «تصليحات صغيرة وتنضيف.» on its page instead of repeating the previous release's lines (`scripts/release-notes.sh` reads the feed's newest history entry only when it is this version's).
-- 2026-11-09: the GitHub release page is written in Egyptian Arabic only (`scripts/release-notes.sh`); a `changes/` line without Arabic text is left out (Mohamed).
+- 2026-11-09: a release with no new `changes/` lines says «تصليحات صغيرة وتنضيف.» on its page instead of repeating the previous release's lines (the release page reads the feed's newest history entry only when it is this version's).
+- 2026-11-09: the GitHub release page is written in Egyptian Arabic only; a `changes/` line without Arabic text is left out (Mohamed).
 - 2026-11-09: the book-page / abbreviations sheet floats as a movable, resizable card by the tapped chip on tablet and Mac; phones keep the bottom sheet (#773).
 - 2026-11-09: review of the Mac/phone/Study batch (#739–#765): quick-search text moved to `i18n/palette.rs`, the search folds Arabic spelling like the calculator search, the Study perf diagnostics run on main only (PRs stay fast).
 - 2026-11-09: handoff reorganised (per-PR journal folded into § 10, open work as a table) and checked against main; README brought up to date.

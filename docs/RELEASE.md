@@ -103,8 +103,10 @@ first (Settings › Your data), or let sync bring it back.
    release APK (Linux) and Batna.app (macOS runner), signs them with the
    keys above, bakes in Batna Cloud and the Google client (sync), and
    publishes:
-   - `v<version>` (e.g. `v2026.11.1`): `batna-<version>.apk` and
-     `Batna-<version>-mac.zip` for installing by hand;
+   - `v<version>` (e.g. `v2026.11.1`): `Batna-<version>-android-arm64.apk`,
+     `Batna-<version>-macos-arm64.zip` and `SHA256SUMS.txt` for installing by
+     hand. The page is laid out like RustDesk's releases (study-libs `release-page`): a download table with one column per platform (Android, macOS, web) and one row per architecture, first-time steps, then the changelog (Egyptian Arabic, the feed's own lines).
+     A dry run builds the page into the run's summary and publishes nothing;
    - the channel feed(s) (`batna-alpha`, …): the signed `update.json`
      that installed release builds read (§5).
 4. The first time only, install by hand: install the APK on both Galaxy

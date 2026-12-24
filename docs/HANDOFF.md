@@ -1155,6 +1155,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-24. Critic round 12-24, Batna content (BC-6): the 336 wrong-option whys under 70 characters in git (181) and dm (155) now also say what the option would fit (from the item, its lecture and the cited page); none is under 70 characters now.
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners.

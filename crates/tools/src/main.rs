@@ -9,6 +9,7 @@
 //! batna-tools refs [--lecture hb.L01] [--write]   page references against the book (refs.rs)
 //! batna-tools cue [--all] [--kind K] [--list LECTURE]   how often the key is the longest option, per kind and lecture (cue.rs)
 //! batna-tools lessons --summary | --report <course> | --warnings [<course>]   lesson coverage (coverage.rs)
+//! batna-tools sisters [--list hb.L03 | hb]   items sharing a quote where only some carry `update:` (sisters.rs)
 //! batna-tools figures   the book's figures in the lessons: progress table for #983 (figures.rs)
 //! batna-tools allam <keygen | seal DIR | open DIR>   Dr. Allam's course, sealed in git (docs/ALLAM.md)
 //! ```
@@ -34,6 +35,7 @@ mod packs;
 #[cfg(test)]
 mod readme_tests;
 mod refs;
+mod sisters;
 #[cfg(test)]
 mod testkit;
 mod update;
@@ -80,6 +82,7 @@ fn cli(args: &[String]) -> (ExitCode, Option<String>, Vec<String>) {
         Some("lessons") => report(coverage::run(&root, &args[1..])),
         Some("cue") => report(cue::run(&root, &args[1..])),
         Some("figures") => report(figures::run(&root, &args[1..])),
+        Some("sisters") => report(sisters::run(&root, &args[1..])),
         _ => usage(),
     }
 }
@@ -97,7 +100,7 @@ fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 }
 
 fn usage() -> (ExitCode, Option<String>, Vec<String>) {
-    let text = "usage: batna-tools <validate | anki | packs build | verdicts FILE | update … | refs | lessons --summary | cue | figures | ids <list | check --base REF> | content <next-id | new-item | diff | preflight> | allam <keygen | seal DIR | open DIR>> [--root DIR] (see the top of crates/tools/src/main.rs)";
+    let text = "usage: batna-tools <validate | anki | packs build | verdicts FILE | update … | refs | lessons --summary | cue | sisters | figures | ids <list | check --base REF> | content <next-id | new-item | diff | preflight> | allam <keygen | seal DIR | open DIR>> [--root DIR] (see the top of crates/tools/src/main.rs)";
     (ExitCode::from(2), None, vec![text.to_owned()])
 }
 
@@ -127,6 +130,7 @@ pub fn validate_all(root: &Path) -> Result<String, Vec<String>> {
     let mut items = 0;
     let mut files = 0;
     let mut cue = cue::Tally::default();
+    let mut sister_groups = 0;
     let mut listed = BTreeSet::new();
     let mut lectures = Vec::new();
     for entry in &index.lectures {
@@ -173,6 +177,7 @@ pub fn validate_all(root: &Path) -> Result<String, Vec<String>> {
             problems.push(format!("{}: {p}", rel(root, &path)));
         }
         cue.add(&lec);
+        sister_groups += sisters::groups(&lec).len();
         items += lec.items.len();
         lectures.push(lec);
     }
@@ -243,9 +248,10 @@ pub fn validate_all(root: &Path) -> Result<String, Vec<String>> {
     problems.extend(allam_problems);
     if problems.is_empty() {
         Ok(format!(
-            "content OK: {courses} courses, {files} of {} lectures written, {items} items, {lessons} lessons, {terms} glossary terms; lesson coverage: {coverage_warnings} warning(s), see `batna-tools lessons --warnings`; book figures: {figures_pending} lecture(s) not inventoried yet, {figures_restated} warning(s) (diagram, algorithm or chart skipped as restated in words), see `batna-tools figures`{}{allam_line}",
+            "content OK: {courses} courses, {files} of {} lectures written, {items} items, {lessons} lessons, {terms} glossary terms; lesson coverage: {coverage_warnings} warning(s), see `batna-tools lessons --warnings`; book figures: {figures_pending} lecture(s) not inventoried yet, {figures_restated} warning(s) (diagram, algorithm or chart skipped as restated in words), see `batna-tools figures`{}{allam_line}{}",
             index.lectures.len(),
-            cue.line()
+            cue.line(),
+            sisters::line(sister_groups)
         ))
     } else {
         Err(problems)

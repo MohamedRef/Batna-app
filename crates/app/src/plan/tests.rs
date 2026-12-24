@@ -207,12 +207,49 @@ fn the_setup_takes_a_day_per_course() {
 #[test]
 fn an_older_plan_gets_the_known_research_day() {
     let old = serde_json::json!({"daily_minutes": 60, "exam": null, "weekdays": [true, true, true, true, true, true, true], "review_cap": 150, "final_days": 10});
-    let s = seeded(Some(old));
+    let s = seeded(Some(old), None);
     assert_eq!(s.course_exams.get("res"), Day::from_ymd(2027, 1, 4).as_ref());
-    assert!(seeded(None).course_exams.contains_key("res"), "a new plan too");
     // Once he has saved course days (even none), his choice stands.
     let mine = serde_json::to_value(PlanSettings::default()).unwrap();
-    assert!(seeded(Some(mine)).course_exams.is_empty());
+    assert!(seeded(Some(mine), None).course_exams.is_empty());
+}
+
+#[test]
+fn a_device_with_no_plan_yet_still_asks_for_the_exam_day() {
+    let fresh = seeded(None, None);
+    assert!(fresh.course_exams.is_empty());
+    assert!(!fresh.has_exam(), "the setup card shows");
+}
+
+#[test]
+fn a_plan_an_older_build_saved_gets_back_the_course_days_this_device_saw() {
+    // A hem day he set here, then a Mac on an older build re-saved the plan without course days.
+    let hem = Day::from_ymd(2027, 3, 1).unwrap();
+    let seen: std::collections::BTreeMap<String, Day> = [("hem".to_string(), hem)].into();
+    let old = serde_json::json!({"daily_minutes": 90, "exam": null, "weekdays": [true, true, true, true, true, true, true], "review_cap": 150, "final_days": 10});
+    let s = seeded(Some(old), Some(seen.clone()));
+    assert_eq!(s.daily_minutes, 90, "the older build's own edit stands");
+    assert_eq!(s.course_exams, seen);
+    // A plan that carries course days is never overridden by what was seen.
+    let current = serde_json::to_value(PlanSettings::default()).unwrap();
+    assert!(seeded(Some(current), Some(seen)).course_exams.is_empty());
+}
+
+#[test]
+fn the_course_days_seen_are_kept_on_this_device() {
+    crate::store::use_memory_store();
+    let mut mine = PlanSettings::default();
+    mine.course_exams.insert("hem".into(), Day::from_ymd(2027, 3, 1).unwrap());
+    crate::store::shared().put_setting(KEY, &mine).unwrap();
+    assert_eq!(stored(), mine);
+    let seen: Option<std::collections::BTreeMap<String, Day>> =
+        crate::store::shared().local_setting(SEEN_COURSE_EXAMS);
+    assert_eq!(seen.as_ref(), Some(&mine.course_exams));
+    // An older build drops the field: this device keeps the hem day.
+    let mut old = serde_json::to_value(&mine).unwrap();
+    old.as_object_mut().unwrap().remove("course_exams");
+    crate::store::shared().put_setting(KEY, &old).unwrap();
+    assert_eq!(stored().course_exams, mine.course_exams);
 }
 
 #[test]

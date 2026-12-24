@@ -161,6 +161,49 @@ fn a_tutor_set_checks_each_answer_once_and_logs_it() {
     assert_eq!(saved_papers(), 0, "tutor sets are not papers");
 }
 
+#[test]
+fn a_reason_picked_after_going_back_is_saved_and_keeps_the_next_ones() {
+    let reasons = || {
+        use batna_core::review::StudyStore;
+        REVIEW.with(|r| {
+            r.borrow()
+                .as_ref()
+                .unwrap()
+                .backend
+                .borrow()
+                .log()
+                .into_iter()
+                .map(|e| e.reason)
+                .collect::<Vec<_>>()
+        })
+    };
+    let mut t = mount();
+    t.click_text("button.chip.toggle", "10");
+    t.click("button.bank-go");
+    // Two wrong answers, checked.
+    for _ in 0..2 {
+        let right = right_option(&mut t);
+        let p = paper(&mut t);
+        tap_option(&mut t, (right + 1) % p.questions[p.at].order.len());
+        t.click_text("button.run-main-action", tx::CHECK);
+        t.click_text("button.run-main-action", tx::NEXT);
+    }
+    assert_eq!(logged(), 2);
+    // Back to the first: its reason replaces its own answer.
+    t.in_root(|| go(0));
+    t.in_root(|| set_reason(ErrorReason::Misread));
+    assert_eq!(logged(), 2, "replaced, never logged twice");
+    assert!(reasons().contains(&Some(ErrorReason::Misread)), "{:?}", reasons());
+    // The second still has its handle: a reason on it saves too.
+    assert!(paper(&mut t).logged_at(1).is_some());
+    t.in_root(|| go(1));
+    t.in_root(|| set_reason(ErrorReason::Timing));
+    assert_eq!(logged(), 2);
+    let mut got = reasons();
+    got.sort_by_key(|r| format!("{r:?}"));
+    assert_eq!(got, [Some(ErrorReason::Misread), Some(ErrorReason::Timing)]);
+}
+
 fn read_only(on: bool) {
     REVIEW.with(|r| r.borrow().as_ref().unwrap().backend.borrow().set_read_only(on));
 }
@@ -183,7 +226,7 @@ fn a_tutor_answer_the_log_refuses_is_kept_and_saved_once_on_retry() {
     t.click("button.bank-unsaved-retry");
     assert_eq!(logged(), 1, "saved exactly once");
     assert_eq!(t.count("div.bank-unsaved"), 0);
-    assert!(paper(&mut t).logged.is_some(), "a reason or Undo now finds it");
+    assert!(paper(&mut t).logged_at(0).is_some(), "a reason or Undo now finds it");
     t.in_root(super::unsaved::retry);
     assert_eq!(logged(), 1, "a second retry logs nothing more");
 }

@@ -539,7 +539,9 @@ Add a bullet here when a PR adds something a later agent must know.
   (shared `study_ui::TimeDashboard` + `study_ui::time_stats`, study-libs #68;
   `stats/time.rs`). Lesson-page time is kept per lesson and local hour, one
   synced setting per device and study day (`study_log.<device>.<day>`, a
-  `DayLog`; the old `study_time.<device>` today total is carried over once);
+  `DayLog`; the old `study_time.<device>` today total is carried over once;
+  time not yet written when the study day rolls over at 4 am is written to
+  its own day's record first, 2026-12-24);
   answers come from the review log (`history()`, a reset's older answers
   too). Tiles open what they show (today → Today, goal days → the plan,
   streak → the calendar, total → the day chart), a bar or calendar cell
@@ -702,7 +704,15 @@ Add a bullet here when a PR adds something a later agent must know.
   previous exam). Today's lessons follow the same order through study-libs
   `agendas_with_deadlines` (a lesson's deadline is its course's final
   window). A plan saved before this field gets `plan::KNOWN_COURSE_EXAMS`
-  (research `res` on 2027-01-04) until he saves course days of his own.
+  (research `res` on 2027-01-04) until he saves course days of his own; a
+  device with no plan yet gets none, so the planner asks for the exam day.
+  Each device keeps the course days it last saw in the synced plan
+  (device-only `local.plan.course_exams_seen`): when a build before #1568
+  re-saves the plan without the field, a newer device puts those days back
+  instead of losing them (2026-12-24). The limit: a device that never saw
+  the course days (a fresh install) gets only the known research day, and
+  the older build itself shows none; save the plan once on a newer device
+  to write them back for everyone.
   The setup card («عدّل الخطة») has a date per active course; the status card
   lists the exams nearest first; mock and weak-topic days name their courses.
 - **Keyboard** (#740, Anki-style, `crates/app/src/shortcuts/`): Space reveals,
@@ -1101,7 +1111,7 @@ further; don't change FSRS or Undo speculatively.
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
-Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first.
+Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. A device with no plan yet asks for the exam day, and course days survive a plan re-saved by an older build (2026-12-24).
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
@@ -1155,6 +1165,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-24. Code review fixes: a miss reason picked after going back to an earlier tutor question is saved (a paper keeps every checked question's logged event; ported from Steps); lesson time not yet written at the 4 am rollover goes to its own day; a fresh plan no longer gets the research day, so the planner asks for the exam day; a plan re-saved by an older build gets back the course days this device saw (§ 10 An exam day per course). Steps' reminder UTC-offset finding was already fixed here (#1384).
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners.

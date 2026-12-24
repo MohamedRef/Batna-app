@@ -82,7 +82,7 @@ impl Kind {
     #[cfg(test)]
     pub fn ceiling(self) -> f64 {
         match self {
-            Kind::Mcq => 25.0,
+            Kind::Mcq => 9.0,
             Kind::Case => 14.0,
             Kind::Check => 19.5,
             Kind::LessonCase => 13.5,

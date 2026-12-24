@@ -20,7 +20,7 @@ Study reminders on the Mac come from UNUserNotificationCenter and only work from
 
 `scripts/android-check-apk.sh <apk>` fails if the Kotlin classes or their permissions are missing from an APK; CI runs it on every change to `android/`. When you add a Kotlin class that Rust looks up by name, add it to `CLASSES` in that script. `adb logcat` shows Kotlin errors on the device.
 
-The Mac build (clippy, tests and `dx bundle`) runs in `.github/workflows/mac.yml` nightly (with a second try in the afternoon, on `macos-14`, only when no Mac run passed that day) and by hand (Actions › Mac › Run workflow; pick `macos-14` when `macos-15` gets no runner), never on pull requests or merges (Mohamed, 2026-10-29): hosted Mac runners are slow and sometimes unavailable for most of an hour. No PR waits for it. Running `just check` plus `just bundle-mac` on the Mac checks the same things.
+The Mac build (clippy, tests and `dx bundle`) runs in `.github/workflows/mac.yml` nightly (with a second try in the afternoon, on `macos-26`, only when no Mac run passed that day) and by hand (Actions › Mac › Run workflow; pick `macos-26` when `macos-15` gets no runner), never on pull requests or merges (Mohamed, 2026-10-29): hosted Mac runners are slow and sometimes unavailable for most of an hour. No PR waits for it. Running `just check` plus `just bundle-mac` on the Mac checks the same things.
 
 Line coverage: `just coverage` (needs `cargo install cargo-llvm-cov --locked` and `rustup component add llvm-tools-preview`) prints coverage per file and fails below `scripts/coverage-floor`, like the scheduled `Coverage` workflow (docs/TESTING.md).
 

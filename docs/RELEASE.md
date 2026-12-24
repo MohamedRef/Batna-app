@@ -408,7 +408,7 @@ line up by its Egyptian Arabic in today's files (`changes::label`). Adding a
 scope or target to an existing line doesn't make it a new line.
 
 Above the course rows, a release with lines in two or more courses opens
-with one digest line ("306 تغيير في 9 مواد والتطبيق؛ الأكتر: كبد (46)"), and
+with one digest line ("306 تغيير في 9 مقررات والتطبيق؛ الأكتر: كبد (46)"), and
 a box lists the lessons you had finished before that build that its lines
 open (a line opening a lecture counts each of its lessons); each one opens
 the lesson. Settings › Updates › سجل التغييرات has a search box, a course

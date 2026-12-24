@@ -56,7 +56,7 @@ pub fn same(week: bool) -> String {
 }
 pub const ACTIVITY: &str = "جلساتك على مدار الفترة";
 pub const ACTIVITY_UNIT: &str = "دقيقة / يوم";
-pub const TIME_HINT: &str = "افتح وقتي: الأيام والساعات والكورسات";
+pub const TIME_HINT: &str = "افتح وقتي: الأيام والساعات والمقررات";
 pub const ACTIVITY_EMPTY: &str = "مفيش مذاكرة متسجّلة في الفترة دي لسه.";
 /// The labels under the period's big numbers: the bare noun agrees
 /// with the number ("1 يوم ذاكرت فيه", "5 أيام ذاكرت فيهم", "5 دقايق").

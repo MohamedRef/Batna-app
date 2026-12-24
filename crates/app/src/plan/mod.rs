@@ -4,6 +4,7 @@
 //! nearest exam first.
 
 mod agenda;
+use agenda::DailyGoal;
 pub(crate) use agenda::today_lesson_progress;
 pub(crate) use agenda::{LessonAgenda, LessonCalendar, TodayLessons, use_today_lesson_plan};
 
@@ -217,6 +218,7 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
     let settings = SETTINGS.read().clone();
     if !settings.has_exam() || *editing.read() {
         return rsx! {
+            GoalCard {}
             Setup { today: data.clock.today(), settings, on_done: move |_| editing.set(false) }
         };
     }
@@ -229,6 +231,10 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
     rsx! {
         StatusCard { p: p.clone(), undated: undated(&settings) }
         TodayCard { p: p.clone() }
+        // The agenda holds the goal; with no days left it shows nothing.
+        if p.days.is_empty() {
+            GoalCard {}
+        }
         LessonAgenda { plan: p.clone() }
         LoadCard { p: p.clone(), cap: settings.review_cap }
         PaceCard { p: p.clone(), past: past_pace(&data) }
@@ -342,6 +348,29 @@ pub(crate) fn next_exam(settings: &PlanSettings, today: Day) -> Option<Day> {
     days.into_iter().filter(|d| *d >= today).min()
 }
 
+/// The courses of the plan's nearest exam, for the countdowns on Today and
+/// the recap, when the plan has more than one exam day: «فاضل 11 يوم على
+/// امتحان ريسيرش» says which exam (UX-2). `None` with a single exam day.
+pub(crate) fn nearest_exam_courses(p: &Plan) -> Option<String> {
+    let first = p.exams.first().filter(|_| p.exams.len() > 1)?;
+    Some(if first.courses.is_empty() { tx::GENERAL_EXAM.to_owned() } else { course_names(&first.courses) })
+}
+
+/// `next_exam` with the courses whose exam it is, named only when the
+/// courses he takes have more than one exam day still ahead.
+pub(crate) fn next_exam_named(settings: &PlanSettings, today: Day) -> Option<(Day, Option<String>)> {
+    let next = next_exam(settings, today)?;
+    let courses = exam_courses(settings);
+    let ahead: std::collections::BTreeSet<Day> =
+        courses.iter().filter_map(|(id, _)| settings.exam_for(id)).filter(|d| *d >= today).collect();
+    if ahead.len() < 2 {
+        return Some((next, None));
+    }
+    let ids: Vec<String> =
+        courses.into_iter().filter(|(id, _)| settings.exam_for(id) == Some(next)).map(|(id, _)| id).collect();
+    Some((next, (!ids.is_empty()).then(|| course_names(&ids))))
+}
+
 #[component]
 fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Element {
     let mut date = use_signal(|| settings.exam.map(Day::iso).unwrap_or_default());
@@ -453,6 +482,18 @@ fn Setup(today: Day, settings: PlanSettings, on_done: EventHandler<()>) -> Eleme
                     button { class: "btn btn-secondary", onclick: move |_| on_done.call(()), {tx::CANCEL} }
                 }
             }
+        }
+    }
+}
+
+/// The daily goal on its own, for a planner with no agenda: the lesson
+/// timer and «وقتي» read it with or without an exam day (UX-1).
+#[component]
+fn GoalCard() -> Element {
+    rsx! {
+        crate::ui::Card { class: "plan-goal",
+            DailyGoal {}
+            p { class: "muted small", {tx::GOAL_HINT} }
         }
     }
 }

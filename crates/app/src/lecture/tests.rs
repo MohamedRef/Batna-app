@@ -100,13 +100,20 @@ fn practice_ways_lead_to_the_bank_and_cases() {
     };
     if let Some(lec) = with("mcq") {
         let mut d = page(&lec);
-        d.click(|e| e.has_class("lec-way") && e.text.contains(tx::MCQS));
+        d.click(|e| e.has_class("lec-way") && e.text.contains("اختيارات في البنك"));
         assert_eq!(screen(&d), "Bank");
     }
     if let Some(lec) = with("case") {
         let mut d = page(&lec);
-        d.click(|e| e.has_class("lec-way") && e.text.contains(tx::CASES));
+        d.click(|e| e.has_class("lec-way") && !e.text.contains("اختيارات في البنك"));
         assert_eq!(screen(&d), "Cases");
+        // This lecture's cases: the one case itself, or the list of only its cases.
+        let (open, only) = d.read(|| (crate::case::spot_id(), crate::case::lecture_filter()));
+        assert!(
+            open.is_some_and(|id| id.starts_with(&format!("{lec}.")))
+                || only.as_deref() == Some(lec.as_str()),
+            "the tile opens this lecture's cases"
+        );
     }
     // A topic row starts a session on that topic (or its questions).
     let lec = with("card").expect("a lecture with cards");

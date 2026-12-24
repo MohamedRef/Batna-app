@@ -34,9 +34,11 @@ pub fn week_learned(learned: u32, days: usize) -> String {
     format!("اتعلمت {} في {}.", count(learned, &NEW_THING), count(days, &DAY))
 }
 
-pub fn exam_in(days: i32) -> String {
+/// `which` as in `today::exam_in`.
+pub fn exam_in(days: i32, which: Option<&str>) -> String {
+    let exam = super::plan::exam_name(which);
     match days {
-        ..=0 => "الامتحان النهارده. بالتوفيق.".to_string(),
-        n => format!("فاضل على الامتحان {}.", count(n, &DAY)),
+        ..=0 => format!("{exam} النهارده. بالتوفيق."),
+        n => format!("فاضل على {exam} {}.", count(n, &DAY)),
     }
 }

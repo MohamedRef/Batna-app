@@ -20,9 +20,18 @@ fn course_map_lines_agree() {
 
 #[test]
 fn other_counted_lines_agree() {
-    assert_eq!(today::exam_in(5), "فاضل 5 أيام على الامتحان");
-    assert_eq!(today::exam_in(40), "فاضل 40 يوم على الامتحان");
+    assert_eq!(today::exam_in(5, None), "فاضل 5 أيام على الامتحان");
+    assert_eq!(today::exam_in(40, None), "فاضل 40 يوم على الامتحان");
+    assert_eq!(today::exam_in(11, Some("ريسيرش")), "فاضل 11 يوم على امتحان \u{2068}ريسيرش\u{2069}");
+    assert_eq!(recap::exam_in(3, Some("ريسيرش")), "فاضل على امتحان \u{2068}ريسيرش\u{2069} 3 أيام.");
     assert_eq!(today::plan_line(3, 4), "3 جديد + 4 مراجعات");
+    assert_eq!(lecture::mcqs(5), "أسئلة اختيارات في البنك");
+    assert_eq!(lecture::mcqs(12), "سؤال اختيارات في البنك");
+    assert_eq!(lecture::cases(3), "حالات");
+    assert_eq!(
+        plan::agenda_over(5),
+        "فاضل 5 دقايق دروس خارج الوقت المتاح. تقدر تزود هدفك اليومي أو تغيّر موعد الامتحان."
+    );
     assert_eq!(stats::day_bar(5, 2), "5 دقايق، إجابتين");
     assert_eq!(table::mark_each(2), "فاضل خانتين: علّم على كل واحدة عرفتها ولا لأ.");
     assert_eq!(table::recalled(1, 12), "افتكرت 1 من 12 خانة.");

@@ -11,8 +11,8 @@ fn citations_name_the_page_or_slide() {
 
 #[test]
 fn todays_lines_follow_the_counts() {
-    assert_eq!(today::exam_in(1), "الامتحان بكرة. إنت جاهز أكتر مما فاكر.");
-    assert_eq!(today::exam_in(2), "فاضل يومين على الامتحان");
+    assert_eq!(today::exam_in(1, None), "الامتحان بكرة. إنت جاهز أكتر مما فاكر.");
+    assert_eq!(today::exam_in(2, None), "فاضل يومين على الامتحان");
     assert_eq!(today::due_cases(1), "حالة واحدة مستنية مراجعة في شاشة الحالات");
     assert_eq!(today::due_cases(3), "3 حالات مستنية مراجعة في شاشة الحالات");
     assert!(today::tight_days(1).contains("يوم مذاكرة زيادة"));
@@ -155,8 +155,8 @@ fn reminders_onboarding_and_recap_lines() {
     assert_eq!(onboard::studied_sub(4), "4 محاضرات");
     assert_eq!(onboard::studied_sub(12), "12 محاضرة");
     assert_eq!(recap::week_learned(10, 3), "اتعلمت 10 حاجات جديدة في 3 أيام.");
-    assert_eq!(recap::exam_in(0), "الامتحان النهارده. بالتوفيق.");
-    assert_eq!(recap::exam_in(12), "فاضل على الامتحان 12 يوم.");
+    assert_eq!(recap::exam_in(0, None), "الامتحان النهارده. بالتوفيق.");
+    assert_eq!(recap::exam_in(12, None), "فاضل على الامتحان 12 يوم.");
 }
 
 #[test]

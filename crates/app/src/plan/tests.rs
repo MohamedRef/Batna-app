@@ -411,6 +411,20 @@ fn the_plan_spreads_new_items_of_the_courses_he_takes_now_only() {
 }
 
 #[test]
+fn the_daily_goal_can_be_set_without_an_exam_day() {
+    let _saving = SAVING.lock().unwrap_or_else(|e| e.into_inner());
+    let mut t = pressable(PlanSettings::default(), 3);
+    assert!(t.html().contains(tx::GOAL_LABEL) && t.html().contains(tx::SETUP_TITLE), "{}", t.html());
+    let before = t.with(|| SETTINGS.peek().daily_minutes);
+    t.click(tx::GOAL_LABEL);
+    t.click_nth("study-agenda-option\"", 0);
+    let after = t.with(|| SETTINGS.peek().daily_minutes);
+    assert_ne!(after, before, "the goal is saved: {}", t.html());
+    assert!(!t.with(|| SETTINGS.peek().has_exam()), "no exam day needed");
+    t.with(|| save(&PlanSettings::default()));
+}
+
+#[test]
 fn the_lesson_agenda_switches_days_saves_the_daily_time() {
     let _saving = SAVING.lock().unwrap_or_else(|e| e.into_inner());
     let mut t = pressable(exam_in(60), 3);
@@ -427,12 +441,12 @@ fn the_lesson_agenda_switches_days_saves_the_daily_time() {
 
     // The daily-time picker saves the new minutes.
     let before = t.with(|| SETTINGS.peek().daily_minutes);
-    t.click("وقت المذاكرة اليومي");
+    t.click(tx::GOAL_LABEL);
     let options = t.html().matches("study-agenda-option\"").count();
     assert!(options > 1, "{}", t.html());
     t.click_nth("study-agenda-option\"", options - 1);
     if t.with(|| SETTINGS.peek().daily_minutes) == before {
-        t.click("وقت المذاكرة اليومي");
+        t.click(tx::GOAL_LABEL);
         t.click_nth("study-agenda-option\"", 0);
     }
     let after = t.with(|| SETTINGS.peek().daily_minutes);

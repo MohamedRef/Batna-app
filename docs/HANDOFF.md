@@ -445,6 +445,15 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     stands out as the longest, it is the key in 32% of MCQs and 29% of
     lesson checks (chance 22% and 25%); case steps and mini-cases sit at
     chance.
+16. **NNT and NNH are rounded up** to the next whole patient (Mohamed,
+    2026-12-02), in every course and in the `nnt` calculator. Where a slide
+    prints a truncated value (res.L19 slides 101-103: 3, 5, 6), the item
+    keys the rounded-up value (4, 6, 7) and notes the slide's number.
+17. **Off-lecture revision questions** (2026-12-24): a revision MCQ on a
+    topic no lecture slide covers (lead-time and length-time bias, the 3 Rs,
+    animal handling) is added to the nearest lecture, cites the nearest
+    slide as `src`, carries tags `revision, off-book` and an `update:` whose
+    `ref` names the revision deck and slide.
 
 ## 8. Sources outside git (important)
 
@@ -1154,6 +1163,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-12-24. Research fixes before the 4 January exam (critique round 2026-12-24, `batna-res`): res.L19 NNT/NNH keyed rounded up (4, 6, 7) with the slide's truncated 3/5/6 noted (§ 7 rule 16); hospital-control question made single-answer with a note on Dr Heba's selection-bias reading; 8 new revision items (lead-time and length-time bias, the 3 Rs, euthanasia, scruffing, single blind); fresh numbers in four lesson checks; the significance calculator's type I error hint corrected.
 
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.

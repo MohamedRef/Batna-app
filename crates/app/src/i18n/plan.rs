@@ -2,12 +2,12 @@ pub const START_HINT: &str = "ابدأ جلسة النهارده";
 pub const PROGRESS_HINT: &str = "افتح التقدّم بالتفصيل";
 pub const DAY_HINT: &str = "افتح محاضرة اليوم ده";
 pub const SETUP_TITLE: &str = "امتحانك إمتى؟";
-pub const EXAM_DAY: &str = "يوم الامتحان (لأي مادة ملهاش يوم لوحدها)";
-pub const COURSE_DAYS: &str = "يوم امتحان كل مادة";
+pub const EXAM_DAY: &str = "يوم الامتحان (لأي مقرر ملوش يوم لوحده)";
+pub const COURSE_DAYS: &str = "يوم امتحان كل مقرر";
 pub const COURSE_DAYS_HINT: &str =
-    "لو المادة امتحانها في يوم لوحده حطه هنا، والخطة تقدّم الأقرب. سيبه فاضي لو امتحانها في اليوم العام.";
-pub const GENERAL_EXAM: &str = "باقي المواد";
-pub const UNDATED: &str = "مواد لسه ملهاش يوم امتحان، فمش في الخطة:";
+    "لو المقرر امتحانه في يوم لوحده حطه هنا، والخطة تقدّم الأقرب. سيبه فاضي لو امتحانه في اليوم العام.";
+pub const GENERAL_EXAM: &str = "باقي المقررات";
+pub const UNDATED: &str = "مقررات لسه ملهاش يوم امتحان، فمش في الخطة:";
 /// "بعد 26 يوم".
 pub fn days_to(n: i32) -> String {
     format!("بعد {}", super::count::count(n.max(0) as usize, &super::count::DAY))
@@ -37,6 +37,14 @@ pub const MONTHS: [&str; 12] = [
 ];
 
 pub const EXAM_ON: &str = "الامتحان";
+/// "الامتحان", or "امتحان ريسيرش" when the plan has more than one exam day;
+/// the course names keep their own direction.
+pub fn exam_name(which: Option<&str>) -> String {
+    match which {
+        Some(names) if !names.is_empty() => format!("امتحان \u{2068}{names}\u{2069}"),
+        _ => EXAM_ON.to_owned(),
+    }
+}
 /// "فاضل 40 يوم مذاكرة".
 pub fn days_left(n: usize) -> String {
     format!("فاضل {}", super::count::count(n, &super::count::STUDY_DAY))
@@ -91,3 +99,29 @@ pub const PACE_KEY_FINAL: &str = "آخر 10 أيام";
 pub const PACE_DONE_ON: &str = "على الخطة دي، هتكون شفت كل الأسئلة يوم";
 pub const PACE_NOT_DONE: &str = "على الخطة دي، فيه أسئلة مش هتلحق تتشاف قبل آخر الأيام.";
 pub const ALL_DAYS: &str = "الخطة كلها لحد الامتحان";
+
+// The lesson agenda on Today and in the planner (plan/agenda.rs).
+pub const AGENDA_TITLE: &str = "واجب الدروس";
+pub const AGENDA_DAY: &str = "يوم الخطة";
+pub const AGENDA_TEST: &str = "اختبار الدرس";
+pub const AGENDA_NO_NEW: &str = "مفيش درس جديد مطلوب في اليوم ده.";
+/// The day picker's prefix for today ("النهارده · حد 24 ديسمبر · …").
+pub const AGENDA_TODAY: &str = "النهارده · ";
+/// Before the lesson title, which goes in a `bdi`.
+pub const AGENDA_NO_QUIZ_START: &str = "مفيش أسئلة اختيار من متعدد مرتبطة بدرس ";
+pub const AGENDA_NO_QUIZ_END: &str = " لسه.";
+/// "45د متاحة للمراجعة وحل الأسئلة."
+pub fn agenda_reserve(minutes: u32) -> String {
+    format!("{} متاحة للمراجعة وحل الأسئلة.", super::time::short(minutes))
+}
+/// "فاضل 5 دقايق دروس خارج الوقت المتاح. …"
+pub fn agenda_over(minutes: u32) -> String {
+    format!(
+        "فاضل {} دروس خارج الوقت المتاح. تقدر تزود هدفك اليومي أو تغيّر موعد الامتحان.",
+        super::count::count(minutes, &super::count::MINUTE)
+    )
+}
+
+// The daily goal: the lesson timer, «وقتي» and the agenda all read it.
+pub const GOAL_LABEL: &str = "هدفك اليومي";
+pub const GOAL_HINT: &str = "عدّاد الدروس و«وقتي» بيحسبوا عليه، حتى من غير خطة امتحان.";

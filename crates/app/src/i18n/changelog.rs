@@ -13,11 +13,11 @@ pub const OPEN: &str = "افتح";
 pub const CHANGE: Noun =
     Noun { one: "تغيير واحد", two: "تغييرين", few: "تغييرات", many: "تغيير" };
 pub const COURSE: Noun =
-    Noun { one: "مادة واحدة", two: "مادتين", few: "مواد", many: "مادة" };
+    Noun { one: "مقرر واحد", two: "مقررين", few: "مقررات", many: "مقرر" };
 /// After the course count when the app changed too.
 pub const AND_APP: &str = " والتطبيق";
 
-/// "306 تغيير في 9 مواد والتطبيق؛ الأكتر: كبد (41)".
+/// "306 تغيير في 9 مقررات والتطبيق؛ الأكتر: كبد (41)".
 pub fn digest(changes: &str, courses: &str, and_app: &str, top: &str, n: usize) -> String {
     format!("{changes} في {courses}{and_app}؛ الأكتر: {top} ({n})")
 }
@@ -34,7 +34,7 @@ pub fn finished_changed(n: usize) -> String {
 
 // Changelog search (Settings › Updates › سجل التغييرات).
 pub const SEARCH: &str = "دوّر في التغييرات";
-pub const ALL_GROUPS: &str = "كل المواد";
+pub const ALL_GROUPS: &str = "كل المقررات";
 pub const ALL_KINDS: &str = "كل الأنواع";
 pub const CLEAR: &str = "امسح البحث";
 pub const NO_MATCH: &str = "مفيش تغيير بالكلام ده";

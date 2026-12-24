@@ -130,7 +130,12 @@ fn with_an_exam_plan_the_hero_follows_the_plans_day() {
         unseen: 100,
         nothing: false,
     });
-    assert!(page.contains(tx::HERO_KICKER_PLAN) && page.contains(&tx::exam_in(t.days_left)), "{page}");
+    assert!(
+        page.contains(tx::HERO_KICKER_PLAN)
+            && page
+                .contains(&tx::exam_in(t.days_left, crate::plan::nearest_exam_courses(&t.plan).as_deref())),
+        "{page}"
+    );
     assert!(page.contains(tx::PLAN_TODAY) && page.contains(&tx::plan_line(goal, 4)), "{page}");
     assert!(page.contains("role=\"progressbar\"") && page.contains(tx::ABOUT), "{page}");
 
@@ -368,7 +373,7 @@ fn the_plan_hero_buttons_open_the_plan_and_the_bank() {
     t.click(tx::OPEN_BANK);
     assert_eq!(screen(&t), Screen::Bank);
     home(&t);
-    t.click(&tx::exam_in(days));
+    t.click(&tx::exam_in(days, None));
     assert_eq!(screen(&t), Screen::Stats, "the pill opens the plan");
     home(&t);
     t.click(&format!("aria-label=\"{}\"", tx::PLAN_HINT));

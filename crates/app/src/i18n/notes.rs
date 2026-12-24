@@ -23,7 +23,7 @@ pub const ADD_SLIDE: &str = "اكتب ملاحظة على السلايد دي";
 pub const LIST_TITLE: &str = "ملاحظاتك";
 pub const LIST_EMPTY: &str =
     "لسه مكتبتش ملاحظات. اضغط «＋ ملاحظة» تحت أي كارت أو سؤال أو خطوة في درس، أو من صفحة الكتاب.";
-pub const COURSES: &str = "المواد";
+pub const COURSES: &str = "المقررات";
 pub const ALL: &str = "الكل";
 pub const SEARCH: &str = "دوّر في ملاحظاتك";
 pub const NO_MATCH: &str = "مفيش ملاحظة فيها الكلام ده.";

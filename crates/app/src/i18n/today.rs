@@ -26,11 +26,14 @@ pub const CHECKED_HINT: &str = "علاماتك وتصديرها في الإعد�
 pub const PLAN_HINT: &str = "افتح خطة المذاكرة";
 
 // The exam plan on Today (#99).
-pub fn exam_in(days: i32) -> String {
+/// `which` names the courses of the nearest exam when the plan has more than
+/// one exam day ("فاضل 11 يوم على امتحان ريسيرش").
+pub fn exam_in(days: i32, which: Option<&str>) -> String {
+    let exam = super::plan::exam_name(which);
     match days {
-        1 => "الامتحان بكرة. إنت جاهز أكتر مما فاكر.".to_string(),
-        2 => "فاضل يومين على الامتحان".to_string(),
-        n => format!("فاضل {} على الامتحان", super::count::count(n, &super::count::DAY)),
+        1 => format!("{exam} بكرة. إنت جاهز أكتر مما فاكر."),
+        2 => format!("فاضل يومين على {exam}"),
+        n => format!("فاضل {} على {exam}", super::count::count(n, &super::count::DAY)),
     }
 }
 pub const PLAN_TODAY: &str = "الكروت والمراجعات ·";

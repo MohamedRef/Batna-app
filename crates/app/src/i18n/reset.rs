@@ -7,7 +7,7 @@ pub const INTRO: &str =
     "لو عايز تلف لفة تانية قبل الامتحان: الكروت والدروس ترجع جديدة، وكل حاجة كتبتها تفضل زي ما هي.";
 pub const PICK: &str = "تبدأ إيه من الأول؟";
 pub const ALL: &str = "المنهج كله";
-pub const COURSE_BUTTON: &str = "ابدأ المادة دي من الأول";
+pub const COURSE_BUTTON: &str = "ابدأ المقرر ده من الأول";
 /// "في الكبد" / "في المنهج كله".
 pub fn in_scope(name: &str) -> String {
     format!("في {name}")

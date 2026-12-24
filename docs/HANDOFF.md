@@ -549,6 +549,12 @@ Add a bullet here when a PR adds something a later agent must know.
   activity card opens «وقتي». Screenshots: `BATNA_STATS_DEMO=1
   APP_BROWSER_FIXTURES=<dir> cargo test -p batna-app --no-default-features
   export_time_fixture -- --ignored`.
+  The daily goal (`PlanSettings::daily_minutes`, «هدفك اليومي», default 60)
+  is set on the agenda, and on its own card at the top of the planner when
+  there is no agenda (no exam day yet, or every exam past), so the goal tile
+  always leads to it (UX round 2026-12-24). The week and month spans are the
+  last 7 and 30 days and say so («7 أيام», «30 يوم»); time with no lesson is
+  a plain row (study-libs #75).
 
 - The reader header shows the lesson's position in its lecture. Its switch
   displays completed versus assigned lessons from the same agenda as Today.
@@ -857,7 +863,7 @@ as `pagesheet::Scope::book()` / `Scope::of_book()`.
 ### Start over («ابدأ من الأول», #1341)
 
 Mohamed can restart progress for one course or the whole curriculum
-(Settings › بياناتك › «لفة تانية», and «ابدأ المادة دي من الأول» on a course
+(Settings › بياناتك › «لفة تانية», and «ابدأ المقرر ده من الأول» on a course
 on the map). **Nothing is deleted.** A reset is one synced LWW setting,
 `reset.<course>` or `reset.all`, holding a `batna_core::reset::Marker` (its
 HLC, an id, `papers`, and the catch-up plan that was running). Readers leave
@@ -1097,11 +1103,11 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-09)
+## 11. Current state (2026-12-24)
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
-Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first.
+Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. Today's countdown names that exam's courses when there is more than one exam day. The daily goal is set in the planner with or without an exam day. A course is «مقرر» in every UI string.
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
@@ -1154,6 +1160,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-12-24. UX round fixes: the daily goal can be set without an exam day (planner goal card); Today's and the recap's countdown name the exam's courses when there is more than one exam day; a lecture's case tile opens its one case or the Cases tab narrowed to that lecture; agenda strings moved to `i18n/plan.rs` with counted minutes, short dates and a `bdi` lesson title; «وقتي» isolates English titles and names its rolling windows; minutes read «25د» on the timer, agenda and dashboard alike; the UI says «مقرر» for a course everywhere (use it in `changes/*.yaml` too); compact media queries end at 599.98px.
 
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.

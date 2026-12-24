@@ -74,7 +74,7 @@
 .case-option.dim { opacity: 0.6; }
 /* Phone: once answered, keep only the picked and the right option so the
    feedback fits on screen. */
-@media (max-width: 599px) { .case-step .case-option.dim { display: none; } }
+@media (max-width: 599.98px) { .case-step .case-option.dim { display: none; } }
 .case-feedback { display: flex; flex-direction: column; gap: var(--sp-3); scroll-margin-block-end: calc(var(--nav-h) + var(--sp-3)); }
 .case-history { display: flex; flex-direction: column; gap: var(--sp-2); }
 .case-done { display: flex; flex-direction: column; gap: 2px; padding-inline-start: var(--sp-2); border-inline-start: 3px solid var(--line); }
@@ -103,3 +103,13 @@
 .player :not(.player-meta) > .chip { align-self: flex-start; inline-size: fit-content; }
 /* The recap's English lines read left to right in the Latin face. */
 .case-steps-done [dir="ltr"] { text-align: start; font-family: var(--font-latin); }
+
+/* The Cases tab opened from a lecture page: whose cases, and a way back to all. */
+.case-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block: 0.25rem 0.75rem;
+}

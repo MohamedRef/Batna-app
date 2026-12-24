@@ -11,8 +11,15 @@ pub const REVIEW_DUE: &str = "راجع المستحق";
 pub const WRITING: &str = "المحاضرة دي لسه بتتكتب. أول ما تجهز هتلاقي أسئلتها هنا.";
 pub const LESSONS: &str = "الدروس";
 pub const PRACTICE: &str = "اتمرّن";
-pub const MCQS: &str = "سؤال اختيارات في البنك";
-pub const CASES: &str = "حالة";
+/// The label beside the big number on the practice tile: "5" then
+/// "أسئلة اختيارات في البنك", "12" then "سؤال اختيارات في البنك".
+pub fn mcqs(n: usize) -> String {
+    format!("{} اختيارات في البنك", super::count::word(n, &super::count::QUESTION))
+}
+/// "3" then "حالات", "1" then "حالة".
+pub fn cases(n: usize) -> &'static str {
+    super::count::word(n, &super::count::CASE)
+}
 pub const TOPICS: &str = "المواضيع";
 pub const CHECKED: &str = "صحة المحتوى: راجعت";
 /// The lecture laid out page by page, as the book is (#831).

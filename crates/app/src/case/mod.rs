@@ -35,6 +35,7 @@ static START_TAB: GlobalSignal<Option<Tab>> =
 /// items tab when only calc items are due. Due items sit first in each list.
 pub fn open_due(mut ui: crate::Ui, calc_only: bool) {
     crate::returns::leave(ui);
+    *LECTURE.write() = None;
     *START_TAB.write() = Some(if calc_only { Tab::CalcItems } else { Tab::Cases });
     ui.screen.set(crate::Screen::Cases);
 }
@@ -46,6 +47,7 @@ pub fn open_calculators(mut ui: crate::Ui) {
     // is only consumed on mount and did nothing when Cases was already open.
     *START_TAB.write() = None;
     *OPEN.write() = None;
+    *LECTURE.write() = None;
     *TAB.write() = Tab::Calculators;
     ui.screen.set(crate::Screen::Cases);
 }
@@ -53,9 +55,37 @@ pub fn open_calculators(mut ui: crate::Ui) {
 /// The Cases screen's own entry (`Ui::go`): back to the cases when the
 /// Calculators tab is on show, so «حالات» never opens the calculators.
 pub fn leave_calculators() {
+    if LECTURE.peek().is_some() {
+        *LECTURE.write() = None;
+    }
     if *TAB.peek() == Tab::Calculators {
         *TAB.write() = Tab::Cases;
     }
+}
+
+/// Open a lecture's cases from its page: the one case itself, or the Cases
+/// tab showing only that lecture's cases (UX-3).
+pub fn open_for_lecture(mut ui: crate::Ui, lecture: &str, cases: &[String]) {
+    if let [only] = cases {
+        open_item(ui, only, false);
+        return;
+    }
+    crate::returns::leave(ui);
+    *START_TAB.write() = None;
+    *TAB.write() = Tab::Cases;
+    *OPEN.write() = None;
+    *LECTURE.write() = Some(lecture.to_owned());
+    ui.screen.set(crate::Screen::Cases);
+}
+
+/// The open case's id and the lecture the list is narrowed to (tests).
+#[cfg(test)]
+pub fn spot_id() -> Option<String> {
+    OPEN.peek().clone()
+}
+#[cfg(test)]
+pub fn lecture_filter() -> Option<String> {
+    LECTURE.peek().clone()
 }
 
 /// Open one case, or one calc item (`calc`), from a search result (#1350).
@@ -111,6 +141,8 @@ enum Tab {
 // left half-way opens where it was.
 static TAB: GlobalSignal<Tab> = Signal::global(|| Tab::Cases);
 static OPEN: GlobalSignal<Option<String>> = Signal::global(|| None);
+/// The lecture whose cases the Cases tab shows, when opened from its page.
+static LECTURE: GlobalSignal<Option<String>> = Signal::global(|| None);
 
 #[component]
 pub fn CasesScreen() -> Element {
@@ -204,6 +236,11 @@ fn ItemList(kind: &'static str, on_open: EventHandler<String>) -> Element {
     let view = if kind == "case" { CASES_VIEW } else { CALC_VIEW };
     let pick = view.pick();
     let mut items = items_of(kind, store.as_ref());
+    let only = if kind == "case" { LECTURE.read().clone() } else { None };
+    if let Some(lecture) = &only {
+        let prefix = format!("{lecture}.");
+        items.retain(|(_, i)| i.id.starts_with(&prefix));
+    }
     // Due ones first (#242) unless he picked book order; the sort is
     // stable, so each part keeps book order.
     let due: std::collections::HashSet<String> =
@@ -228,6 +265,12 @@ fn ItemList(kind: &'static str, on_open: EventHandler<String>) -> Element {
     let lectures: std::collections::HashMap<String, &'static str> =
         items_in_library(kind).into_iter().map(|(l, i)| (i.id.clone(), l)).collect();
     rsx! {
+        if let Some(lecture) = only {
+            div { class: "case-filter", role: "status",
+                span { {tx::ONLY_LECTURE} " " bdi { {Library::get().title(&lecture)} } }
+                button { class: "btn-link", onclick: move |_| *LECTURE.write() = None, {tx::ALL_CASES} }
+            }
+        }
         if groups.iter().all(|(_, v)| v.is_empty()) {
             crate::ui::Card { element: crate::ui::CardElement::Paragraph, class: "muted", {empty} }
         } else {

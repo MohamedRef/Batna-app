@@ -514,7 +514,7 @@ mod tests {
         let short = |id: &str| lib.program.course(id).unwrap().short.clone();
         assert_eq!(
             digest(lib, 4, &g).unwrap(),
-            format!("4 تغييرات في مادتين والتطبيق؛ الأكتر: {} (2)", short("hb"))
+            format!("4 تغييرات في مقررين والتطبيق؛ الأكتر: {} (2)", short("hb"))
         );
         let one = build(vec![c(New, "١", Some("hb"), None), c(New, "٢", Some("bank"), None)]);
         assert_eq!(digest(lib, 2, &groups(&one, |_| (0, 0))), None, "one course needs no summary");

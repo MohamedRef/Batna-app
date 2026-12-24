@@ -434,7 +434,9 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     wrong option of a question. `batna-tools cue` prints it per kind;
     `the_long_pair_stays_under_its_ceiling` fails above `Kind::pair_ceiling`
     (2026-11-19: MCQs 1.1%, case steps 0.0%, lesson checks 1.3%, lesson
-    mini-cases 0.0%). All four kinds are done for the nine courses (#1366).
+    mini-cases 0.0%). 2026-12-24 (critic BC-2): the last 63 MCQs in hb, neph, dm, git and
+    hem whose key was clearly the longest were rewritten; authored MCQs 8.9%
+    → 7.6%, `Kind::Mcq` ceiling 25 → 9. All four kinds are done for the nine courses (#1366).
     A third count, the single stand-out (#1377): where exactly one option is
     clearly longest (at least 25% and `PAIR_MARGIN` characters longer than
     the next), how often picking it wins against guessing on those same
@@ -1198,6 +1200,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-24. Code review fixes: a miss reason picked after going back to an earlier tutor question is saved (a paper keeps every checked question's logged event; ported from Steps); lesson time not yet written at the 4 am rollover goes to its own day; a fresh plan no longer gets the research day, so the planner asks for the exam day; a plan re-saved by an older build gets back the course days this device saw (§ 10 An exam day per course). Steps' reminder UTC-offset finding was already fixed here (#1384).
+- 2026-12-24. Critic round 12-24, Batna content (BC-1/2/4/8, part of BC-3): 63 MCQs whose key was clearly the longest option got every wrong option rewritten (no new claims; MCQ longest-key 8.9% → 7.6%, ceiling 25 → 9); four give-away stems reworded (hb.L18.169, hem.L05.022, dm.L21.029, git.L05.087); hem.L09.019 offers only diagnoses; three whys named options by letter (hb.L03.125, rheum.L15.051/.053) and now quote the text; hb.L03.086/.105 carry the Baveno VII update of hb.L03.053.
 - 2026-12-24. `same_as` (Mohamed's 2026-12-02 decision): an item may name another that asks the same question; both stay in their lectures and share one review schedule, derived at replay (the log is untouched). Shared code in study-libs `study_review::same_as`; `validate` refuses unknown ids, self-links, chains, cycles and kind mismatches. Linked dm.L04.020, geri.L01.011, res.L06.089, res.L07.102 and res.L19.063 to their twins (critique 2026-12-24 BC-7, BRES-8).
 - 2026-12-24. Research fixes before the 4 January exam (critique round 2026-12-24, `batna-res`): res.L19 NNT/NNH keyed rounded up (4, 6, 7) with the slide's truncated 3/5/6 noted (§ 7 rule 16); hospital-control question made single-answer with a note on Dr Heba's selection-bias reading; 8 new revision items (lead-time and length-time bias, the 3 Rs, euthanasia, scruffing, single blind); fresh numbers in four lesson checks; the significance calculator's type I error hint corrected.
 - 2026-12-24. Platform review: the 12-17 Mac retry started right away into the same busy window and failed with the first try (Steps 12-22, 12-23), and the alert stayed silent (it read the unpicked job as skipped). `mac.yml` now tries again at 14:23 UTC on `macos-14` only when no Mac run passed that day; every alert job passes `needs-json` (study-libs failure-alert), so any job that did not pass or skip alerts; the content feed alerts too.

@@ -146,20 +146,23 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `settings-browser.yml`, `screens-browser.yml` | every 4 h + manual; PR only when the test file changes | Playwright checks of Settings / screens on the web build |
 | `lesson-figures.yml` | PRs that touch `content/lessons/**` (+ manual) | the `figures` group of `screens-browser.cjs` alone (`--figures-only`): no drawn label may run past its picture at phone width (#980). Every new or changed figure passes it before merging |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
-| `mac.yml` | nightly 02:17 UTC + manual (+ once when `mac.yml` itself changes on main; a nightly that did not pass dispatches itself once more), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
+| `mac.yml` | nightly 02:17 UTC + a second try at 14:23 UTC that builds only when no Mac run passed that day, on `macos-14` + manual (input `runner`: `macos-15` or `macos-14`) (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
 | `cloud-e2e-regression.yml` | PR only when `crates/server/tests/e2e.mjs` or this file changes + manual | full local Worker e2e (fake Google, two devices) |
 | `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` (every file must stay under Cloudflare's 25 MiB asset limit: the content pack goes in 20 MiB parts) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
-| `content-feed.yml` | push to main touching `content/**` + manual (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; `docs/RELEASE.md` §5) |
+| `content-feed.yml` | push to main touching `content/**` + manual (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; `docs/RELEASE.md` §5); a red run on main opens an alert issue |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
 
-Failure alerts: CI, both deploys, coverage, Mac, advisories, both browser
-checks and the WebView regression end with an `Alert if main breaks` job
-(study-libs `failure-alert`): when the workflow fails on main it opens one
+Failure alerts: CI, both deploys, coverage, Mac, advisories, the content
+feed, both browser checks and the WebView regression end with an `Alert if
+main breaks` job (study-libs `failure-alert`, given `needs-json: ${{
+toJSON(needs) }}`): when the workflow fails on main it opens one
 "<workflow> failed on main" issue (or comments on it), and the next pass
-closes it; pull requests, cancelled runs and runs started by hand are left
-alone. It is a job inside each workflow, not a separate `workflow_run`
+closes it. Any needed job that did not pass or skip counts as a failure, a
+Mac job no runner picked up included, and so does a scheduled run that ended
+cancelled (2026-12-24); pull requests, cancelled push runs and runs started
+by hand are left alone. It is a job inside each workflow, not a separate `workflow_run`
 workflow, so the Actions list shows real runs only (2026-12-12). A new
 workflow that nobody watches gets the same last job.
 
@@ -1106,7 +1109,9 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-09)
+## 11. Current state (2026-12-24)
+
+Mac nightly (2026-12-24): when no macOS arm64 runner picks the nightly up, `mac.yml` tries again hours later (14:23 UTC, on `macos-14`) instead of right away, and the alert issue now opens for a job no runner picked up. The 12-17 immediate retry failed together with the first try on Steps (12-22, 12-23).
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -1165,7 +1170,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-24. Research fixes before the 4 January exam (critique round 2026-12-24, `batna-res`): res.L19 NNT/NNH keyed rounded up (4, 6, 7) with the slide's truncated 3/5/6 noted (§ 7 rule 16); hospital-control question made single-answer with a note on Dr Heba's selection-bias reading; 8 new revision items (lead-time and length-time bias, the 3 Rs, euthanasia, scruffing, single blind); fresh numbers in four lesson checks; the significance calculator's type I error hint corrected.
-
+- 2026-12-24. Platform review: the 12-17 Mac retry started right away into the same busy window and failed with the first try (Steps 12-22, 12-23), and the alert stayed silent (it read the unpicked job as skipped). `mac.yml` now tries again at 14:23 UTC on `macos-14` only when no Mac run passed that day; every alert job passes `needs-json` (study-libs failure-alert), so any job that did not pass or skip alerts; the content feed alerts too.
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners.

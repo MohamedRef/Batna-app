@@ -128,6 +128,7 @@ pub fn validate_all(root: &Path) -> Result<String, Vec<String>> {
     let mut files = 0;
     let mut cue = cue::Tally::default();
     let mut listed = BTreeSet::new();
+    let mut lectures = Vec::new();
     for entry in &index.lectures {
         listed.insert(entry.id.clone());
         let path = lecture_path(&content, &entry.id);
@@ -173,7 +174,10 @@ pub fn validate_all(root: &Path) -> Result<String, Vec<String>> {
         }
         cue.add(&lec);
         items += lec.items.len();
+        lectures.push(lec);
     }
+    // `same_as` links between items, across lectures (docs/CONTENT.md § Duplicates).
+    problems.extend(validate::same_as(&lectures).into_iter().map(|p| format!("same_as: {p}")));
     // Lecture files that the index doesn't list.
     if let Ok(dirs) = std::fs::read_dir(&content) {
         for dir in dirs.flatten().filter(|d| d.path().is_dir() && d.file_name() != "lessons") {

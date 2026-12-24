@@ -434,7 +434,9 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     wrong option of a question. `batna-tools cue` prints it per kind;
     `the_long_pair_stays_under_its_ceiling` fails above `Kind::pair_ceiling`
     (2026-11-19: MCQs 1.1%, case steps 0.0%, lesson checks 1.3%, lesson
-    mini-cases 0.0%). All four kinds are done for the nine courses (#1366).
+    mini-cases 0.0%). 2026-12-24 (critic BC-2): the last 63 MCQs in hb, neph, dm, git and
+    hem whose key was clearly the longest were rewritten; authored MCQs 8.9%
+    → 7.6%, `Kind::Mcq` ceiling 25 → 9. All four kinds are done for the nine courses (#1366).
     A third count, the single stand-out (#1377): where exactly one option is
     clearly longest (at least 25% and `PAIR_MARGIN` characters longer than
     the next), how often picking it wins against guessing on those same
@@ -448,6 +450,21 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     stands out as the longest, it is the key in 32% of MCQs and 29% of
     lesson checks (chance 22% and 25%); case steps and mini-cases sit at
     chance.
+16. **NNT and NNH are rounded up** to the next whole patient (Mohamed,
+    2026-12-02), in every course and in the `nnt` calculator. Where a slide
+    prints a truncated value (res.L19 slides 101-103: 3, 5, 6), the item
+    keys the rounded-up value (4, 6, 7) and notes the slide's number.
+17. **Off-lecture revision questions** (2026-12-24): a revision MCQ on a
+    topic no lecture slide covers (lead-time and length-time bias, the 3 Rs,
+    animal handling) is added to the nearest lecture, cites the nearest
+    slide as `src`, carries tags `revision, off-book` and an `update:` whose
+    `ref` names the revision deck and slide.
+18. **Duplicate questions share one review: `same_as`** (Mohamed,
+    2026-12-02). Both items stay in their lectures; `same_as: <id>` on one
+    makes an answer to either count for both (docs/CONTENT.md § Duplicates).
+    The log stays append-only: the shared schedule is derived at replay.
+    `validate` refuses unknown ids, self-links, chains or cycles and kind
+    mismatches.
 
 ## 8. Sources outside git (important)
 
@@ -686,6 +703,16 @@ Add a bullet here when a PR adds something a later agent must know.
   options it put a key written first at A one time in nine (#1397).
 
 ### Study sessions
+
+- **`same_as` twins are one review** (2026-12-24). `Scheduler::twins`
+  (`study_review::same_as::Twins`, built from the catalog in
+  `ReviewBackend::reload`) replays every answer to a linked item under the
+  group's key and copies that state to each member; `step` does the same, so
+  it still equals a full replay. Each lecture sees its own member due; a
+  session (`session::compose`), a bank paper and a mock (`exam::once_per_group`)
+  play one member; Today, the forecast and the new-item cap count the group
+  once; the bank keeps one last result per group (under the key). The FSRS
+  refit trains on the group as one item.
 
 - **New items come from the courses he takes now** (#1380): a mixed
   session (Today's start, Study's setup, Today's «جديد متاح» tile) takes new
@@ -1146,6 +1173,8 @@ come from `batna-tools packs build --check` (its last line).
 | Test debt | Merge the duplicate click-test helpers (`testdom.rs`, `test_dom.rs`, `tap_dom.rs`, `testing.rs`); more calculator tests against original-paper examples and cut-offs |
 | Big files | 14 Rust files over 800 lines (`scripts/check-file-sizes.sh`); split each when a PR already changes it a lot (AGENTS.md § Small files) |
 
+Duplicate questions (2026-12-24): `same_as` links an item to another that asks the same question, and the two share one review schedule (§ 7 rule 18). Five pairs are linked (dm, geri, res); rheum.L21.016 (enumerate) and hb.L13.074 (card) are not, as their kinds differ.
+
 Curriculum critic round 2026-12-01 fixed (2026-12-02): 13 content lanes worked every finding of the deep review (reports outside git: `/mnt/project-files/medstudy/critique/round-2026-12-01/`, open decisions in its `NEEDS-MOHAMED.md`). Book errors and contradictions carry `update:` notes, off-book exam topics are tagged `off-book` with an `update:` and a lesson aside «مش في الكتاب», longest-option keys rewritten, orphan hooks given `remind:`, long lessons split. Calculators: fixes (ascitic PMN, Atlanta/Marshall, CHA2DS2-VASc, MELD, FIB-4, King's, BCLC) and 8 new (Lille, R-ISS, DIPSS, ASDAS-CRP, BASDAI, SLEDAI-2K, KFRE, Kt/V PD), 111 in all; every clinical calculator has a `kind: calc` practice item.
 
 ## 12. Resume message
@@ -1161,6 +1190,9 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-24. Critic round 12-24, Batna content (BC-6): the 336 wrong-option whys under 70 characters in git (181) and dm (155) now also say what the option would fit (from the item, its lecture and the cited page); none is under 70 characters now.
+- 2026-12-24. Critic round 12-24, Batna content (BC-1/2/4/8, part of BC-3): 63 MCQs whose key was clearly the longest option got every wrong option rewritten (no new claims; MCQ longest-key 8.9% → 7.6%, ceiling 25 → 9); four give-away stems reworded (hb.L18.169, hem.L05.022, dm.L21.029, git.L05.087); hem.L09.019 offers only diagnoses; three whys named options by letter (hb.L03.125, rheum.L15.051/.053) and now quote the text; hb.L03.086/.105 carry the Baveno VII update of hb.L03.053.
+- 2026-12-24. `same_as` (Mohamed's 2026-12-02 decision): an item may name another that asks the same question; both stay in their lectures and share one review schedule, derived at replay (the log is untouched). Shared code in study-libs `study_review::same_as`; `validate` refuses unknown ids, self-links, chains, cycles and kind mismatches. Linked dm.L04.020, geri.L01.011, res.L06.089, res.L07.102 and res.L19.063 to their twins (critique 2026-12-24 BC-7, BRES-8).
+- 2026-12-24. Research fixes before the 4 January exam (critique round 2026-12-24, `batna-res`): res.L19 NNT/NNH keyed rounded up (4, 6, 7) with the slide's truncated 3/5/6 noted (§ 7 rule 16); hospital-control question made single-answer with a note on Dr Heba's selection-bias reading; 8 new revision items (lead-time and length-time bias, the 3 Rs, euthanasia, scruffing, single blind); fresh numbers in four lesson checks; the significance calculator's type I error hint corrected.
 - 2026-12-24. Platform review: the 12-17 Mac retry started right away into the same busy window and failed with the first try (Steps 12-22, 12-23), and the alert stayed silent (it read the unpicked job as skipped). `mac.yml` now tries again at 14:23 UTC on `macos-14` only when no Mac run passed that day; every alert job passes `needs-json` (study-libs failure-alert), so any job that did not pass or skip alerts; the content feed alerts too.
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.

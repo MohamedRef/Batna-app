@@ -1211,6 +1211,7 @@ items:
     status: unverified
     tags: [lecturer]
   - id: res.L06.089
+    same_as: res.L08.047
     kind: mcq
     topic: blinding
     stem: >-
@@ -1218,10 +1219,10 @@ items:
       to receive the drug, which is tasteless and given in a cup of orange juice; the others receive pure orange juice. Neither the nurses,
       the doctors, nor the patients know who receives the drug. CD4+ T cells are measured at the end. This is an example of a
     options:
-      - Case-control study
-      - Case report
-      - Cohort study
-      - Cross-sectional study
+      - Hospital-based case-control study
+      - Case report of HIV-infected patients
+      - Prospective cohort study of HIV patients
+      - Cross-sectional study of CD4 counts
       - Double-blind randomized clinical trial
     answer: 4
     why:
@@ -1259,3 +1260,33 @@ items:
     src: { page: 3, quote: "EPIDEMIOLOGIC STUDY DESIGNS. Did investigator assign exposures?\n  Yes, Experimental study. Random allocation?\n    Yes: Randomised controlled trial\n    No: Non-randomised controlled trial\n  No, Observational study. Comparison group?\n    No: Descriptive study\n    Yes: Analytical study. Direction?\n      Exposure → Outcome: Cohort study\n      Exposure ← Outcome: Case-control study\n      Exposure and outcome at the same time: Cross-sectional study" }
     status: unverified
     tags: [revision, high-yield]
+  # ---------- 2026-12-24: revision sweep (Dr Eman Anwar revision, slide 73) ----------
+  - id: res.L06.091
+    kind: mcq
+    topic: blinding
+    stem: "Which statement about a single-blind trial is correct?"
+    options:
+      - "One party is kept unaware of the allocation, usually the subjects"
+      - "The subjects and the observers are both kept unaware of the allocation"
+      - "The subjects, observers and data analyst are all kept unaware of it"
+      - "No one is kept unaware: subjects and investigators all know the groups"
+    answer: 0
+    why:
+      - "Correct. Single blinding hides the allocation from one party only; on slide 45 that party is the subject. Some revision questions define it more loosely as either the patients or the researchers being unaware: both readings agree that only one party is blinded."
+      - "Hiding the allocation from both the subject and the observer is double blinding (slide 45)."
+      - "Hiding it from the subject, the observer and the data analyst is triple blinding (slides 44-45)."
+      - "When no one is blinded the trial is unblinded, or open label (slide 44)."
+    explanation:
+      - "Slide 45 counts who is kept unaware of the allocation:"
+      - table:
+          columns: ["Type", "Subject", "Observer", "Data analyst"]
+          rows:
+            - ["**Single blind**", "✓", "", ""]
+            - ["Double blind", "✓", "✓", ""]
+            - ["Triple blind", "✓", "✓", "✓"]
+      - "So a single-blind design blinds **one party**, normally the participants. Dr Eman Anwar's revision (slide 73) asks what is *strictly* correct, with one option for patients only and one for either the patients or the researchers: the second is the broader, strict sense of one blinded party."
+    objective: "Single blinding hides the allocation from one party only, usually the subjects."
+    src: { page: 45, quote: "Blinding (or masking)\nType of blinding\n| | Single | Double | Triple |\n|---|---|---|---|\n| Subject | ✓ | ✓ | ✓ |\n| Observer | | ✓ | ✓ |\n| Data analyst | | | ✓ |" }
+    update: { text: "Single blinding usually means the participant is unaware (slide 45), but strictly it means one party is blinded, which may be the investigator. Dr Eman Anwar's revision (slide 73) asks the strict definition; its key is not marked on the slide, and common question banks key 'either the patients or the researchers'. If both readings appear as options, choose the 'one party' option.", ref: "Dr Eman Anwar revision slide 73; Schulz and Grimes, Lancet 2002 (blinding in randomised trials)" }
+    status: unverified
+    tags: [revision]

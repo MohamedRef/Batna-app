@@ -2,6 +2,9 @@ pub const SAVE_FAILED: &str = "ما عرفتش أحفظ الإجابة. إجاب
 pub const TAB_CASES: &str = "حالات إكلينيكية";
 pub const TAB_CALC_ITEMS: &str = "تمارين بالأرقام";
 pub const TAB_CALCULATORS: &str = "الحاسبات";
+/// The Cases tab opened from a lecture page: only that lecture's cases.
+pub const ONLY_LECTURE: &str = "حالات محاضرة";
+pub const ALL_CASES: &str = "كل الحالات";
 pub const EMPTY: &str = "لسه مفيش حالات. هتظهر هنا أول ما محاضراتها تتكتب، ولحد ده الحاسبات شغالة.";
 pub const EMPTY_CALC: &str = "لسه مفيش تمارين بالأرقام. هتظهر هنا مع المحاضرات، ولحد ده جرّب الحاسبات.";
 pub const STEP: &str = "خطوة";

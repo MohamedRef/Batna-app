@@ -294,7 +294,7 @@ fn Hero(
                                 e.stop_propagation();
                                 crate::stats::open(ui, crate::stats::Tab::Plan)
                             },
-                            {tx::exam_in(t.days_left)}
+                            {tx::exam_in(t.days_left, crate::plan::nearest_exam_courses(&t.plan).as_deref())}
                         }
                     },
                     None => rsx! {},

@@ -40,7 +40,8 @@ pub struct Week {
     pub learned: Vec<u32>,
     pub retention: Ratio,
     pub weak: Vec<String>,
-    pub days_to_exam: Option<i32>,
+    /// Days to the nearest exam, and its courses when there is more than one exam day.
+    pub days_to_exam: Option<(i32, Option<String>)>,
 }
 
 impl Week {
@@ -89,8 +90,8 @@ pub fn TodayRecap(due_left: usize, due_tomorrow: u32) -> Element {
             learned: review.backend.borrow().learned_per_day(7, now_ms()),
             retention,
             weak: stats::weakest_topics(&rows, 3).into_iter().map(|w| w.title).collect(),
-            days_to_exam: crate::plan::next_exam(&crate::plan::SETTINGS.read(), today)
-                .map(|e| today.until(e)),
+            days_to_exam: crate::plan::next_exam_named(&crate::plan::SETTINGS.read(), today)
+                .map(|(e, which)| (today.until(e), which)),
         }
     });
     let week = week.read().clone();
@@ -118,8 +119,8 @@ pub fn TodayRecap(due_left: usize, due_tomorrow: u32) -> Element {
                     if !week.weak.is_empty() {
                         li { "{tx::WEEK_WEAK} " bdi { {week.weak.join(tx::COMMA)} } }
                     }
-                    if let Some(d) = week.days_to_exam {
-                        li { {tx::exam_in(d)} }
+                    if let Some((d, which)) = week.days_to_exam.clone() {
+                        li { {tx::exam_in(d, which.as_deref())} }
                     }
                 }
             }

@@ -2489,8 +2489,8 @@ items:
   kind: card
   topic: appraise
   front: A drug increases the risk of an adverse effect from 10% to 40%. Work out the ARI and NNH as the slide does.
-  back: 'ARI = 0.4 − 0.1 = 0.3 (30%). NNH = 1/0.3 = 3 (3.3, which the slide writes as 3): 3 people need to be treated for
-    one more person to experience the adverse effect.'
+  back: 'ARI = 0.4 − 0.1 = 0.3 (30%). NNH = 1/0.3 = 3.3, rounded up to **4** (the slide truncates it to 3): about 4 people
+    need to be treated for one more person to experience the adverse effect.'
   src:
     page: 101
     quote: |-
@@ -2503,7 +2503,7 @@ items:
       ARI = 0.4 – 0.1 = 0.3 (30%)
       NNH = 1/0.3 = 3
       Interpretation: 3 people need to be treated for 1 more person to experience the bad outcome (adverse effect)
-  update: { text: "By convention NNT and NNH are rounded up to the next whole patient, so 1/0.3 = 3.3 gives NNH 4 (res.L07 and the app's calculator do this). The slide truncates to 3; in the exam, when the slide's own example is asked, write 3.", ref: "Altman, BMJ 1998 (confidence intervals for the NNT); CEBM, Oxford; res.L07 and the app's nnt calculator" }
+  update: { text: "NNT and NNH are rounded up by convention to the next whole patient, so 1/0.3 = 3.3 gives NNH 4 (as res.L07 and the app's nnt calculator do). The slide prints the truncated 3.", ref: "Altman, BMJ 1998 (confidence intervals for the NNT); CEBM, Oxford; res.L07 and the app's nnt calculator" }
   status: unverified
   tags: [numbers]
 - id: res.L19.097
@@ -2526,31 +2526,31 @@ items:
     - "Wrong: it adds the two failure rates instead of subtracting."
     - "Wrong: 0.06 is the failure rate with sphincterotomy alone (EER)."
     - "Wrong: 0.75 is the success rate with botulinum."
-  - question: What NNT does the slide give?
+  - question: What is the NNT for sphincterotomy?
     options:
+    - '6'
     - '5'
     - '19'
     - '2'
-    - '10'
     answer: 0
-    why: NNT = 1/ARR = 1/0.19 = 5 on the slide (5.26 before rounding).
+    why: NNT = 1/ARR = 1/0.19 = 5.26, rounded up to 6 (the slide prints the truncated 5).
     why_options:
-    - "Correct: NNT = 1 ÷ 0.19 = 5.26, given as 5 on the slide."
+    - "Correct: NNT = 1 ÷ 0.19 = 5.26, rounded up to the next whole patient: 6."
+    - "Wrong: 5 is the slide's truncated value; NNT is rounded up, so 5.26 becomes 6."
     - "Wrong: 19 is the ARR in percent, not the NNT."
     - "Wrong: 2 does not come from 1 ÷ 0.19."
-    - "Wrong: 10 does not come from 1 ÷ 0.19."
   - question: What is the NNH for anal incontinence with sphincterotomy?
     options:
+    - '7'
     - '6'
     - '16'
-    - '3'
     - '8'
     answer: 0
-    why: ARI = 0.16 − 0 = 0.16; NNH = 1/0.16 = 6 on the slide (6.25).
+    why: ARI = 0.16 − 0 = 0.16; NNH = 1/0.16 = 6.25, rounded up to 7 (the slide prints the truncated 6).
     why_options:
-    - "Correct: ARI = 0.16, so NNH = 1 ÷ 0.16 = 6.25, given as 6."
+    - "Correct: ARI = 0.16, so NNH = 1 ÷ 0.16 = 6.25, rounded up to the next whole patient: 7."
+    - "Wrong: 6 is the slide's truncated value; NNH is rounded up, so 6.25 becomes 7."
     - "Wrong: 16 is the incontinence rate in percent, not the NNH."
-    - "Wrong: 3 does not come from 1 ÷ 0.16."
     - "Wrong: 8 is the number of patients with incontinence."
   - question: 'What is the likelihood of being helped vs harmed (1/NNT : 1/NNH)?'
     options:
@@ -2559,9 +2559,10 @@ items:
     - '30'
     - '11'
     answer: 0
-    why: '(1/5 : 1/6) = (0.2 : 0.16) = 1.2, as the slide works it out.'
+    why: '(1/6 : 1/7) = (0.17 : 0.14) ≈ 1.2. The slide works it from its truncated 5 and 6 (0.2 : 0.16 = 1.2) and lands on
+      the same 1.2.'
     why_options:
-    - "Correct: (1/5 : 1/6) = 0.2 : 0.16 = 1.2."
+    - "Correct: (1/6 : 1/7) = 0.17 : 0.14 ≈ 1.2, the same 1.2 the slide gets from its truncated 5 and 6."
     - "Wrong: 0.8 inverts the ratio."
     - "Wrong: 30 multiplies NNT by NNH."
     - "Wrong: 11 adds NNT and NNH."
@@ -2578,7 +2579,7 @@ items:
       Absolute risk increase (ARI) = 0.16 − 0 = 0.16
       Number needed to harm (NNH): 1/ARI = 1/0.16 = 6
       Likelihood of being helped vs harmed: (1/NNT vs 1/NNH) = (1/5:1/6) = (0.2:0.16) =1.2.
-  update: { text: "By convention NNT and NNH are rounded up to the next whole patient: 1/0.19 = 5.26 gives NNT 6 and 1/0.16 = 6.25 gives NNH 7 (res.L07 and the app's nnt calculator do this). The slide truncates to 5 and 6; for this slide's example write the slide's numbers.", ref: "Altman, BMJ 1998 (confidence intervals for the NNT); CEBM, Oxford; res.L07 and the app's nnt calculator" }
+  update: { text: "NNT and NNH are rounded up by convention to the next whole patient: 1/0.19 = 5.26 gives NNT 6 and 1/0.16 = 6.25 gives NNH 7 (as res.L07 and the app's nnt calculator do). The slide prints the truncated 5 and 6.", ref: "Altman, BMJ 1998 (confidence intervals for the NNT); CEBM, Oxford; res.L07 and the app's nnt calculator" }
   status: unverified
   tags: [numbers, high-yield]
 - id: res.L19.098

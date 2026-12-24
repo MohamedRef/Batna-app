@@ -306,3 +306,42 @@ fn a_review_log_that_cant_be_read_keeps_the_last_good_copy_and_says_so() {
     assert!(!crate::store::read_error().is_some_and(|e| e.starts_with(REVIEW_LOG)), "Retry clears it");
     assert_eq!(b.reviews_logged(), 1);
 }
+
+/// `same_as` twins (docs/CONTENT.md § Duplicates): one answer moves both,
+/// the logged answer keeps the id that was played, and Today counts one
+/// review.
+#[test]
+fn an_answer_to_a_twin_counts_for_both_and_once_on_today() {
+    let lec: Lecture =
+        serde_yaml_ng::from_str(include_str!("../../../../../fixtures/content/sample.yaml")).unwrap();
+    let mut catalog: Catalog = lec
+        .items
+        .iter()
+        .map(|i| (i.id.clone(), Entry { lecture: lec.lecture.clone(), item: i.clone() }))
+        .collect();
+    let mut twin = catalog["hb.L01.001"].item.clone();
+    twin.id = "hb.L02.001".into();
+    twin.same_as = Some("hb.L01.001".into());
+    catalog.insert(twin.id.clone(), Entry { lecture: "hb.L02".into(), item: twin });
+    let store: &'static Store = Box::leak(Box::new(Store::open_in_memory().unwrap()));
+    let mut b = ReviewBackend::new(store, catalog);
+    let lib = Library::get();
+    let unseen = b.overview(lib, T0).unseen;
+    assert_eq!(unseen, b.catalog.len() - 1, "the twins are one new item");
+
+    answer(&mut b, "hb.L02.001", Grade::Again, T0);
+    assert!(!b.is_new("hb.L01.001"), "answering the twin started the key");
+    assert_eq!(b.states["hb.L01.001"].due_ms, b.states["hb.L02.001"].due_ms);
+    assert_eq!(StudyStore::log(&b)[0].item_id, "hb.L02.001", "the log keeps what was played");
+    let later = T0 + 6 * 3_600_000;
+    let mut due = b.session_due(later);
+    due.sort();
+    assert_eq!(due, ["hb.L01.001", "hb.L02.001"], "each lecture sees its member due");
+    assert_eq!(b.overview(lib, later).due, 1, "but it is one review");
+    assert_eq!(b.due_forecast(1, later), vec![1]);
+
+    // Reviewing the key settles the twin as well.
+    answer(&mut b, "hb.L01.001", Grade::Good, later);
+    assert!(b.session_due(later + 60_000).is_empty());
+    assert_eq!(b.states["hb.L02.001"].reps, 2);
+}

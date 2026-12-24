@@ -67,6 +67,11 @@ pub struct Item {
     /// Numbered places on that picture, hidden until the answer is out.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub marks: Vec<FigureMark>,
+    /// Another item that asks the same question (docs/CONTENT.md § Duplicates):
+    /// both stay in their lectures and share one review schedule
+    /// (`study_review::same_as`), so an answer to either counts for both.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub same_as: Option<String>,
 }
 
 /// One block of an MCQ's teaching explanation: a paragraph, or a small table
@@ -221,7 +226,7 @@ pub fn allowed_keys(kind: &str) -> Option<&'static [&'static str]> {
 }
 
 pub const SHARED_KEYS: &[&str] =
-    &["id", "kind", "topic", "src", "status", "update", "tags", "image", "marks"];
+    &["id", "kind", "topic", "src", "status", "update", "tags", "image", "marks", "same_as"];
 
 /// The calculators the app knows, as written in `calculator:`. Implemented in
 /// [`crate::calc`] (chunk 5); a test there keeps the two lists equal.

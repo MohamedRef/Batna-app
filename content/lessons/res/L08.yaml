@@ -1349,6 +1349,8 @@ lessons:
         lecturer:
           - tone: trap
             text: "من شرح د. سحر في المراجعة: سبب دخول المستشفى ممكن يكون مرتبط بالـ exposure نفسه، فقرب المكان ==مش ضمان== إن الـ bias اتشال."
+          - tone: trap
+            text: "د. هبة في res.L12 (شريحة 36) بتحط الـ hospital controls تحت ==selection bias== (Berkson's bias، وهو نوع من الـ selection bias)، ود. سحر هنا كاتبة إنهم بيقللوه لأنهم من نفس الخدمة. في سؤال د. سحر جاوب **admission diagnosis bias**."
       - kind: check
         page: 137
         quote: "Hospital controls\n  ↓ Recall bias\n  ↓ Selection bias\n  ↓ Non response bias\n  ↑ Admission diagnosis bias\n  ↑ Volunteer bias"
@@ -1357,13 +1359,13 @@ lessons:
           - "Admission diagnosis bias"
           - "Recall bias of the cases"
           - "Non-response bias in a survey"
-          - "Selection bias of the sample"
+          - "Interviewer bias of the data collector"
         answer: 0
         why:
           - "صح: اللي في المستشفى بيدخّنوا ويشربوا وتعبانين أكتر، فمش بيمثّلوا الناس (شريحة 137 و 154)."
           - "الـ recall bias بيقل: العيان بيدوّر في ذاكرته زي الـ case."
           - "الـ non-response بيقل: سهل توصله وبيتعاون."
-          - "الـ selection bias بيقل لأنهم من نفس الخدمة اللي جت منها الـ cases."
+          - "الـ interviewer bias جاي من اللي بيسأل لما يعرف مين case، ومالوش علاقة بمكان الـ controls."
       - kind: explain
         page: 138
         quote: "Case Control Study\n4-Assessment of exposure\n  By interview, questionnaires and studying records\n5-Analysis and interpretation of results\n  - Tabulation\n  - Exposure rate\n  - Estimation of Odds ratio\n  Examples"
@@ -1421,14 +1423,14 @@ lessons:
       - kind: check
         page: 143
         quote: "Exposure rates\n  Rate of exposure among cases = a / a + c\n  Rate of exposure among controls = b / b + d\n  If there is statistical association\n  Odds Ratio = a d / b c"
-        question: "Cases: 60 smokers, 40 non-smokers. Controls: 20 smokers, 80 non-smokers. What is the odds ratio?"
-        options: ["6", "3", "0.6", "1.5"]
+        question: "Oral cancer cases: 45 chewed betel, 15 did not. Controls: 30 chewed, 90 did not. What is the odds ratio?"
+        options: ["9", "3", "0.75", "1.5"]
         answer: 0
         why:
-          - "صح: (60 × 80) ÷ (20 × 40) = 4800 ÷ 800 = 6."
-          - "ده 60% ÷ 20%: قسمة الـ exposure rates، مش الـ odds."
-          - "ده 60% في الـ cases مكتوبة كرقم عشري، مش OR."
-          - "ده 60 ÷ 40: الـ odds في الـ cases لوحدها، من غير ما تقسم على odds الـ controls (20/80)."
+          - "صح: (45 × 90) ÷ (30 × 15) = 4050 ÷ 450 = 9."
+          - "ده 75% ÷ 25%: قسمة الـ exposure rates (45/60 و 30/120)، مش الـ odds."
+          - "ده 75% في الـ cases مكتوبة كرقم عشري، مش OR."
+          - "ده 45 ÷ 30: عدد المعرّضين في الـ cases على عددهم في الـ controls، من غير الـ odds."
       - kind: explain
         page: 148
         quote: "Case control studies\n| Benefits | Limitations |\n|---|---|\n| Rapid, easy & cheap | Not rare exposures |\n| LP disease | No incidence rate |\n| Rare diseases | Bias |\n| Few subjects | |\n| Multiple etiologic factors | |\n| Estimation of risk | |\n| Test hypothesis | |\n| No attrition or ethical problems | |"
@@ -1586,17 +1588,17 @@ lessons:
       - kind: check
         page: 164
         quote: "2-Relative risk\nRR = Incidence among exposed / Incidence among non-exposed = Ie / I0\n3-Attributable risk percent\nARP = (Ie) - (I0) / (Ie) X 100"
-        question: "Smoking and lung cancer: 20 of 200 smokers and 2 of 200 non-smokers develop it. What is the attributable risk percent?"
-        options: ["90%", "10%", "9%", "1%"]
+        question: "Silica and tuberculosis: 30 of 300 exposed workers and 10 of 500 unexposed workers develop it. What is the attributable risk percent?"
+        options: ["80%", "5%", "8%", "2%"]
         answer: 0
         why:
-          - "صح: Ie = 10%، I0 = 1%، ARP = (10 − 1) ÷ 10 × 100 = 90%."
-          - "ده الـ RR (10)، مكتوب كأنه نسبة مئوية."
-          - "ده الـ risk difference (9 نقط مئوية) من غير ما تقسم على Ie."
-          - "ده الـ I0: الـ incidence في غير المدخنين (2/200)، مش الـ ARP."
+          - "صح: Ie = 10%، I0 = 2%، ARP = (10 − 2) ÷ 10 × 100 = 80%."
+          - "ده الـ RR (10 ÷ 2 = 5)، مكتوب كأنه نسبة مئوية."
+          - "ده الـ risk difference (8 نقط مئوية) من غير ما تقسم على Ie."
+          - "ده الـ I0: الـ incidence في غير المعرّضين (10/500)، مش الـ ARP."
         lecturer:
           - tone: tip
-            text: "من شرح د. سحر في المراجعة: الـ 90% دي نسبة الحالات ==وسط المدخنين== اللي ترجع للتدخين، مش نسبة كل حالات المجتمع؛ وماتخلطش الـ risk difference بالـ RR ولا بالـ OR."
+            text: "من شرح د. سحر في المراجعة: الـ ARP دي نسبة الحالات ==وسط المعرّضين== (هنا عمال الـ silica) اللي ترجع للـ exposure، مش نسبة كل حالات المجتمع؛ وماتخلطش الـ risk difference بالـ RR ولا بالـ OR."
       - kind: table
         page: 171
         quote: "Comparing prospective to retrospective cohort\n| | prospective | retrospective |\n|---|---|---|\n| Direction | present to future | past to present |\n| Exposure | yes | yes |\n| Outcome | no | yes |\n| Confounding | controlled | not controlled |\n| Attrition | yes | no |\n| Information | complete | incomplete |\n| Time | consuming | quick |\n| Budget | expensive | cheap |"

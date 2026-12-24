@@ -99,6 +99,32 @@ pub fn lecture(lec: &Lecture, cx: &Context<'_>) -> Vec<Problem> {
     out
 }
 
+/// The `same_as` links across every lecture (docs/CONTENT.md § Duplicates):
+/// each names a known item of the same kind that declares no `same_as`
+/// itself (no self-links, chains or cycles).
+pub fn same_as<'a>(lectures: impl IntoIterator<Item = &'a Lecture>) -> Vec<Problem> {
+    use study_review::same_as::{LinkProblem, Linked, check};
+    let items = lectures.into_iter().flat_map(|l| &l.items).map(|i| Linked {
+        id: &i.id,
+        kind: i.body.kind(),
+        same_as: i.same_as.as_deref(),
+    });
+    check(items)
+        .into_iter()
+        .map(|p| {
+            let at = match &p {
+                LinkProblem::Unknown { id, .. }
+                | LinkProblem::SelfLink { id }
+                | LinkProblem::Chain { id, .. }
+                | LinkProblem::KindMismatch { id, .. } => id.clone(),
+            };
+            let text = p.to_string();
+            let message = text.strip_prefix(&format!("{at}: ")).unwrap_or(&text).to_string();
+            Problem { at, message }
+        })
+        .collect()
+}
+
 /// An item's own picture (#1154): a book figure on a card, mcq or case, with
 /// sound marks. Whether the file is one of the lecture's lesson figures is
 /// checked with the lessons ([`crate::lesson::validate`]).
@@ -668,6 +694,30 @@ plain: [HE, Child, Child]",
                 "`Child` is listed twice",
             ]
         );
+    }
+
+    #[test]
+    fn same_as_links_need_a_known_unlinked_item_of_the_same_kind() {
+        let one = lec(r#"
+schema: batna.content/v1
+lecture: hb.L01
+title: T
+book: { chapter: 1, pages: [1, 9] }
+items:
+  - { id: hb.L01.001, kind: card, front: F, back: B, src: { page: 1 }, status: unverified }
+  - { id: hb.L01.002, kind: card, front: F, back: B, src: { page: 1 }, status: unverified, same_as: hb.L01.001 }
+  - { id: hb.L01.003, kind: card, front: F, back: B, src: { page: 1 }, status: unverified, same_as: hb.L01.003 }
+  - { id: hb.L01.004, kind: card, front: F, back: B, src: { page: 1 }, status: unverified, same_as: hb.L01.002 }
+  - { id: hb.L01.005, kind: card, front: F, back: B, src: { page: 1 }, status: unverified, same_as: hb.L09.001 }
+  - { id: hb.L01.006, kind: cloze, text: "{{c1::x}}", src: { page: 1 }, status: unverified, same_as: hb.L01.001 }
+"#);
+        assert!(lecture(&one, &Context::default()).is_empty(), "same_as is a known key");
+        let found: Vec<String> = same_as([&one]).iter().map(ToString::to_string).collect();
+        assert_eq!(found.len(), 4, "{found:?}");
+        assert!(found[0].starts_with("hb.L01.003: same_as names the item itself"), "{found:?}");
+        assert!(found[1].starts_with("hb.L01.004: same_as hb.L01.002, which is itself same_as hb.L01.001"));
+        assert!(found[2].starts_with("hb.L01.005: same_as hb.L09.001 is not an item"));
+        assert!(found[3].contains("only items of one kind"));
     }
 
     #[test]

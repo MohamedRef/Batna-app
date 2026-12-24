@@ -418,7 +418,7 @@ const CHANCE_ONLY: &str = "A significant test rules out chance only, not bias or
 
 // What else could explain the test result (Basics of Research L04).
 const SIG_DD: &[&str] = &[
-    "Chance (type I error): 1 in 20 at p 0.05, more with many tests",
+    "Chance (type I error): when H0 is true, 1 test in 20 is significant at α = 0.05, more with many tests",
     "Significant is not large: look at the effect size and its confidence interval",
     "Bias and confounding give significant results too",
 ];

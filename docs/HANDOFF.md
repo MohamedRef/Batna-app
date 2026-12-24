@@ -431,7 +431,9 @@ quote cap there is outdated), course briefs in [courses/](courses/).
     wrong option of a question. `batna-tools cue` prints it per kind;
     `the_long_pair_stays_under_its_ceiling` fails above `Kind::pair_ceiling`
     (2026-11-19: MCQs 1.1%, case steps 0.0%, lesson checks 1.3%, lesson
-    mini-cases 0.0%). All four kinds are done for the nine courses (#1366).
+    mini-cases 0.0%). 2026-12-24 (critic BC-2): the last 63 MCQs in hb, neph, dm, git and
+    hem whose key was clearly the longest were rewritten; authored MCQs 8.9%
+    → 7.6%, `Kind::Mcq` ceiling 25 → 9. All four kinds are done for the nine courses (#1366).
     A third count, the single stand-out (#1377): where exactly one option is
     clearly longest (at least 25% and `PAIR_MARGIN` characters longer than
     the next), how often picking it wins against guessing on those same
@@ -1155,6 +1157,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-24. Critic round 12-24, Batna content (BC-1/2/4/8, part of BC-3): 63 MCQs whose key was clearly the longest option got every wrong option rewritten (no new claims; MCQ longest-key 8.9% → 7.6%, ceiling 25 → 9); four give-away stems reworded (hb.L18.169, hem.L05.022, dm.L21.029, git.L05.087); hem.L09.019 offers only diagnoses; three whys named options by letter (hb.L03.125, rheum.L15.051/.053) and now quote the text; hb.L03.086/.105 carry the Baveno VII update of hb.L03.053.
 - 2026-12-17. The Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners.

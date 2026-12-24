@@ -295,10 +295,18 @@ fn load_history() {
     }
     *HISTORY_LOADED.write() = true;
     let mut history = History::default();
+    // Twins (`same_as`) share one last result, under the id they link to.
+    let keys: std::collections::HashMap<&str, &str> = Library::get()
+        .lectures
+        .values()
+        .flat_map(|l| &l.items)
+        .filter_map(|i| i.same_as.as_deref().map(|k| (i.id.as_str(), k)))
+        .collect();
     if let Some(store) = try_consume_context::<StudyStoreHandle>() {
         for e in store.0.borrow().log() {
             if matches!(e.origin, Origin::Bank | Origin::Mock) {
-                history.last.insert(e.item_id, e.grade != Grade::Again);
+                let key = keys.get(e.item_id.as_str()).map_or(e.item_id.clone(), |k| k.to_string());
+                history.last.insert(key, e.grade != Grade::Again);
             }
         }
     }
@@ -668,8 +676,14 @@ mod tests {
 
     #[test]
     fn an_open_paper_round_trips_through_json() {
-        let q =
-            Question { id: "x".into(), lecture: "hb.L01".into(), topic: None, answer: 0, order: vec![1, 0] };
+        let q = Question {
+            same_as: None,
+            id: "x".into(),
+            lecture: "hb.L01".into(),
+            topic: None,
+            answer: 0,
+            order: vec![1, 0],
+        };
         let mut p = Paper::new(Mode::Mock, vec![q.clone(), q]);
         p.answers[1].chosen = Some(0);
         p.answers[0].flagged = true;
@@ -690,8 +704,14 @@ mod tests {
 
     #[test]
     fn paper_time_adds_up_per_question() {
-        let q =
-            Question { id: "x".into(), lecture: "hb.L01".into(), topic: None, answer: 0, order: vec![0, 1] };
+        let q = Question {
+            same_as: None,
+            id: "x".into(),
+            lecture: "hb.L01".into(),
+            topic: None,
+            answer: 0,
+            order: vec![0, 1],
+        };
         let mut p = Paper::new(Mode::Timed, vec![q.clone(), q]);
         p.shown_ms = 1_000;
         p.leave(4_000);
@@ -704,7 +724,14 @@ mod tests {
     }
 
     fn question(id: &str) -> Question {
-        Question { id: id.into(), lecture: "hb.L01".into(), topic: None, answer: 1, order: vec![0, 1, 2] }
+        Question {
+            same_as: None,
+            id: id.into(),
+            lecture: "hb.L01".into(),
+            topic: None,
+            answer: 1,
+            order: vec![0, 1, 2],
+        }
     }
 
     #[test]

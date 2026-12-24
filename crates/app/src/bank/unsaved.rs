@@ -41,10 +41,8 @@ pub fn retry() {
         let saved = store.0.borrow_mut().record_logged(u.event.clone());
         match saved {
             Ok(Some(event_id)) => {
-                if let (Some(at), Phase::Running(p)) = (u.at, &mut *PHASE.write())
-                    && p.at == at
-                {
-                    p.logged = Some(Logged { at, event_id, at_ms: u.event.at_ms });
+                if let (Some(at), Phase::Running(p)) = (u.at, &mut *PHASE.write()) {
+                    p.keep_logged(Logged { at, event_id, at_ms: u.event.at_ms });
                 }
             }
             Ok(None) => {}

@@ -31,27 +31,51 @@ pub(crate) static SETTINGS: GlobalSignal<PlanSettings> = Signal::global(|| {
 
 const KEY: &str = "plan";
 
-/// Course exam days known from the course schedule, used until Mohamed's
-/// plan holds course days of its own (a plan saved before per-course days
-/// has no `course_exams` at all). Mohamed, 2026-12-09: the research exam is
-/// on 4 January 2027.
+/// Course exam days known from the course schedule, used when a saved plan
+/// predates per-course days (it has no `course_exams` at all). Mohamed,
+/// 2026-12-09: the research exam is on 4 January 2027. A device with no plan
+/// yet gets none of these, so the planner still asks for his exam day.
 pub(crate) const KNOWN_COURSE_EXAMS: &[(&str, i32, u32, u32)] = &[("res", 2027, 1, 4)];
 
-/// The saved plan, with [`KNOWN_COURSE_EXAMS`] filled in when it predates
+/// The course days this device last saw in the synced plan (a device-only
+/// setting), so a plan re-saved by a build before per-course days, which
+/// drops them, gets them back here instead of losing them.
+const SEEN_COURSE_EXAMS: &str = "plan.course_exams_seen";
+
+type CourseExams = std::collections::BTreeMap<String, Day>;
+
+/// The saved plan, with its course days filled in when it predates
 /// per-course days. Every device fills in the same days, so nothing needs
 /// saving until he edits the plan.
 fn stored() -> PlanSettings {
-    let raw: Option<serde_json::Value> = crate::store::shared().setting(KEY);
-    seeded(raw)
+    let store = crate::store::shared();
+    let raw: Option<serde_json::Value> = store.setting(KEY);
+    let seen: Option<CourseExams> = store.local_setting(SEEN_COURSE_EXAMS);
+    let s = seeded(raw.clone(), seen.clone());
+    if raw.as_ref().is_some_and(|v| v.get("course_exams").is_some()) && seen.as_ref() != Some(&s.course_exams)
+    {
+        // Best effort: a failed write only loses this fallback.
+        let _ = store.put_local_setting(SEEN_COURSE_EXAMS, &s.course_exams);
+    }
+    s
 }
 
-fn seeded(raw: Option<serde_json::Value>) -> PlanSettings {
-    let has_course_days = raw.as_ref().is_some_and(|v| v.get("course_exams").is_some());
-    let mut s: PlanSettings = raw.and_then(|v| serde_json::from_value(v).ok()).unwrap_or_default();
+/// The plan from its stored JSON (`None`: never saved). A plan without
+/// `course_exams` (saved by an older build) takes the course days this
+/// device saw last (`seen`), else [`KNOWN_COURSE_EXAMS`].
+fn seeded(raw: Option<serde_json::Value>, seen: Option<CourseExams>) -> PlanSettings {
+    let Some(raw) = raw else { return PlanSettings::default() };
+    let has_course_days = raw.get("course_exams").is_some();
+    let mut s: PlanSettings = serde_json::from_value(raw).unwrap_or_default();
     if !has_course_days {
-        for &(course, y, m, d) in KNOWN_COURSE_EXAMS {
-            if let Some(day) = Day::from_ymd(y, m, d) {
-                s.course_exams.entry(course.to_string()).or_insert(day);
+        match seen {
+            Some(seen) => s.course_exams = seen,
+            None => {
+                for &(course, y, m, d) in KNOWN_COURSE_EXAMS {
+                    if let Some(day) = Day::from_ymd(y, m, d) {
+                        s.course_exams.entry(course.to_string()).or_insert(day);
+                    }
+                }
             }
         }
     }

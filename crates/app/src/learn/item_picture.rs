@@ -56,6 +56,7 @@ mod tests {
             })
             .expect("a book picture in the lessons");
         Item {
+            same_as: None,
             id: format!("{lecture}.999"),
             body: Body::Card { front: "Name the sign.".into(), back: "The sign.".into() },
             topic: None,

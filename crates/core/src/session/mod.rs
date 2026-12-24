@@ -5,7 +5,7 @@
 //! retrieval), then new items blocked by topic in book order (one idea at a
 //! time while it is first learned). Everything is capped at a time budget.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::content::{Body, Item, Lecture, OutlineEntry, Status};
 use crate::review::Grade;

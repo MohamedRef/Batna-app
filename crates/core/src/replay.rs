@@ -24,11 +24,13 @@ impl Scheduler {
         if newest.is_some_and(|n| e.hlc <= *n) {
             return false;
         }
-        let id = e.event.item_id.as_str();
+        // A `same_as` group moves as one: its key, then every member.
+        let id = self.twins.key(e.event.item_id.as_str());
         let state = states.entry(id.to_owned()).or_insert_with(|| CardState::new(id));
         if self.admits(state, &e.event) {
             *state = self.apply(state, e.event.grade, e.event.at_ms);
         }
+        self.share(states, id);
         true
     }
 }
@@ -79,6 +81,30 @@ mod tests {
                 assert!(s.step(&mut states, newest(&log), &e), "in order");
                 log.push(e);
                 assert_eq!(states, s.replay_all(&log), "seed {seed}, answer {n}");
+            }
+        }
+    }
+
+    /// With `same_as` twins, stepping still equals a full replay, and the
+    /// twins always hold one schedule.
+    #[test]
+    fn stepping_matches_a_full_replay_with_twins() {
+        use crate::srs::Twins;
+        let s = Scheduler::default()
+            .with_twins(Twins::new([("hb.L01.001", "hb.L01.000"), ("hb.L01.002", "hb.L01.000")]));
+        for seed in 1..=10 {
+            let mut rng = Lcg(seed);
+            let (mut log, mut states) = (Vec::new(), BTreeMap::new());
+            let mut at = 1_793_000_000_000_i64;
+            for n in 0..200 {
+                at += [60_000, 3_600_000, 86_400_000, 7 * 86_400_000][rng.next(4) as usize];
+                let e = event(&mut rng, at, n, 5);
+                assert!(s.step(&mut states, newest(&log), &e));
+                log.push(e);
+                assert_eq!(states, s.replay_all(&log), "seed {seed}, answer {n}");
+                if let Some(key) = states.get("hb.L01.000") {
+                    assert_eq!(states["hb.L01.002"].due_ms, key.due_ms);
+                }
             }
         }
     }

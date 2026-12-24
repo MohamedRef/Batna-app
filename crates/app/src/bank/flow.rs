@@ -430,7 +430,7 @@ fn a_mock_uses_the_whole_pool_and_its_own_count() {
 #[test]
 fn filters_narrow_the_scope_and_an_empty_scope_offers_the_way_back() {
     let mut t = mount();
-    let pool = t.in_root(|| exam::mcqs(&study_lectures()).len());
+    let pool = t.in_root(|| exam::once_per_group(exam::mcqs(&study_lectures())).len());
     assert!(t.text().contains(tx::SCOPE_ALL));
     t.click("button.bank-customise");
     assert_eq!(t.attr("button.bank-customise", "aria-expanded").as_deref(), Some("true"));

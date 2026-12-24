@@ -390,3 +390,17 @@ fn outline_sections_flatten_headings() {
     assert_eq!(s[0].0, "Hyperdynamic circulatory syndrome");
     assert_eq!(s[3].1.len(), 3);
 }
+
+/// `same_as` twins (docs/CONTENT.md § Duplicates) are one review: a
+/// session plays the first due member, or the first new one in book order.
+#[test]
+fn a_session_plays_one_member_of_each_same_as_group() {
+    let mut lecture = sample();
+    lecture.items[3].same_as = Some(lecture.items[0].id.clone()); // hb.L01.004 same_as hb.L01.001
+    // Both new: only the first in book order.
+    assert_eq!(ids(&compose_with(&lecture, &[], &[], 600)), ["hb.L01.001", "hb.L01.002", "hb.L01.005"]);
+    // Both due (they share one state): only the first due.
+    let plan = compose_with(&lecture, &["hb.L01.004", "hb.L01.001"], &["hb.L01.004", "hb.L01.001"], 600);
+    assert!(ids(&plan).contains(&"hb.L01.004"), "the first due member");
+    assert!(!ids(&plan).contains(&"hb.L01.001"));
+}

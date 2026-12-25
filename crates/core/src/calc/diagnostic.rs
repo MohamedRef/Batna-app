@@ -69,10 +69,10 @@ pub const PREDICTIVE: CalcSpec = CalcSpec {
         let fn_ = (1.0 - se) * p * 1000.0;
         let tn = sp * (1.0 - p) * 1000.0;
         let fp = (1.0 - sp) * (1.0 - p) * 1000.0;
-        let ppv = (tp + fp > 0.0).then(|| tp / (tp + fp) * 100.0);
-        let npv = (tn + fn_ > 0.0).then(|| tn / (tn + fn_) * 100.0);
-        let lr_pos = (sp < 1.0).then(|| se / (1.0 - sp));
-        let lr_neg = (sp > 0.0).then(|| (1.0 - se) / sp);
+        let ppv = (tp + fp > 0.0).then_some(tp / (tp + fp) * 100.0);
+        let npv = (tn + fn_ > 0.0).then_some(tn / (tn + fn_) * 100.0);
+        let lr_pos = (sp < 1.0).then_some(se / (1.0 - sp));
+        let lr_neg = (sp > 0.0).then_some((1.0 - se) / sp);
         let (value, band, label, meaning) = if measure == "ppv" {
             (
                 ppv,

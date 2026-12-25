@@ -68,7 +68,7 @@ impl Ratio {
 
     /// `None` with no answers yet.
     pub fn share(self) -> Option<f32> {
-        (self.total > 0).then(|| self.right as f32 / self.total as f32)
+        (self.total > 0).then_some(self.right as f32 / self.total as f32)
     }
 
     /// Whole percent, rounded.

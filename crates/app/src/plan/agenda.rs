@@ -58,7 +58,7 @@ fn lesson_agendas(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> Vec<Agend
         .map(|(lesson, ..)| match (today, settings.exam_for(&lesson.id)) {
             // A course whose exam is past keeps its lessons, last.
             (Some(today), Some(exam)) if exam > today => {
-                today.until(exam.plus(-(settings.final_days as i32))).max(0) as usize
+                today.until(settings.final_from(exam)).max(0) as usize
             }
             _ => usize::MAX,
         })

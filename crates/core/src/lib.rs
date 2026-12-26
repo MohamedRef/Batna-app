@@ -5,6 +5,7 @@ pub mod assignments;
 pub mod calc;
 pub mod content;
 pub mod exam;
+pub mod final_review;
 pub mod glossary;
 pub mod highlight;
 pub mod ids;

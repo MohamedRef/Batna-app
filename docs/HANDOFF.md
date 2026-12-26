@@ -760,6 +760,18 @@ Add a bullet here when a PR adds something a later agent must know.
   to write them back for everyone.
   The setup card («عدّل الخطة») has a date per active course; the status card
   lists the exams nearest first; mock and weak-topic days name their courses.
+- **Final review** (Mohamed, 2026-12-26): the final window is never shorter
+  than 21 days (`PlanSettings::final_window`, `plan::FINAL_REVIEW_DAYS`;
+  plans saved with `final_days: 10` get 21 too). From 21 days before a
+  course's exam the plan brings no new items or lessons for it, Today's
+  lesson card and «اسبق الخطة» skip it, and Today shows «المراجعة النهائية»
+  with one session (`batna_core::final_review`): per course, nearest exam
+  first, its mistakes log, its weak items (last answer a miss) and the seen
+  items of its weakest topics, then its `high-yield` items (seen first),
+  40 items at most. The days alternate mock and final review as before.
+- **Weakest topics on Today** (2026-12-26): a card with the three weakest
+  topics (`stats::weakest_topics`), each row opening a session on that topic
+  (`stats::TopicButton`); hidden until there are enough answers.
 - **Keyboard** (#740, Anki-style, `crates/app/src/shortcuts/`): Space reveals,
   1–4 grade, Space/Enter = Good after reveal, `Z` = Undo, RTL arrows in
   lessons (Right = back, Left = next when allowed), A–E, Cmd/Ctrl+1–7,
@@ -1189,6 +1201,8 @@ The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. A device with no plan yet asks for the exam day, and course days survive a plan re-saved by an older build (2026-12-24).
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. Today's countdown names that exam's courses when there is more than one exam day. The daily goal is set in the planner with or without an exam day. A course is «مقرر» in every UI string.
 
+Final review (2026-12-26): from 21 days before a course's exam Today stops its new lessons and offers one session on its mistakes, weak items and high-yield items, nearest exam first; a Today card lists the three weakest topics.
+
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
 MCQ explanations are UWorld style (2026-12-01, § 10 UWorld-style explanations): the right answer and why, why each other option is wrong, the educational objective, and after a miss the cards behind it; case steps may explain each option too. Every MCQ (2798) has an `objective` and every case step with options has `why_options`. MCQs may add a deep `explanation:` (paragraphs and small tables) before the why lines (2026-12-02); every MCQ (2798) now has one (2026-12-02 content round).
@@ -1244,6 +1258,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.
 - 2026-12-24. Review leftovers: all 175 `batna-tools sisters` groups read; 37 items that taught a dated book fact with no warning got their sister's `update:` (no key changed, no new claim), 157 groups stay listed because their items test different facts. Four research items (res.L12.054, L20.007, L20.049, L20.084) name options by their text, since options are shuffled.

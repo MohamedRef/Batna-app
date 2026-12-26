@@ -7,9 +7,11 @@
 //! targets up a little.
 //!
 //! Rules, stated once:
-//! - **Final window:** the last [`PlanSettings::final_days`] days before the
-//!   exam bring no new items. Study days there alternate a mock exam and a
-//!   weak-topics session.
+//! - **Final window (final review):** the last
+//!   [`PlanSettings::final_window`] days before the exam, never fewer than
+//!   [`FINAL_REVIEW_DAYS`] (Mohamed, 2026-12-26), bring no new items or
+//!   lessons. Study days there alternate a mock exam and a final-review
+//!   session (mistakes, weak items, high-yield; `final_review`).
 //! - **Learn window:** the study days before that. New items end at the
 //!   *first-pass deadline*, which leaves the last part of the window
 //!   ([`SECOND_PASS_SHARE`], at least [`MIN_SECOND_PASS_DAYS`] study days when
@@ -127,7 +129,11 @@ pub const REVIEW_LADDER: [usize; 4] = [1, 3, 7, 14];
 /// Default daily cap on expected reviews.
 pub const DEFAULT_REVIEW_CAP: u32 = 150;
 /// Default length of the final window, in days.
-pub const DEFAULT_FINAL_DAYS: u32 = 10;
+pub const DEFAULT_FINAL_DAYS: u32 = FINAL_REVIEW_DAYS;
+/// The final window is never shorter than this: from 21 days before a
+/// course's exam, Today stops new lessons and brings final review instead
+/// (Mohamed, 2026-12-26). Plans saved earlier hold `final_days: 10`.
+pub const FINAL_REVIEW_DAYS: u32 = 21;
 /// The furthest exam day the planner takes, in days from today: a typo like
 /// 2207 would otherwise spread the items to a trickle over decades (#249).
 pub const MAX_DAYS_AHEAD: i32 = 3 * 366;
@@ -194,6 +200,17 @@ impl PlanSettings {
     pub fn exam_for(&self, id: &str) -> Option<Day> {
         let course = id.split_once('.').map_or(id, |(c, _)| c);
         self.course_exams.get(course).copied().or(self.exam)
+    }
+
+    /// Days before an exam that bring no new items: the saved
+    /// `final_days`, at least [`FINAL_REVIEW_DAYS`].
+    pub fn final_window(&self) -> u32 {
+        self.final_days.max(FINAL_REVIEW_DAYS)
+    }
+
+    /// The first day of the final window of an exam on `exam`.
+    pub fn final_from(&self, exam: Day) -> Day {
+        exam.plus(-(self.final_window() as i32))
     }
 
     /// Whether any exam day is set, general or per course.
@@ -373,7 +390,7 @@ pub fn plan(settings: &PlanSettings, input: PlanInput) -> Plan {
     days.dedup();
     if days.is_empty() {
         out.status = PlanStatus::ExamDone;
-        out.final_from = settings.exam.map(|e| e.plus(-(settings.final_days as i32)));
+        out.final_from = settings.exam.map(|e| settings.final_from(e));
         return out;
     }
     let planned: Vec<(&LectureProgress, usize)> = input
@@ -399,7 +416,7 @@ pub fn plan(settings: &PlanSettings, input: PlanInput) -> Plan {
             }
             let left =
                 planned.iter().filter(|(_, lg)| *lg == g).map(|(l, _)| l.total.saturating_sub(l.seen)).sum();
-            ExamGroup { day, final_from: day.plus(-(settings.final_days as i32)), courses, left }
+            ExamGroup { day, final_from: settings.final_from(day), courses, left }
         })
         .collect();
     out.final_from = out.exams.first().map(|g| g.final_from);
@@ -435,7 +452,7 @@ fn build(
     planned: &[(&LectureProgress, usize)],
     exams: &[Day],
 ) -> Built {
-    let final_from: Vec<Day> = exams.iter().map(|e| e.plus(-(settings.final_days as i32))).collect();
+    let final_from: Vec<Day> = exams.iter().map(|&e| settings.final_from(e)).collect();
     let last = *exams.last().expect("at least one exam");
     // The group each day works towards: the nearest exam after it.
     let group_of = |day: Day| exams.iter().position(|e| *e > day).unwrap_or(exams.len() - 1);
@@ -728,14 +745,14 @@ mod tests {
     fn spreads_new_items_and_keeps_the_final_window_free() {
         let today = day(2026, 10, 27);
         let exam = day(2027, 1, 20);
-        let lectures: Vec<_> = (1..=20).map(|n| lecture(&format!("hb.L{n:02}"), 75, 0)).collect();
+        let lectures: Vec<_> = (1..=20).map(|n| lecture(&format!("hb.L{n:02}"), 60, 0)).collect();
         let p = plan(&settings(exam), PlanInput { today, lectures: &lectures, review_forecast: &[] });
         assert_eq!(p.status, PlanStatus::OnTrack);
         assert_eq!(p.days.len(), today.until(exam) as usize);
-        let final_from = exam.plus(-10);
+        let final_from = exam.plus(-21);
         assert_eq!(p.final_from, Some(final_from));
         let new: u32 = p.days.iter().map(|d| d.new).sum();
-        assert_eq!(new, 1500);
+        assert_eq!(new, 1200);
         // No new items in the final window or the second pass, nor on Fridays.
         for d in &p.days {
             if d.day >= final_from || d.day.weekday() == 6 || d.focus == Focus::Revisit {
@@ -921,17 +938,17 @@ mod tests {
         let exams: Vec<(Day, Vec<String>)> = p.exams.iter().map(|g| (g.day, g.courses.clone())).collect();
         assert_eq!(exams, vec![(research, vec!["res".to_string()]), (general, vec!["hb".to_string()])]);
         assert_eq!(p.exams[0].left, 120);
-        assert_eq!(p.final_from, Some(research.plus(-10)));
+        assert_eq!(p.final_from, Some(research.plus(-21)));
         // Research is learned first, all of it before its own final window.
         let order: Vec<&String> = p.days.iter().flat_map(|d| &d.new_lectures).collect();
         assert_eq!(order.first().map(|s| s.as_str()), Some("res.L01"));
         let last_res = p.days.iter().rfind(|d| d.new_lectures.iter().any(|l| l.starts_with("res."))).unwrap();
-        assert!(last_res.day < research.plus(-10), "{last_res:?}");
+        assert!(last_res.day < research.plus(-21), "{last_res:?}");
         // Every new item lands, each course before its own final window.
         let new: u32 = p.days.iter().map(|d| d.new).sum();
         assert_eq!(new, 520);
         for d in &p.days {
-            let final_from = d.exam.unwrap().plus(-10);
+            let final_from = d.exam.unwrap().plus(-21);
             if d.day >= final_from {
                 assert_eq!(d.new, 0, "{d:?}");
             }
@@ -972,7 +989,7 @@ mod tests {
     fn a_crowded_early_exam_says_tight() {
         let today = day(2026, 12, 9);
         let mut s = settings(day(2027, 6, 1));
-        s.course_exams.insert("res".into(), day(2026, 12, 25));
+        s.course_exams.insert("res".into(), day(2027, 1, 10));
         let lectures = [lecture("res.L01", 2_000, 0), lecture("hb.L01", 100, 0)];
         let p = plan(&s, PlanInput { today, lectures: &lectures, review_forecast: &[] });
         let PlanStatus::Tight { left_over, .. } = p.status else { panic!("{:?}", p.status) };

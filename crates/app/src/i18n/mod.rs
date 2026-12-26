@@ -19,6 +19,7 @@ pub mod count;
 pub mod courses;
 pub mod data;
 pub mod desk;
+pub mod final_review;
 pub mod gopage;
 pub mod hover;
 pub mod keys;

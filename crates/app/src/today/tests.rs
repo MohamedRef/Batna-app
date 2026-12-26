@@ -619,3 +619,57 @@ fn todays_lesson_button_reopens_the_lesson_left_part_way_on_any_device() {
     assert_ne!(next, away.id);
     crate::learn::last::set_for_test(None);
 }
+
+/// Research's exam in 9 days, the general one in 60.
+fn final_review_settings() -> PlanSettings {
+    let today = crate::store::zone().study_day(crate::store::now_ms());
+    let mut s = PlanSettings { exam: Some(today.plus(60)), ..PlanSettings::default() };
+    s.course_exams.insert("res".into(), today.plus(9));
+    s
+}
+
+#[test]
+fn final_review_takes_courses_within_21_days_of_their_exam() {
+    crate::store::use_memory_store();
+    let today = crate::store::zone().study_day(crate::store::now_ms());
+    let s = final_review_settings();
+    let ids: Vec<String> = final_review::courses_on(&s, today).into_iter().map(|c| c.id).collect();
+    assert_eq!(ids, ["res"]);
+    let mut far = s.clone();
+    far.course_exams.insert("res".into(), today.plus(22));
+    assert!(final_review::courses_on(&far, today).is_empty());
+}
+
+#[test]
+fn in_final_review_today_offers_its_session_and_no_new_research_items() {
+    use crate::tap_dom::TestDom;
+    crate::store::use_memory_store();
+    let mut t = TestDom::of(|| {
+        use_hook(|| *crate::plan::SETTINGS.write() = final_review_settings());
+        shell(rsx! {
+            Spy {}
+            Today {}
+        })
+    });
+    let page = t.html();
+    let ftx = crate::i18n::final_review::TITLE;
+    assert!(page.contains(ftx), "{page}");
+    assert!(page.contains(&crate::i18n::final_review::course_line(9)), "{page}");
+    // A fresh store has no answers, so no weakest topics yet.
+    assert!(!page.contains(crate::i18n::final_review::WEAK_HEAD), "{page}");
+    // "Get ahead" and today's new items leave research out.
+    let fresh = t.with(|| {
+        let review = consume_context::<crate::store::Review>();
+        let b = review.backend.borrow();
+        let o = b.overview(Library::get(), crate::store::now_ms());
+        unseen(&*b, &o, 50)
+    });
+    assert!(fresh.iter().all(|id| !id.starts_with("res.")), "{fresh:?}");
+    if page.contains(crate::i18n::final_review::START) {
+        t.click(crate::i18n::final_review::START);
+        assert_eq!(screen(&t), Screen::Study);
+        let start = t.with(|| crate::study::START.peek().clone()).expect("a session");
+        let items = start.items.expect("exact items");
+        assert!(!items.is_empty() && items.iter().all(|id| id.starts_with("res.")), "{items:?}");
+    }
+}

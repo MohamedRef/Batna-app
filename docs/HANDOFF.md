@@ -751,6 +751,18 @@ Add a bullet here when a PR adds something a later agent must know.
   to write them back for everyone.
   The setup card («عدّل الخطة») has a date per active course; the status card
   lists the exams nearest first; mock and weak-topic days name their courses.
+- **Final review** (Mohamed, 2026-12-26): the final window is never shorter
+  than 21 days (`PlanSettings::final_window`, `plan::FINAL_REVIEW_DAYS`;
+  plans saved with `final_days: 10` get 21 too). From 21 days before a
+  course's exam the plan brings no new items or lessons for it, Today's
+  lesson card and «اسبق الخطة» skip it, and Today shows «المراجعة النهائية»
+  with one session (`batna_core::final_review`): per course, nearest exam
+  first, its mistakes log, its weak items (last answer a miss) and the seen
+  items of its weakest topics, then its `high-yield` items (seen first),
+  40 items at most. The days alternate mock and final review as before.
+- **Weakest topics on Today** (2026-12-26): a card with the three weakest
+  topics (`stats::weakest_topics`), each row opening a session on that topic
+  (`stats::TopicButton`); hidden until there are enough answers.
 - **Keyboard** (#740, Anki-style, `crates/app/src/shortcuts/`): Space reveals,
   1–4 grade, Space/Enter = Good after reveal, `Z` = Undo, RTL arrows in
   lessons (Right = back, Left = next when allowed), A–E, Cmd/Ctrl+1–7,
@@ -1143,7 +1155,7 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-24)
+## 11. Current state (2026-12-26)
 
 Mac nightly (2026-12-24): when no macOS arm64 runner picks the nightly up, `mac.yml` tries again hours later (14:23 UTC, on `macos-26`) instead of right away, and the alert issue now opens for a job no runner picked up. The 12-17 immediate retry failed together with the first try on Steps (12-22, 12-23).
 
@@ -1151,6 +1163,8 @@ The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any
 
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. A device with no plan yet asks for the exam day, and course days survive a plan re-saved by an older build (2026-12-24).
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. Today's countdown names that exam's courses when there is more than one exam day. The daily goal is set in the planner with or without an exam day. A course is «مقرر» in every UI string.
+
+Final review (2026-12-26): from 21 days before a course's exam Today stops its new lessons and offers one session on its mistakes, weak items and high-yield items, nearest exam first; a Today card lists the three weakest topics.
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
 
@@ -1207,6 +1221,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-24. Review leftovers: all 175 `batna-tools sisters` groups read; 37 items that taught a dated book fact with no warning got their sister's `update:` (no key changed, no new claim), 157 groups stay listed because their items test different facts. Four research items (res.L12.054, L20.007, L20.049, L20.084) name options by their text, since options are shuffled.
 - 2026-12-24. Code review fixes: a miss reason picked after going back to an earlier tutor question is saved (a paper keeps every checked question's logged event; ported from Steps); lesson time not yet written at the 4 am rollover goes to its own day; a fresh plan no longer gets the research day, so the planner asks for the exam day; a plan re-saved by an older build gets back the course days this device saw (§ 10 An exam day per course). Steps' reminder UTC-offset finding was already fixed here (#1384).
 - 2026-12-24. `macos-14` is no longer offered ("configuration 'macos-14-arm64-us-default' is not supported"), so the Mac second try and the `runner` input use `macos-26` (Steps: no `macos-15` runner in 15 min the same morning, `macos-26` ran in 10 and passed).

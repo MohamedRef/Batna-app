@@ -266,10 +266,6 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
 }
 
 fn start_quiz(mut ui: Ui, lesson: &Lesson) -> bool {
-    if crate::bank::keep_open_paper() {
-        ui.screen.set(Screen::Bank);
-        return true;
-    }
     let Some((lecture, _)) = Library::get().lesson(&lesson.id) else { return false };
     let lectures = crate::bank::study_lectures_where(|id| id == lecture.lecture);
     let pool = batna_core::exam::mcqs(&lectures);

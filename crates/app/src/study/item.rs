@@ -71,14 +71,14 @@ pub fn ItemView(
             // Screen readers only: a heading to jump to for each item; the
             // chips below show the same on screen.
             h1 { class: "st-sr-only", "{kind_label(&item.body)} · {lecture_title}" }
-            header { class: "st-item-head",
+            header { class: "st-item-head", "data-study-extra": "true",
                 span { class: "chip st-badge", "data-badge": if retry { "retry" } else if fresh { "new" } else { "review" }, {badge} }
                 span { class: "chip", {kind_label(&item.body)} }
                 if item.status == Status::Unverified {
                     span { class: "chip st-unverified", title: tx::UNVERIFIED_HINT, {tx::UNVERIFIED} }
                 }
             }
-            p { class: "st-where muted small",
+            p { class: "st-where muted small", "data-study-extra": "true",
                 bdi {
                     match &topic_title {
                         Some(t) => format!("{lecture_title} · {t}"),
@@ -90,13 +90,17 @@ pub fn ItemView(
                 {render(&item, on_grade)}
             }
             // Before the answer is out: how sure is he? One optional tap.
+            // On a phone in focus these optional extras step aside
+            // (study_ui::FOCUS_CSS, data-study-extra).
             if tagging && !revealed() && !reopened {
-                crate::metacog::ConfidencePicker {
-                    value: confidence,
-                    on_pick: move |c| super::TAGS.write().confidence = c,
+                div { class: "focus-extra", "data-study-extra": "true",
+                    crate::metacog::ConfidencePicker {
+                        value: confidence,
+                        on_pick: move |c| super::TAGS.write().confidence = c,
+                    }
                 }
             }
-            footer { class: "st-item-foot",
+            footer { class: "st-item-foot", "data-study-extra": "true",
                 crate::learn::ExplainLink { item_id: item.id.clone() }
                 // His note stays out of sight until the answer is (it may hold it).
                 crate::notes::NoteChip {
@@ -120,7 +124,7 @@ pub fn ItemView(
                     }
                 }
                 if let Some(q) = item.src.quote.as_ref().filter(|_| revealed()) {
-                    details { class: "st-quote",
+                    details { class: "st-quote", "data-study-extra": "true",
                         summary { {tx::BOOK_QUOTE} }
                         crate::pagesheet::Quote { text: q.clone() }
                     }
@@ -284,6 +288,10 @@ mod tests {
         assert!(t.text().contains(tx::NOT_HERE_YET));
         assert_eq!(t.attr("span.st-badge", "data-badge").as_deref(), Some("review"));
         assert_eq!(t.texts("p.st-where"), ["Liver · Child-Pugh"]);
+        // Phone focus hides these extras (study_ui::FOCUS_CSS).
+        for extra in ["header.st-item-head", "p.st-where", "footer.st-item-foot"] {
+            assert_eq!(t.attr(extra, "data-study-extra").as_deref(), Some("true"), "{extra}");
+        }
         assert!(t.texts("h1.st-sr-only")[0].starts_with(tx::KIND_MCQ));
         t.click_text("button", tx::SKIP);
         assert_eq!(GOT.get(), Some(Grade::Good));

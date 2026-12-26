@@ -43,7 +43,7 @@ pub fn QuestionView(
             // Once the answer shows, the lecture chip opens the lecture's
             // page. While a paper runs it stays a label, so a stray tap never
             // leaves the paper.
-            div { class: "q-meta",
+            div { class: "q-meta", "data-study-extra": "true",
                 if reveal {
                     button {
                         class: "chip tap",
@@ -120,7 +120,7 @@ pub fn QuestionView(
             study_ui::Explanation { blocks, class: "q-explain-text" }
             study_ui::WhyList { lines, right: tx::RIGHT, wrong: tx::YOUR_ANSWER, class: "q-why-list" }
             study_ui::Objective { heading: tx::OBJECTIVE, text: objective, class: "q-objective" }
-            div { class: "q-foot",
+            div { class: "q-foot", "data-study-extra": "true",
                 crate::hover::BookPage { page: item.src.page, quote, of: item.id.clone() }
                 crate::notes::NoteChip {
                     anchor: batna_core::note::Anchor::Item(item.id.clone()),
@@ -128,10 +128,13 @@ pub fn QuestionView(
                 }
             }
             // A miss shows the cards that hold what it tested.
-            if chosen != Some(q.answer) {
-                super::behind::Behind { lecture: lecture.lecture.clone(), item: item.clone() }
+            // On a phone in focus these step aside too (data-study-extra).
+            div { class: "focus-extra", "data-study-extra": "true",
+                if chosen != Some(q.answer) {
+                    super::behind::Behind { lecture: lecture.lecture.clone(), item: item.clone() }
+                }
+                Report { item_id: q.id.clone() }
             }
-            Report { item_id: q.id.clone() }
             if let Some(u) = &item.update {
                 aside { class: "q-update",
                     strong { {tx::UPDATE} }

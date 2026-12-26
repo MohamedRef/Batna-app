@@ -145,3 +145,10 @@ pub fn questions(n: usize) -> String {
 pub const UNSAVED: &str =
     "في إجابات ما عرفتش أحفظها لسه، ومحفوظة هنا لحد ما تتسجّل. ما تقفلش التطبيق قبل ما تجرّب تاني.";
 pub const UNSAVED_RETRY: &str = "احفظها تاني";
+
+// A new paper asked for while another is on hand (bank/waiting.rs).
+pub const WAITING_TITLE: &str = "عندك أسئلة لسه شغّالة";
+pub const WAITING_TIMED: &str = "لو بدأت الجديدة، الامتحان اللي فاتح هيتسلّم زي ما هو دلوقتي.";
+pub const WAITING_TUTOR: &str = "لو بدأت الجديدة، المجموعة اللي شغّالة هتقفل. إجاباتك اللي فاتت محفوظة.";
+pub const WAITING_KEEP: &str = "كمّل اللي شغّال";
+pub const WAITING_NEW: &str = "ابدأ الجديدة";

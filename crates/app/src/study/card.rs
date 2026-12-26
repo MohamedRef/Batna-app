@@ -21,7 +21,7 @@ pub fn CardItem(item: Item, on_grade: EventHandler<Grade>) -> Element {
                 crate::learn::ItemPicture { item: item.clone(), answered: shown() }
                 p { class: "st-prompt", lang: "en", dir: "ltr", crate::labs::LabText { text: front.to_string() } }
                 if !shown() {
-                    p { class: "muted small", {tx::THINK_FIRST} }
+                    p { class: "muted small", "data-study-extra": "true", {tx::THINK_FIRST} }
                     button {
                         class: "btn btn-primary btn-lg",
                         autofocus: true,

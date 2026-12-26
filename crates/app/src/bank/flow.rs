@@ -341,7 +341,7 @@ fn a_full_right_paper_offers_a_new_one_and_praises_strong_topics() {
 }
 
 #[test]
-fn opening_a_search_result_keeps_a_timed_paper_running_or_paused() {
+fn opening_a_search_result_asks_before_closing_a_timed_paper() {
     let mut t = mount();
     t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);
     t.click_text("button.chip.toggle", "10");
@@ -357,21 +357,72 @@ fn opening_a_search_result_keeps_a_timed_paper_running_or_paused() {
         });
     };
 
+    // Running: the paper stays as it is while the question is up.
     search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    assert!(t.text().contains(tx::WAITING_TIMED));
     assert_eq!(paper(&mut t).questions.len(), 10);
-    assert_eq!(t.count("button.q-option[aria-pressed=true]"), 1);
     assert_eq!(
         serde_json::to_value(crate::store::shared().local_setting::<Paper>(OPEN_KEY).unwrap()).unwrap(),
-        serde_json::to_value(before).unwrap()
+        serde_json::to_value(&before).unwrap()
     );
+    t.click("button.bank-waiting-keep");
+    assert_eq!(t.count(".bank-waiting"), 0);
+    assert_eq!(t.count("button.q-option[aria-pressed=true]"), 1);
 
+    // Left: keeping it brings it back on screen, nothing scored.
     t.click("button.run-leave");
     let finished = saved_papers();
     search(&mut t);
     assert_eq!(saved_papers(), finished);
-    t.click_text(".paused button", tx::RESUME);
+    t.click("button.bank-waiting-keep");
     assert_eq!(t.texts("span.run-count"), ["1 / 10"]);
     assert_eq!(t.count("button.q-option[aria-pressed=true]"), 1);
+
+    // Start the new one: the timed paper is handed in as it stands.
+    search(&mut t);
+    t.click("button.bank-waiting-new");
+    assert_eq!(saved_papers(), finished + 1);
+    assert_eq!(t.count(".bank-waiting"), 0);
+    let now = paper(&mut t);
+    assert_eq!((now.mode, now.questions.len()), (Mode::Tutor, 1));
+    assert_eq!(now.questions[0].id, id);
+    assert_eq!(t.count(".paused"), 0);
+}
+
+#[test]
+fn a_new_set_replaces_an_untouched_one_and_asks_over_an_answered_tutor_set() {
+    let mut t = mount();
+    t.click("button.bank-go");
+    let first = paper(&mut t);
+    assert_eq!(first.mode, Mode::Tutor);
+    let id = first.questions[0].id.clone();
+    let search = |t: &mut TestDom| {
+        t.in_root(|| {
+            let ui = UI.with(|slot| slot.borrow().unwrap());
+            crate::search::open_item(ui, &id);
+        });
+    };
+    // Nothing answered yet: nothing to lose, no question.
+    search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 0);
+    assert_eq!(paper(&mut t).questions.len(), 1);
+
+    // A checked answer: the next one asks, and keeping leaves it all as it was.
+    let right = right_option(&mut t);
+    tap_option(&mut t, right);
+    t.click_text("button.run-main-action", tx::CHECK);
+    assert_eq!(logged(), 1);
+    search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    assert!(t.text().contains(tx::WAITING_TUTOR));
+    t.click("button.bank-waiting-keep");
+    assert_eq!(paper(&mut t).answers[0].chosen, Some(paper(&mut t).questions[0].order[right]));
+    // Starting the new one ends the set; its answer stays in review.
+    search(&mut t);
+    t.click("button.bank-waiting-new");
+    assert_eq!(paper(&mut t).answers[0].chosen, None);
+    assert_eq!(logged(), 1);
 }
 
 #[test]
@@ -393,9 +444,12 @@ fn leaving_a_timed_paper_keeps_it_across_a_relaunch() {
     // Android killed the app: the left paper is back as paused.
     let mut t = relaunch();
     assert!(t.text().contains(tx::PAUSED_TITLE));
-    // A new paper scores the left one first.
+    // A new paper asks first, then scores the left one.
     let before = saved_papers();
     t.click("button.bank-go");
+    assert_eq!(saved_papers(), before);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    t.click("button.bank-waiting-new");
     assert_eq!(saved_papers(), before + 1);
     assert_eq!(t.texts("span.run-count"), ["1 / 10"]);
     t.click("button.run-leave");

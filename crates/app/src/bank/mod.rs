@@ -11,6 +11,7 @@ mod question;
 mod result;
 mod setup;
 mod unsaved;
+mod waiting;
 
 use web_time::{SystemTime, UNIX_EPOCH};
 
@@ -218,6 +219,7 @@ pub fn Bank() -> Element {
         style { {BANK_CSS.text()} }
         style { {crate::verify::CSS.text()} }
         div { class: "bank",
+            waiting::Waiting {}
             match phase {
                 0 => rsx! { setup::Setup {} },
                 1 => rsx! { player::Player {} },
@@ -361,12 +363,6 @@ pub fn paper_open() -> bool {
     PAUSED.peek().is_some() || matches!(&*PHASE.peek(), Phase::Running(p) if p.mode.timed())
 }
 
-/// Search must leave a running, paused, or restored paper available in the bank.
-pub(crate) fn keep_open_paper() -> bool {
-    restore_open();
-    paper_open() || matches!(*PHASE.peek(), Phase::Running(_))
-}
-
 /// Oldest first, each paper once (the legacy list and the per-paper keys
 /// can both hold one).
 fn merge_papers(mut papers: Vec<Outcome>) -> Vec<Outcome> {
@@ -395,7 +391,21 @@ pub fn course_changed() {
     setup::course_changed();
 }
 
+/// A new paper. One he is part-way through (running, or left with its clock
+/// on) is never closed without asking: the new one waits in
+/// [`waiting::WAITING`] until he picks keep or start (Bank shows the card).
 pub fn start(mode: Mode, questions: Vec<Question>) {
+    restore_open();
+    if !questions.is_empty() && waiting::busy() {
+        *waiting::WAITING.write() = Some(waiting::Next { mode, questions });
+        return;
+    }
+    start_now(mode, questions);
+}
+
+/// [`start`] without asking: the paper on hand (if any) is closed first.
+fn start_now(mode: Mode, questions: Vec<Question>) {
+    *waiting::WAITING.write() = None;
     // A new paper never throws away one he left: that one is scored first.
     if let Some(paused) = PAUSED.write().take() {
         close(paused, now_ms());

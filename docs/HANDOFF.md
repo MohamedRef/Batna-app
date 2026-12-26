@@ -712,6 +712,15 @@ Add a bullet here when a PR adds something a later agent must know.
 
 ### Study sessions
 
+- **A new paper never closes one on hand without asking** (2026-12-26,
+  `bank/waiting.rs`). `bank::start` (search, mistakes retest, the planner's
+  lesson quiz, setup Start, retry wrong) holds the new paper in `WAITING`
+  when a paper is left (paused) or running with an answer, a draft or a move;
+  the Bank shows «عندك أسئلة لسه شغّالة» with keep (resumes a left paper) or
+  start (a timed paper is handed in as it stands, a tutor set ends). An
+  untouched paper is replaced without asking. Study's own «study these»
+  already asked (`PENDING`, #319).
+
 - **`same_as` twins are one review** (2026-12-24). `Scheduler::twins`
   (`study_review::same_as::Twins`, built from the catalog in
   `ReviewBackend::reload`) replays every answer to a linked item under the
@@ -1077,6 +1086,16 @@ Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
 
 ### Phone layout (S24 Ultra, ~384dp)
 
+- Phone focus (2026-12-26): under 600dp with «تركيز» on, Study, lesson
+  practice and question sets keep only the way out, the progress, the item
+  with its answer and the rating. Everything marked `data-study-extra` hides
+  (study-libs `FOCUS_CSS`): the kind/new badges, the where-from line, the
+  how-to hints, the confidence chips, the note/page/lesson tools, the book
+  quote, the bank's lecture chips, "cards behind this" and Report. Wrappers
+  that only carry the marker use `.focus-extra` (`display: contents`). The
+  focus button sits at the start of the second toolbar row (it stretched
+  across the row before).
+
 - Top-bar search button (`shortcuts::MobileSearchButton`) opens the same ⌘K
   palette, results scroll above the keyboard (#746).
 - 48dp touch targets: bottom tabs and More Close (#747), list sort/layout,
@@ -1143,7 +1162,7 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-24)
+## 11. Current state (2026-12-26)
 
 Mac nightly (2026-12-24): when no macOS arm64 runner picks the nightly up, `mac.yml` tries again hours later (14:23 UTC, on `macos-26`) instead of right away, and the alert issue now opens for a job no runner picked up. The 12-17 immediate retry failed together with the first try on Steps (12-22, 12-23).
 
@@ -1183,7 +1202,7 @@ come from `batna-tools packs build --check` (its last line).
 | Content | Courses with no material yet; `res` L21 is the revision session (practice sets, no new lecture); L01–L20 done; everything stays `unverified` until he approves in-app |
 | Glossary / audit | Split remaining ICP/SBP stop-gap senses into `course:` entries; 2026-11-04 audit leftovers (ambiguous abbreviations, quote cuts) only if Mohamed asks |
 | Mac | Mohamed (2026-11-07) kept being asked for the login Keychain password ("app.batna.cloud") after updates and wants it gone for good. Main builds keep the session in `cloud-session.json` (since #612), and the prompt was traced to local builds of an older checkout; confirm on his Mac after the next update. If it returns, the cause is each build being signed differently (Keychain ACL): fix with a stable signing identity or storage not tied to the build |
-| UX backlog | Weak-topic insight on Today; configurable review shortcuts with conflict checks; a focused phone Study view (keep exit, progress, reveal, grades; don't collide with Mac Focus Mode); medical reading polish (mixed Arabic/English, zoomable figures, optional haptics); a warning before a new session replaces a live one |
+| UX backlog | Weak-topic insight on Today; configurable review shortcuts with conflict checks; medical reading polish (mixed Arabic/English, zoomable figures, optional haptics) |
 | Device QA (Mohamed) | Native Mac: WKWebView shortcuts, pane dragging, window resizing, focus, IME. S24 Ultra: Back-key routing, update notifications, lock/unlock freeze fix (`vendor/`, tested on desktop sockets only), Study across background, lock and process death. Browser screenshots are SSR previews, not device checks |
 | Low, deliberately not fixed | IndexedDB handle never closed per save; Argon2 on the web main thread (~0.5 s); a second tab on a borrowed computer wipes the first tab's data |
 | Calculators | Review round 2026-12-01 fixed (Runyon, Atlanta/Marshall, CHA₂DS₂-VASc, MELD, FIB-4, BCLC, notes, 9 new calculators). Still open: `calc` practice items for the 59 calculators with none (content lanes, critique #2); the R-ISS (hem p. 183) and ASDAS (rheum p. 289) figure tables need Mohamed's `quote-ok` read off the page image before their quotes can carry the tables |
@@ -1206,6 +1225,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.
 
 - 2026-12-24. Review leftovers: all 175 `batna-tools sisters` groups read; 37 items that taught a dated book fact with no warning got their sister's `update:` (no key changed, no new claim), 157 groups stay listed because their items test different facts. Four research items (res.L12.054, L20.007, L20.049, L20.084) name options by their text, since options are shuffled.
 - 2026-12-24. Code review fixes: a miss reason picked after going back to an earlier tutor question is saved (a paper keeps every checked question's logged event; ported from Steps); lesson time not yet written at the 4 am rollover goes to its own day; a fresh plan no longer gets the research day, so the planner asks for the exam day; a plan re-saved by an older build gets back the course days this device saw (§ 10 An exam day per course). Steps' reminder UTC-offset finding was already fixed here (#1384).

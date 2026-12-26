@@ -68,7 +68,7 @@ fn OrderBoard(item: Item, on_grade: EventHandler<Grade>, start: Draft) -> Elemen
         section { class: "or-item",
             h2 { class: "or-prompt", dir: "ltr", lang: "en", "{prompt}" }
             if !d.checked {
-                p { class: "muted small", {tx::HINT} }
+                p { class: "muted small", "data-study-extra": "true", {tx::HINT} }
             }
             div { class: "or-board", "data-checked": if d.checked { "yes" } else { "no" },
                 div { class: "or-col",

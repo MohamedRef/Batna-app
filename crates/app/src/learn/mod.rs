@@ -456,6 +456,7 @@ fn LessonList() -> Element {
                 }
             }
             crate::abbrdict::OpenButton {}
+            crate::examnight::OpenButton {}
             }
         }
         if !q.is_empty() {

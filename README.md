@@ -53,6 +53,7 @@ dictionary per course, normal-range chips on lab values and a تحشيشة
 | Study: FSRS reviews, Undo, keyboard shortcuts, session survives a restart | ✓ |
 | Question bank, key-feature cases, oral-exam mode | ✓ |
 | Lessons: step player, one reading column on wide screens, own highlights, تحشيشة reminders when a list comes back | ✓ |
+| Exam-night sheet per course: misses, notes, highlights, تحشيشات, high-yield facts and tables on one page, print or PDF | ✓ |
 | Calculators with cited sources and next steps | ✓ |
 | Stats and planner | ✓ |
 | Own cards, Share-to-Batna on Android, Anki export (`batna.apkg`, a subdeck per lecture) | ✓ |

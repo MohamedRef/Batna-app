@@ -909,6 +909,24 @@ as `pagesheet::Scope::book()` / `Scope::of_book()`.
   search (`shortcuts/palette.rs`) turns «30» / «ص 30» into one hit per
   course book that has that page.
 
+### Exam-night sheet («ملخص ليلة الامتحان», 2026-12-26)
+
+One page per course (`crate::examnight`, a lecture-stack page `examnight::PAGE`;
+More / the rail, and a chip beside the abbreviations on Lessons) with what to
+read the night before the exam. Parts, in order, each switchable: his weak
+items (last answer a miss, `crate::weak`), his notes (`notes`; a book-page
+note sits under the lecture whose pages hold it), his lesson highlights
+(`hl.<course>.*` settings), every تحشيشة (enumerate items with a `hook`, then
+lesson `mnemonic` steps), high-yield cards and clozes (tag `high-yield`), and
+every table item. A lecture picker narrows it to one lecture; hidden (✗) and
+rejected items never show. The sheet's layout, print stylesheet and print
+script are shared with Steps (`study_ui::ExamSheet`, `print_js`,
+`EXAM_SHEET_CSS`). «اطبع أو احفظ PDF» copies the sheet under `body` as
+`#study-print` (the only thing that prints, black on white) and opens the
+print dialog: Android `app.batna.PrintPage` (PrintManager over the app's
+WebView, A4), the Mac WebView's print, `window.print()` on the web; «Save as
+PDF» there makes the PDF.
+
 ### Start over («ابدأ من الأول», #1341)
 
 Mohamed can restart progress for one course or the whole curriculum
@@ -1184,7 +1202,7 @@ come from `batna-tools packs build --check` (its last line).
 
 | Area | State |
 |---|---|
-| App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 111 calculators (every band with its meaning, next step and DD), stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
+| App | Feature-complete for alpha: Today (with a catch-up plan), study (confidence and miss reasons), bank, cases, oral, lessons (with «Aa» reading settings and book figures), 111 calculators (every band with its meaning, next step and DD), stats/planner, own cards + Share, own lesson highlights, own notes, weak-fact marks, go to page, exam-night sheet per course (print or PDF), full-text search, start over per course, Anki export, abbreviations, lab chips, themes (Paper, Night, Night shift, true black, Study, Study dim, three System themes), sync (with «زامن دلوقتي»), password login, OTA app + content updates (what's new by course), web |
 | Releases | `v2026.11.22` (2026-11-22, alpha, build 1179 at `a3bc679`); `v2026.11.21` (2026-11-22, alpha, build 1177 at `fe5c674`); `v2026.11.20` (2026-11-21, **beta**, build 1169; it also updated alpha; = main `153f16a`: the reminder link fix #1431); `v2026.11.19` (2026-11-21, beta, the first; = main `d9a757f`: Dr. Allam's course); `v2026.11.18` (2026-11-19, alpha). Alpha or beta only when Mohamed says so; previews by hand only (since 2026-12-07). The stable feed is not published (the app reads its 404 as "nothing here yet") |
 | Content | 9 courses, 141 lectures, 1,059 lessons in 141 lesson files, 15,557 items, 936 lesson pictures (18 MB, book figures and open-licence images; 2026-11-16). 2026-11-13 to 11-15: lesson depth passes, book figures placed in lessons at their pages (#983) and on cards/MCQs/cases (#1154). `res` L01–L20 written and checked against the enriched lecture copies. Approved by Mohamed: none yet (`content/approved.txt` holds no ids) 2026-11-19 review round (#1385): first-mention spell-outs fixed in every course (#1383), every question the 11-16 option rewrite changed read against its page (no key turned wrong), and the lesson text of hb, hem and res checked against the book; printed lesson copies keep the printed options (#1402). 2026-11-21: Dr. Allam's revision course (docs/ALLAM.md) gives 771 video links on 432 lessons and 412 lecturer notes on 263 lessons in eight courses (all but res), every note checked against the book by a separate agent |
 | Desktop / phone UX | Mac batch #739–#745 and phone batch #746–#751, #758 merged (§ 10); native Mac and S24 Ultra QA is with Mohamed |
@@ -1226,8 +1244,8 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.
-
 - 2026-12-24. Review leftovers: all 175 `batna-tools sisters` groups read; 37 items that taught a dated book fact with no warning got their sister's `update:` (no key changed, no new claim), 157 groups stay listed because their items test different facts. Four research items (res.L12.054, L20.007, L20.049, L20.084) name options by their text, since options are shuffled.
 - 2026-12-24. Code review fixes: a miss reason picked after going back to an earlier tutor question is saved (a paper keeps every checked question's logged event; ported from Steps); lesson time not yet written at the 4 am rollover goes to its own day; a fresh plan no longer gets the research day, so the planner asks for the exam day; a plan re-saved by an older build gets back the course days this device saw (§ 10 An exam day per course). Steps' reminder UTC-offset finding was already fixed here (#1384).
 - 2026-12-24. `macos-14` is no longer offered ("configuration 'macos-14-arm64-us-default' is not supported"), so the Mac second try and the `runner` input use `macos-26` (Steps: no `macos-15` runner in 15 min the same morning, `macos-26` ran in 10 and passed).

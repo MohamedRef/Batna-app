@@ -92,6 +92,11 @@ pub fn notes() -> Element {
     stroke("M5 3h10l4 4v5M5 3v18h7M8 8h6M8 12h5M14 21l1-3 5-5 2 2-5 5z")
 }
 
+/// The exam-night sheet: a crescent moon over a page.
+pub fn exam_night() -> Element {
+    stroke("M6 3h8l4 4v14H6zM9 12h6M9 16h4M16 3.5a3 3 0 1 0 3 3.5 2.5 2.5 0 0 1-3-3.5")
+}
+
 /// The MSc map: a graduation cap.
 pub fn courses() -> Element {
     stroke("M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6")

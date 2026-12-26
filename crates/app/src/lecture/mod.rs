@@ -160,6 +160,9 @@ pub fn LecturePage(id: String) -> Element {
     if id == crate::notes::PAGE {
         return rsx! { crate::notes::NotesList {} };
     }
+    if id == crate::examnight::PAGE {
+        return rsx! { crate::examnight::ExamNight {} };
+    }
     let ui = use_context::<Ui>();
     let lib = Library::get();
     let review = use_review();

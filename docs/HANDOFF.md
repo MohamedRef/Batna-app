@@ -999,6 +999,12 @@ Settings › بياناتك shows the last backup saved on this device (time and
 rows, device-only `local.backup.last`, written by every export and the
 reset's backup) and, when it is over two weeks old (or none was made) and he
 has answered something since, one quiet line suggesting a new one (#1353).
+
+Restore (`import.rs`) refuses a file over 50 MB only when it isn't a Batna
+export; a backup Batna wrote itself (`"format": "batna-export"` in its first
+4 KB) is read up to 1 GB. A backup from a newer Batna with tables this build
+doesn't have merges the rest and says so (`ImportPlan::unknown`, «حدّث التطبيق
+وادمجها تاني»).
 ### Back to where I was (2026-11-29)
 
 A jump across the curriculum («اشرحهولي», a book page's lesson step or
@@ -1290,6 +1296,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Restore: a backup Batna wrote is never refused as too big (the 50 MB guess applies only to other files, its own read up to 1 GB); a backup from a newer Batna says which part stays behind until the app is updated (§ 10 Start over).
 - 2026-12-30. Updates: a check the network stopped is tried again at the loop's next step (30 min, was 6 h) and an automatic download the network cut resumes then; content files are flushed to disk before their rename, and a pack torn on disk is fetched again instead of being refused for good (§ 6).
 - 2026-12-30. `StudyData` shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`) instead of copying every lecture on each Today, lecture page and progress render: load 11.7 ms → 0.04 ms, props compare 4.5 ms → ~0 (release, 16,186 items; `stats::perf`).
 - 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).

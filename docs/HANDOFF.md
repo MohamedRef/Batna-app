@@ -729,7 +729,10 @@ Add a bullet here when a PR adds something a later agent must know.
   session (`session::compose`), a bank paper and a mock (`exam::once_per_group`)
   play one member; Today, the forecast and the new-item cap count the group
   once; the bank keeps one last result per group (under the key). The FSRS
-  refit trains on the group as one item.
+  refit trains on the group as one item. The group shares one weak mark
+  (`weak::weak_ids` keys the log by group), a session started on explicit
+  ids plays one member (`study::planning::plan_items`), and a catch-up share
+  is cut only from the due items the session can play (`playable_due`).
 
 - **New items come from the courses he takes now** (#1380): a mixed
   session (Today's start, Study's setup, Today's «جديد متاح» tile) takes new
@@ -910,7 +913,8 @@ as `pagesheet::Scope::book()` / `Scope::of_book()`.
   app's export and `batna-tools anki --own <backup>`; the first import after
   2026-11-11 asks Anki to update the note types (docs/ANKI.md).
 - **Weak-fact marks** (`crate::weak`): computed from the review log (last
-  answer Again = weak; a right answer clears), nothing new to sync. A lesson
+  answer Again = weak; a right answer clears; `same_as` twins share it),
+  nothing new to sync. A lesson
   step whose page (in its own book) holds a weak item shows «راجعها تاني»;
   the page sheet lists the weak cards with «ذاكر … دلوقتي» and counts weak
   questions. Synced setting `weak_marks` (default on), Settings › Study.
@@ -1258,6 +1262,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

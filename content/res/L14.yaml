@@ -1658,3 +1658,38 @@ items:
   update: { text: "Matching question from the revision: NPV = 175/(75+175), sensitivity = 100/(100+75), PPV = 100/(100+150), specificity = 175/(150+175); 150/(150+175) was the extra option.", ref: "Revision Dr Eman Anwar, slides 54-55" }
   status: unverified
   tags: [revision, numbers]
+- id: res.L14.071
+  kind: mcq
+  topic: roc
+  stem: "Three tests for the same condition are compared on ROC curves before any cut-off is chosen. Test A has an area under the curve of 0.93, test B 0.78 and test C 0.55. Which statement is right?"
+  options:
+  - "Test A is the best; test C is barely better than random guessing"
+  - "Test C is the best, because its curve lies closest to the diagonal line"
+  - "None can be compared until a cut-off is chosen for each test"
+  - "Test B is the best, because a fair test balances sensitivity and specificity"
+  - "All three are good, because each area under the curve is above 0.5"
+  answer: 0
+  why:
+  - "Correct. The ROC curve compares tests for the same condition without (before) specifying a cut-off, and the test with the **largest AUC is the best** (slide 26). On slide 28's scale A (0.93) is **excellent**, B (0.78) **fair**, and C (0.55) a **fail**, close to the diagonal of random guessing (AUC 0.5) (slide 27)."
+  - "The diagonal is random guessing (slide 27); the closer a curve lies to it, the worse the test. The best curve bows towards the top-left corner."
+  - "Comparing tests before choosing a cut-off is exactly what the ROC curve is for (slide 26); the cut-off is chosen afterwards for the setting (slide 29)."
+  - "0.78 is 'fair' on slide 28's scale, below A's 'excellent'; the AUC ranks the tests, and A has the largest."
+  - "An AUC just above 0.5 is not good: 0.5–0.6 is 'fail' and 0.7–0.8 only 'fair' (slide 28)."
+  explanation:
+  - "Rank the tests by AUC and read each on the slide's scale (slides 26-28):"
+  - table:
+      columns: ["Test", "AUC", "Quality (slide 28)"]
+      rows:
+      - ["A", "**0.93**", "**Excellent**: the best"]
+      - ["B", "0.78", "Fair"]
+      - ["C", "0.55", "Fail: near the diagonal (random guessing, 0.5)"]
+  - "The AUC sums up how well a test separates the diseased from the healthy over **all** cut-offs, so it compares tests; the cut-off for the chosen test is then picked by the cost of each error (slides 21 and 29)."
+  objective: "On ROC curves the test with the largest AUC is the best; an AUC near 0.5 is no better than random guessing."
+  src:
+    page: 26
+    quote: |-
+      Receiver Operating Characteristic (ROC)
+      ROC Curve allows comparison of different tests for the same condition without (before) specifying a cut-off point.
+      The test with the largest AUC (Area under the curve) is the best.
+  status: unverified
+  tags: [revision, high-yield]

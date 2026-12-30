@@ -1664,17 +1664,17 @@ items:
   topic: design
   stem: "What study design would provide the best level of evidence for a question about diagnosis?"
   options:
-  - "Prospective cohort studies with blind comparison to the gold standard"
-  - "Double blind randomized controlled trial"
-  - "Retrospective cohort studies"
-  - "Case control studies"
-  - "Cross sectional studies"
+  - "Prospective cohort with blind comparison to a gold standard"
+  - "Double blind randomized controlled trial against placebo"
+  - "Retrospective cohort studies from existing hospital records"
+  - "Case control studies of diseased and healthy people"
+  - "Cross sectional studies at a single point in time"
   answer: 0
   why:
   - "Correct (the model quiz's key, A). Slide 73's table gives diagnosis the design \"prospective, blind comparison to a gold standard\": the new test and the gold standard are both applied to consecutive patients, and each is read without knowing the other's result (slides 73 and 119). See the update for the res.L20 key."
   - "Wrong here: RCTs answer therapy, etiology and prevention questions (slide 73). A test's accuracy is measured by comparing it with the truth, not by randomising patients."
   - "Wrong here: a retrospective cohort works from old records, so the test and the reference were not applied and read blind by design; it loses the prospective, blind comparison."
-  - "Wrong here: case control studies sit low in the hierarchy (level III) and are chosen for rare outcomes or exposures, not for test accuracy."
+  - "Wrong here: case control studies sit low in the hierarchy (level III) and are chosen for rare outcomes or exposures. Testing a new test on clear-cut cases and healthy people also overstates its accuracy (spectrum bias), which is why diagnosis needs consecutive patients."
   - "Defensible, but not this quiz's key: a diagnostic accuracy study is in fact cross-sectional (slide 70 says \"cross sectional blind comparison to a gold standard\", and res.L20 slide 4 keys it). In this quiz (slide 119), write A."
   explanation:
   - "The deciding words for diagnosis are **blind comparison to a gold standard**: the index test is compared with the best available reference in the same patients, and the readers do not know the other result. Slide 73 adds **prospective**; slide 70 calls the same design **cross-sectional**, because both tests are done at one point in time. Of this quiz's options, only A names the gold-standard comparison, which is why it is keyed (slide 119)."
@@ -3048,3 +3048,59 @@ items:
   update: { text: "Dr Heba's revision copy of this deck adds a slide that ties each appraisal question to a section of the article: validity in the methods section, impact (clinical significance) in the results section, applicability in the discussion section.", ref: "Dr Heba revision slide 228 (res course)" }
   status: unverified
   tags: [revision]
+- id: res.L19.122
+  kind: calc
+  topic: appraise
+  calculator: nnt
+  stem: In a trial, 30% of the control group and 20% of the treated group have the bad outcome over one year.
+  question: What are the ARR, the RRR and the NNT?
+  inputs:
+    control_event_rate: 30
+    experimental_event_rate: 20
+  expect: NNT 10
+  interpret: "ARR = CER − EER = 0.30 − 0.20 = 0.10 (10 percentage points). RRR = ARR ÷ CER = 0.10 ÷ 0.30 = 33%. NNT = 1 ÷ 0.10 = 10: treat 10 patients for one year to prevent one bad outcome. Always state the period, because an NNT belongs to the time the trial lasted (slide 98)."
+  src:
+    page: 98
+    quote: |-
+      Absolute Risk Reduction (ARR) is the difference in risk between the control group (X) and the treatment group (Y).
+      ARR = X - Y
+      Number Needed to Treat (NNT) is the number of patients that must be treated over a given period of time to prevent one adverse outcome.
+      NNT = 1 / ARR
+  update: { text: "Revision example: Dr Heba's revision works this case (CER 30%, EER 20%, ARR 10 percentage points = 0.10, NNT 10) and stresses that the NNT is the reciprocal of the ARR written as a decimal, over a stated period.", ref: "Dr Heba revision slide 231 and Arabic notes p285 (res course)" }
+  status: unverified
+  tags: [numbers, revision]
+- id: res.L19.123
+  kind: mcq
+  topic: appraise
+  stem: Four drugs are each tested against placebo for the same outcome over the same 2 years. Which NNT shows the largest benefit?
+  options:
+  - "NNT 4"
+  - "NNT 25"
+  - "NNT 50"
+  - "NNT 200"
+  answer: 0
+  why:
+  - "Correct. NNT = 1 ÷ ARR, so the smallest NNT means the largest absolute risk reduction: NNT 4 is an ARR of 25%, one patient helped for every 4 treated (slide 98)."
+  - "Wrong here: NNT 25 is an ARR of 4%; you treat 25 patients to help one, so the benefit is smaller than with NNT 4."
+  - "Wrong here: NNT 50 is an ARR of 2%, like the 4% to 2% example on slide 100."
+  - "Wrong here: NNT 200 is an ARR of 0.5%, the smallest benefit of the four (as in the 1% to 0.5% quiz, slide 123). A larger NNT is not a stronger drug."
+  explanation:
+  - "Turn each NNT back into an ARR with **ARR = 1 ÷ NNT**:"
+  - table:
+      columns: ["NNT", "ARR", "Helped per 100 treated"]
+      rows:
+      - ["**4**", "**25%**", "**25**"]
+      - ["25", "4%", "4"]
+      - ["50", "2%", "2"]
+      - ["200", "0.5%", "0.5"]
+  - "The comparison is fair only because the outcome and the period are the same: slide 98 defines the NNT «over a given period of time». The ideal NNT is 1, every treated patient benefits."
+  objective: "The smaller the NNT (for the same outcome and period), the larger the absolute benefit, because NNT = 1 ÷ ARR (slide 98)."
+  src:
+    page: 98
+    quote: |-
+      Number Needed to Treat (NNT) is the number of patients that must be treated over a given period of time to prevent one adverse outcome.
+      NNT = 1 / ARR
+      The number needed to treat (NNT) is an absolute effect measure that has been used to assess beneficial and harmful effects of medical interventions.
+  update: { text: "Revision point: Dr Heba's revision notes that the smaller the NNT, the greater its benefit, for the same outcome and setting.", ref: "Dr Heba revision Arabic notes p285 (res course)" }
+  status: unverified
+  tags: [numbers, revision]

@@ -1110,7 +1110,7 @@ items:
       - question: What does each analysis show, as relative risk reduction (RRR), per protocol and by intention-to-treat (ITT)?
         options: ["Per protocol RRR 0.45; ITT RRR 0", "Both analyses show RRR 0.45", "Per protocol RRR 0; ITT RRR 0.45", "Both analyses show RRR 0"]
         answer: 0
-        why: Per protocol 0.11 vs 0.20 gives RRR 0.45; ITT counts everyone, 20/100 vs 20/100, so RRR 0.
+        why: "Per protocol 0.11 vs 0.20 gives RRR 0.45 (the slide's figure: 1 − 0.11/0.20 with the rounded rate; unrounded, 1 − 0.111/0.20 = 0.44). ITT counts everyone, 20/100 vs 20/100, so RRR 0."
         why_options:
           - "Right: per protocol 0.11 vs 0.20 gives RRR 0.45; ITT 20/100 vs 20/100 gives RRR 0."
           - "Wrong: ITT counts the early strokes, so its RRR is 0."
@@ -1979,3 +1979,137 @@ items:
     src: { page: 28, quote: "How to Do Random Allocation of subjects:\n  Simple randomization\n  Block randomization: to randomize subjects into groups that result in equal sample sizes\n  Stratified randomization" }
     status: unverified
     tags: [lecturer]
+  - id: res.L07.127
+    kind: mcq
+    topic: practice
+    stem: >-
+      A new antihypertensive has passed phases I and II. Before licensing, it is compared with the standard drug
+      in 3,000 patients at 40 centres. Which phase is this?
+    options: [Phase I, Phase II, Phase III, Phase IV]
+    answer: 2
+    why:
+      - "Phase I is the first use in humans: a small study (20–80 subjects on slide 111) of safety, dose and pharmacology."
+      - "Phase II tests efficacy in selected patients at the dose found in phase I (slide 120); it is still small, in the hundreds, not thousands."
+      - "Correct. A large, multicentre comparison with the current standard treatment before approval is phase III, the 'large number of subjects' and 'multi-centered' options of slide 111 (L06 slides 36 and 38: about 1,000–5,000 patients, randomised, active-controlled)."
+      - "Phase IV is post-marketing surveillance after approval (slide 115); this trial comes before licensing."
+    explanation:
+      - "Each phase answers one question, and the size grows with it (L06 slides 36–39):"
+      - table:
+          columns: ["Phase", "Question", "Who and how many"]
+          rows:
+            - ["I", "Is it safe? Dose, pharmacology", "20–80 (to 100) volunteers (slide 111)"]
+            - ["II", "Does it work?", "100–500 selected patients"]
+            - ["III", "Is it better than the standard?", "**1,000–5,000**, multicentre, randomised"]
+            - ["IV", "Rare and long-term harms", "Real-life patients, after marketing"]
+      - "The clues here are **before licensing**, **compared with the standard drug** and **thousands of patients at many centres**: phase III."
+    objective: "Phase III is the large multicentre comparison with the standard treatment before licensing; phase IV comes after approval."
+    src: { page: 111, quote: "Phase 1 trials are:\n  a. Trials with large number of subjects are recruited\n  b. Done for post marketing surveillance\n  c. Multi-centered\n  d. Small studies with 20-80 patients looking at toxic & pharmacological effects of drugs\nAnswer: d" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.128
+    kind: mcq
+    topic: practice
+    stem: >-
+      A planned crossover trial compares two analgesics in 24 patients with stable knee osteoarthritis. Each patient takes both drugs,
+      in random order, with a washout between them. What is its main advantage over a parallel trial?
+    options:
+      - Each patient is his own control, so fewer are needed
+      - No washout period is needed between the two drugs
+      - It suits acute illnesses that resolve within days
+      - The order of the two drugs cannot affect the result
+    answer: 0
+    why:
+      - "Correct. Comparisons are within the same individual, so differences between patients drop out and a smaller sample is needed (L06 slides 25 and 27). The price is the point of slide 19: residual (carryover) effects must be allowed for."
+      - "A washout is needed, about five half-lives of the drug, so that the first drug's residual effect does not carry into the second period (slide 19; L06 slide 27)."
+      - "A crossover needs a chronic, stable disease such as osteoarthritis or asthma; an acute illness may be cured or changed before the second period (L06 slide 27)."
+      - "The order can matter (carryover, psychological response), which is why the order is randomised and its effect considered in the analysis (L06 slide 25)."
+    explanation:
+      - "In a **parallel** trial each patient gets one treatment, and the groups are compared. In a **planned crossover** each patient gets both, one after the other, so he is compared **with himself**:"
+      - table:
+          columns: ["Crossover", "Detail"]
+          rows:
+            - ["Advantage", "Within-patient comparison, **smaller sample**, subjective outcomes usable with blinding"]
+            - ["Price", "**Residual (carryover) effect**, so a **washout** of about 5 half-lives; order effects; dropouts before the second drug"]
+            - ["Needs", "Chronic, stable disease (asthma, osteoarthritis); not vaccines"]
+    objective: "A planned crossover uses each patient as his own control, so it needs fewer patients, at the cost of carryover and the need for a washout."
+    src: { page: 19, quote: "Question 5: In a RCT, a planned crossover design:\n  a. Requires standardization\n  b. Must take into account possible residual effects\n  c. Enhances generalisability of the study\n  d. Eliminates need for monitoring compliance/non compliance" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.129
+    kind: mcq
+    topic: appraisal
+    stem: >-
+      4,000 adults are randomised to aspirin or placebo, and each is also randomised to vitamin D or placebo, so that one trial
+      answers both questions. Item 3a of the CONSORT checklist asks the report to name the trial design. Which design is this?
+    options: [A factorial design, A crossover design, A cluster randomised design, A split-body design]
+    answer: 0
+    why:
+      - "Correct. Two interventions, each compared with its control in one experiment, give four groups (both, aspirin only, vitamin D only, neither): a factorial design, the second example CONSORT item 3a names beside 'parallel' (slide 90; L06 slides 28–30, the aspirin and beta-carotene trial)."
+      - "In a crossover each participant receives both treatments in turn, with a washout; here each person stays on one allocation for the whole trial."
+      - "A cluster trial randomises pre-existing groups such as villages or schools; here individuals were randomised."
+      - "A split-body trial randomises parts of one person's body, such as the two sides of the face."
+    explanation:
+      - "A **two-by-two factorial** trial randomises twice, so everyone lands in one of four cells:"
+      - table:
+          columns: ["", "Vitamin D", "Vitamin D placebo"]
+          rows:
+            - ["**Aspirin**", "both", "aspirin only"]
+            - ["**Aspirin placebo**", "vitamin D only", "neither"]
+      - "Half the participants get each drug, so one trial answers two questions: **efficient** and less expensive (L06 slide 30; the slide 31 question keys 'study efficiency'). The cost: an **interaction** between the two drugs would complicate the analysis and the sample size, and polypharmacy can hurt compliance and add side effects."
+    objective: "A factorial design tests two (or more) interventions against control in one trial (both, either, neither); CONSORT item 3a names it beside parallel."
+    src: { page: 90, quote: "Trial design 3a Description of trial design (such as parallel, factorial) including allocation ratio" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.130
+    kind: mcq
+    topic: concealment
+    stem: >-
+      A hand-washing education programme is to be tested in 30 primary schools. The team randomises whole schools, not individual pupils,
+      to the programme or to no programme. What is the main reason?
+    options:
+      - To stop control pupils picking up the programme
+      - To make it easier to blind the pupils to their group
+      - To need fewer pupils for the same statistical power
+      - To let each school serve as its own control
+    answer: 0
+    why:
+      - "Correct. Pupils in one school share classrooms, teachers and playgrounds, so if they were randomised one by one the programme would leak into the control children: contamination, the lecturer's own health-education example (slide 41). Randomising whole schools, a cluster randomised trial (L06 slide 32), keeps the arms apart; CONSORT has an extension for reporting such trials (slide 91)."
+      - "Pupils and teachers know whether their school runs the programme; randomising schools does not make blinding easier."
+      - "The opposite: pupils in one school resemble each other, so a cluster trial needs more participants than individual randomisation, and the sample size and analysis must allow for the clustering (L06)."
+      - "Acting as one's own control is the crossover idea; here each school stays in one arm for the whole trial."
+    explanation:
+      - "**Contamination** means part of the intervention reaches the control group, which shrinks the real difference between the arms (slide 41). It is likely whenever the intervention is education, behaviour or the environment and the people share a place."
+      - "The fix is to randomise **pre-existing groups** (schools, villages, clinics) instead of people: a **cluster randomised trial** (L06 slide 32). Programmes delivered to whole communities, such as safe water for a village, are tested the same way. The unit of allocation is the group, so the sample size and the analysis must allow for the clustering, and CONSORT has a separate extension for these trials (slide 91)."
+    objective: "Cluster (group) randomisation of schools or villages prevents contamination of the control group by an educational or community intervention."
+    src: { page: 91, quote: "We strongly recommend reading this statement in conjunction with the CONSORT 2010 Explanation and Elaboration for important clarifications on all the items. If relevant, we also recommend reading CONSORT extensions for cluster randomised trials, non-inferiority and equivalence trials, non-pharmacological treatments, herbal interventions, and pragmatic trials." }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.131
+    kind: mcq
+    topic: itt
+    stem: >-
+      300 women with osteoporosis are randomised to a new drug and 300 to placebo. In the drug arm, 240 take it throughout and 12 have a fracture;
+      60 stop it early and 15 of them have a fracture. In the placebo arm, 36 have a fracture. Which statement is correct?
+    options:
+      - "ITT 9% vs 12%, NNT 34; per protocol overstates the benefit"
+      - "ITT 5% vs 12%, NNT 15; this is the true benefit"
+      - "Per protocol 5% vs 12%, NNT 15, is the fair estimate"
+      - "ITT 9% vs 12%, NNT 33; both analyses agree"
+    answer: 0
+    why:
+      - "Correct. ITT keeps all 300 in the drug arm: (12 + 15)/300 = 9% vs 36/300 = 12%, ARR 3%, NNT = 1/0.03 = 33.3, rounded up to 34. Per protocol drops the 60 who stopped: 12/240 = 5% vs 12%, ARR 7%, NNT 14.3, so 15, a benefit more than twice as large."
+      - "5% is the per-protocol rate (12/240), not the ITT rate; the ITT denominator is all 300 randomised."
+      - "Per protocol removed the 60 who stopped, and they were at high risk (15/60 = 25% fractured), so it overstates the benefit; slide 73 calls ITT the optimal estimate of the true benefit."
+      - "The ITT rates are right, but 33.3 is rounded up to 34, and the two analyses clearly disagree (NNT 34 vs 15)."
+    explanation:
+      - "Work both analyses from the same trial (slide 69):"
+      - table:
+          columns: ["Analysis", "Drug arm", "Placebo", "ARR", "RRR", "NNT"]
+          rows:
+            - ["**Intention to treat**", "27/300 = **9%**", "36/300 = 12%", "3%", "25%", "33.3 → **34**"]
+            - ["Per protocol", "12/240 = 5%", "36/300 = 12%", "7%", "58%", "14.3 → 15"]
+      - "The women who stopped the drug were not a random 60: a quarter of them fractured. Removing them after randomisation leaves the drug arm with the healthier women, the same trap as the surgery example (slides 70–71) and the cancer-prevention diet (slide 75). ITT keeps the randomised groups comparable and gives the fair estimate of what offering the drug achieves."
+    objective: "ITT analyses everyone as randomised and gives the fair estimate of benefit; per protocol can overstate it when those who stop differ in risk."
+    src: { page: 69, quote: "Intention-to-treat analysis: all study participants are included in the analyses as part of the groups to which they were randomized regardless of whether they completed the study or not\nPer protocol analysis: excludes patients who deviate from protocol" }
+    status: unverified
+    tags: [revision, high-yield]

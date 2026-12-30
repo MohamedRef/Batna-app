@@ -419,12 +419,12 @@ items:
     options: [Prevalence will increase, Incidence will decrease, Incidence will increase, Prevalence will decrease]
     answer: 0
     why:
-      - "Correct. Prevalence = incidence × duration (the bathtub, slide 41). A drug that stops deaths without curing closes the death drain while new cases keep flowing in, so patients live longer with the disease, the duration rises and prevalence increases."
+      - "Correct. Prevalence = incidence × duration (the bathtub, slide 40). A drug that stops deaths without curing closes the death drain while new cases keep flowing in, so patients live longer with the disease, the duration rises and prevalence increases."
       - "Wrong: the drug acts after the disease has started, so it does not prevent new cases; incidence would fall only with a preventive measure such as a vaccine."
       - "Wrong: nothing in the stem creates new cases; incidence would rise with a new exposure or better case detection."
       - "Wrong: prevalence falls when a drain opens wider (faster cure or faster death); this drug closes the death drain, so prevalence rises."
     explanation:
-      - "Think of prevalence as water in a **bathtub**: new cases (incidence) flow in through the tap, and cases leave through two drains, **cure** and **death**. The level depends on inflow and how long each case stays: **P = I × D** (slide 41)."
+      - "Think of prevalence as water in a **bathtub**: new cases (incidence) flow in through the tap, and cases leave through two drains, **cure** and **death**. The level depends on inflow and how long each case stays: **P = I × D** (slide 40)."
       - table:
           columns: ["Change", "Effect on incidence", "Effect on prevalence"]
           rows:
@@ -508,7 +508,7 @@ items:
         answer: 0
         why: "18/1,000 × 100 = 1.8%."
         why_options:
-          - "Right: 18 cases in a community of 1,000 = 18/1,000 × 100 = 1.8% (slide 48)."
+          - "Right: 18 cases in a community of 1,000 = 18/1,000 × 100 = 1.8% (slide 47)."
           - "Wrong: 18% divides by 100 instead of 1,000."
           - "Wrong: 20.9% is 18/86, the household population, not the whole community at risk."
           - "Wrong: 3.5% is all 35 cases over 1,000; the overall attack rate here counts the first wave of 18."
@@ -630,9 +630,9 @@ items:
         answer: 0
         why: "Deaths from MI over the whole midyear population: 2500/2,500,000 × 1000 = 1 per 1000."
         why_options:
-          - "Right: cause-specific mortality = MI deaths ÷ midyear population × 1000 = 2500/2,500,000 × 1000 = 1 per 1000 (slide 59)."
+          - "Right: cause-specific mortality = MI deaths ÷ midyear population × 1000 = 2500/2,500,000 × 1000 = 1 per 1000 (slide 58)."
           - "Wrong: 41.7% is 2500/6000, MI deaths over all deaths: that is the proportionate mortality for MI."
-          - "Wrong: 2.5 per 1000 puts all 6000 deaths over 2.5 million (crude death rate = 2.4) or misplaces the zeros."
+          - "Wrong: 2.5 echoes the population (2.5 million), not a rate. MI deaths give 2500/2,500,000 × 1000 = 1 per 1000; even all 6000 deaths would give only 2.4 per 1000 (the crude death rate)."
           - "Wrong: 0.1 per 1000 is a factor of 10 too small."
       - question: What is the proportionate mortality rate for leukemia?
         options: ["20%", "0.48 per 1000", "1200 per 1000", "2%"]
@@ -687,13 +687,14 @@ items:
     kind: mcq
     topic: mortality
     stem: "At the end of 2000 a district had 200,000 people and 800 tuberculosis (TB) cases. At the end of 2001 the population was 210,000, 200 new cases were detected and 12 cases died. All of the following can be calculated EXCEPT:"
-    options: ["Proportional mortality", "Prevalence", "Incidence", "Case fatality rate"]
+    options: ["Proportional mortality", "Prevalence", "Incidence", "Case fatality rate", "Cause-specific mortality rate"]
     answer: 0
     why:
       - "Correct. Proportionate mortality = deaths from TB ÷ deaths from all causes × 100 (slide 62); the data give TB deaths (12) but not the total deaths, so it cannot be calculated."
       - "Wrong: prevalence can be calculated: existing TB cases over the population (for example 800/200,000 at the end of 2000)."
       - "Wrong: incidence can be calculated: 200 new cases over the population at risk in 2001."
       - "Wrong: case fatality can be calculated: 12 TB deaths over the TB cases."
+      - "Wrong: cause-specific mortality can be calculated: 12 TB deaths over the whole population (12/210,000 × 1000 ≈ 0.06 per 1000). Dr Eman Anwar's revision adds this option to the same question; its denominator is the population, which is given."
     explanation:
       - "Check each rate against what it needs (slide 62):"
       - table:
@@ -702,6 +703,7 @@ items:
             - ["Prevalence", "All TB cases ÷ population", "Yes: 800 ÷ 200,000 at the end of 2000"]
             - ["Incidence", "New cases ÷ population at risk", "Yes: 200 new cases in 2001"]
             - ["Case fatality", "TB deaths ÷ TB cases", "Yes: 12 deaths over the TB cases"]
+            - ["Cause-specific mortality", "TB deaths ÷ population", "Yes: 12 ÷ 210,000"]
             - ["**Proportional mortality**", "**TB deaths ÷ deaths from all causes**", "**No: total deaths not given**"]
       - "Proportional mortality asks what share of all deaths TB caused, so its denominator is all deaths in the district. The data give only the 12 TB deaths, so it is the one rate that cannot be calculated (slide 62, answer c)."
     objective: "Proportional mortality needs the total deaths from all causes as its denominator; without it, it cannot be calculated."
@@ -1184,3 +1186,73 @@ items:
     src: { page: 28, quote: "For a defined population (the population at risk), during a limited time period. Remember, attack rates have some special characteristics:\n  Restricted to a special age group\n  Limited by \"place\" variables\n  Time period is usually brief: limited period of risk\n  Usually expressed as a percentage" }
     status: unverified
     tags: [revision, numbers]
+  # ---------- 2026-12-30: revision sweep (Dr Eman Anwar revision, slides 21, 58 and 68) ----------
+  - id: res.L02.083
+    kind: mcq
+    topic: incidence
+    stem: "Incidence is defined as the:"
+    options:
+      - Number of cases existing in a given population at a given moment
+      - Number of cases existing in a given period
+      - Number of new cases occurring during a specific period
+      - Number of old cases present in the population
+    answer: 2
+    why:
+      - "Wrong: existing cases at one moment is point prevalence (slide 31); it counts old and new cases together."
+      - "Wrong: existing cases during a period is period prevalence (slide 31)."
+      - "Correct. Slide 25 puts only the new cases during a specific period in the numerator of the incidence rate, over the population at risk."
+      - "Wrong: old cases are part of prevalence; incidence counts none of them, and people already ill leave its denominator."
+    explanation:
+      - "The one word that separates the two measures is **new**. **Incidence** counts **new cases during a specific period** over the population **at risk** (slide 25), so it measures how fast disease appears. **Prevalence** counts **existing cases, old + new**, at a point or during a period (slide 31), so it measures how much disease is present. Dr Eman Anwar's revision (slide 21) puts the two prevalence definitions and \"old cases\" as the traps."
+    objective: "Incidence counts new cases during a specific period (over the population at risk); existing cases at a point or in a period are prevalence."
+    src: { page: 25, quote: "1. Incidence Rate = Number of new cases during a specific period / Total midperiod population at risk" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L02.084
+    kind: mcq
+    topic: prevalence
+    stem: "A new multidrug chemotherapy regimen significantly prolongs survival in patients with lung cancer but does not cure them. If it is widely implemented, what changes in the incidence and prevalence of lung cancer would you expect?"
+    options:
+      - Incidence will decrease, prevalence will decrease
+      - Incidence will increase, prevalence will not increase
+      - Incidence will not change, prevalence will increase
+      - Incidence will not change, prevalence will not change
+      - Incidence will decrease, prevalence will increase
+    answer: 2
+    why:
+      - "Wrong: a drug given after diagnosis cannot prevent new cases, and longer survival keeps patients in the pool, so prevalence does not fall."
+      - "Wrong: treatment creates no new cases, and longer survival raises prevalence."
+      - "Correct. P = I × D (slide 37). The regimen works after the disease has started, so new cases (incidence) are unchanged; patients live longer with the disease, so the duration and therefore the prevalence rise."
+      - "Wrong: duration changes, so prevalence cannot stay the same while incidence is constant."
+      - "Wrong: incidence would fall only with prevention, such as stopping smoking; the regimen treats people who already have cancer."
+    explanation:
+      - "This is slide 41's question in Dr Eman Anwar's revision (slide 58), with a real drug. In the **bathtub** (slide 40), treatment does not touch the **tap** (incidence): the cancer has already started. It narrows the **death drain** without opening the **cure drain**, so patients stay in the tub longer. With **P = I × D**, a constant I and a longer D give a **higher prevalence**."
+      - "Rule: treatment that prolongs life without cure → incidence same, prevalence up. Prevention → incidence down (and prevalence down later). Faster cure or faster death → prevalence down."
+    objective: "A treatment that prolongs survival without cure leaves incidence unchanged and raises prevalence (longer duration, P = I × D)."
+    src: { page: 41, quote: "If a drug prevents mortality but does not affect cure, then which of the following will be true:\n  (a) Incidence will decrease\n  (b) Incidence will increase\n  (c) Prevalence will decrease\n  (d) Prevalence will increase" }
+    status: unverified
+    tags: [revision]
+  - id: res.L02.085
+    kind: mcq
+    topic: prevalence
+    stem: "The incidence of diabetes mellitus in a population has been stable for the last 30 years, while its prevalence increased progressively over the same period. Which of the following is the MOST likely explanation?"
+    options:
+      - Decreased hospitalization rate
+      - Increased diagnostic accuracy
+      - Increased survival of patients due to improved quality of care
+      - High mortality in diabetics
+      - Both decreased hospitalization and increased diagnostic accuracy
+    answer: 2
+    why:
+      - "Wrong: fewer hospital admissions do not change how many people have diabetes; hospital use is not part of P = I × D."
+      - "Wrong: better diagnosis would find more new cases and raise the incidence, but the incidence is stable."
+      - "Correct. With a stable incidence, P = I × D means a rising prevalence needs a longer duration: patients with diabetes live longer because care has improved (Dr Eman Anwar's revision, slide 68)."
+      - "Wrong: high mortality empties the pool faster, shortening the duration, so prevalence would fall, not rise."
+      - "Wrong: neither explains it; diagnostic accuracy would have moved the incidence too."
+    explanation:
+      - "Read it with **P = I × D** (slide 37). The incidence (inflow) is flat, so the only way the prevalence can climb for 30 years is a **longer duration**. Diabetes is incurable (slide 38), so a longer duration means people with it **die later**: better care increases survival."
+      - "This is the mirror image of slide 43, where a flat incidence and a **falling** prevalence meant a **shorter** duration (faster recovery)."
+    objective: "Stable incidence with a rising prevalence of an incurable disease means longer survival (longer duration), as with better diabetes care."
+    src: { page: 38, quote: "Notice the following: Low incidence diseases become important public health problems due to high prevalence. For example, if the incidence of a disease is low but the duration of disease (i.e. until recovery or death) is long (incurable disease and non fatal), the prevalence will be high relative to the incidence. For e.g diabetes" }
+    status: unverified
+    tags: [revision]

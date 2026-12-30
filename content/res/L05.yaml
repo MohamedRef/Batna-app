@@ -1224,3 +1224,41 @@ items:
     src: { page: 62, quote: "Cohort studies\n| Strengths | Weaknesses |\n|---|---|\n| Incidence rate and risks | Attrition |\n| Multiple outcomes | Large sample |\n| Dose response ratio | Not for rare diseases |\n| Temporal relationship | Long time |\n| Rare exposure | Expensive |\n| Minimal selection and information bias | Ethical problem |" }
     status: unverified
     tags: [revision]
+  - id: res.L05.082
+    kind: table
+    topic: retrospective
+    title: Prospective versus retrospective cohort, benefits and limitations
+    columns: [Feature, Prospective cohort, Retrospective cohort]
+    rows:
+      - [Direction, Present to future, Past to present]
+      - [Outcome already occurred at the start, "No", "Yes"]
+      - [Confounding, Controlled, Not controlled]
+      - [Attrition, "Yes", "No"]
+      - [Information, Complete, Incomplete]
+      - [Time, Consuming, Quick]
+      - [Budget, Expensive, Cheap]
+    blanks: [[0, 2], [2, 2], [3, 1], [4, 2], [6, 2]]
+    src: { page: 67, quote: "Prospective versus Retrospective Cohort Studies\n| | Exposure | Outcome |\n|---|---|---|\n| Prospective | Assessed at the beginning of the study (present) | Followed into the future for outcome |\n| Retrospective | Assessed at some point in the past | Outcome has already occurred |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.083
+    kind: mcq
+    topic: controls
+    stem: "A case-control study takes its cases from the only radiotherapy unit in a governorate, which treats cancer patients of every social class. The controls are patients in the wards of a free public hospital in the same city. What is the main problem with these controls?"
+    options:
+      - "Hospital controls are less willing to cooperate"
+      - "They cause overmatching on the exposure under study"
+      - "They do not represent the population the cases came from"
+      - "They add recall bias that the cases do not have"
+    answer: 2
+    why:
+      - "Slide 26 says the opposite: hospital controls are easily identified, available and more willing to cooperate."
+      - "Overmatching comes from controls who share the exposure by design, such as siblings or best friends (slide 26); nothing here ties the controls to the cases' exposure."
+      - "Correct. The cases come from every social class, but a free hospital serves mostly poorer patients, so the controls are not the people who would have been cases had they got the disease. Any exposure linked to social class (smoking, diet, occupation) then differs for that reason alone: selection bias."
+      - "Slide 26 lists hospital controls as giving complete and accurate information, which lowers recall bias; their weakness is that they are not typical of the population."
+    explanation:
+      - "The lecturer's example: before choosing controls, ask **where the cases came from**. Controls should come from the **same source population**, people who would have been counted as cases had they developed the disease (slide 19: like the cases in every respect except the disease). A single radiotherapy unit receives patients of all social levels, so free-hospital patients do not mirror that spectrum. Slide 26 puts it as the drawback of hospital controls: **not typical of the general population** and carrying more risk factors. Easy access is never enough to make a good control group."
+    objective: "Controls must come from the same source population as the cases; a convenient hospital group that differs in social class gives selection bias (slides 19, 26)."
+    src: { page: 26, quote: "Selection of controls: Sources\n| Source | Advantage | Disadvantage |\n|---|---|---|\n| Hospital based | Easily identified. Available for interview. More willing to cooperate. Tend to give complete and accurate information (↓recall bias). | Not typical of general population. Possess more risk factors for disease. Some diseases may share risk factors with disease under study (whom to exclude???) |\n| Population based (registry cases) | Most representative of the general population. Generally healthy. | Time, money, energy. Opportunity of exposure may not be same as that of cases (locⁿ, occu.) |\n| Neighbourhood controls/ Telephone exchange random dialing | Controls and cases similar in residence. Easier than sampling the population. | Non cooperation. Security issues. Not representative of general population. |\n| Best friend control/ Sibling control | Accessible, Cooperative. Similar to cases in most | Overmatching. |" }
+    status: unverified
+    tags: [lecturer]

@@ -1390,3 +1390,72 @@ items:
     update: { text: "Revision slide: Dr Heba's revision has an extra 'How to avoid bias' slide reading 'Specify your inclusion and exclusion criteria to ensure equal chance of exposure'; it is not in the lecture deck.", ref: "Revision Dr Heba slide 87" }
     status: unverified
     tags: [revision]
+  # ---------- 2026-12-30: information-bias application items (lecture slides 39, 41, 45; Dr Heba revision talk slide 84) ----------
+  - id: res.L12.093
+    kind: mcq
+    topic: information
+    stem: "A cohort study compares workers exposed to a solvent with unexposed workers. To save money, the exposed are checked for liver disease by ultrasound and liver enzymes every year, while the unexposed are only asked whether they have been told they have liver disease. More liver disease is found among the exposed. Which bias best explains part of this difference?"
+    options:
+      - "Ascertainment bias"
+      - "Detection bias"
+      - "Recall bias"
+      - "Attrition bias"
+    answer: 0
+    why:
+      - "Correct. **Ascertainment bias** occurs when data about the **outcome** are obtained by **different methods in the two comparison groups** (slide 45). Ultrasound and enzymes find silent disease that a question never finds, so the exposed group shows more disease partly because it was searched harder."
+      - "Detection bias is a **selection** bias in which the exposure affects **who is found as a case** and enters the study (slide 28). Here both groups are already in the cohort; what differs is the method used to measure their outcome, which is ascertainment bias."
+      - "Recall bias concerns **remembering past exposure** differently, typically cases versus controls in a case-control study (slide 42); here the exposure is known and the outcome is measured unequally."
+      - "Attrition bias arises when those **lost to follow-up** differ from those who stay (slide 38); no losses are described."
+    explanation:
+      - "Ascertainment bias is one of the five information biases (slide 40). In her revision talk Dr Heba warned against exactly this: examining one group with many tests and the other with a limited check, then comparing how often the disease is found as if the search were equal. The cure is the same case definition, the same tests on the same schedule in both groups (slide 51) and, where the design allows, a blinded assessor (slide 53)."
+    objective: "Measuring the outcome by different methods in the two compared groups (e.g. tests in one, questions in the other) is ascertainment bias, an information bias."
+    src: { page: 45, quote: "5. Ascertainment bias:\nIt occurs if data about the outcome of interest is obtained by using different methods in the two comparison groups." }
+    update: { text: "Revision talk: Dr Heba's revision (slide 84, at 95:00) stressed not to examine one group with many tests and the other with a limited examination to save cost, because a harder search for the outcome creates an apparent difference.", ref: "Revision Dr Heba slide 84 (Arabic notes p.280)" }
+    status: unverified
+    tags: [revision]
+  - id: res.L12.094
+    kind: mcq
+    topic: information
+    stem: "In a two-year study of blood pressure, the same sphygmomanometer is used throughout but is never checked or calibrated, and by the second year it reads about 8 mmHg too low. Which type of bias is this?"
+    options:
+      - "Instrumental bias"
+      - "Prevarication bias"
+      - "Interviewer bias"
+      - "Survival bias"
+    answer: 0
+    why:
+      - "Correct. **Instrumental bias** takes place when the **measuring instrument changes over time**, is **not tested for validity and reliability**, or is **poorly maintained** (slide 41). A device that drifts gives readings that are systematically off, not randomly scattered."
+      - "Prevarication bias is a **participant** deliberately exaggerating or minimizing answers to suit an interest (slide 44); a device has no motive."
+      - "Interviewer bias comes from the **person collecting the data** asking, recording or interpreting differently between groups (slide 43), not from the device."
+      - "Survival bias is a **selection** bias from studying only those who lived (slide 32); it concerns who is in the study, not how they are measured."
+    explanation:
+      - "Instrumental bias is the first of the five information biases (slide 40). The lecture's prevention list targets it directly: **use accurate and reliable instruments with proper maintenance**, validate questionnaires, give each variable an operational definition and train the data collectors (slide 52). If the drift hits one group more than the other (for example, a later-recruited group measured mostly in year 2), the misclassification becomes **differential** (slide 39)."
+    objective: "An instrument that changes over time, is not validated or is poorly maintained causes instrumental bias, prevented by calibrated, maintained, reliable instruments."
+    src: { page: 41, quote: "1. Instrumental bias\nSuch instrumental bias takes place when the measuring instrument (e.g., a measuring device, a survey, interviews/participant observation) that is used in a study changes over time, not tested for validity and reliability, poor maintainance..." }
+    status: unverified
+  - id: res.L12.095
+    kind: mcq
+    topic: information
+    stem: "In a case-control study, the same imperfect questionnaire wrongly classifies about 10% of smokers as non-smokers, both among the cases and among the controls. This misclassification is:"
+    options:
+      - "Non-differential"
+      - "Differential"
+      - "Selection bias"
+      - "Confounding"
+    answer: 0
+    why:
+      - "Correct. **Non-differential** misclassification is approximately **equal between the groups** (slide 39): the same 10% error in cases and in controls."
+      - "Differential misclassification means the **amount** of misclassification **differs between groups** (slide 39), e.g. cases reporting smoking more fully than controls (recall bias, slide 42)."
+      - "Selection bias concerns **who enters** the study (slide 28); here everyone is in, and the problem is how smoking is measured, an information bias."
+      - "Confounding is a **third variable** distorting the relation (slide 8), not an error in measuring the exposure."
+    explanation:
+      - "Information (measurement) bias comes from poor measurement or classification of the study variables, and slide 39 splits it into two types:"
+      - table:
+          columns: ["Type", "Misclassification", "Example"]
+          rows:
+            - ["**Non-differential**", "**About equal in the groups**", "One faulty questionnaire, same error rate in cases and controls"]
+            - ["Differential", "Differs between the groups", "Cases recall exposure better than controls (recall bias, slide 42)"]
+      - "Background, beyond the slide: non-differential misclassification of a two-level exposure usually pulls the estimate **towards no effect** (an OR closer to 1), while differential misclassification can push it either way."
+    objective: "Misclassification that is about equal in the compared groups is non-differential; misclassification that differs between them is differential."
+    src: { page: 39, quote: "II. Information bias\nOften referred to as measurement bias\nOccurs due to poor measurement (classification) of study variables (exposure)Distinguish two basic types of information bias\n1. Non-differential\nMisclassification between groups is approximately equal\n2. Differential\nAmount of misclassification differs between groups" }
+    status: unverified

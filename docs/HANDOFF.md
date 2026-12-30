@@ -1031,7 +1031,8 @@ Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
   goals and recap, and every non-rejected item's text (`item_text`: front,
   back, cloze answers without markup, stem, options, why, points, outline,
   table cells, guideline update). Folding as the calculator search, plus
-  dashes read as spaces («Child–Pugh» = «child pugh»). Every word must be in
+  Latin accents («sjogren» = «Sjögren», also in the lesson highlight
+  `search/mark.js`) and dashes read as spaces («Child–Pugh» = «child pugh»). Every word must be in
   one step (else anywhere in the lesson; it then opens at the step with the
   most). Page quotes are not searched.
 - App `search/`: the index is built off the UI thread at launch (`warm`,
@@ -1264,6 +1265,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
+- 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
 - 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).

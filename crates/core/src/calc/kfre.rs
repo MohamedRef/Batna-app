@@ -10,7 +10,7 @@
 //! 2-year risk of 10% or more to multidisciplinary care, 40% or more to
 //! access and transplant planning. It may not be valid in G1–G2.
 
-use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, choice, num, show};
+use super::{Area, CalcError, CalcSpec, Guide, Inputs, Outcome, Part, choice, num, show, shown};
 
 const SEX: &[(&str, &str)] = &[("male", "Male"), ("female", "Female")];
 
@@ -43,19 +43,22 @@ fn compute(i: &Inputs) -> Result<Outcome, CalcError> {
     let lp: f64 = parts.iter().map(|p| p.points).sum();
     let risk = |s: f64| 100.0 * (1.0 - s.powf(lp.exp()));
     let (two, five) = (risk(0.9832), risk(0.9365));
-    let (band, label, meaning) = if two >= 40.0 {
+    // Banded on the risks as shown (one decimal), so "3.0% at 5 years" never
+    // reads as below 3%.
+    let (two_shown, five_shown) = (shown(two, 1), shown(five, 1));
+    let (band, label, meaning) = if two_shown >= 40.0 {
         (
             "kfre.plan_krt",
             "2-year risk 40% or more",
             "Very high risk: plan dialysis access and transplant (KDIGO 2024, book p. 36).",
         )
-    } else if two >= 10.0 {
+    } else if two_shown >= 10.0 {
         (
             "kfre.mdt",
             "2-year risk 10% or more",
             "High risk: multidisciplinary CKD care (KDIGO 2024, book p. 36).",
         )
-    } else if five >= 3.0 {
+    } else if five_shown >= 3.0 {
         (
             "kfre.refer",
             "5-year risk 3% or more",
@@ -148,5 +151,34 @@ mod tests {
         assert!((o.score.unwrap() - 20.9).abs() < 0.1, "{:?}", o.score);
         assert_eq!(o.band, "kfre.refer");
         assert!(o.notes[0].contains("2-year risk 5.9%"));
+    }
+
+    /// The band follows the risk as shown: "3.0% at 5 years" is never read
+    /// as below 3%, and a 2-year "10.0%" is never below 10%.
+    #[test]
+    fn the_band_agrees_with_the_risks_on_screen() {
+        for egfr in [20.0, 45.0, 55.0] {
+            for k in 1..4000 {
+                let i = Inputs::new()
+                    .num("age_years", 70.0)
+                    .choice("sex", "female")
+                    .num("egfr", egfr)
+                    .num("acr_mg_g", f64::from(k) * 0.5);
+                let o = compute(&i).unwrap();
+                let five: f64 = o.display.trim_end_matches("% at 5 years").parse().unwrap();
+                let two: f64 =
+                    o.notes[0].trim_start_matches("2-year risk ").split('%').next().unwrap().parse().unwrap();
+                let want = if two >= 40.0 {
+                    "kfre.plan_krt"
+                } else if two >= 10.0 {
+                    "kfre.mdt"
+                } else if five >= 3.0 {
+                    "kfre.refer"
+                } else {
+                    "kfre.low"
+                };
+                assert_eq!(o.band, want, "{} / {}", o.display, o.notes[0]);
+            }
+        }
     }
 }

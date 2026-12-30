@@ -1,7 +1,8 @@
 // Marks the searched words in a lesson step (#1350) with the CSS Custom
 // Highlight API: ranges over the step's text, no change to its DOM, so the
 // page's own rendering never sees it. Folding matches the search's:
-// case, hamza forms, ة/ه, ى/ي, ؤ/و, tashkeel, Arabic digits and dashes.
+// case, Latin accents, hamza forms, ة/ه, ى/ي, ؤ/و, tashkeel, Arabic digits
+// and dashes.
 window.__batnaFind = window.__batnaFind || function (words, n) {
   const fold = (c) => {
     if (/[ً-ٰٟـ]/.test(c)) return "";
@@ -12,6 +13,11 @@ window.__batnaFind = window.__batnaFind || function (words, n) {
     if ("-‐‑‒–—−/".includes(c)) return " ";
     const d = "٠١٢٣٤٥٦٧٨٩".indexOf(c);
     if (d >= 0) return String(d);
+    // Latin accents: Sjögren is marked for "sjogren" (ø has no decomposition).
+    if (/[\u0300-\u036f]/.test(c)) return "";
+    if (c === "ø" || c === "Ø") return "o";
+    const base = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (base.length === 1 && /[a-z]/i.test(base)) return base.toLowerCase();
     return c.toLowerCase();
   };
   let tries = 0;

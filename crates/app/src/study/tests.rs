@@ -79,3 +79,52 @@ fn summary_and_progress_speak_to_screen_readers() {
     let source = include_str!("mod.rs");
     assert!(source.contains("aria_valuetext: \"{pos + 1} {tx::OF} {len}\""));
 }
+
+/// Today's due list names every `same_as` member (one per lecture), but a
+/// session plays the group once.
+#[test]
+fn explicit_items_play_one_member_of_each_same_as_group() {
+    let Some((twin, key)) = items()
+        .values()
+        .filter(|(_, i)| PLAYABLE.contains(&i.body.kind()))
+        .find_map(|(_, i)| i.same_as.clone().map(|k| (i.id.clone(), k)))
+    else {
+        return; // no linked items embedded
+    };
+    let store = StudyStoreHandle(std::rc::Rc::new(std::cell::RefCell::new(backend::MemoryStore::default())));
+    let plan = plan_items(&store, &[twin.clone(), key.clone()]);
+    let got: Vec<&str> = plan.iter().map(|p| p.item_id.as_str()).collect();
+    assert_eq!(got, [twin.as_str()], "the key is the same review");
+    let plan = plan_items(&store, &[key.clone(), twin]);
+    assert_eq!(plan.len(), 1);
+    assert_eq!(plan[0].item_id, key);
+}
+
+/// A catch-up share is cut from the reviews a session can play: other
+/// lectures, other topics, hidden items and a second twin don't use it up.
+#[test]
+fn playable_due_keeps_what_the_session_can_show_once() {
+    let yaml = r#"
+schema: batna.content/v1
+lecture: hb.L01
+title: T
+author: A
+book: { chapter: 1, pages: [1, 2] }
+items:
+  - { id: hb.L01.001, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified }
+  - { id: hb.L01.002, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified, same_as: hb.L01.001 }
+  - { id: hb.L01.003, kind: card, topic: b, front: F, back: B, src: { page: 1 }, status: unverified }
+  - { id: hb.L01.004, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified }
+"#;
+    let lec: Lecture = serde_yaml_ng::from_str(yaml).unwrap();
+    let ids = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    let due = ids(&["hb.L09.001", "hb.L01.002", "hb.L01.001", "hb.L01.003", "hb.L01.004"]);
+    let none = HashSet::new();
+    assert_eq!(
+        planning::playable_due(&[&lec], &none, &none, due.clone()),
+        ids(&["hb.L01.002", "hb.L01.003", "hb.L01.004"])
+    );
+    let topic_a: HashSet<String> = ["hb.L01/a".to_string()].into();
+    let hidden: HashSet<String> = ["hb.L01.004".to_string()].into();
+    assert_eq!(planning::playable_due(&[&lec], &topic_a, &hidden, due), ids(&["hb.L01.002"]));
+}

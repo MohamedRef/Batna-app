@@ -563,7 +563,10 @@ Add a bullet here when a PR adds something a later agent must know.
   time not yet written when the study day rolls over at 4 am is written to
   its own day's record first, 2026-12-24);
   answers come from the review log (`history()`, a reset's older answers
-  too). Tiles open what they show (today → Today, goal days → the plan,
+  too; the lesson timer counts the same answers, 2026-12-30). One answer
+  counts at most 20 minutes (`time_stats::answer_ms`: a card left open over
+  lunch is not an hour), and minutes are whole minutes on the timer and the
+  dashboard alike (study-libs #79). Tiles open what they show (today → Today, goal days → the plan,
   streak → the calendar, total → the day chart), a bar or calendar cell
   opens that day's panel, courses open to lectures. Goal streak: one rest
   day a week keeps it, today never breaks it, a broken streak is never
@@ -718,7 +721,10 @@ Add a bullet here when a PR adds something a later agent must know.
   when a paper is left (paused) or running with an answer, a draft or a move;
   the Bank shows «عندك أسئلة لسه شغّالة» with keep (resumes a left paper) or
   start (a timed paper is handed in as it stands, a tutor set ends). An
-  untouched paper is replaced without asking. Study's own «study these»
+  untouched paper is replaced without asking. Once the paper on hand ends some
+  other way (submitted, a tutor set left) the card goes (`waiting::settle`),
+  and a left timed paper never answered is dropped, not saved as a 0 / N
+  paper in the history (2026-12-30). Study's own «study these»
   already asked (`PENDING`, #319).
 
 - **`same_as` twins are one review** (2026-12-24). `Scheduler::twins`
@@ -729,7 +735,10 @@ Add a bullet here when a PR adds something a later agent must know.
   session (`session::compose`), a bank paper and a mock (`exam::once_per_group`)
   play one member; Today, the forecast and the new-item cap count the group
   once; the bank keeps one last result per group (under the key). The FSRS
-  refit trains on the group as one item.
+  refit trains on the group as one item. The group shares one weak mark
+  (`weak::weak_ids` keys the log by group), a session started on explicit
+  ids plays one member (`study::planning::plan_items`), and a catch-up share
+  is cut only from the due items the session can play (`playable_due`).
 
 - **New items come from the courses he takes now** (#1380): a mixed
   session (Today's start, Study's setup, Today's «جديد متاح» tile) takes new
@@ -768,7 +777,13 @@ Add a bullet here when a PR adds something a later agent must know.
   with one session (`batna_core::final_review`): per course, nearest exam
   first, its mistakes log, its weak items (last answer a miss) and the seen
   items of its weakest topics, then its `high-yield` items (seen first),
-  40 items at most. The days alternate mock and final review as before.
+  40 items at most. Courses sharing an exam day go together, source by
+  source, so one course's long high-yield list never crowds out another's
+  mistakes; a `same_as` pair is one item; items answered today wait for
+  tomorrow, so a second tap brings the next 40 and an empty card says the
+  day's review is done. Today's mixed session starts no new items in a
+  course in final review (`study::new_in_outside`). The days alternate
+  mock and final review as before.
 - **Weakest topics on Today** (2026-12-26): a card with the three weakest
   topics (`stats::weakest_topics`), each row opening a session on that topic
   (`stats::TopicButton`); hidden until there are enough answers.
@@ -910,7 +925,8 @@ as `pagesheet::Scope::book()` / `Scope::of_book()`.
   app's export and `batna-tools anki --own <backup>`; the first import after
   2026-11-11 asks Anki to update the note types (docs/ANKI.md).
 - **Weak-fact marks** (`crate::weak`): computed from the review log (last
-  answer Again = weak; a right answer clears), nothing new to sync. A lesson
+  answer Again = weak; a right answer clears; `same_as` twins share it),
+  nothing new to sync. A lesson
   step whose page (in its own book) holds a weak item shows «راجعها تاني»;
   the page sheet lists the weak cards with «ذاكر … دلوقتي» and counts weak
   questions. Synced setting `weak_marks` (default on), Settings › Study.
@@ -1261,11 +1277,18 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
-- 2026-12-30. Restore on Android: the file picker (`Documents.kt`) copies a backup up to 1 GB, not 50 MB, so a big backup picked on the phone reaches the restore check (`import::plan_file`, which still refuses any non-backup past 50 MB) instead of failing at the copy.
+- 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
+- 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.
+- 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
+- 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
+- 2026-12-30. Research course pre-exam polish (exam 2027-01-04): 11 review lanes re-checked res.L01–L20 items and lessons against the slides, lecture notes and the four revision PDFs; 85 new items (mostly `revision`), slide-reference and explanation fixes, ~40 lesson checks that copied bank stems rewritten, long keys evened out; book-refs re-verified (verdict rows outside git). Open for Mohamed: res.L06.091 and res.L03.118 keys (no key on the revision slides; kept).
 - 2026-12-30. Sync: a remote op that can never merge here (bad or newer row) is set aside in `meta` and reported instead of stopping its page, so one bad op no longer stalls sync for good (`docs/CLOUD.md` § sync paragraph).
+- 2026-12-30. Clinical content round (Mohamed «اصلاحات وتحسينات»): 13 lanes reviewed every hb, neph, endo, rheum, geri, dm, git and hem lecture against the book (#1593 #1595–#1602 #1604 #1606–#1608). About 240 `update:` notes added or moved to current guidelines (ADA 2026, Baveno VII, GOLD 2025, EULAR 2023, AHA/ASA 2026 stroke, Rome V, WHO 2024 HBV and others), with the book's answer kept as the key; key-by-length cues cut in MCQs, case steps, lesson checks and mini-cases (lesson checks 12.8% → 7.4%, mini-cases 9.8% → 6.9%); fuller wrong-option whys in neph cases; one wrong distractor fact (neph.L11.048, postpartum HELLP) and one wrong arithmetic why (rheum SSc score) fixed. Lane reports: medstudy/critique/round-2026-12-30/ (outside git).
 - 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
+- 2026-12-30. Restore on Android: the file picker (`Documents.kt`) copies a backup up to 1 GB, not 50 MB, so a big backup picked on the phone reaches the restore check (`import::plan_file`, which still refuses any non-backup past 50 MB) instead of failing at the copy.
 - 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.
+- 2026-12-30. Batna Cloud hardening (docs/CLOUD.md §4.1, §6): a password change signs out the other password sessions; refresh and password sign-in no longer need `GOOGLE_CLIENT_IDS`; made-up account ids and usernames store nothing; idle pings write "last seen" at most every 5 minutes; the hub refuses a payload that isn't the op's own stamped row.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

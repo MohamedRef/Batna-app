@@ -207,18 +207,20 @@ lessons:
         quote: "Types of intervention studies:\n  Randomized interventional studies\n  Non randomized interventional studies (Quasi experimental trials)\nRandomization is a key feature"
         prompt: "المحاضرة بتقول ==Randomization is a key feature==. ليه القرعة مهمة أوي كده؟"
         answer: |
-          لأن القرعة بتوزّع كل حاجة **بالتساوي** بين المجموعتين: السن، الشدة، التدخين، وحتى الحاجات اللي إنت متعرفهاش ومش بتقيسها.
+          لأن القرعة بتوزّع كل حاجة بين المجموعتين ==بالتساوي في المتوسط==: السن، الشدة، التدخين، وحتى الحاجات اللي إنت متعرفهاش ومش بتقيسها.
+
+          الدكتورة نبّهت في الشرح: «في المتوسط» مش «بالظبط». في تجربة صغيرة (10 في كل مجموعة مثلًا) ممكن بالصدفة تلاقي مدخنين أكتر في مجموعة؛ ده مش معناه إن الـ randomization باظت، وكل ما العدد يكبر الفرق ده بيصغر.
 
           فلو لقيت فرق في الـ outcome، يبقى غالبًا من الـ intervention نفسه، مش من إن الدكتور ادّى الدوا الجديد للعيانين الأحسن. (الـ randomization بتمنع **confounding bias**، وهنرجعلها في درس الـ blinding.)
       - kind: try
-        items: [res.L06.001, res.L06.012, res.L06.013]
+        items: [res.L06.001, res.L06.012, res.L06.013, res.L06.095]
     recap:
       - "Experimental = الباحث هو اللي **assigned** الـ exposure. لو بالقرعة: RCT. من غير قرعة: quasi-experimental."
       - "الهرم مترتّب على التحكم في الـ bias وإثبات السببية؛ الـ RCT أعلى primary design."
       - "أول RCT: Bradford Hill، BMJ 1948، streptomycin للـ tuberculosis (TB)."
       - "الـ control: placebo، no treatment، أو usual care (active control)."
       - "في الـ RCT بنتحكم في الـ exposure: Type, Amount, Duration."
-    practice: [res.L06.001, res.L06.002, res.L06.003, res.L06.004, res.L06.005, res.L06.006, res.L06.007, res.L06.008, res.L06.009, res.L06.010, res.L06.011, res.L06.012, res.L06.013, res.L06.014, res.L06.090]
+    practice: [res.L06.001, res.L06.002, res.L06.003, res.L06.004, res.L06.005, res.L06.006, res.L06.007, res.L06.008, res.L06.009, res.L06.010, res.L06.011, res.L06.012, res.L06.013, res.L06.014, res.L06.090, res.L06.094, res.L06.095]
   # ------------------------------------------------------------------
   - id: res.L06.lesson2
     title: "علاج ولا وقاية؟ أحسن ولا مش أوحش؟"
@@ -368,6 +370,8 @@ lessons:
           - ==Superiority==: الجديد **أحسن** من القديم.
           - ==Equivalence==: الجديد **زي** القديم (لا أحسن ولا أوحش).
           - ==Non-inferiority==: الجديد **مش أوحش** من القديم.
+
+          فخ نبّهت عليه الدكتورة في الشرح: superiority trial طلع **no significant difference**؟ ده **مش إثبات إن الاتنين equivalent**. يمكن العينة كانت صغيرة أو القياس مش دقيق كفاية. علشان تقول «زي بعض» أو «مش أوحش» لازم تعمل trial من النوع ده، بـ **margin** متحدد ومتبرَّر **قبل** التحليل.
       - kind: figure
         page: 18
         quote: "Types of RCTs according to what do we want to test?\n  Superiority trials\n  Equivalence trials\n  Non inferiority trials"
@@ -430,13 +434,13 @@ lessons:
             answer: 2
             why: "مينفعش تسيب pneumonia من غير antibiotic. المقارنة بالعلاج المعتاد، يعني active control."
       - kind: try
-        items: [res.L06.021, res.L06.024, res.L06.027]
+        items: [res.L06.021, res.L06.024, res.L06.027, res.L06.092]
     recap:
       - "Therapeutic = بنعالج (دوا، عملية). Preventive = بنمنع (vaccine، chemoprophylaxis، exercise)."
       - "Efficacy: في اللي **خدوه**، explanatory، ظروف research. Effectiveness: في اللي **اتعرض عليهم**، pragmatic، ظروف usual."
       - "Superiority = أحسن. Equivalence = زيّه. Non-inferiority = مش أوحش."
       - "ليه non-inferiority؟ side effects أقل، أسهل، أرخص، quality of life أعلى، interactions أقل، اختيارات أكتر."
-    practice: [res.L06.015, res.L06.016, res.L06.017, res.L06.018, res.L06.019, res.L06.020, res.L06.021, res.L06.022, res.L06.023, res.L06.024, res.L06.025, res.L06.026, res.L06.027, res.L06.083, res.L06.084, res.L06.085]
+    practice: [res.L06.015, res.L06.016, res.L06.017, res.L06.018, res.L06.019, res.L06.020, res.L06.021, res.L06.022, res.L06.023, res.L06.024, res.L06.025, res.L06.026, res.L06.027, res.L06.083, res.L06.084, res.L06.085, res.L06.092]
   # ------------------------------------------------------------------
   - id: res.L06.lesson3
     title: "اتوزّعوا إزاي؟ من parallel لـ cluster"
@@ -623,6 +627,8 @@ lessons:
           - ==Cluster==: بنقرع **مجموعات موجودة أصلًا**: قرى، مدارس. مثلًا 40 قرية في سوهاج، 20 ياخدوا برنامج مياه نضيفة و20 لأ.
 
           ليه cluster؟ لأن فيه interventions مينفعش تدّيها لفرد: مينفعش تعمل حملة توعية لنص التلاميذ في نفس الفصل، الكلام هيتنقل في الفسحة.
+
+          والدكتورة زوّدت شرطين في الشرح: في الـ split-body ==العلاج على ناحية مايأثرش على الناحية التانية==؛ لو الكريم بيتمتص ويشتغل على الجسم كله، الناحيتين خدوه والمقارنة باظت. وفي الـ cluster **وحدة التوزيع هي المجموعة** مش الفرد، وأهل القرية الواحدة شبه بعض، فلازم الـ sample size والتحليل ياخدوا ده في الحسبان.
       - kind: match
         page: 32
         quote: "Split-body: separate parts of the body of each participant (e.g., the left and right sides of the face) are randomized to receive (or not receive) an intervention\nCluster: pre-existing groups of participants (e.g., villages, schools) are randomly selected to receive (or not receive) an intervention"
@@ -649,7 +655,7 @@ lessons:
       - "شروط الـ crossover: مرض chronic stable، washout = 5 half-lives، مش للـ vaccines، ينفع في phase I."
       - "Factorial: intervention اتنين في تجربة واحدة (aspirin + beta-carotene)؛ بيزوّد الـ efficiency."
       - "Split-body: أجزاء من نفس الجسم. Cluster: قرى أو مدارس."
-    practice: [res.L06.028, res.L06.029, res.L06.030, res.L06.031, res.L06.032, res.L06.033, res.L06.034, res.L06.035, res.L06.036, res.L06.037, res.L06.038, res.L06.039, res.L06.040, res.L06.041, res.L06.042, res.L06.043, res.L06.044, res.L06.045, res.L06.046, res.L06.047, res.L06.048, res.L06.082]
+    practice: [res.L06.028, res.L06.029, res.L06.030, res.L06.031, res.L06.032, res.L06.033, res.L06.034, res.L06.035, res.L06.036, res.L06.037, res.L06.038, res.L06.039, res.L06.040, res.L06.041, res.L06.042, res.L06.043, res.L06.044, res.L06.045, res.L06.046, res.L06.047, res.L06.048, res.L06.082, res.L06.093]
   # ------------------------------------------------------------------
   - id: res.L06.lesson4
     title: "من المعمل للصيدلية: الـ phases"
@@ -919,15 +925,15 @@ lessons:
         text: |
           ==Open label== = **no attempt at blinding**: الكل عارف كل حاجة. زي فرح في حارة مصرية: مفيش سر، والعروسة لسه في الكوافير والجيران عارفين الشبكة بكام. 😄
 
-          ده مقبول في phase I، بس في phase III لازم **double blind**.
+          ده مقبول في phase I، والمحاضرة بتوصف phase III إنه **double blind**. بس لو الـ intervention نفسه مايتخبّاش (عملية، رياضة)، التجربة بتبقى open للعيان وبنعمّي اللي بيقيس الـ outcome.
       - kind: try
-        items: [res.L06.062, res.L06.065, res.L06.063]
+        items: [res.L06.062, res.L06.065, res.L06.063, res.L06.096]
     recap:
       - "الـ blinding بيحافظ على مكاسب الـ randomization: بيمنع biased assessment of outcomes (measurement bias)."
       - "Randomization ← confounding bias. Concealment ← selection bias. Blinding ← measurement bias."
       - "المستويات: patients، caregivers، outcome collectors، data analyst. وبيتغلب على ascertainment bias."
       - "Single: subject. Double: + observer. Triple: + data analyst. Open label: مفيش blinding."
-    practice: [res.L06.061, res.L06.062, res.L06.063, res.L06.064, res.L06.065, res.L06.066, res.L06.067, res.L06.086, res.L06.087, res.L06.089]
+    practice: [res.L06.061, res.L06.062, res.L06.063, res.L06.064, res.L06.065, res.L06.066, res.L06.067, res.L06.086, res.L06.087, res.L06.089, res.L06.091, res.L06.096]
   # ------------------------------------------------------------------
   - id: res.L06.lesson6
     title: "خطوات الـ RCT: من الفكرة للتحليل"

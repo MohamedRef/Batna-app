@@ -40,6 +40,10 @@ pub fn migrate(db: &impl Sql) -> Result<(), SqlError> {
     )
 }
 
+/// How stale `last_seen_ms` may get before a message that moved no ops
+/// writes it again.
+pub const TOUCH_EVERY_MS: u64 = 5 * 60 * 1000;
+
 #[derive(Debug, PartialEq, Eq, thiserror::Error)]
 pub enum RefreshError {
     #[error("unknown device or token")]
@@ -223,6 +227,21 @@ impl<'a, S: Sql> Devices<'a, S> {
         Ok(())
     }
 
+    /// Signs out every device that signed in with the username and password,
+    /// except `keep`: after the password changes or goes, a session opened
+    /// with the old one opens nothing. Google sign-ins stay. Returns the
+    /// devices signed out.
+    // adapted from steps-app main: crates/server/src/devices.rs (#540)
+    pub fn revoke_password_sessions(&self, keep: &str, now_ms: u64) -> Result<Vec<String>, SqlError> {
+        let rows = self.db.exec(
+            "UPDATE devices SET revoked_ms = ?, refresh_hash = NULL, prev_hash = NULL, retired_hash = NULL
+             WHERE by_password = 1 AND revoked_ms IS NULL AND device_id != ?
+             RETURNING device_id",
+            &[now_ms.into(), keep.into()],
+        )?;
+        Ok(rows.into_iter().filter_map(|r| r.into_iter().next()).filter_map(Value::into_string).collect())
+    }
+
     /// Whether the device signed in with the username and password.
     pub fn by_password(&self, device: &str) -> Result<bool, SqlError> {
         let rows = self.db.exec("SELECT by_password FROM devices WHERE device_id = ?", &[device.into()])?;
@@ -246,7 +265,13 @@ impl<'a, S: Sql> Devices<'a, S> {
                 &[now_ms.into(), now_ms.into(), id],
             )?;
         } else {
-            self.db.exec("UPDATE devices SET last_seen_ms = ? WHERE device_id = ?", &[now_ms.into(), id])?;
+            // An idle socket's pings come every 30 to 90 seconds; writing each
+            // would spend the free plan's daily row writes on a time nothing
+            // shows to the minute.
+            self.db.exec(
+                "UPDATE devices SET last_seen_ms = ? WHERE device_id = ? AND last_seen_ms + ? <= ?",
+                &[now_ms.into(), id, TOUCH_EVERY_MS.into(), now_ms.into()],
+            )?;
         }
         Ok(())
     }
@@ -364,5 +389,43 @@ mod tests {
         let name = |dev: &str| list.iter().find(|s| s.device_id == dev).unwrap().name.clone();
         assert_eq!(name("x"), "Tab");
         assert_eq!(name("y"), "y");
+    }
+
+    #[test]
+    fn a_password_change_signs_out_the_other_password_sessions() {
+        let db = MemSql::new();
+        let d = Devices::new(&db).unwrap();
+        for (dev, by_password) in [("phone", false), ("pc", true), ("laptop", true), ("tab", false)] {
+            d.register(&info(dev, dev, Platform::Other), "me@example.com", dev, NOW).unwrap();
+            d.set_by_password(dev, by_password).unwrap();
+        }
+        assert_eq!(d.revoke_password_sessions("laptop", NOW + 1).unwrap(), ["pc"]);
+        assert!(!d.is_active("pc").unwrap());
+        assert_eq!(d.refresh("pc", "pc", "pc2", NOW + 2), Err(RefreshError::Revoked));
+        for dev in ["phone", "laptop", "tab"] {
+            assert!(d.is_active(dev).unwrap(), "{dev} stays");
+        }
+        assert_eq!(d.revoke_password_sessions("phone", NOW + 3).unwrap(), ["laptop"]);
+        assert!(d.revoke_password_sessions("phone", NOW + 4).unwrap().is_empty());
+    }
+
+    fn last_seen(d: &Devices<'_, MemSql>, dev: &str) -> (u64, Option<u64>) {
+        let s = d.list(dev).unwrap().into_iter().find(|s| s.device_id == dev).unwrap();
+        (s.last_seen_ms, s.last_sync_ms)
+    }
+
+    #[test]
+    fn idle_pings_write_last_seen_only_now_and_then() {
+        let db = MemSql::new();
+        let d = Devices::new(&db).unwrap();
+        d.register(&info("web", "Web", Platform::Web), "me@example.com", "h", NOW).unwrap();
+        // A ping every 30 s writes nothing until last_seen is a while old.
+        d.touch("web", NOW + 30_000, false).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW, None));
+        d.touch("web", NOW + TOUCH_EVERY_MS, false).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW + TOUCH_EVERY_MS, None));
+        // A sync is always noted.
+        d.touch("web", NOW + TOUCH_EVERY_MS + 1, true).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW + TOUCH_EVERY_MS + 1, Some(NOW + TOUCH_EVERY_MS + 1)));
     }
 }

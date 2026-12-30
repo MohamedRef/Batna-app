@@ -23,11 +23,39 @@ pub fn unknown_inputs<'a>(spec: &CalcSpec, inputs: &'a Inputs) -> Vec<&'a str> {
 /// ("Child-Pugh C", "class c", "met"). The validator keeps the stricter
 /// [`expect_matches`], since content should show the number.
 pub fn answer_matches(outcome: &Outcome, typed: &str) -> bool {
+    let typed = &plain_digits(typed);
     if expect_matches(outcome, typed) {
         return true;
     }
     let named = named_bands(typed, outcome.band);
     !named.is_empty() && named.iter().all(|b| *b == outcome.band)
+}
+
+/// A typed answer's numbers as ASCII: Arabic-Indic (and Persian) digits as
+/// 0-9, the Arabic decimal sign `٫` as `.`, and a decimal comma between
+/// digits (`1,8`) as `.`. A comma before exactly three digits (`1,000`) is
+/// read as a thousands separator and kept.
+pub(super) fn plain_digits(text: &str) -> String {
+    let chars: Vec<char> = text
+        .chars()
+        .map(|c| match c {
+            '٠'..='٩' => char::from(b'0' + (c as u32 - '٠' as u32) as u8),
+            '۰'..='۹' => char::from(b'0' + (c as u32 - '۰' as u32) as u8),
+            '٫' => '.',
+            '٬' => ',',
+            c => c,
+        })
+        .collect();
+    let mut out = String::with_capacity(text.len());
+    for (k, &c) in chars.iter().enumerate() {
+        let decimal_comma = c == ','
+            && k > 0
+            && chars[k - 1].is_ascii_digit()
+            && chars.get(k + 1).is_some_and(char::is_ascii_digit)
+            && chars[k + 1..].iter().take_while(|c| c.is_ascii_digit()).count() != 3;
+        out.push(if decimal_comma { '.' } else { c });
+    }
+    out
 }
 
 /// Whether a content item's `expect` agrees with the computed outcome. It

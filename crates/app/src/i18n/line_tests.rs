@@ -120,7 +120,7 @@ fn table_order_and_sort_feedback() {
     assert_eq!(learn::score_line(1, 5), "عادي جدًا من أول مرة، ده درس جديد. الكروت هتثبّته.");
     assert_eq!(
         learn::no_match("ascites"),
-        "مفيش درس فيه «ascites». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي."
+        "مفيش درس فيه «\u{2068}ascites\u{2069}». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي."
     );
     assert_eq!(learn::lessons_n(1), "درس واحد");
     assert_eq!(learn::lessons_n(2), "درسين");

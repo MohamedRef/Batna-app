@@ -956,5 +956,6 @@ mod list_tests {
         assert_eq!(tx::lessons_n(2), "درسين");
         assert_eq!(tx::lessons_n(7), "7 دروس");
         assert_eq!(tx::lessons_n(12), "12 درس");
+        assert_eq!(tx::lessons_n(103), "103 دروس");
     }
 }

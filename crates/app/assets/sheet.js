@@ -8,6 +8,8 @@
 //   body   : scrolled to the top, pulling down drags the sheet too.
 //   Esc    : closes the sheet before anything under it.
 //   outside: a tap outside the sheet closes it (and does nothing else).
+//   focus  : an opened sheet takes the focus; closed, it (or a modal
+//            dialog) gives it back to the control that opened it.
 //   tablet / Mac (from 600dp wide and 480dp tall): the sheet is a floating
 //            card (.float) placed by the chip that opened it; dragging its
 //            heading row moves it, its edges and corners size it (the size
@@ -418,7 +420,40 @@ if (!window.__batnaSheetInit) {
 
   // ---- a sheet opens ----
   // One sheet at a time; it opens at the size last left, over the page.
+  // Focus: an opened info sheet takes the focus (so a keyboard or screen
+  // reader lands in it). When the last info sheet or modal dialog (the
+  // note sheet, the update sheet …) closes and the focus fell to the page,
+  // it goes back to the control that opened it. The opener is the last
+  // control focused or tapped outside them (WebKit doesn't focus a tapped
+  // button).
+  const LAYER = ".bsheet, [role=dialog][aria-modal=true]";
+  let opener = null;
+  const noteOpener = (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t || t.closest(LAYER)) return;
+    opener = e.type === "focusin" ? t : t.closest("button, a[href], [role=button], [tabindex], input, select, textarea") || opener;
+  };
+  window.addEventListener("focusin", noteOpener, true);
+  window.addEventListener("pointerdown", noteOpener, true);
+  const takeFocus = (el) => {
+    if (!el.contains(document.activeElement)) el.focus({ preventScroll: true });
+  };
+  // Only right after a layer closed, never on another page change.
+  let layerOpen = false;
+  const giveFocusBack = () => {
+    if (document.querySelector(LAYER)) {
+      layerOpen = true;
+      return;
+    }
+    if (!layerOpen) return;
+    layerOpen = false;
+    const a = document.activeElement;
+    const el = opener;
+    if (a && a !== document.body && a !== document.documentElement) return;
+    if (el?.isConnected && el.getClientRects().length && !el.disabled) el.focus({ preventScroll: true });
+  };
   const opened = (el) => {
+    takeFocus(el);
     for (const other of sheets()) {
       if (other !== el) other.querySelector("[data-sheet-close]")?.click();
     }
@@ -442,6 +477,7 @@ if (!window.__batnaSheetInit) {
       if (r.removedNodes.length) changed = true;
     }
     if (changed) room();
+    giveFocusBack();
   }).observe(document.body, { childList: true, subtree: true });
   // Content inside changes height (another page opened in the same sheet).
   if (window.ResizeObserver) {

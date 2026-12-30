@@ -721,7 +721,10 @@ Add a bullet here when a PR adds something a later agent must know.
   when a paper is left (paused) or running with an answer, a draft or a move;
   the Bank shows «عندك أسئلة لسه شغّالة» with keep (resumes a left paper) or
   start (a timed paper is handed in as it stands, a tutor set ends). An
-  untouched paper is replaced without asking. Study's own «study these»
+  untouched paper is replaced without asking. Once the paper on hand ends some
+  other way (submitted, a tutor set left) the card goes (`waiting::settle`),
+  and a left timed paper never answered is dropped, not saved as a 0 / N
+  paper in the history (2026-12-30). Study's own «study these»
   already asked (`PENDING`, #319).
 
 - **`same_as` twins are one review** (2026-12-24). `Scheduler::twins`
@@ -1274,6 +1277,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
 - 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.
 - 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
 - 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.

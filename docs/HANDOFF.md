@@ -732,7 +732,10 @@ Add a bullet here when a PR adds something a later agent must know.
   session (`session::compose`), a bank paper and a mock (`exam::once_per_group`)
   play one member; Today, the forecast and the new-item cap count the group
   once; the bank keeps one last result per group (under the key). The FSRS
-  refit trains on the group as one item.
+  refit trains on the group as one item. The group shares one weak mark
+  (`weak::weak_ids` keys the log by group), a session started on explicit
+  ids plays one member (`study::planning::plan_items`), and a catch-up share
+  is cut only from the due items the session can play (`playable_due`).
 
 - **New items come from the courses he takes now** (#1380): a mixed
   session (Today's start, Study's setup, Today's «جديد متاح» tile) takes new
@@ -919,7 +922,8 @@ as `pagesheet::Scope::book()` / `Scope::of_book()`.
   app's export and `batna-tools anki --own <backup>`; the first import after
   2026-11-11 asks Anki to update the note types (docs/ANKI.md).
 - **Weak-fact marks** (`crate::weak`): computed from the review log (last
-  answer Again = weak; a right answer clears), nothing new to sync. A lesson
+  answer Again = weak; a right answer clears; `same_as` twins share it),
+  nothing new to sync. A lesson
   step whose page (in its own book) holds a weak item shows «راجعها تاني»;
   the page sheet lists the weak cards with «ذاكر … دلوقتي» and counts weak
   questions. Synced setting `weak_marks` (default on), Settings › Study.
@@ -1270,6 +1274,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.
 - 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
 - 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
 - 2026-12-30. Research course pre-exam polish (exam 2027-01-04): 11 review lanes re-checked res.L01–L20 items and lessons against the slides, lecture notes and the four revision PDFs; 85 new items (mostly `revision`), slide-reference and explanation fixes, ~40 lesson checks that copied bank stems rewritten, long keys evened out; book-refs re-verified (verdict rows outside git). Open for Mohamed: res.L06.091 and res.L03.118 keys (no key on the revision slides; kept).

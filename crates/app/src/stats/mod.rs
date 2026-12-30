@@ -9,14 +9,14 @@ mod period;
 pub mod time;
 
 use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use batna_core::content::{Lecture, Status};
 use batna_core::review::{ReviewEvent, StudyStore};
 use batna_core::stats::{self, Clock, Counts, LectureStats, Ratio, WeakTopic};
 use dioxus::prelude::*;
 
-use crate::content::{Library, lecture_no};
+use crate::content::{Derived, Library, lecture_no};
 use crate::i18n::stats as tx;
 use crate::look::{Css, css};
 use crate::plan::Planner;
@@ -118,20 +118,9 @@ impl PartialEq for StudyData {
 /// load [`StudyData`] on every render, and copying all the content each time
 /// cost more than the stats themselves (`stats::perf`).
 pub fn book_lectures() -> Arc<[Lecture]> {
-    static BOOK: Mutex<Option<(usize, Arc<[Lecture]>)>> = Mutex::new(None);
-    let lib = Library::get();
-    // Each library is leaked and never freed, so its address names it.
-    let key = std::ptr::from_ref(lib) as usize;
-    let mut book = BOOK.lock().unwrap_or_else(|e| e.into_inner());
-    match &*book {
-        Some((k, lectures)) if *k == key => lectures.clone(),
-        _ => {
-            let lectures: Arc<[Lecture]> =
-                lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect();
-            *book = Some((key, lectures.clone()));
-            lectures
-        }
-    }
+    static BOOK: Derived<Arc<[Lecture]>> = Derived::new();
+    BOOK.get(|lib| lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect())
+        .clone()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

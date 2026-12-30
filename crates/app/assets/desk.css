@@ -363,6 +363,9 @@ kbd {
   overscroll-behavior: contain;
 }
 .palette-result {
+  /* The results list is a capped column flex box: without flex: none each
+     row shrinks to its min size and its title spills onto the next rows. */
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: stretch;

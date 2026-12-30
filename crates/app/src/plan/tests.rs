@@ -93,6 +93,18 @@ fn without_an_exam_day_the_planner_asks_for_one() {
 }
 
 #[test]
+fn with_two_exam_days_the_heading_names_the_nearest_exam() {
+    let mut settings = exam_in(60);
+    let first = crate::content::Library::get().index.lectures[0].id.clone();
+    let course = batna_core::program::course_of(&first).to_owned();
+    settings.course_exams.insert(course, today().plus(20));
+    let page = render(settings, 3);
+    // «امتحان دم: …», never «الامتحان دم: …».
+    assert!(page.contains("<h2>امتحان \u{2068}"), "{page}");
+    assert!(!page.contains(&format!("<h2>{} ", tx::EXAM_ON)), "{page}");
+}
+
+#[test]
 fn a_plan_shows_the_exam_today_the_load_the_pace_and_the_days_ahead() {
     let settings = exam_in(60);
     let page = render(settings.clone(), 3);

@@ -9,13 +9,16 @@ const WEAK_SPOT: Noun = Noun {
 };
 
 pub const TITLE: &str = "المراجعة النهائية";
-pub const BODY: &str = "مفيش دروس جديدة للمواد دي لحد الامتحان. النهارده لغلطاتك والحاجات الضعيفة والـ high-yield، والمادة اللي امتحانها أقرب الأول.";
+/// «high-yield» kept as one left-to-right run that never breaks at its
+/// hyphen (as in `plan::TIGHT_HIGH_YIELD`).
+const HY: &str = "\u{2066}high-\u{2060}yield\u{2069}";
+pub const BODY: &str = "مفيش دروس جديدة للمقررات دي لحد الامتحان. النهارده لغلطاتك والحاجات الضعيفة والـ \u{2066}high-\u{2060}yield\u{2069}، والمقرر اللي امتحانه أقرب الأول.";
 pub const START: &str = "ابدأ المراجعة النهائية";
-pub const EMPTY: &str =
-    "لسه مفيش غلطات ولا حاجات ضعيفة ولا high-yield تتراجع في المواد دي. المستحق العادي كفاية النهارده.";
+pub const EMPTY: &str = "لسه مفيش غلطات ولا حاجات ضعيفة ولا \u{2066}high-\u{2060}yield\u{2069} تتراجع في المقررات دي. المستحق العادي كفاية النهارده.";
+pub const HINT: &str =
+    "جلسة على غلطاتك والحاجات الضعيفة والـ \u{2066}high-\u{2060}yield\u{2069}، المقرر الأقرب الأول";
 /// Everything the session would bring was answered today.
 pub const DONE_TODAY: &str = "خلّصت المراجعة النهائية بتاعة النهارده، برافو! اللي راجعته هيرجعلك بكرة.";
-pub const HINT: &str = "جلسة على غلطاتك والحاجات الضعيفة والـ high-yield، المادة الأقرب الأول";
 
 /// One course's line: "ريسيرش · الامتحان بعد 9 أيام".
 pub fn course_line(days_left: i32) -> String {
@@ -36,11 +39,17 @@ pub fn mix(mistakes: usize, weak: usize, high_yield: usize) -> Vec<String> {
         out.push(count(weak, &WEAK_SPOT));
     }
     if high_yield > 0 {
-        out.push(format!("{high_yield} high-yield"));
+        out.push(format!("{high_yield} {HY}"));
     }
     out
 }
 
 // The weakest topics card.
-pub const WEAK_HEAD: &str = "أضعف 3 مواضيع عندك";
+/// "أضعف 3 مواضيع عندك", or fewer while there are fewer to tell.
+pub fn weak_head(n: usize) -> String {
+    match n {
+        1 => "أضعف موضوع عندك".to_owned(),
+        n => format!("أضعف {} عندك", count(n, &super::count::TOPIC)),
+    }
+}
 pub const WEAK_HINT: &str = "كل موضوع بيفتح جلسة عليه هو بس";

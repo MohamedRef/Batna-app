@@ -108,7 +108,9 @@ fn the_hero_says_what_today_holds() {
     // All done for today, more new items waiting behind the daily cap.
     let page = render_hero(HeroCase { due: 0, new_today: 0, ..base.clone() });
     assert!(page.contains(tx::ALL_DONE) && page.contains(tx::NEW_CAP_REACHED), "{page}");
-    assert!(page.contains(&format!("{} 9", tx::TOMORROW)), "{page}");
+    assert!(page.contains(&tx::tomorrow(9)), "{page}");
+    assert_eq!(tx::tomorrow(9), "بكرة: 9 مراجعات");
+    assert_eq!(tx::tomorrow(0), "بكرة: مفيش مراجعات مستحقة");
     assert!(page.contains(tx::OPEN_NEXT_LESSON) && page.contains(tx::HERO_KICKER_NEW), "{page}");
     // Nothing unseen left: just tomorrow.
     let page = render_hero(HeroCase { due: 0, new_today: 0, unseen: 0, ..base.clone() });
@@ -656,7 +658,7 @@ fn in_final_review_today_offers_its_session_and_no_new_research_items() {
     assert!(page.contains(ftx), "{page}");
     assert!(page.contains(&crate::i18n::final_review::course_line(9)), "{page}");
     // A fresh store has no answers, so no weakest topics yet.
-    assert!(!page.contains(crate::i18n::final_review::WEAK_HEAD), "{page}");
+    assert!(!page.contains(crate::i18n::final_review::WEAK_HINT), "{page}");
     // "Get ahead" and today's new items leave research out.
     let fresh = t.with(|| {
         let review = consume_context::<crate::store::Review>();

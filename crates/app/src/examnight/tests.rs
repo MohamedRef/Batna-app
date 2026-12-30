@@ -194,3 +194,16 @@ fn the_page_shows_the_sheet_its_choices_and_the_print_button() {
     assert!(html.contains("data-tone=\"green\""), "his highlight is on the sheet");
     assert!(html.contains(tx::UNVERIFIED));
 }
+
+#[test]
+fn the_picker_and_chips_are_full_touch_targets() {
+    let css = CSS.text();
+    let rule = |head: &str| {
+        let at = css.find(head).unwrap_or_else(|| panic!("{head}"));
+        css[at..at + css[at..].find('}').unwrap()].to_string()
+    };
+    assert!(rule(".xn-lecture select {\n").contains("min-block-size: var(--target"));
+    assert!(rule(".xn-row > button.tap-chip {").contains("min-block-size: var(--target"));
+    // background-color, never the shorthand that would wipe the drawn caret.
+    assert!(!rule(".xn-lecture select {\n").contains("background:"));
+}

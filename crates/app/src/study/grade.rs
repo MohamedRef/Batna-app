@@ -136,3 +136,18 @@ mod suggestion_tests {
         assert!(GRADES.into_iter().all(|grade| suggestion_label(None, grade).is_none()));
     }
 }
+
+#[cfg(test)]
+mod compact_tests {
+    #[test]
+    fn the_sticky_panel_stays_short_on_a_phone() {
+        let css = super::super::STUDY_CSS.text();
+        let at = css
+            .find("@media (max-width: 599.98px), (max-width: 839.98px) and (max-height: 699.98px)")
+            .expect("compact rule");
+        let block = &css[at..at + css[at..].find("\n}\n").unwrap()];
+        assert!(block.contains(".st-grades .st-suggest { display: none; }"), "hint goes");
+        assert!(!block.contains("overflow-x"), "no control scrolls off screen");
+        assert!(!block.contains("min-block-size"), "buttons keep their 48dp");
+    }
+}

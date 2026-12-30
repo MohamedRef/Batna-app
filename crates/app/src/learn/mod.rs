@@ -440,8 +440,9 @@ fn LessonList() -> Element {
         if total == 0 && focus::current().is_none() {
             p { class: "note", {tx::NONE_YET} }
         } else if total > 0 {
-            // Search and the abbreviations dictionary share one row, so the
-            // first lesson sits higher on a phone.
+            // Search, the abbreviations dictionary and the exam-night sheet
+            // share one row from 600dp; on a phone search takes its own line
+            // and the two chips sit under it (learn.css).
             div { class: "ls-tools ls-find",
             label { class: "search ls-search",
                 {crate::icons::search()}
@@ -956,5 +957,6 @@ mod list_tests {
         assert_eq!(tx::lessons_n(2), "درسين");
         assert_eq!(tx::lessons_n(7), "7 دروس");
         assert_eq!(tx::lessons_n(12), "12 درس");
+        assert_eq!(tx::lessons_n(103), "103 دروس");
     }
 }

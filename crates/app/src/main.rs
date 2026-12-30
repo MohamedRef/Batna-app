@@ -387,9 +387,9 @@ fn screen_body(screen: Screen) -> Element {
 #[component]
 fn NavButton(screen: Screen, class: &'static str) -> Element {
     let ui = use_context::<Ui>();
-    // Calculators live in a Cases tab but have their own tool button,
-    // which is the one marked while they show.
-    let active = *ui.screen.read() == screen && !(screen == Screen::Cases && case::calculators_shown(ui));
+    // A tool on show (the course map, notes, exam night, the calculators
+    // in a Cases tab…) takes the mark from the screen under it.
+    let active = *ui.screen.read() == screen && more::open_tool(ui).is_none();
     rsx! {
         button {
             class,

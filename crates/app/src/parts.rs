@@ -296,6 +296,8 @@ mod view_tests {
         );
         assert!(css.contains("gap: 6px; min-block-size: var(--target); padding-inline: var(--sp-3);"));
         assert!(css.contains(".section-head .btn-ghost { min-block-size: max(var(--target), var(--tap));"));
+        let head = &css[css.find(".course-head-btn {").expect("course head")..];
+        assert!(head[..head.find('}').unwrap()].contains("min-block-size: var(--target)"));
     }
 
     #[test]

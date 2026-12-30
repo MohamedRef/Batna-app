@@ -520,13 +520,8 @@ fn StatusCard(p: Plan, undated: Vec<String>) -> Element {
     rsx! {
         crate::ui::Card { class: "plan-status",
             if let Some(first) = p.exams.first() {
-                h2 {
-                    "{tx::EXAM_ON}"
-                    if !first.courses.is_empty() && p.exams.len() > 1 {
-                        " {course_names(&first.courses)}"
-                    }
-                    ": {long_date(first.day)}"
-                }
+                // «امتحان ريسيرش: …», not «الامتحان ريسيرش» (one exam name everywhere).
+                h2 { "{tx::exam_name(nearest_exam_courses(&p).as_deref())}: {long_date(first.day)}" }
             }
             if p.exams.len() > 1 {
                 // The priority order: the nearest exam first.

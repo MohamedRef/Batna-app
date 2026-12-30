@@ -34,6 +34,15 @@
 }
 .td-chip[aria-checked="true"] { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); font-weight: 700; }
 .td-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The chips and the countdown pill keep their drawn size; an invisible
+   layer brings what a finger can hit up to 48dp (--target). */
+.td-chip, .td-pill { position: relative; }
+.td-chip::after, .td-pill::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: min(0px, calc((100% - var(--target, 48px)) / 2));
+}
 
 /* ---------- the one recommended start (the shared .hero) ---------- */
 .td-hero p { margin: 0; }
@@ -217,7 +226,8 @@ table.plan th { color: var(--muted); font-weight: 600; }
 .td-lesson-plan h3 { font-size: 1rem; margin: 0; }
 .td-lesson-summary { font-size: var(--fs-sm); opacity: .88; }
 .td-lesson-settings { margin-block: .85rem; }
-.td-lesson-settings summary { cursor: pointer; font-weight: 700; padding-block: .5rem; }
+.td-lesson-settings summary { cursor: pointer; font-weight: 700; padding-block: .5rem; min-block-size: var(--target, 48px); }
+.td-lesson-heading .btn-link { min-block-size: var(--target, 48px); }
 .td-lesson-settings .lesson-agenda { margin-block-end: 0; }
 .td-lesson-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-block-end: .45rem; }
 .td-lesson-heading button { color: inherit; }

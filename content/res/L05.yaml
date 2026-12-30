@@ -769,6 +769,7 @@ items:
       - "Each design starts from what is scarce. A case-control study starts from the few **cases**; a cohort starts from the few **exposed** people (for example workers exposed to an industrial chemical) and follows them, which a case-control study could not do because almost no cases would have the exposure."
     objective: "A cohort study is best for a rare exposure (and multiple outcomes); a case-control study is best for a rare disease, long latency or several risk factors (slide 64)."
     src: { page: 64, quote: "Comparing case control to cohort\n| | Case control | Cohort |\n|---|---|---|\n| Logistic of the study: Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation: Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |" }
+    update: { text: "The lecture's own slides disagree here: slide 63 (the textbook comparison table) says a cohort is 'inappropriate when disease or exposure under investigation is rare', while slide 64 marks rare exposure as 'best' for a cohort. Keep slide 64's answer (the Dr Sahar revision deck repeats it): a rare disease goes to case-control, a rare exposure to a cohort. Slide 63's phrase means a general population cohort, where a rare exposure would give too few exposed people; a special-exposure cohort (an occupational group) solves that.", ref: "Lecture slides 63-64; Dr Sahar revision deck (comparing case control to cohort); Rothman, Modern Epidemiology, 3rd ed., 2008" }
     status: unverified
     tags: [high-yield]
   - id: res.L05.056
@@ -1024,7 +1025,7 @@ items:
       - "Wrong: 9 percentage points is the attributable risk (Ie − Io = 10% − 1%)."
       - "Wrong: 10 is the relative risk, Ie/Io."
       - "Correct. ARP = (Ie − Io)/Ie × 100 = (0.10 − 0.01)/0.10 × 100 = 90% (slide 59): 90% of the smokers' lung cancer risk is due to smoking."
-      - "Wrong: 91% divides by the wrong denominator; ARP divides the difference by Ie."
+      - "Wrong: no correct step gives 91%; ARP = 0.09/0.10 = exactly 90%. (91.7%, about 92%, is the ARP of the other lung cancer example, 120 vs 10 per 100,000 on slide 73; don't carry it over.)"
     explanation:
       - "The **ARP** is the percent of the incidence in the **exposed** that is due to the exposure, the part that would be eliminated if the exposure were eliminated (slide 59): ARP = (Ie − Io)/Ie × 100."
       - "**Worked:** Ie = 20/200 = 0.10; Io = 2/200 = 0.01. ARP = (0.10 − 0.01)/0.10 × 100 = 0.09/0.10 × 100 = **90%**. So 90% of the lung cancer among these smokers is attributable to smoking. Note how the three measures differ on the same data: RR = 10, AR = 0.09 (9 percentage points), ARP = 90%."
@@ -1085,5 +1086,179 @@ items:
       - "Slide 18 prefers **new (incident) cases**, with prevalent cases (already present) as a second option. The lecturer's reason: the **disease changes the exposure**. Years after a diagnosis of angina, patients have often **stopped smoking**, changed diet and started exercising, so their present habits no longer reflect the exposure that came before the disease. Long-standing (prevalent) cases are also survivors, so they may differ from all cases. New cases are measured closest to the time the disease began, when their exposure is still as it was."
     objective: "Incident cases are preferred in case-control studies because a long-standing disease can change the very exposure being studied (slide 18)."
     src: { page: 18, quote: "Selection of Cases:\n  Preferably new cases or incident cases\n  Prevalent cases (cases already present)" }
+    status: unverified
+    tags: [lecturer]
+  # ---------- 2026-12-30: Dr Eman Anwar revision questions on analytic designs ----------
+  - id: res.L05.076
+    kind: mcq
+    topic: analytic
+    stem: "All of the following are descriptive studies EXCEPT:"
+    options:
+      - "Correlational studies"
+      - "Case reports and case series"
+      - "Case-control studies"
+      - "Exploratory studies"
+      - "Cross-sectional surveys"
+    answer: 2
+    why:
+      - "Descriptive: slide 4 lists correlational studies on the descriptive branch. They compare group averages (countries, governorates), with no individual comparison group."
+      - "Descriptive: case reports and case series describe patients who have a condition, with no comparison group (slide 4)."
+      - "Correct (the exception). A case-control study compares cases with controls, so it has a comparison group and sits on slide 4's analytic branch with the cohort. It tests a hypothesis instead of only describing."
+      - "Descriptive: an exploratory study is done when little is known about a problem; it describes the problem to suggest hypotheses (res.L04)."
+      - "Descriptive on slide 4's chart: a cross-sectional survey measures exposure and outcome once. It can be analysed analytically, but the lecture files it under descriptive."
+    explanation:
+      - "Slide 4 sorts observational studies by one question: **is there a comparison group?** No = **descriptive** (correlational, case series, case reports, cross-sectional); yes = **analytic** (**case-control** and cohort). The controls are the case-control study's comparison group, so it is the only analytic design in the list. Dr Eman Anwar's revision (slide 10) asks exactly this and keys case-control."
+    objective: "Case-control and cohort are the analytic designs (they have a comparison group); correlational, case reports and series, exploratory and cross-sectional studies are descriptive (slide 4)."
+    src: { page: 4, quote: "Overview of Epidemiologic Study Designs:\n  EXPERIMENTAL: Random allocation of study subjects; Investigator assigns treatment or exposure:\n    Randomized Control Trials\n    Community Trials\n    Laboratory Trials\n  OBSERVATIONAL: Investigators study people and exposures \"in nature\". Comparison Group?\n    NO, DESCRIPTIVE: Correlational; Case Series; Case Reports; Cross-Sectional\n    YES, ANALYTIC: Case-Control; Cohort" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L05.077
+    kind: mcq
+    topic: case-control
+    stem: "In a study of the cause of lung cancer, patients who had the disease were matched with controls by age, sex, place of residence and social class. The frequency of cigarette smoking was then compared in the two groups. What type of study was this?"
+    options:
+      - "Cohort (prospective)"
+      - "Cross-sectional"
+      - "Case-control"
+      - "Clinical trial"
+      - "Correlation"
+    answer: 2
+    why:
+      - "A cohort would start from smokers and non-smokers free of lung cancer and follow them forward; here the groups were formed by the disease."
+      - "A cross-sectional study takes one sample and measures exposure and disease at the same time; here people were chosen because they had or did not have the disease."
+      - "Correct. People were selected by disease status (lung cancer patients and matched controls without it), then compared for a past exposure (smoking). That is slide 12's definition of a case-control study, and matching controls on age, sex, residence and social class is slide 21's matched case-control design."
+      - "In a clinical trial the investigator assigns the exposure; nobody was told to smoke here."
+      - "A correlational study uses group-level data (for example country smoking rates against lung cancer rates), not individual patients and controls."
+    explanation:
+      - "Two clues decide it. **Selection by disease**: lung cancer patients (cases) and people without it (controls) (slide 12). **Exposure looked for afterwards**: the frequency of smoking is compared between the groups, the backward direction of slide 13. Matching on age, sex, residence and social class removes those **potential confounders** (slide 21); it does not change the design. Dr Eman Anwar's revision (slide 20) asks this question."
+    objective: "Choosing people by disease and comparing their past exposure is a case-control study; matching on confounders makes it a matched case-control study (slides 12, 21)."
+    src: { page: 21, quote: "Matched case-control study: we enroll controls based upon some characteristic(s) of the case.\nThe idea in matching is to match upon a potential confounding variable in order to remove the confounding effect." }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.078
+    kind: mcq
+    topic: compare
+    stem: "The incidence of diarrhoea in a community can be calculated by which type of study?"
+    options:
+      - "Case-control study"
+      - "Cross-sectional study"
+      - "Double-blind study"
+      - "Cohort study"
+    answer: 3
+    why:
+      - "A case-control study picks its cases and controls by disease, so it has no population at risk; slide 65 says incidence 'cannot be calculated'."
+      - "A cross-sectional survey counts the cases present at one time, which gives prevalence, not new cases over a period."
+      - "Blinding is a feature of a trial, not a design for measuring how often new cases arise in a whole community."
+      - "Correct. A cohort follows people free of diarrhoea over time and counts the new cases among those at risk, which is incidence; slide 65 marks incidence rate 'yes' for the cohort."
+    explanation:
+      - "**Incidence** = new cases in a period ÷ the population at risk (slide 49). Only a design that **follows people forward** from disease-free has both parts. Slide 65 lists incidence rate: case-control 'cannot be calculated', cohort 'yes'. Dr Eman Anwar's revision (slide 22) keys cohort."
+    objective: "Incidence needs people followed forward from disease-free, so it comes from a cohort study; a case-control study cannot give it (slide 65)."
+    src: { page: 65, quote: "Comparing case control to cohort\n| | Case control | Cohort |\n|---|---|---|\n| Problems: Selection bias | always present | - |\n| Recall bias | present | - |\n| Temporal relationship | not certain | certain |\n| Attrition problem | little | problematic |\n| Changes in the environment/behavior | not a problem | problematic |\n| Measurements: Incidence rate | cannot be calculated | yes |\n| Relative risk | approximation OR | yes |\n| Attributable risk | cannot be calculated | yes |\n| Dose response ratio | no | best |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.079
+    kind: mcq
+    topic: cc-merits
+    stem: "In a case-control study of a suspected association between breast cancer and the contraceptive pill, all of the following are true EXCEPT:"
+    options:
+      - "Controls should come from a population with the same potential for breast cancer as the cases"
+      - "Controls must be free of breast cancer, though they may have other diseases"
+      - "The attributable risk of breast cancer from the pill can be directly measured"
+      - "Pill use should be asked about in the same way in the cases and in the controls"
+    answer: 2
+    why:
+      - "True: controls should be people who would have been counted as cases had they got the disease, from the same source population (the lecturer's point on slide 19)."
+      - "True: the control must not have the disease under study (slide 19); another disease does not exclude a woman."
+      - "Correct (the false statement). Slide 36 lists 'relative and attributable risk cannot be estimated' among the disadvantages of case-control studies. The sample is chosen by disease, so there is no incidence in the pill users and non-users, and AR = Ie − Io cannot be worked out."
+      - "True: the exposure must be ascertained the same way in both groups, or a difference in questioning creates a false difference (the lecturer's point on slide 28)."
+    explanation:
+      - "Attributable risk is the **difference of two incidences** (Ie − Io, slide 57). A case-control study starts from cases and controls the investigator chose, so it cannot give **incidence** and therefore **cannot give attributable risk** (slide 36; slide 65: 'cannot be calculated'). Its measure is the **odds ratio**."
+      - "Dr Eman Anwar's revision (slide 25) asks this question. Its first two options read 'the controls should exclude women known to be taking the pill' and 'all the controls need to be healthy'; both are poor practice too (excluding pill users from the controls removes the very exposure being compared, and controls only need to be free of breast cancer). The intended key is the attributable-risk statement, so those two options are rewritten here as true statements."
+    objective: "A case-control study cannot measure incidence, so it cannot give the attributable risk (or an exact relative risk); its measure is the odds ratio (slide 36)."
+    src: { page: 36, quote: "Advantages and disadvantages of case-control studies\n| Advantages | Disadvantages |\n|---|---|\n| Cheap, easy and quick studies | Subject to bias (selection, recall, misclassification) |\n| Multiple exposures can be examined | Direct incidence estimation is not possible |\n| Rare diseases and diseases with long latency can be studied | Temporal relationship is not clear |\n| Suitable when randomization is unethical (e.g., alcohol and pregnancy outcome) | Multiple outcomes cannot be studied |\n| | If the incidence of exposure is high, it is difficult to show the difference between cases and controls |\n| | Relative and attributable risk cannot be estimated |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.080
+    kind: mcq
+    topic: compare
+    stem: "What is the MOST appropriate design to investigate a rare disease (such as a cancer) together with multiple exposures (such as the combined effect of oral contraceptives and smoking on myocardial infarction)?"
+    options:
+      - "Case-control studies"
+      - "Prospective cohort studies"
+      - "Retrospective cohort studies"
+      - "Cross-sectional studies"
+      - "Intervention studies"
+    answer: 0
+    why:
+      - "Correct. Slide 64 marks case-control as best for a rare disease and for several risk factors: you start from the few cases and ask about every exposure you like (slide 36: multiple exposures can be examined)."
+      - "A prospective cohort would need a huge sample followed for years to collect enough cases of a rare disease (slide 62: not for rare diseases)."
+      - "A retrospective cohort still starts from exposure groups and counts the disease in them, so a rare disease again gives too few cases; it suits rare (occupational) exposures."
+      - "A cross-sectional survey finds very few prevalent cases of a rare disease, and it cannot show whether the exposures came first."
+      - "Assigning women to take oral contraceptives and smoke would be unethical, and a trial still needs many participants for a rare outcome."
+    explanation:
+      - "Slide 64's 'type of investigation' rows: **rare disease → case-control best**; **several risk factors → case-control best**; rare exposure and multiple outcomes → cohort best. A case-control study begins with the scarce thing, the cases, and can then ask about many exposures at once, including their combination. Dr Eman Anwar's revision (slide 43) asks this question."
+    objective: "A rare disease and many exposures point to a case-control study; a rare exposure and many outcomes point to a cohort (slide 64)."
+    src: { page: 64, quote: "Comparing case control to cohort\n| | Case control | Cohort |\n|---|---|---|\n| Logistic of the study: Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation: Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L05.081
+    kind: mcq
+    topic: cohort
+    stem: "Following a large group of cigarette smokers for 10 years to find out how many develop chronic obstructive pulmonary disease (COPD), coronary heart disease and various forms of lung cancer would be an example of a:"
+    options:
+      - "Randomized clinical trial"
+      - "Cross-sectional study"
+      - "Prospective cohort study"
+      - "Retrospective cohort study"
+      - "Case-control study"
+    answer: 2
+    why:
+      - "Nobody assigned smoking; the investigators follow people who already smoke, so it is observational."
+      - "A cross-sectional study measures exposure and disease once, with no follow-up."
+      - "Correct. The study starts from the exposure (smoking) now and follows people forward for 10 years to count new cases: a prospective cohort (slides 38-39). It studies several outcomes at once, which slide 62 lists as a cohort strength."
+      - "A retrospective cohort would build the smoking groups from old records, with the outcomes already happened when the study starts (slide 66)."
+      - "A case-control study would start from patients with one disease and look back for smoking; it cannot study several outcomes (slide 36)."
+    explanation:
+      - "The clues: **starts from the exposure** (smokers), **follows forward** for 10 years, and counts **several diseases** (COPD, coronary heart disease, lung cancer). Exposure first and outcome in the future = **prospective cohort** (slides 38-39); multiple outcomes are a cohort strength (slide 62) and a case-control weakness (slide 36). Dr Eman Anwar's revision (slide 48) asks this question."
+    objective: "Starting from an exposure now and following people forward for several outcomes is a prospective cohort study (slides 38, 62)."
+    src: { page: 62, quote: "Cohort studies\n| Strengths | Weaknesses |\n|---|---|\n| Incidence rate and risks | Attrition |\n| Multiple outcomes | Large sample |\n| Dose response ratio | Not for rare diseases |\n| Temporal relationship | Long time |\n| Rare exposure | Expensive |\n| Minimal selection and information bias | Ethical problem |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.082
+    kind: table
+    topic: retrospective
+    title: Prospective versus retrospective cohort, benefits and limitations
+    columns: [Feature, Prospective cohort, Retrospective cohort]
+    rows:
+      - [Direction, Present to future, Past to present]
+      - [Outcome already occurred at the start, "No", "Yes"]
+      - [Confounding, Controlled, Not controlled]
+      - [Attrition, "Yes", "No"]
+      - [Information, Complete, Incomplete]
+      - [Time, Consuming, Quick]
+      - [Budget, Expensive, Cheap]
+    blanks: [[0, 2], [2, 2], [3, 1], [4, 2], [6, 2]]
+    src: { page: 67, quote: "Prospective versus Retrospective Cohort Studies\n| | Exposure | Outcome |\n|---|---|---|\n| Prospective | Assessed at the beginning of the study (present) | Followed into the future for outcome |\n| Retrospective | Assessed at some point in the past | Outcome has already occurred |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L05.083
+    kind: mcq
+    topic: controls
+    stem: "A case-control study takes its cases from the only radiotherapy unit in a governorate, which treats cancer patients of every social class. The controls are patients in the wards of a free public hospital in the same city. What is the main problem with these controls?"
+    options:
+      - "Hospital controls are less willing to cooperate"
+      - "They cause overmatching on the exposure under study"
+      - "They do not represent the population the cases came from"
+      - "They add recall bias that the cases do not have"
+    answer: 2
+    why:
+      - "Slide 26 says the opposite: hospital controls are easily identified, available and more willing to cooperate."
+      - "Overmatching comes from controls who share the exposure by design, such as siblings or best friends (slide 26); nothing here ties the controls to the cases' exposure."
+      - "Correct. The cases come from every social class, but a free hospital serves mostly poorer patients, so the controls are not the people who would have been cases had they got the disease. Any exposure linked to social class (smoking, diet, occupation) then differs for that reason alone: selection bias."
+      - "Slide 26 lists hospital controls as giving complete and accurate information, which lowers recall bias; their weakness is that they are not typical of the population."
+    explanation:
+      - "The lecturer's example: before choosing controls, ask **where the cases came from**. Controls should come from the **same source population**, people who would have been counted as cases had they developed the disease (slide 19: like the cases in every respect except the disease). A single radiotherapy unit receives patients of all social levels, so free-hospital patients do not mirror that spectrum. Slide 26 puts it as the drawback of hospital controls: **not typical of the general population** and carrying more risk factors. Easy access is never enough to make a good control group."
+    objective: "Controls must come from the same source population as the cases; a convenient hospital group that differs in social class gives selection bias (slides 19, 26)."
+    src: { page: 26, quote: "Selection of controls: Sources\n| Source | Advantage | Disadvantage |\n|---|---|---|\n| Hospital based | Easily identified. Available for interview. More willing to cooperate. Tend to give complete and accurate information (↓recall bias). | Not typical of general population. Possess more risk factors for disease. Some diseases may share risk factors with disease under study (whom to exclude???) |\n| Population based (registry cases) | Most representative of the general population. Generally healthy. | Time, money, energy. Opportunity of exposure may not be same as that of cases (locⁿ, occu.) |\n| Neighbourhood controls/ Telephone exchange random dialing | Controls and cases similar in residence. Easier than sampling the population. | Non cooperation. Security issues. Not representative of general population. |\n| Best friend control/ Sibling control | Accessible, Cooperative. Similar to cases in most | Overmatching. |" }
     status: unverified
     tags: [lecturer]

@@ -202,6 +202,40 @@ fn typed_band_names_are_accepted() {
     assert!(!expect_matches(&o, "Child-Pugh C"));
 }
 
+// An answer typed on an Arabic keyboard (٨, ١٫٨) or with a decimal comma
+// (1,8) reads as the same number.
+#[test]
+fn typed_numbers_in_arabic_digits_or_with_a_decimal_comma_count() {
+    let i = Inputs::new()
+        .choice("encephalopathy", "grade_3_4")
+        .choice("ascites", "severe")
+        .num("bilirubin_mg_dl", 5.0)
+        .num("albumin_g_dl", 2.0)
+        .num("pt_prolonged_s", 8.0);
+    let o = compute("child_pugh", &i).unwrap();
+    assert!(answer_matches(&o, "١٥"));
+    assert!(answer_matches(&o, "C (١٥)"));
+    assert!(!answer_matches(&o, "١٤"));
+    let fib = compute(
+        "fib4",
+        &Inputs::new()
+            .num("age_years", 50.0)
+            .num("ast_u_l", 40.0)
+            .num("alt_u_l", 25.0)
+            .num("platelets_10e9_l", 200.0),
+    )
+    .unwrap();
+    // 50 × 40 / (200 × √25) = 2.0
+    assert_eq!(fib.score.map(|s| (s * 100.0).round() / 100.0), Some(2.0));
+    for t in ["2.0", "2,0", "٢٫٠", "٢,٠", "2"] {
+        assert!(answer_matches(&fib, t), "{t}");
+    }
+    for t in ["2,5", "٢٫٥", "20"] {
+        assert!(!answer_matches(&fib, t), "{t}");
+    }
+    assert_eq!(plain_digits("1,000 and 1,8 and ٣٫٥"), "1,000 and 1.8 and 3.5");
+}
+
 #[test]
 fn longer_band_words_win() {
     assert_eq!(named_bands("Criteria not met", "kings.met"), ["kings.not_met"]);

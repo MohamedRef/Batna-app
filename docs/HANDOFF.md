@@ -1031,7 +1031,8 @@ Tests: `learn::last::tests`, `today::tests::todays_lesson_button_reopens_*`.
   goals and recap, and every non-rejected item's text (`item_text`: front,
   back, cloze answers without markup, stem, options, why, points, outline,
   table cells, guideline update). Folding as the calculator search, plus
-  dashes read as spaces («Child–Pugh» = «child pugh»). Every word must be in
+  Latin accents («sjogren» = «Sjögren», also in the lesson highlight
+  `search/mark.js`) and dashes read as spaces («Child–Pugh» = «child pugh»). Every word must be in
   one step (else anywhere in the lesson; it then opens at the step with the
   most). Page quotes are not searched.
 - App `search/`: the index is built off the UI thread at launch (`warm`,
@@ -1204,6 +1205,8 @@ The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. A device with no plan yet asks for the exam day, and course days survive a plan re-saved by an older build (2026-12-24).
 Today groups lessons from active courses in compact cards. Progress shows each study day's assignments and recorded work through the exam, with dedicated review and mock days preserved. Each course can have its own exam day (research: 4 January 2027); the plan and Today's lessons take the nearest exam first. Today's countdown names that exam's courses when there is more than one exam day. The daily goal is set in the planner with or without an exam day. A course is «مقرر» in every UI string.
 
+Research calculators (2026-12-30): NNT/NNH shows 100 / ARR (or ARI for a harm) unrounded before rounding up, as the L07 slides work it; LR+ at 100% specificity and LR− at 0% say why they have no finite value; "LR-" is accepted as a measure name; a negative input names its own field.
+
 Final review (2026-12-26): from 21 days before a course's exam Today stops its new lessons and offers one session on its mistakes, weak items and high-yield items, nearest exam first; a Today card lists the three weakest topics.
 
 Every PR is also reviewed by the Gitar bot (AGENTS.md § Gitar review bot); SonarQube Cloud runs only on the experiment branch `claude/project-thread-hg4b5l`, never on main.
@@ -1262,6 +1265,8 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
+- 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
+- 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).

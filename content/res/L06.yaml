@@ -1290,3 +1290,57 @@ items:
     update: { text: "Single blinding usually means the participant is unaware (slide 45), but strictly it means one party is blinded, which may be the investigator. Dr Eman Anwar's revision (slide 73) asks the strict definition; its key is not marked on the slide, and common question banks key 'either the patients or the researchers'. If both readings appear as options, choose the 'one party' option.", ref: "Dr Eman Anwar revision slide 73; Schulz and Grimes, Lancet 2002 (blinding in randomised trials)" }
     status: unverified
     tags: [revision]
+  # ---------- 2026-12-30: lecture-note and revision gaps ----------
+  - id: res.L06.092
+    kind: mcq
+    topic: superiority
+    stem: "A superiority trial compares a new antihypertensive with the standard drug and finds no statistically significant difference in blood pressure control. What can the investigators conclude?"
+    options:
+      - "The two drugs are equivalent, so either can be prescribed"
+      - "The new drug was not shown better; equivalence is unproven"
+      - "The new drug is non-inferior to the standard drug"
+      - "The new drug is worse, because it failed to beat the standard"
+    answer: 1
+    why:
+      - "A superiority trial asks only 'is the new drug better?'. Failing to show a difference is not proof of no difference: the trial may have been too small or too imprecise. Equivalence needs its own trial with a margin set in advance."
+      - "Correct. The lecturer stressed that a non-significant result in a superiority trial does not automatically mean the two treatments are equivalent; the sample size or precision may not have been enough. All it shows is that superiority was not demonstrated."
+      - "Non-inferiority is a one-sided question with a pre-set margin ('not worse by more than an acceptable amount'); a superiority trial that misses significance has not tested it."
+      - "No significant difference is not evidence that the new drug is worse either; it simply did not beat the standard in this trial."
+    explanation:
+      - "Slide 18 sorts trials by what they set out to show: **superiority** (better), **equivalence** (neither better nor worse, within a margin both ways) and **non-inferiority** (not worse by more than a margin). In the talk the lecturer warned that when a superiority trial shows **no statistically significant difference**, it **does not prove the treatments are equivalent**: the trial may have been too small or too imprecise to detect a real difference. 'Absence of evidence is not evidence of absence'; to claim equivalence or non-inferiority you design that trial, with its margin fixed and justified **before** the analysis."
+    objective: "A non-significant superiority trial shows only that superiority was not demonstrated; equivalence and non-inferiority need their own trials with pre-set margins."
+    src: { page: 18, quote: "Types of RCTs according to what do we want to test?\n  Superiority trials\n  Equivalence trials\n  Non inferiority trials" }
+    status: unverified
+    tags: [lecturer]
+  - id: res.L06.093
+    kind: card
+    topic: allocation
+    front: "What condition did the lecturer add for a split-body design, and what must a cluster trial take into account?"
+    back: >-
+      Split-body: the treatment given to one part of the body must not affect the other part (if a cream is absorbed and acts on
+      the whole body, both sides get it and the comparison is lost). Cluster: the unit of allocation is the group (village,
+      school), and people in one group resemble each other, so the sample size and the analysis must allow for the clustering.
+    src: { page: 32, quote: "Split-body: separate parts of the body of each participant (e.g., the left and right sides of the face) are randomized to receive (or not receive) an intervention\nCluster: pre-existing groups of participants (e.g., villages, schools) are randomly selected to receive (or not receive) an intervention" }
+    status: unverified
+    tags: [lecturer]
+  - id: res.L06.094
+    kind: mcq
+    topic: design-tree
+    stem: "Researchers want to know whether waterpipe (shisha) smoking causes chronic bronchitis. Which design would be unethical for this question?"
+    options:
+      - "A randomised trial telling half the volunteers to smoke"
+      - "A prospective cohort of shisha smokers and non-smokers"
+      - "A case-control study of bronchitis patients and controls"
+      - "A retrospective cohort built from past health records"
+    answer: 0
+    why:
+      - "Correct. In an experiment the investigator assigns the exposure (slide 3), and you may not assign a harmful exposure to test its harm. Dr Heba's revision stressed this: a suspected hazard such as smoking is studied observationally, where people chose the exposure themselves."
+      - "Acceptable: the investigators only observe people who already smoke or do not, and follow both groups forward. This is the usual design for a harmful exposure."
+      - "Acceptable: it starts from people who already have bronchitis and compares their past smoking with controls; nobody is exposed by the study."
+      - "Acceptable: exposure and outcome have both already happened in the records; the study only reads them."
+    explanation:
+      - "The first question of slide 3's tree is **'Did the investigator assign the exposure?'**. Yes makes it experimental, and that is exactly why a trial is not allowed for a **harmful** exposure: the investigator would be causing the harm. So the harm of smoking, alcohol in pregnancy or an industrial chemical is studied with **observational** designs (cohort or case-control), where the exposure was the person's own. Dr Heba's revision objected to a table that put an RCT first for a harm question for this reason; res.L05 slide 36 makes the same point ('suitable when randomization is unethical')."
+    objective: "A harmful exposure is never assigned in a trial; its effect is studied with observational designs such as a cohort or case-control study."
+    src: { page: 3, quote: "EPIDEMIOLOGIC STUDY DESIGNS. Did investigator assign exposures?\n  Yes, Experimental study. Random allocation?\n    Yes: Randomised controlled trial\n    No: Non-randomised controlled trial\n  No, Observational study. Comparison group?\n    No: Descriptive study\n    Yes: Analytical study. Direction?\n      Exposure → Outcome: Cohort study\n      Exposure ← Outcome: Case-control study\n      Exposure and outcome at the same time: Cross-sectional study" }
+    status: unverified
+    tags: [revision]

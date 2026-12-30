@@ -536,7 +536,7 @@ lessons:
   - Continuous = measurement (ينفع كسر)، discrete = enumeration (صحيح دايمًا).
   - Ordinal ليه ترتيب، nominal ملهوش (dichotomous أو multichotomous).
   - الـ pulse وعدد العيال discrete.
-  practice: [res.L15.015, res.L15.016, res.L15.017, res.L15.018, res.L15.019, res.L15.020, res.L15.021, res.L15.022, res.L15.023, res.L15.024, res.L15.025, res.L15.026, res.L15.027, res.L15.028, res.L15.029, res.L15.030, res.L15.122]
+  practice: [res.L15.015, res.L15.016, res.L15.017, res.L15.018, res.L15.019, res.L15.020, res.L15.021, res.L15.022, res.L15.023, res.L15.024, res.L15.025, res.L15.026, res.L15.027, res.L15.028, res.L15.029, res.L15.030, res.L15.122, res.L15.123, res.L15.124]
 - id: res.L15.lesson3
   title: تعرض البيانات إزاي؟ رقم ولا جدول
   hook: 57 وزن متكومين على السلايد. في 5 دقايق هتحوّلهم لجدول نضيف من 7 فئات.
@@ -918,7 +918,7 @@ lessons:
     answer: 0
     why:
     - "صح: (7 + 9) ÷ 2 = 8."
-    - "ده لو الفئة continuous من 7 لأقل من 8."
+    - "7.5 = (7 + 8) ÷ 2: جمعت الحد الأدنى مع 8 بدل الحد الأعلى 9."
     - "ده الحد الأعلى."
     - "ده الـ width."
   - kind: figure
@@ -1719,6 +1719,44 @@ lessons:
     - "صح: الكسر على محور الـ X لما أول lower limit بعيد عن الصفر."
     - "كسر محور الـ frequency يبوّظ أطوال العمدان."
     - "الـ X بس."
+  - kind: check
+    page: 80
+    quote: |-
+      Bar chart
+      Qualitative /Quantitative discrete type
+      Each category, a bar
+      Height opposite corresponding frequency on Y axis.
+      Bars width equal
+      spaces
+    question: "Severity of pain (none, mild, moderate, severe) is compared between 120 patients on drug A and 80 on drug B. Which graph fits?"
+    options:
+    - "Bar chart of the % in each grade, bars side by side with a key"
+    - "Histogram of the pain grades, columns touching, one per drug"
+    - "Frequency polygons of the grades, one line per drug group"
+    - "Line graph of the pain grades plotted against the drug used"
+    answer: 0
+    why:
+    - "صح: الألم categories مترتبة (ordinal)، يعني qualitative ← bar chart. وجروبين مختلفين في الحجم (120 و80) ← ارسم الـ % جوه كل جروب، والعمدان جنب بعض بـ key (سلايد 84 و87)."
+    - "الـ histogram للـ continuous بس، والـ grades مالهاش حدود فئات تلمس بعض."
+    - "الـ frequency polygon بيحط نقطة عند الـ midpoint لفئة continuous؛ «mild» مالهاش midpoint."
+    - "الـ line graph محتاج زمن على محور X، والدوا مش زمن."
+  - kind: aside
+    page: 80
+    quote: |-
+      Bar chart
+      Qualitative /Quantitative discrete type
+      Each category, a bar
+      Height opposite corresponding frequency on Y axis.
+      Bars width equal
+      spaces
+    tone: exam
+    text: |-
+      أسئلة المراجعة (Biostatistics Revision) كلها سؤال واحد بأشكال مختلفة: «أنهي رسمة؟». اسأل نفسك سؤالين: **نوع المتغير** إيه؟ و**كام جروب**؟
+
+      - categories (social class، blood group) في جروب أو أكتر ← ==bar chart== (جروبين = عمدان جنب بعض).
+      - متغير continuous (body weight) لجروب واحد ← ==histogram==.
+      - نفس المتغير لجروبين ← ==frequency polygons== بـ key.
+      - حاجة بتتغيّر مع الزمن (حالات COVID كل شهر) ← ==line graph==.
   - kind: try
     items: [res.L15.069, res.L15.071, res.L15.073, res.L15.076]
   recap:
@@ -1728,7 +1766,7 @@ lessons:
   - 'Histogram: continuous، من غير مسافات، scale break على X بس.'
   - 'Frequency polygon: نقطة على الـ midpoint، وينفع اتنين على رسمة واحدة.'
   practice: [res.L15.066, res.L15.067, res.L15.068, res.L15.069, res.L15.070, res.L15.071, res.L15.072, res.L15.073, res.L15.074,
-    res.L15.075, res.L15.076, res.L15.077, res.L15.078, res.L15.079, res.L15.080]
+    res.L15.075, res.L15.076, res.L15.077, res.L15.078, res.L15.079, res.L15.080, res.L15.128, res.L15.129, res.L15.130]
 - id: res.L15.lesson6
   title: 'المتوسط والوسيط: تحسبهم إزاي وإمتى؟'
   hook: '6 مرضى transplant: 5 منهم تحت الـ 65، وواحد 623. المتوسط 135.8! مين فيهم بيكذب؟'
@@ -1989,7 +2027,7 @@ lessons:
   - 'Median: رتّب، (n + 1) ÷ 2 للفردي، ومتوسط الاتنين اللي في النص للزوجي.'
   - 'Mode: الأكتر تكرار؛ الوحيد للـ nominal؛ ممكن bimodal أو no mode.'
   - الـ mean بيتأثر بالـ outliers ومينفعش مع open-ended table؛ الـ median والـ mode لأ.
-  practice: [res.L15.081, res.L15.082, res.L15.083, res.L15.084, res.L15.085, res.L15.086, res.L15.087, res.L15.088, res.L15.089, res.L15.090, res.L15.091, res.L15.092, res.L15.093, res.L15.121]
+  practice: [res.L15.081, res.L15.082, res.L15.083, res.L15.084, res.L15.085, res.L15.086, res.L15.087, res.L15.088, res.L15.089, res.L15.090, res.L15.091, res.L15.092, res.L15.093, res.L15.121, res.L15.125]
 - id: res.L15.lesson9
   title: المنوال، وتختار المقياس المناسب
   hook: الأكتر تكرارًا ممكن يبقى رقم واحد، أو اتنين، أو مفيش خالص.
@@ -2337,7 +2375,7 @@ lessons:
     quote: 'N.B.: If n is equal to or more than 30 we divide only by n instead of n-1.'
     tone: exam
     text: |-
-      الـ sample بنقسم على ==n − 1==، بس لو ==n ≥ 30== بنقسم على **n**. والـ population formula على **N**. ركّز على الخطوات والتعويض.
+      الـ sample بنقسم على ==n − 1==، بس لو ==n ≥ 30== بنقسم على **n**. والـ population formula على **N**. ركّز على الخطوات والتعويض: الدكتورة قالت في التسجيل إن القانون بيتدّي مع سؤال الامتحان، فالمهم تعرف تعوّض صح.
   - kind: update
     page: 133
     quote: 'N.B.: If n is equal to or more than 30 we divide only by n instead of n-1.'
@@ -2440,6 +2478,44 @@ lessons:
     - 'صح: الـ variance = مربع الـ SD، يعني 3 × 3.'
     - 1.73 ده √3.
     - 6 ده 2 × 3.
+  - kind: explain
+    page: 129
+    quote: |-
+      Measures of Dispersion (variability)
+      Range
+      Variance
+      Standard Deviation
+      IQR
+      Standard Error
+      Confidence Intervals
+    title: 'من المراجعة: الـ IQR والـ CV'
+    text: |-
+      السلايد بيذكر الـ **IQR** بالاسم بس، والـ Biostatistics Revision بتكمّل (مش في سلايدات المحاضرة):
+
+      - ==IQR== = Q3 − Q1: رتّب البيانات وقسّمها 4 أرباع؛ Q1 عند الـ 25th percentile، والـ median عند الـ 50th، وQ3 عند الـ 75th. الـ IQR هو انتشار **النص اللي في الوسط (50%)**، فالقيم المتطرفة على الطرفين مش بتأثر فيه. علشان كده هو اللي بيمشي مع الـ **median** في الـ skewed data، زي ما الـ SD بيمشي مع الـ mean.
+      - ==Coefficient of variation (CV)== = SD ÷ mean × 100: الـ SD كنسبة مئوية من المتوسط، **من غير وحدات**. بيقارن تشتت حاجتين بوحدات مختلفة (kg وg/dL) أو متوسطاتهم بعيدة عن بعض: الـ CV الأكبر = الأكتر تشتت نسبةً لمتوسطه.
+  - kind: check
+    page: 129
+    quote: |-
+      Measures of Dispersion (variability)
+      Range
+      Variance
+      Standard Deviation
+      IQR
+      Standard Error
+      Confidence Intervals
+    question: "Systolic BP: mean 120 mmHg, SD 12. Serum cholesterol: mean 200 mg/dL, SD 40. Which is relatively more variable?"
+    options:
+    - "Cholesterol: CV 20% against 10% for BP"
+    - "BP: CV 10% against 5% for cholesterol"
+    - "Neither: the two CVs come out equal"
+    - "Cannot tell: the units are not the same"
+    answer: 0
+    why:
+    - "صح: CV = SD ÷ mean × 100. الضغط 12 ÷ 120 = 10%، والكوليسترول 40 ÷ 200 = 20%."
+    - "الكوليسترول 40 ÷ 200 = 20% مش 5%."
+    - "10% و20% مش متساويين."
+    - "ده بالظبط فايدة الـ CV: القسمة على الـ mean بتشيل الوحدات."
   - kind: try
     items: [res.L15.107, res.L15.109, res.L15.112, res.L15.113]
   recap:
@@ -2447,4 +2523,4 @@ lessons:
   - 'Range = max − min: سهل بس بيتأثر بالـ outliers.'
   - 'SD: انحراف ← تربيع ← جمع ÷ (n − 1) ← جذر؛ n ≥ 30 قسمة على n.'
   - الـ variance = مربع الـ standard deviation.
-  practice: [res.L15.107, res.L15.108, res.L15.109, res.L15.110, res.L15.111, res.L15.112, res.L15.113, res.L15.114, res.L15.115, res.L15.116, res.L15.117, res.L15.118, res.L15.119, res.L15.120]
+  practice: [res.L15.107, res.L15.108, res.L15.109, res.L15.110, res.L15.111, res.L15.112, res.L15.113, res.L15.114, res.L15.115, res.L15.116, res.L15.117, res.L15.118, res.L15.119, res.L15.120, res.L15.126, res.L15.127]

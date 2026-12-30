@@ -1281,6 +1281,9 @@ items:
       | 20- | 32 | 9.00 | 23.70 |
       | 21- | 46 | 12.99 | 36.69 |
       | 22- | 67 | 18.94 | 55.63 |
+  update:
+    text: "The slide's total reads n = 534, but its seven frequencies (52 + 32 + 46 + 67 + 26 + 77 + 54) add to 354, and every percentage is out of 354 (52 ÷ 354 = 14.7%, 67 ÷ 354 = 18.9%); 534 is a transposed 354. The cumulative percentages are right. If the exam asks for the total, check the sum of the column."
+    ref: Arithmetic check of the slide 53 table
   status: unverified
 - id: res.L15.054
   kind: card
@@ -2159,7 +2162,7 @@ items:
 - id: res.L15.121
   kind: mcq
   topic: central
-  stem: "Find the median of these nine values: 24, 8, 30, 15, 12, 27, 16, 23, 18."
+  stem: "Find the median of these nine values: 24, 8, 30, 27, 15, 12, 16, 23, 18."
   options:
     - "18"
     - "15"
@@ -2168,7 +2171,7 @@ items:
   answer: 0
   why:
   - "Correct. Order first: 8, 12, 15, 16, 18, 23, 24, 27, 30. With n = 9 (odd) the rank of the median is (9 + 1) ÷ 2 = 5, and the 5th ordered value is **18** (slide 107)."
-  - "15 is the 5th value of the list as written, before ordering; the median must come from ordered values."
+  - "15 is the 5th value of the list as written (24, 8, 30, 27, **15**), before ordering; the median must come from the ordered values, where 15 is only 3rd."
   - "5 is the rank (position) of the median, not its value."
   - "19.2 is the mean (173 ÷ 9); the median is the middle ordered value, not the average."
   explanation:
@@ -2890,3 +2893,255 @@ items:
       Variance
       standard deviation squared
   status: unverified
+- id: res.L15.123
+  kind: mcq
+  topic: variables
+  stem: "Which of the following observations is an example of a discrete quantitative variable?"
+  options:
+  - "The number of malaria cases in Nigeria in 2020"
+  - "The weight of a newborn infant"
+  - "The concentration of albumin in a sample of blood"
+  - "Blood pressure measured in mmHg"
+  answer: 0
+  why:
+  - "Correct. Malaria cases are **counted** (enumerated), and a count is always a whole number: there is no 0.5 of a case. A variable obtained by enumeration is discrete quantitative, like the slide's number of live births and number of abortions (slide 16)."
+  - "Weight is obtained by **measurement** and can take fractions (3.25 kg), so it is continuous quantitative; weight heads the slide's continuous list (slide 15)."
+  - "Albumin concentration is measured in the laboratory and can take any value on a scale (3.8 g/dL), so it is continuous quantitative, like haemoglobin on the slide (slide 15)."
+  - "Blood pressure is measured on a scale in mmHg, so it is continuous quantitative; recording it to the nearest whole number does not turn it into a count."
+  explanation:
+  - "Ask **how the value is obtained** (slides 15 and 16): by **counting** (enumeration) → discrete, always an integer (pulse, family size, number of cases); by **measuring** → continuous, integer or fraction (weight, height, Hb, albumin, blood pressure). This is the first question of the Biostatistics Revision, where three of the four options are measurements and only the count of malaria cases is discrete."
+  objective: "Counts (number of cases, births, children) are discrete quantitative; measurements (weight, albumin, blood pressure) are continuous."
+  src:
+    page: 16
+    quote: |-
+      B- Discret or discontinus quantitative variables:
+      Which are obtained by enumeration and its value is always integer value.
+      Examples:
+      Pulse
+      Family size
+      Number of live births
+      Number of abortions.
+  status: unverified
+  tags: [revision, high-yield]
+- id: res.L15.124
+  kind: card
+  topic: variables
+  front: "What can and can't you say about the categories of an ordinal variable?"
+  back: "The categories can be meaningfully put in order (excellent > very good > good > fair; mild < moderate < severe), but the distance (interval) between them is not known: 'severe' is not a fixed amount more than 'moderate'. So they can be ranked and summarised by the median or mode, but not averaged."
+  src:
+    page: 18
+    quote: |-
+      a- Ordinal qualitative variables :
+      Can be put in order:
+      Examples
+      Degree of success
+      excellent
+      very good
+      good
+      fair
+      Degree of a disease:
+      mild
+      moderate
+      severe
+  update:
+    text: "The slide says only that ordinal categories can be put in order. That the distance between the categories is not known, with student grade, severity of pain or depression and social class as examples, comes from the Biostatistics Revision."
+    ref: "Biostatistics Revision (res course), slide 17: ordinal categorical variable"
+  status: unverified
+  tags: [revision]
+- id: res.L15.125
+  kind: mcq
+  topic: central
+  stem: "The body weights of five boys are 34, 31, 37, 32 and 63 kg. Which value best represents the centre of these data?"
+  options:
+  - "The median, 34 kg"
+  - "The mean, 39.4 kg"
+  - "The mode, 32 kg"
+  - "The midpoint of the range, 47 kg"
+  answer: 0
+  why:
+  - "Correct. Ordered: 31, 32, **34**, 37, 63; with n = 5 the median is at rank (5 + 1) ÷ 2 = 3, so it is 34 kg. The median is **not affected by extreme values**, so the single 63 kg boy does not move it (slides 108 and 111)."
+  - "The mean is 197 ÷ 5 = 39.4 kg, heavier than four of the five boys: the extreme 63 pulls it up, the mean's listed disadvantage (slide 106). It would be the best choice if the fifth boy weighed about 36 kg."
+  - "No weight repeats, so these data have no mode at all; 32 occurs only once."
+  - "(31 + 63) ÷ 2 = 47 kg uses only the two extremes, so the outlier pulls it even further than the mean; it is not a measure of central tendency on the slides."
+  explanation:
+  - "This is the Biostatistics Revision's example. With weights 34, 31, 37, 32 and 36 kg the mean is 170 ÷ 5 = **34 kg** and describes the boys well; change the last boy to **63 kg** and the mean jumps to 197 ÷ 5 = **39.4 kg**, while the median stays at **34 kg**."
+  - table:
+      columns: ["Measure", "Uses", "Effect of one extreme value"]
+      rows:
+      - ["Mean", "Every observation", "**Pulled toward the extreme** (34 → 39.4 kg)"]
+      - ["Median", "Only the middle one or two ordered values", "**None** (34 kg either way)"]
+      - ["Mode", "The most frequent value", "None, but here there is no mode"]
+  - "So the mean is the best measure for quantitative data only when there are no extreme observations; with an outlier or skewed data, report the median (slides 106 and 111)."
+  objective: "One extreme value pulls the mean but not the median, so the median best represents data with outliers."
+  src:
+    page: 111
+    quote: |-
+      Median Advantages & Disadvantages:
+      Advantages:
+      Used with quantitative and qualitative ordinal variables.
+      Used in open ended tables.
+      Not affected by extreme values.
+      Disadvantages:
+      It can not be used for qualitative nominal variables
+      It is not easy to be used in statistical analysis
+      Not all observations are taken into consideration but only one or two middle observations.
+  update:
+    text: "The weights 34, 31, 37, 32, 63 kg and the rule 'the mean is not suitable for skewed data; best for quantitative data if there are no extreme observations' are from the Biostatistics Revision (slides 22–26)."
+    ref: "Biostatistics Revision (res course), slides 22–26: arithmetic mean and median"
+  status: unverified
+  tags: [revision, numbers]
+- id: res.L15.126
+  kind: card
+  topic: dispersion
+  front: "What is the coefficient of variation (CV), and when is it used?"
+  back: "CV = standard deviation ÷ mean × 100, the SD expressed as a percentage of the mean. It has no units, so it compares the dispersion of variables measured in different units (weight in kg vs Hb in g/dL) or with very different means; the larger the CV, the more variable the data relative to their mean."
+  src:
+    page: 129
+    quote: |-
+      Measures of Dispersion (variability)
+      Range
+      Variance
+      Standard Deviation
+      IQR
+      Standard Error
+      Confidence Intervals
+  update:
+    text: "The coefficient of variation is not on the lecture slides. The Biostatistics Revision lists it with the range, interquartile range and standard deviation as the measures of dispersion (slide 21); the formula is the standard one."
+    ref: "Biostatistics Revision (res course), slide 21; Kirkwood and Sterne, Essential Medical Statistics, 2003"
+  status: unverified
+  tags: [revision]
+- id: res.L15.127
+  kind: mcq
+  topic: dispersion
+  stem: "In a group of adults, Hb has a mean of 12 g/dL with an SD of 1.2 g/dL, and body weight has a mean of 70 kg with an SD of 14 kg. Which statement is correct?"
+  options:
+  - "Weight is relatively more variable: its CV is 20% against 10% for Hb"
+  - "Weight is more variable because its SD (14) is larger than Hb's SD (1.2)"
+  - "Hb is relatively more variable: its CV is 10% against 5% for weight"
+  - "The two cannot be compared at all because they use different units"
+  answer: 0
+  why:
+  - "Correct. CV = SD ÷ mean × 100: Hb 1.2 ÷ 12 × 100 = **10%**; weight 14 ÷ 70 × 100 = **20%**. Relative to its own mean, weight varies twice as much."
+  - "The SDs are in different units (g/dL and kg), so comparing 14 with 1.2 means nothing; the right conclusion here comes from the CV, not from the raw SDs."
+  - "Hb's CV is 10%, but weight's is 20%, not 5%; 5% would need an SD of only 3.5 kg."
+  - "This is exactly what the CV is for: dividing by the mean removes the units, so variables in kg and g/dL can be compared."
+  explanation:
+  - "Worked: CV(Hb) = 1.2/12 × 100 = **10%**; CV(weight) = 14/70 × 100 = **20%**. The SD carries the variable's units, so it can only compare data measured in the same units and on a similar scale; the CV is a unit-free percentage, which is why the Biostatistics Revision lists it among the measures of dispersion (with range, IQR and SD)."
+  objective: "CV = SD ÷ mean × 100 compares the spread of variables in different units; the larger CV is the more variable."
+  src:
+    page: 129
+    quote: |-
+      Measures of Dispersion (variability)
+      Range
+      Variance
+      Standard Deviation
+      IQR
+      Standard Error
+      Confidence Intervals
+  update:
+    text: "The coefficient of variation is not on the lecture slides. The Biostatistics Revision lists it among the measures of dispersion (slide 21); the formula SD ÷ mean × 100 is the standard one."
+    ref: "Biostatistics Revision (res course), slide 21; Kirkwood and Sterne, Essential Medical Statistics, 2003"
+  status: unverified
+  tags: [revision, numbers]
+- id: res.L15.128
+  kind: mcq
+  topic: graphs
+  stem: "Which type of graph is suitable to present the 'social class' of patients, which has four possible categories (I to IV), among a group of patients versus a group of controls?"
+  options:
+  - "Histogram"
+  - "Pie chart"
+  - "Frequency polygon"
+  - "Line graph"
+  - "Bar chart"
+  answer: 4
+  why:
+  - "A histogram is for a continuous quantitative variable, with touching columns over class intervals; social class is a set of ordered categories (slide 91)."
+  - "One pie chart shows one group's distribution; comparing patients with controls would need two pies, and bars side by side compare them far more directly (slide 88)."
+  - "A frequency polygon plots a continuous variable at the interval midpoints; categories I to IV have no midpoints (slide 94)."
+  - "A line graph needs time on the X axis; social class is not time (slide 72)."
+  - "Correct. Social class is a **qualitative (ordinal)** variable, and the bar chart is the graph for qualitative or discrete data: one bar per category with spaces between them. For two groups, draw the bars of each class side by side with a key, as the slides do for male and female blood groups (slides 80 and 84)."
+  explanation:
+  - "Choose the graph from the **type of variable** and the **number of groups** (slides 72–94):"
+  - table:
+      columns: ["Data", "Graph"]
+      rows:
+      - ["Qualitative or discrete categories, one or more groups", "**Bar chart** (side-by-side bars with a key for groups)"]
+      - ["Parts of a whole for one group", "Pie chart (two pies to compare)"]
+      - ["One continuous variable, one group", "Histogram"]
+      - ["One continuous variable, two or more groups", "Frequency polygons with a key"]
+      - ["A quantitative value over time", "Line graph"]
+  - "If the two groups differ in size, plot percentages within each group, not counts (slides 85–87)."
+  objective: "Categories compared between two groups (social class in patients vs controls) are shown by a clustered bar chart."
+  src:
+    page: 80
+    quote: |-
+      Bar chart
+      Qualitative /Quantitative discrete type
+      Each category, a bar
+      Height opposite corresponding frequency on Y axis.
+      Bars width equal
+      spaces
+  status: unverified
+  tags: [revision, high-yield]
+- id: res.L15.129
+  kind: mcq
+  topic: graphs
+  stem: "COVID-19 cases were reported monthly throughout the world during 2020–2021. These cases can be best represented graphically using:"
+  options:
+  - "Frequency polygon"
+  - "Histogram"
+  - "Line diagram"
+  - "Scatter diagram"
+  answer: 2
+  why:
+  - "A frequency polygon shows the distribution of a continuous variable across class intervals, not how one count changes month by month."
+  - "A histogram shows how often values fall in each interval of a continuous variable; here the question is the trend over time."
+  - "Correct. The number of cases **varies with time**: months go on the X axis, the monthly count on the Y axis, and the points are joined by a line, as for the birth and death rates on the slides (slides 72 and 73)."
+  - "A scatter diagram plots two quantitative variables measured on the same people to look for a correlation; here there is one count over time."
+  explanation:
+  - "The line graph is the graph of **an observation that varies with time** (slide 72). The Biostatistics Revision calls time 'a special type of continuous quantitative variable', which is why the points are joined by a continuous line. Its examples on the slides are the temperature chart and the birth and death rates over years (slide 73)."
+  objective: "A count or rate followed over time (monthly COVID-19 cases) is shown by a line graph."
+  src:
+    page: 72
+    quote: |-
+      Line Graph
+      Observation varies with TIME
+      Time on X axis
+      Variable quantitative continuous /discreet variables on Y axis
+      Data is presented by a line
+      Each observation : a dot opposite (X axis) and (Y axis)
+  status: unverified
+  tags: [revision, high-yield]
+- id: res.L15.130
+  kind: mcq
+  topic: graphs
+  stem: "Which type of graph is suitable to present the body weight of a hundred patients attending a paediatric clinic?"
+  options:
+  - "Histogram"
+  - "Pie chart"
+  - "Line graph"
+  - "Bar chart"
+  answer: 0
+  why:
+  - "Correct. Body weight is a **continuous quantitative** variable of **one group**: group it in a simple frequency table and draw each interval as a column, the columns touching on a continuous X axis (slide 91)."
+  - "A pie chart shows the parts of a whole; it is best for a few categories, and it hides the shape of a continuous distribution (slide 88)."
+  - "A line graph needs time on the X axis; one weighing of 100 children has no time trend (slide 72)."
+  - "A bar chart is for qualitative or discrete categories, with spaces between the bars; weight is continuous, so its columns must touch (slide 80)."
+  explanation:
+  - "One continuous variable in one group → **histogram**; the same variable in two groups → frequency polygons with a key (slides 91 and 94). The Biostatistics Revision asks both: body weight of a hundred patients (histogram) and body weight of two groups of patients (frequency polygon, res.L15.078)."
+  objective: "One continuous variable in one group (body weight of 100 children) is shown by a histogram."
+  src:
+    page: 91
+    quote: |-
+      The histogram
+      Continuous quantitative variables
+      Simple table/one variable
+      Each interval a column
+      Height opposite the frequency on Y axis.
+      X axis should be continuous
+      Column arises from the lower limit and upper limit of the on the X axis.
+      No space between the consecutive columns.
+      Scale break if lower limit of the first interval is far from zero,
+      Allowed only on the horizontal axis
+  status: unverified
+  tags: [revision, high-yield]

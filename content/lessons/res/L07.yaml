@@ -118,46 +118,48 @@ lessons:
       - kind: check
         page: 14
         quote: "Which of the following best describes a Type I error?\na. The null is true, but we mistakenly reject it.\nb. The null is false and we reject it.\nc. The null is false, but we fail to reject it.\na"
-        question: "Which of the following best describes a type I error?"
+        question: "A trial finds that vitamin D lowers fracture risk (p = 0.03). A much larger, well-run trial later shows it has no effect at all. If the large trial is right, the first trial made:"
         options:
-          - "The null is true, but we mistakenly reject it"
-          - "The null is false and we reject it"
-          - "The null is false, but we fail to reject it"
+          - "A type I error (alpha)"
+          - "A type II error (beta)"
+          - "A correct decision (power)"
+          - "A correct decision (1 − alpha)"
         answer: 0
         why:
-          - "صح (a في السلايد): رفضنا null صح = لقينا فرق مش موجود."
-          - "ده القرار الصح، مش error."
-          - "ده type II error."
+          - "صح: لقى فرق مش موجود في الحقيقة، يعني رفض null صح = false positive. ده اللي السلايد بيسميه «put an useless medicine into the market»."
+          - "الـ type II العكس: فرق موجود فعلًا والتجربة ماشافتهوش."
+          - "الـ power إنك تلاقي فرق **موجود فعلًا**؛ هنا الفرق مش موجود."
+          - "الـ 1 − alpha إنك تقول «مفيش فرق» لما فعلًا مفيش؛ التجربة الأولانية قالت العكس."
       - kind: check
         page: 15
         quote: "In a statistical test of hypotheses, a Type II error is committed if:\n  a. We reject the null hypothesis when, in fact, the null hypothesis is valid.\n  b. We fail to reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  c. We reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  d. We fail to reject the null hypothesis when, in fact, the null hypothesis is valid."
-        question: "In a test of hypotheses, a type II error is committed if:"
+        question: "A small trial of a new anticoagulant finds no significant difference from aspirin (p = 0.30). Later, large trials show it truly halves strokes. The small trial made:"
         options:
-          - "We fail to reject the null hypothesis when it is in fact invalid"
-          - "We reject the null hypothesis when it is valid"
-          - "We reject the null hypothesis when it is invalid"
-          - "We fail to reject the null hypothesis when it is valid"
+          - "A type II error (beta)"
+          - "A type I error (alpha)"
+          - "A correct decision (1 − alpha)"
+          - "A correct decision (power)"
         answer: 0
         why:
-          - "صح: الفرق موجود وإحنا مالقيناهوش (false negative، β)."
-          - "ده type I."
-          - "ده القرار الصح."
-          - "ده القرار الصح برضه."
+          - "صح: الـ null كانت غلط (الفرق موجود) والتجربة فشلت ترفضها = false negative = type II. واحتماله beta = 1 − power، فلو الـ power 90% يبقى 10%."
+          - "الـ type I إنك تلاقي فرق **مش** موجود؛ هنا العكس."
+          - "الـ 1 − alpha قرار صح لما مفيش فرق فعلًا؛ هنا الفرق موجود."
+          - "الـ power إنك **تلاقي** الفرق الموجود؛ التجربة الصغيرة ماشافتهوش."
       - kind: check
         page: 16
         quote: "Which alpha level provides the smallest chance of committing a Type I error?\na. α = .025\nb. α = .10\nc. α = .01\nd. α = .05\nc"
-        question: "Which alpha level gives the smallest chance of a type I error?"
+        question: "Trial A uses alpha 0.05 and trial B alpha 0.01; the power, effect size and SD are the same. Which is true?"
         options:
-          - "α = .01"
-          - "α = .025"
-          - "α = .05"
-          - "α = .10"
+          - "B risks fewer false positives but needs more patients"
+          - "B carries a higher chance of a false positive than A"
+          - "A needs a larger sample than B for the same power"
+          - "Both carry the same chance of a type I error"
         answer: 0
         why:
-          - "صح (c في السلايد): α هي نفسها احتمال الـ type I، فأصغر α = أصغر احتمال."
-          - "أكبر من .01."
-          - "ده المعتاد، بس مش الأصغر."
-          - "الأكبر هنا."
+          - "صح: alpha هي نفسها احتمال الـ type I، و0.01 أقل من 0.05. بس Zα/2 بيكبر (2.58 بدل 1.96)، فالعيّنة لازم تكبر علشان تحافظ على نفس الـ power."
+          - "بالعكس: alpha أصغر = فرصة أقل لـ false positive."
+          - "بالعكس: alpha الأكبر (A) بيحتاج عيّنة **أصغر**؛ ده اللي سؤال slide 18 بيلعب عليه."
+          - "alpha هي احتمال الـ type I نفسه، فلو اختلفت alpha اختلف الاحتمال."
       - kind: check
         page: 21
         quote: "A significance test based on a small sample may not produce a statistically significant result even if the true value differs substantially from the null value. This type of result is known as\nA. the significance level of the test.\nB. the power of the study.\nC. a Type 1 error.\nD. a Type 2 error.\nD"
@@ -613,18 +615,18 @@ lessons:
       - kind: check
         page: 40
         quote: "Allocation concealment reduces bias as...\n  a. It prevents researchers from influencing which participants are assigned to the intervention/ control group.\n  b. prevents the participants from knowing which arm of the trial they are on"
-        question: "Allocation concealment reduces bias because:"
+        question: "A trial uses sequentially numbered, opaque, sealed envelopes that are opened only after each patient is enrolled. What does this mainly prevent?"
         options:
-          - "It prevents researchers from influencing which participants are assigned to each group"
-          - "It prevents participants and outcome assessors from knowing which arm each participant is on"
-          - "It makes the placebo identical to the drug"
-          - "It increases the power of the trial"
+          - "Researchers steering who gets which treatment"
+          - "Patients learning which arm they are on"
+          - "Patients dropping out before the end"
+          - "Chance imbalance in a small trial"
         answer: 0
         why:
-          - "صح: الباحث مايقدرش يختار مين يدخل الجروب ده، فبيمنع الـ selection bias."
-          - "ده blinding، وبيحصل بعد الـ allocation."
-          - "الـ placebo المتطابق جزء من الـ blinding."
-          - "الـ power بيعتمد على الـ sample size والـ alpha والـ effect size."
+          - "صح (slide 40): الظرف المقفول بيخبّي الجروب الجاي، فاللي بيضمّ العيانين مايقدرش يختار مين ياخد إيه = allocation concealment ضد الـ selection bias. والظروف دي أول طريقة في slide 35."
+          - "ده blinding، بعد الـ allocation؛ والعيان ممكن يعرف جروبه بعد ما الظرف يتفتح."
+          - "الـ dropout بيتعالج بمتابعة كويسة و intention-to-treat، مش بالظروف."
+          - "الصدفة في عيّنة صغيرة بتقل بعيّنة أكبر أو بالـ stratification، مش بالـ concealment."
       - kind: aside
         tone: tip
         page: 41
@@ -636,29 +638,33 @@ lessons:
       - kind: check
         page: 42
         quote: "Difference between groups at the start e.g. more severe illness is:\n  a. Bias\n  b. Chance\n  c. Random error"
-        question: "A difference between groups at the start, e.g. more severe illness in one group, is:"
+        question: "A 40-patient trial uses central, properly concealed randomisation. By the luck of the draw, the treated group ends up with more diabetics. This imbalance is best explained by:"
         options:
-          - "Bias"
           - "Chance"
-          - "Random error"
+          - "Selection bias from unconcealed allocation"
+          - "Recall bias"
+          - "Observer bias in measuring the outcome"
         answer: 0
         why:
-          - "صح (slide 42): فرق في البداية بيتلخبط مع أثر العلاج = bias. ودي الحاجة اللي القرعة والـ concealment بيمنعوها."
-          - "ممكن يحصل بالصدفة في عيّنة صغيرة، بس الإجابة في السلايد bias."
-          - "الـ random error بيتوزع في الاتجاهين، مش في جروب واحد."
+          - "صح: الـ allocation مخفي ومحدش اختار، يبقى الفرق ده صدفة، وفي عيّنة صغيرة الصدفة دي أسهل (slide 26: كل ما الجروبات تكبر، فرصة الـ baseline risks المتساوية تزيد). سؤال slide 42 من غير أي تفاصيل إجابته «bias»؛ هنا السياق بيقول صدفة."
+          - "الـ selection bias محتاج حد يعرف الجروب الجاي ويختار؛ هنا الـ concealment سليم."
+          - "الـ recall bias في الدراسات اللي بتسأل الناس عن الماضي، مش في الـ allocation."
+          - "الـ observer bias في قياس الـ outcome بعد العلاج، مش في مين دخل أي جروب."
       - kind: check
         page: 43
         quote: "When people are asked to take part in a trial based on knowledge of which study group they will be allocated:\n  a. Detection bias\n  b. Sampling bias\n  c. Selection bias"
-        question: "People are asked to take part based on knowledge of which group they will be allocated to. This is:"
+        question: "The statistician makes a proper random list, but the recruiting nurse can read it on the ward computer and enrols fitter patients when 'new drug' is next. Which bias results?"
         options:
           - "Selection bias"
           - "Detection bias"
           - "Sampling bias"
+          - "Recall bias"
         answer: 0
         why:
-          - "صح: لما اللي بيضمّ العيانين عارف الجروب، بيختار مين يدخل = selection bias. علاجه concealment."
-          - "الـ detection bias في قياس الـ outcome، والعلاج blinding."
-          - "الـ sampling bias في اختيار العيّنة من الـ population، مش في التوزيع."
+          - "صح: الترتيب عشوائي بس **مش مخفي**، فالممرضة بتختار مين يدخل الجروب ده = selection bias. العلاج allocation concealment (slide 37)."
+          - "الـ detection bias في قياس الـ outcome، وعلاجه الـ blinding."
+          - "الـ sampling bias إن العيّنة كلها مش ممثلة للـ population، مش توزيعها على الجروبين."
+          - "الـ recall bias في تذكّر exposure قديم؛ هنا مفيش تذكّر."
       - kind: sort
         page: 44
         quote: "6. In a randomized controlled trial, the following types of biases are reduced by randomization:\n  a. Ascertainment bias\n  b. Selection bias\n  c. Recall bias\n  d. Publication bias\n  e. Bias in handling dropout\nAnswer: b"
@@ -738,18 +744,18 @@ lessons:
       - kind: check
         page: 47
         quote: "Step 10 - Ensure Blinding:\n  Knowledge of whether the participant is in a treatment or control group can influence behaviour\n  Overcome through blinding the participants and/or observer and/or data reviewer"
-        question: "The purpose of a double-blind (double-masked) study is to:"
+        question: "In a trial of a new painkiller, neither the patients nor the nurse who scores their pain know the group. This mainly protects against:"
         options:
-          - "Avoid observer and subject bias"
-          - "Achieve comparability of treated and untreated subjects"
-          - "Reduce the effects of sampling variation"
-          - "Avoid selection bias at enrolment"
+          - "Subject and observer bias in reporting and scoring pain"
+          - "Unequal distribution of confounders between the groups"
+          - "Random error (sampling variation) from a small sample"
+          - "Selection bias when patients are being enrolled"
         answer: 0
         why:
-          - "صح: step 10، معرفة الجروب بتأثر على سلوك المشارك وعلى حكم الـ observer؛ التعمية للاتنين بتمنع ده."
+          - "صح (step 10): العيان اللي عارف إنه خد الدوا الجديد ممكن يقول الوجع أقل، والممرضة اللي عارفة ممكن تقيّم أحسن. الـ double blinding بيخبّي الجروب عن الاتنين."
           - "ده شغل الـ randomization."
-          - "ده بيتحل بعيّنة أكبر."
-          - "ده شغل الـ concealment قبل القرعة."
+          - "ده بيتحل بعيّنة أكبر، مش بالتعمية."
+          - "ده شغل الـ concealment **قبل** القرعة."
       - kind: aside
         tone: exam
         page: 48
@@ -886,33 +892,33 @@ lessons:
       - kind: check
         page: 61
         quote: "In a randomized trial, the event rate (or risk) in the treatment group was 1%, compared to 5% to the control group. The measure that best describes by how much in relative terms the event rate was decreased by the treatment is:\na. the control event rate\nb. the relative risk reduction\nc. the absolute risk reduction\nd. the number needed to treat\nb"
-        question: "Event rate 1% with treatment vs 5% in controls. Which measure says by how much, in relative terms, the treatment decreased the event rate?"
+        question: "Stroke occurs in 10% of controls and 4% of treated patients. Which set of results is right?"
         options:
-          - "The relative risk reduction"
-          - "The absolute risk reduction"
-          - "The number needed to treat"
-          - "The control event rate"
+          - "RRR 60%, ARR 6%, NNT 17"
+          - "RRR 6%, ARR 60%, NNT 2"
+          - "RRR 60%, ARR 6%, NNT 0.17"
+          - "RRR 40%, ARR 6%, NNT 16"
         answer: 0
         why:
-          - "صح (b في السلايد): «relative terms» = RRR = (5 − 1) ÷ 5 = 80%."
-          - "الـ ARR فرق مطلق: 5% − 1% = 4%."
-          - "الـ NNT = 1 ÷ ARR = 25، عدد مش نسبة."
-          - "ده 5% بس، مش مقياس للتخفيض."
+          - "صح: RRR = (10 − 4) ÷ 10 = 60%. ARR = 10 − 4 = 6%. NNT = 1 ÷ 0.06 = 16.7، والـ NNT بيتقرّب لفوق: 17."
+          - "الاتنين متبدلين: الـ 6% فرق مطلق (ARR)، والـ 60% نسبة (RRR)."
+          - "غلطة القسمة: 1 ÷ 6 = 0.17. حوّل الـ ARR لكسر الأول (0.06)، أو اقسم 100 ÷ 6."
+          - "الـ 40% ده الـ RR (4 ÷ 10)، مش الـ RRR؛ والـ 16.7 بيتقرّب لفوق مش لتحت."
       - kind: check
         page: 62
         quote: "With respect to the influence of the relative risk reduction (RRR) and baseline risk on the NNT, which scenario results in the lowest NNT?\n  a. A greater RRR and higher base-line risk\n  b. A lower RRR and lower base-line risk\n  c. A lower RRR and higher base-line risk\n  d. A lower RRR regardless of base-line risk\n  e. A greater RRR and lower base-line risk\nAnswer: a"
-        question: "Which scenario gives the lowest NNT?"
+        question: "Drug X has an RRR of 25% in patients whose baseline risk is 40%. Drug Y has an RRR of 50% in patients whose baseline risk is 4%. Which drug has the lower NNT?"
         options:
-          - "Greater RRR and higher baseline risk"
-          - "Lower RRR and lower baseline risk"
-          - "Lower RRR and higher baseline risk"
-          - "Greater RRR and lower baseline risk"
+          - "Drug X: NNT 10"
+          - "Drug Y: NNT 50"
+          - "Drug Y, because its RRR is double"
+          - "Neither: the two NNTs are equal"
         answer: 0
         why:
-          - "صح: ARR = RRR × baseline risk، فالاتنين عاليين يدّوا أكبر ARR وأصغر NNT."
-          - "الاتنين واطيين = أصغر ARR = أكبر NNT."
-          - "الـ RRR الواطي بيصغّر الـ ARR."
-          - "الـ baseline risk الواطي بيصغّر الـ ARR."
+          - "صح: ARR = RRR × baseline risk. X: 0.25 × 0.40 = 0.10، يعني NNT = 10. Y: 0.50 × 0.04 = 0.02، يعني NNT = 50."
+          - "ده فعلًا الـ NNT بتاع Y، بس 50 أكبر من 10."
+          - "الـ RRR الأكبر مايكفيش: الـ baseline risk الواطي بيصغّر الـ ARR (slide 56)."
+          - "حاصل الضرب مختلف: 0.10 ضد 0.02."
       - kind: case
         page: 59
         quote: "| | Got TB | Did not get TB | Total |\n|---|---|---|---|\n| INH | 3 | 42 | 45 |\n| No INH | 9 | 36 | 45 |\n  CER = 9/45 = 20%\n  EER = 3/45 = 6.67%\n  Calculate ARR = 13.33%\n  Calculate RRR = 0.67\n  Calculate NNT = 1 / 13.33 = 7.69"
@@ -1165,18 +1171,18 @@ lessons:
       - kind: check
         page: 76
         quote: "Investigators worry about lost-to-follow-up:\n  a. Because it reduces the power of the study.\n  b. Because it often has a negative influence on internal validity.\n  c. Because subjects lost-to-follow-up may have a higher rate of side effects than those that remain in the study resulting in biased conclusions.\n  d. All of the above\nAnswer: d"
-        question: "Investigators worry about loss to follow-up because:"
+        question: "A weight-loss drug trial loses 30% of the drug arm, mostly people with nausea, but only 5% of the placebo arm. What is the main problem?"
         options:
-          - "All of these"
-          - "It reduces the power of the study"
-          - "It often harms internal validity"
-          - "Those lost may have more side effects, biasing conclusions"
+          - "Lower power and a biased, less internally valid comparison"
+          - "Only lower power; the remaining results stay unbiased"
+          - "Only lower external validity (generalisability)"
+          - "None, if only the completers are analysed per protocol"
         answer: 0
         why:
-          - "صح (d في السلايد): التلاتة."
-          - "صح، بس مش لوحده."
-          - "صح، بس مش لوحده."
-          - "صح، بس مش لوحده."
+          - "صح: الفقد بيقلّل العدد (power أقل)، وكمان مش عشوائي: اللي فضلوا في جروب الدوا هم اللي استحملوه، فالمقارنة اتحيّزت والـ internal validity قلت. والدكتورة قالت الفقد مايعديش 20%، وهنا 30%."
+          - "الفقد هنا مرتبط بالدوا نفسه (nausea)، فهو bias مش بس power."
+          - "المشكلة الأساسية جوه التجربة نفسها (internal validity)، مش في التعميم."
+          - "الـ per protocol بيشيل اللي مشيوا، فبيكبّر الـ bias بدل ما يحلّه."
       - kind: check
         page: 78
         quote: "Which of the followings is CORRECT about Intention to treat?\n  a. Analysis is according to whether they comply with treatment or not\n  b. Optimal estimate of the true harm of the intervention\n  c. Performing the analysis of RCTs according to original randomised assignment\n  d. Not optimal for measuring benefit of the intervention"
@@ -1277,18 +1283,18 @@ lessons:
       - kind: check
         page: 102
         quote: "16. Which of the following best describes \"equipoise\" as the rationale for a randomized trial of two drugs?\n  A. The drugs are known to be equally effective.\n  B. One of the drugs is known to be more toxic.\n  C. Neither drug is known to be more effective than the other.\n  D. Although one drug is more effective, the other drug is easier to take with fewer side effects.\nAnswer: C"
-        question: "Which best describes equipoise as the rationale for a trial of two drugs?"
+        question: "A committee reviews a placebo-controlled trial of drug X in septic shock. Which situation makes the trial ethical?"
         options:
-          - "The drugs are known to be equally effective"
-          - "One drug is known to be more toxic"
-          - "Neither drug is known to be more effective than the other"
-          - "One drug is more effective but the other is easier to take"
-        answer: 2
+          - "Experts genuinely disagree whether X helps or harms"
+          - "A large trial has already proven that X saves lives"
+          - "X is known to be harmful, but it is very cheap"
+          - "Only the investigator is unsure; guidelines recommend X"
+        answer: 0
         why:
-          - "لو عارفين إنهم زي بعض، مفيش سؤال نجرّبه."
-          - "لو عارفين إنه أسمّ، مش أخلاقي ندّيه."
-          - "صح: محدش عارف مين الأحسن، ودي الـ genuine uncertainty."
-          - "لو واحد معروف إنه أحسن، مش أخلاقي نمنعه."
+          - "صح: ده الـ equipoise: شك حقيقي في الـ expert community، فيه belief كفاية تبرر إننا نديه وdoubt كفاية تبرر إننا نمنعه."
+          - "لو اتثبت إنه بينقذ، منعه عن جروب الـ placebo مش أخلاقي."
+          - "لو معروف إنه مضر، إدّيه لحد مش أخلاقي مهما كان رخيص."
+          - "الـ equipoise لازم يكون في الـ expert community (slide 82)، مش شك شخصي في دماغ الباحث والـ guidelines بتقول العكس."
       - kind: explain
         page: 83
         quote: "Consent Process:\n  All eligible subjects must voluntarily agree to participate in a trial\n  The investigator must describe in a simple language the nature and objectives of the study, the treatment being investigated, tasks and procedures and tests required, method of treatment assignment and data to be collected\n  Likely benefits and risks of participation\n  Ensuring confidentiality\n  Participants may withdraw from the study at any time without losing their medical care\n  Written or oral consent according to a protocol that has been approved by the ethics committee"
@@ -1568,18 +1574,18 @@ lessons:
       - kind: check
         page: 110
         quote: "The major purpose of random assignment in a RCT is to:\n  a. Facilitate double blinding\n  b. Facilitate measurement of outcome variables\n  c. Ensure study groups are comparable on baseline characteristics\n  d. Reduce ascertainment bias."
-        question: "The major purpose of random assignment in a randomized controlled trial (RCT) is to:"
+        question: "In an audit, surgeons chose the fitter patients for surgery and the rest got medical treatment. Allocating by randomisation instead would mainly:"
         options:
-          - "Facilitate double blinding of the trial"
-          - "Facilitate measurement of the outcomes"
-          - "Ensure groups are comparable on baseline characteristics"
-          - "Reduce ascertainment (detection) bias"
-        answer: 2
+          - "Balance known and unknown factors between the groups"
+          - "Let the patients be blinded to whether they had surgery"
+          - "Make the outcome easier and more accurate to measure"
+          - "Remove the need for a separate control group"
+        answer: 0
         why:
-          - "بتساعد في الـ blinding، بس مش ده الهدف الأساسي."
-          - "القياس بيعتمد على الـ protocols."
-          - "صح: القرعة بتخلي الجروبين شبه بعض في البداية، حتى في الحاجات اللي مش بنقيسها."
-          - "الـ ascertainment bias بيتمنع بالـ blinding."
+          - "صح (slide 26، slide 110): القرعة بتقلّل الفروق في الـ baseline بين الجروبين، وهي الطريقة الوحيدة اللي بتسيطر على العوامل المجهولة. فأي فرق في الآخر يترد للعلاج."
+          - "العيان بيعرف إنه اتعمله عملية؛ الـ blinding هنا صعب، والقرعة مابتعملوش."
+          - "قياس الـ outcome بيتحسن بالـ protocol (step 6)، مش بالقرعة."
+          - "القرعة بتوزّع بين جروبين، فالـ control group لسه موجود."
       - kind: check
         page: 108
         quote: "When comparing randomized controlled trials (RCT) to cohort studies, which of the following is generally true?\n  a. Both are prospective\n  b. The results of the RCT are less likely to be generalisable than the results of the cohort study.\n  c. The results of the RCT are less likely to be affected by confounding\n  d. A, B and C are all true\n  e. None of the above statements is true"
@@ -1677,48 +1683,48 @@ lessons:
       - kind: check
         page: 111
         quote: "Phase 1 trials are:\n  a. Trials with large number of subjects are recruited\n  b. Done for post marketing surveillance\n  c. Multi-centered\n  d. Small studies with 20-80 patients looking at toxic & pharmacological effects of drugs\nAnswer: d"
-        question: "Phase 1 trials are:"
+        question: "A new antiviral is given for the first time in humans to 40 healthy volunteers, to find a safe dose and how it is absorbed and cleared. Which phase is this?"
         options:
-          - "Small studies of 20-80 patients looking at toxic and pharmacological effects"
-          - "Trials with a large number of subjects are recruited"
-          - "Done for post-marketing surveillance"
-          - "Multi-centered"
+          - "Phase I"
+          - "Phase II"
+          - "Phase III"
+          - "Phase IV"
         answer: 0
         why:
-          - "صح (d في السلايد)."
-          - "ده phase III."
-          - "ده phase IV."
-          - "مش صفة الـ phase 1."
+          - "صح (slide 111): phase I دراسة صغيرة (20–80) لأول مرة في الإنسان، بتدوّر على الـ toxicity والـ pharmacology والـ safe dose، وغالبًا على healthy volunteers."
+          - "phase II بتختبر الـ efficacy في عيانين مختارين بالجرعة اللي طلعت من phase I."
+          - "phase III كبيرة، بتقارن الدوا بالعلاج المعتاد."
+          - "phase IV بعد ما الدوا ينزل السوق."
       - kind: check
         page: 113
         quote: "8. Experimental study can be used in the following setting except:\n  (a) Study of risk factors\n  (b) Preventive trial\n  (c) Therapeutic trial\n  (d) Health system evaluation trial\nAnswer: a"
-        question: "An experimental study can be used in all of the following EXCEPT:"
+        question: "Which of these questions could NOT ethically be answered by an experimental study?"
         options:
-          - "Study of risk factors"
-          - "Preventive trial"
-          - "Therapeutic trial"
-          - "Health system evaluation trial"
+          - "Does passive smoking cause asthma in children?"
+          - "Does a school hand-washing programme cut diarrhoea?"
+          - "Does drug A lower HbA1c more than drug B?"
+          - "Does a nurse-led clinic reduce readmissions?"
         answer: 0
         why:
-          - "صح: مينفعش نعرّض ناس لـ risk factor بقصد؛ ده شغل الـ observational."
-          - "مستخدم."
-          - "مستخدم."
-          - "مستخدم."
+          - "صح (slide 113): مينفعش تعرّض أطفال لعامل ضار علشان تثبت ضرره؛ الـ risk factors بتتدرس observational (cohort أو case-control). ود. هبة في المراجعة رفضت نفس الفكرة مع التدخين."
+          - "ده preventive trial، والتدخل متوقع يفيد."
+          - "ده therapeutic trial."
+          - "ده health system evaluation trial."
       - kind: check
         page: 115
         quote: "Phase IV of clinical trial is:\n  (a) Post marketing surveillance\n  (b) Clinical trial\n  (c) Animal studies\n  (d) None of the above\nAnswer: a"
-        question: "Phase IV of a clinical trial is:"
+        question: "Two years after approval, reports of rare liver failure lead to a new drug's withdrawal. Which phase produced these reports?"
         options:
-          - "Post-marketing surveillance"
-          - "Animal studies"
-          - "A clinical trial before approval"
-          - "None of the above"
+          - "Phase IV"
+          - "Phase III"
+          - "Phase II"
+          - "Phase I"
         answer: 0
         why:
-          - "صح."
-          - "ده preclinical."
-          - "قبل الـ approval = phases I-III."
-          - "فيه إجابة صح."
+          - "صح (slide 115): phase IV = post-marketing surveillance: بتتابع الدوا في الاستعمال الحقيقي علشان تلاقي الآثار النادرة والطويلة المدى، وممكن تسحبه من السوق."
+          - "phase III قبل الموافقة، وعددها مايكفيش يطلّع أثر نادر."
+          - "phase II صغيرة وقبل الموافقة."
+          - "phase I أول مرة في الإنسان، على عدد صغير."
       - kind: order
         page: 116
         quote: "Arrange the followings ascending according to the level of evidence.\n  A. Cohort study\n  B. Randomized controlled study\n  C. Case control study\n  D. Case series\n  E. Expert opinion\nAnswer: E, D, C, A, B"
@@ -1743,33 +1749,33 @@ lessons:
       - kind: check
         page: 119
         quote: "What is the tool for control of confounders in experimental design?\n(a) Blinding\n(b) Statistical analysis\n(c) Randomization\n(d) None of the above\nc"
-        question: "What is the tool for controlling confounders in an experimental design?"
+        question: "In a trial of a new antihypertensive, the investigators worry about unmeasured factors such as diet and stress. What protects the comparison against them?"
         options:
-          - "Randomization"
-          - "Blinding"
-          - "Statistical analysis"
-          - "None of the above"
+          - "Random allocation of the patients"
+          - "Blinding the patients and the assessors"
+          - "Adjusting for them in the statistical analysis"
+          - "Measuring the blood pressure twice"
         answer: 0
         why:
-          - "صح (c في السلايد): بتوزّع الـ confounders بالتساوي حتى اللي مانعرفهاش."
-          - "الـ blinding بيمنع bias في القياس."
-          - "التحليل بيعدّل للـ confounders المعروفة بس."
-          - "فيه إجابة."
+          - "صح (slide 119، slide 26): القرعة هي الطريقة الوحيدة اللي بتوزّع العوامل المجهولة بالتساوي بين الجروبين."
+          - "الـ blinding بيحمي القياس، مش توزيع العوامل."
+          - "الـ adjustment بيصلّح بس اللي اتقاس؛ الأكل والضغط النفسي ماتقاسوش."
+          - "قياس أدق بيقلّل الـ measurement error، مش الـ confounding."
       - kind: check
         page: 121
         quote: "Which of the following research methods is best suited to comparing cognitive behavioural therapy with a selective reuptake inhibitor in anxiety disorder:\n  a. Double blind and placebo controlled\n  b. Randomization and open label\n  c. Randomization and placebo controlled (un blinded)\n  d. Randomization and triple blind"
-        question: "Best method to compare cognitive behavioural therapy (CBT) with a selective serotonin reuptake inhibitor (SSRI) in anxiety disorder?"
+        question: "A trial will compare physiotherapy with a steroid knee injection for osteoarthritis pain. Which design fits best?"
         options:
-          - "Double blind and placebo controlled"
-          - "Randomization and open label"
-          - "Randomization and placebo controlled, unblinded"
-          - "Randomization and triple blind"
-        answer: 1
+          - "Randomised and open label"
+          - "Double blind, placebo controlled"
+          - "Randomised and triple blind"
+          - "Patients pick their own arm"
+        answer: 0
         why:
-          - "العيان عارف هو بيعمل جلسات ولا بياخد حباية، فمستحيل double blind."
-          - "صح: قرعة، بس الـ label مفتوح لأن العلاجين مختلفين في الشكل."
-          - "الاتنين علاجات فعّالة؛ مفيش placebo."
-          - "مستحيل والعيان شايف علاجه."
+          - "صح (زي slide 121): القرعة دايمًا ممكنة، بس العيان والمعالج عارفين ده علاج طبيعي ولا حقنة، فالتجربة open label. وممكن نخبّي الجروب عن اللي بيقيس الوجع."
+          - "مينفعش تعمي العيان عن جلسات علاج طبيعي، ومفيش placebo هنا: الاتنين علاج فعّال."
+          - "الـ triple blinding مستحيل لما العيان والمعالج شايفين العلاج."
+          - "لو العيان اختار، يبقى مش randomised، والجروبين هيختلفوا من البداية (selection bias)."
       - kind: aside
         tone: exam
         page: 120

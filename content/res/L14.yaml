@@ -1602,7 +1602,7 @@ items:
   - "The slide says no cut-off gives both high sensitivity and high specificity, and 28% is not high."
   - "The area under the curve (0.65) belongs to the whole curve, not to one cut-off; you cannot pick a cut-off by its AUC."
   explanation:
-  - "The ROC curve lets you choose the cut-off that fits the setting (slide 29). Here a missed infant loses the benefit of extra treatment, so **false negatives** are the costly error and the cut-off is set low for **high sensitivity**, the rule of slide 21. The cost is many false positives (specificity 28%), accepted because extra treatment is less harmful than missing a child at risk. The whole test has an AUC of 0.65, which the slide calls moderately high (slide 30)."
+  - "The ROC curve lets you choose the cut-off that fits the setting (slide 29). Here a missed infant loses the benefit of extra treatment, so **false negatives** are the costly error and the cut-off is set low for **high sensitivity**, the rule of slide 21. The cost is many false positives (specificity 28%), accepted because extra treatment is less harmful than missing a child at risk. The whole test has an AUC of 0.65, which slide 30 calls moderately high, although slide 28's scale would class 0.6–0.7 as poor (see res.L14.065)."
   objective: "A cut-off is chosen by the cost of each error: here high sensitivity (≥3), because missing an infant who would benefit from treatment was costly."
   src:
     page: 30
@@ -1622,3 +1622,39 @@ items:
     quote: The area under the curve was 0.65 (maximum = 1.0). Thus the predictive power of this test in general is moderately
       high
   status: unverified
+- id: res.L14.070
+  kind: mcq
+  topic: validity
+  stem: "A new radiologic scan for early osteogenic sarcoma is tested in 500 patients: 100 with the tumour and 150 without it test positive; 75 with the tumour and 175 without it test negative. Which expression is the specificity?"
+  options:
+    - "175/(150 + 175)"
+    - "100/(100 + 150)"
+    - "150/(150 + 175)"
+    - "100/(100 + 75)"
+    - "175/(75 + 175)"
+  answer: 0
+  why:
+  - "Correct. Specificity starts from the **truly tumour-free** column: 150 + 175 = 325 people, of whom 175 test negative, so 175/325 = **53.8%** (slide 13)."
+  - "100/(100 + 150) = 40% divides the true positives by all positive results: that is the **PPV** (slide 18)."
+  - "150/(150 + 175) = 46.2% is the share of tumour-free people who test positive: the **false positive rate**, 1 − specificity. It was the extra value in the revision's matching question."
+  - "100/(100 + 75) = 57.1% is the **sensitivity**: true positives over everyone with the tumour (slide 13)."
+  - "175/(75 + 175) = 70% divides the true negatives by all negative results: that is the **NPV** (slide 18)."
+  explanation:
+  - "Lay out the 2×2 table and read each measure along its own line:"
+  - table:
+      columns: ["Test", "Tumour present", "Tumour absent", "Total"]
+      rows:
+      - ["Positive", "a = 100", "b = 150", "250"]
+      - ["Negative", "c = 75", "d = 175", "250"]
+      - ["Total", "175", "325", "500"]
+  - "Sensitivity = a/(a + c) = 100/175 = 57.1%; **specificity = d/(b + d) = 175/325 = 53.8%**; PPV = a/(a + b) = 100/250 = 40%; NPV = d/(c + d) = 175/250 = 70%; prevalence = (a + c)/n = 175/500 = 35%; false positive rate = b/(b + d) = 150/325 = 46.2%. Sensitivity and specificity divide by the **columns** (truth), predictive values by the **rows** (test result)."
+  objective: "Specificity = TN/(FP + TN), the true negatives over everyone without the disease; dividing by all negatives gives the NPV instead."
+  src:
+    page: 13
+    quote: |-
+      Sensitivity and specificity are characteristics of the test
+      Sensitivity is the proportion of those who have the disease who are correctly identified by the test as positive
+      Specificity is the proportion of those who do not have the disease who are correctly identified by the test as negative
+  update: { text: "Matching question from the revision: NPV = 175/(75+175), sensitivity = 100/(100+75), PPV = 100/(100+150), specificity = 175/(150+175); 150/(150+175) was the extra option.", ref: "Revision Dr Eman Anwar, slides 54-55" }
+  status: unverified
+  tags: [revision, numbers]

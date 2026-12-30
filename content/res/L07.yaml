@@ -235,11 +235,11 @@ items:
       In a well-designed trial of ovarian cancer treatment, remission at one year is similar for a new drug and usual care, p = 0.4.
       This means that
     options:
-      - Both treatments are effective
-      - Neither treatment is effective
+      - Both treatments are effective in ovarian cancer
+      - Neither treatment is effective in ovarian cancer
       - The statistical power of this study is 60%
       - The best estimate of the treatment effect is 0.4
-      - It is not possible to decide which treatment is better from this information
+      - Which treatment is better cannot be decided from this
     answer: 4
     why:
       - "Comparing two treatments with each other says nothing about whether either works against no treatment; both could be equally useless. 'Both effective' would need a placebo comparison."
@@ -319,7 +319,7 @@ items:
     explanation:
       - "The stem has two clues: the **true value differs substantially** from the null (H0 is false) and the test is **not significant** (H0 is not rejected). That combination is the **type II error** (slide 4). The cause is the **small sample**: power (1 − β) depends on sample size, so a small study can miss even a large true effect. Slide 2 says the most feasible way to reduce random error is to recruit enough subjects according to a sample-size or power calculation."
     objective: "Missing a real difference because the sample is small (low power) is a type 2 error."
-    src: { page: 7, quote: "Minimal clinically relevant difference (MCRD) δ:\n  For continuous outcome (body weight) the MCRD may be 5 Kg\n  For a trial with a binary outcome, for example the effect of a drug on the development of a myocardial infarction (yes/no), an investigator could choose a difference of 10% between the treatment group and the control group as MCRD" }
+    src: { page: 21, quote: "A significance test based on a small sample may not produce a statistically significant result even if the true value differs substantially from the null value. This type of result is known as\n  A. the significance level of the test.\n  B. the power of the study.\n  C. a Type I error.\n  D. a Type 2 error.\nAnswer: D" }
     status: unverified
     tags: [slide-question]
   # ---------------- conduct (slides 22-25, 45-50) ----------------
@@ -626,10 +626,10 @@ items:
     topic: concealment
     stem: Allocation concealment reduces bias because
     options:
-      - It prevents researchers from influencing which participants are assigned to the intervention or control group.
+      - It stops researchers influencing who is assigned to the intervention or control group.
       - It prevents the participants from knowing which arm of the trial they are on.
-      - It makes the placebo look identical to the active drug.
-      - It increases the power of the trial.
+      - It makes the placebo look identical to the active drug in shape, colour and taste.
+      - It increases the power of the trial to detect a real difference.
     answer: 0
     why:
       - "Correct. Allocation concealment hides the random sequence until each patient is assigned, so recruiters cannot steer particular patients into one arm (slide 40). It protects the randomisation before and until allocation and prevents selection bias (slide 37)."
@@ -1160,7 +1160,7 @@ items:
     stem: Intention-to-treat analysis of a clinical trial means
     options:
       - Subjects are enrolled only if they really intend to take the treatment, proven in a run-in period.
-      - Anyone randomized must be included in the final analysis in the group to which they were originally randomized, whether or not they adhered.
+      - Everyone randomized is analysed in the group originally assigned, whether or not they adhered.
       - Anyone randomized is included only if they actually took the assigned drug throughout the study.
       - All subjects must agree to be randomized and to take the treatment of their group.
     answer: 1
@@ -1425,7 +1425,8 @@ items:
     front: Describe the Jadad quality score shown in the lecture.
     back: >-
       Questions: described as randomised? described as double blind? withdrawals and dropouts described?
-      1 point for each yes, 0 for each no. The slide gives a range of 0-5, with poor quality below 3.
+      1 point for each yes, 0 for each no; then 1 extra point each if the randomisation or the blinding method is appropriate,
+      and 1 point off each if it is inappropriate. Range 0-5; poor quality is below 3.
     src: { page: 95, quote: "Quality Score Approach (Figure 4.1, Validated quality scale, from Jadad et al.):\n  1. Was the study described as randomised?\n  2. Was the study described as double blind?\n  3. Was there a description of withdrawals and drop outs?\nGive a score of 1 point for each \"yes\" or 0 points for each \"no\". Give 1 additional point each if randomisation/blinding appropriate; deduct 1 point each if randomisation/blinding inappropriate.\nScoring range: 0-5. Poor quality <3\nJadad AR, et al. Assessing the quality of reports on randomized clinical trials: Is blinding necessary? Controlled Clin Trials 1996;17:1-12." }
     status: unverified
   - id: res.L07.094
@@ -1564,10 +1565,10 @@ items:
     topic: practice
     stem: The major purpose of random assignment in a randomized controlled trial (RCT) is to
     options:
-      - Facilitate double blinding
+      - Facilitate double blinding of subjects and observers
       - Facilitate measurement of outcome variables
-      - Ensure study groups are comparable on baseline characteristics
-      - Reduce ascertainment bias
+      - Make the study groups comparable at baseline
+      - Reduce ascertainment bias in outcome assessment
     answer: 2
     why:
       - "Randomisation does facilitate blinding (slide 27), but that is a secondary benefit, not its major purpose."
@@ -1588,7 +1589,7 @@ items:
       - Trials that recruit large numbers of subjects to compare treatments
       - Done after approval for post-marketing surveillance of rare effects
       - Multi-centred trials of efficacy against the standard treatment
-      - Small studies of 20-80 subjects looking at the toxic and pharmacological effects of drugs
+      - Small studies (20-80 subjects) of a drug's toxic and pharmacological effects
     answer: 3
     why:
       - "Large numbers of subjects comparing treatments belong to phase 3 (1,000–5,000 patients)."
@@ -1653,11 +1654,11 @@ items:
     kind: mcq
     topic: practice
     stem: Phase IV of a clinical trial is
-    options: [Post-marketing surveillance, Clinical trial, Animal studies, None of the above]
+    options: [Post-marketing surveillance, A pre-licensing clinical trial, Animal (preclinical) studies, None of the above]
     answer: 0
     why:
       - "Correct. Phase IV follows the drug after approval and marketing, post-marketing surveillance, to detect rare and long-term side effects (slide 115; L06 slide 39)."
-      - "'Clinical trial' describes phases I to III, the pre-approval trials in humans."
+      - "Pre-licensing clinical trials in humans are phases I to III; phase IV comes after approval."
       - "Animal studies are preclinical laboratory testing, before phase I."
       - "Post-marketing surveillance is correct, so 'none of the above' is wrong."
     explanation:
@@ -1906,3 +1907,75 @@ items:
     objective: "For appraising RCTs, the checklist approach is preferred; quality scores are discouraged because they vary with the instrument used."
     src: { page: 94, quote: "Quality assessment of RCTs. Various approaches used:\n  Checklist approach\n  Quality scoring system approach\nQuality scores are complicated and tend to vary depending on the instrument used, so, not encouraged" }
     status: unverified
+  # ---------- 2026-12-30: gaps from the lecture notes and the revisions ----------
+  - id: res.L07.124
+    kind: mcq
+    topic: effect-measures
+    stem: >-
+      A trial of 400,000 people shows that a vaccine lowers a rare complication from 0.05% to 0.025% (p < 0.001).
+      Which conclusion is best?
+    options:
+      - "Significant, but NNT 4,000: a small absolute benefit"
+      - "Clinically important, as the relative risk reduction is 50%"
+      - "Not significant, as the absolute reduction is under 1%"
+      - "Clinically important, as the p value is very small"
+    answer: 0
+    why:
+      - "Correct. p < 0.001 makes the result statistically significant, but ARR = 0.05% − 0.025% = 0.025%, so NNT = 1/0.00025 = 4,000 people vaccinated to prevent one complication: the last row of slide 56. Whether that is worth it is a clinical judgement, not a statistical one."
+      - "A 50% RRR sounds large, but slide 55 warns that the RRR does not discriminate between huge absolute effects and trivial ones; the same 50% gives an NNT of 4 at a 50% baseline risk and 4,000 here (slide 56)."
+      - "Significance comes from the p value or the confidence interval (slide 64), not from the size of the ARR; with 400,000 people even a tiny difference is significant."
+      - "A small p value says the difference is unlikely to be chance (slide 64); it does not measure how big or useful the benefit is."
+    explanation:
+      - "Slide 53 asks **'Are the results clinically significant?'** and answers with the ARR and NNT, not the p value. Two separate questions:"
+      - table:
+          columns: ["Question", "Answered by", "Here"]
+          rows:
+            - ["Is the difference real, or chance?", "p value, confidence interval (slide 64)", "p < 0.001: **statistically significant**"]
+            - ["Is the difference big enough to matter?", "ARR and NNT (slide 53, slide 56)", "ARR 0.025%, **NNT 4,000**: small absolute benefit"]
+      - "A very large trial can make a trivial difference significant; a small trial can miss an important one (a type II error, slide 4). Judge the size of the effect and its precision as well as the p value."
+    objective: "Statistical significance (p value, CI) and clinical significance (ARR, NNT) are different questions; a significant result can have a trivial absolute benefit."
+    src: { page: 56, quote: "Importance of NNT\n| CER | EER | RRR | ARR | NNT |\n|---|---|---|---|---|\n| 50% | 25% | 50% | 25% | 4 |\n| 5% | 2.50% | 50% | 2.50% | 40 |\n| 0.05% | 0.025% | 50% | 0.03% | 4000 |" }
+    status: unverified
+    tags: [lecturer, high-yield]
+  - id: res.L07.125
+    kind: mcq
+    topic: effect-measures
+    stem: >-
+      An advertisement says a statin "reduced heart attacks by 10%". In the trial, 30% of the control group and 20% of the treated group
+      had a heart attack. Which statement is correct?
+    options:
+      - "The ARR is 10 percentage points; the RRR is 33%"
+      - "The RRR is 10%; the ARR is 33 percentage points"
+      - "The NNT is 1/10 = 0.1 patients per heart attack"
+      - "The relative risk is 1.5, so the drug is harmful"
+    answer: 0
+    why:
+      - "Correct. ARR = CER − EER = 30% − 20% = 10 percentage points; RRR = 10/30 = 33%; NNT = 1/0.10 = 10 (slide 53). The advertisement's '10%' is the absolute reduction."
+      - "The two are swapped. The absolute difference is 10 points; dividing it by the control rate gives the relative reduction, 33%."
+      - "The ARR must be used as a fraction: 1/0.10 = 10 patients, not 1/10 = 0.1. With percentages, divide 100 by the ARR: 100/10 = 10."
+      - "1.5 is CER/EER, the ratio upside down. RR = EER/CER = 20/30 = 0.67, below 1, so the drug lowers the risk."
+    explanation:
+      - "Work every measure from CER = 30% and EER = 20% (slide 53):"
+      - table:
+          columns: ["Measure", "Working", "Result"]
+          rows:
+            - ["ARR", "30% − 20%", "**10 percentage points**"]
+            - ["RRR", "(30 − 20)/30", "**33%**"]
+            - ["RR", "20/30", "0.67"]
+            - ["NNT", "1/0.10", "**10**"]
+      - "The trap is the word **'%'**: a fall of 10 percentage points (absolute) is not a 10% fall (relative). Here the absolute fall is 10 points and the relative fall is 33%. Dr Heba's revision works the same numbers (a bad event, CER 30%, EER 20%, NNT 10)."
+    objective: "Keep absolute (percentage points) and relative (percent of the control risk) reductions apart; NNT = 1/ARR with the ARR as a fraction."
+    src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L07.126
+    kind: card
+    topic: randomization
+    front: Random sampling and random allocation are different steps. What does each one decide?
+    back: >-
+      Sampling decides who from the population enters the study (how representative the sample is).
+      Random allocation decides which intervention each enrolled participant receives, so the groups are comparable.
+      One does not imply the other, and randomisation does not mean every participant receives the new treatment.
+    src: { page: 28, quote: "How to Do Random Allocation of subjects:\n  Simple randomization\n  Block randomization: to randomize subjects into groups that result in equal sample sizes\n  Stratified randomization" }
+    status: unverified
+    tags: [lecturer]

@@ -469,6 +469,7 @@ items:
     objective: "Two independent group means of a quantitative variable are compared with Student's t-test."
     src: { page: 20, quote: "Serum cholesterol levels for two groups of patients (A and B) were recorded. The mean cholesterol level for a group A was 271 mg/Dl, and 184 mg/dl for group B. To determine whether or not these measurements were significantly different, the most appropriate statistical test would be:\nStudent's t- test\nCorrelation analysis\nChi-square test\nF-test (Analysis of variance = ANOVA)\nRegression analysis" }
     status: unverified
+    tags: [slide-question, high-yield]
   - id: res.L17.034
     kind: mcq
     topic: choosing
@@ -499,6 +500,7 @@ items:
     objective: "Before-and-after measurements in the same subjects (related samples) use the paired t-test."
     src: { page: 21, quote: "Haemoglobin levels of a group of anaemic patients were measured before and after one-month intake of a drug X. To determine whether or not the drug was effective in treating anaemia (whether these measurements were significantly different), the most appropriate statistical test would be:\nStudent's t test\nPaired t-test\nChi-square test\nCorrelation analysis\nRegression analysis" }
     status: unverified
+    tags: [slide-question, high-yield]
   - id: res.L17.035
     kind: mcq
     topic: choosing
@@ -529,6 +531,7 @@ items:
     objective: "More than two group means of a normally distributed variable are compared with ANOVA (F-test)."
     src: { page: 22, quote: "A researcher wants to know if there is a statistically significant difference in the mean ages between students at four colleges.\nThe researcher collects a random sample of students from each college and records their ages, which are normally distributed. What statistical test should the researcher use?\nStudent's t test\nPaired t-test\nChi-square test\nF-test (Analysis of variance = ANOVA)\nRegression analysis" }
     status: unverified
+    tags: [slide-question, high-yield]
   - id: res.L17.036
     kind: mcq
     topic: choosing
@@ -610,6 +613,7 @@ items:
     objective: "Chi-square df = (columns − 1)(rows − 1); a 3 × 4 table has 6."
     src: { page: 27, quote: "In a 3x4 contingency table, the degree of freedom equals:\n1\n5\n6\n7\n12" }
     status: unverified
+    tags: [slide-question, high-yield]
   - id: res.L17.040
     kind: mcq
     topic: chi_square
@@ -632,6 +636,7 @@ items:
     objective: "Chi-square requires an expected value (row total × column total ÷ n) of at least 5 in each cell."
     src: { page: 28, quote: "Which of the following is TRUE about Chi-square test?\nIt requires that the expected value in each cell be at least 5\nIt requires that the observed value in each cell be at least 5" }
     status: unverified
+    tags: [slide-question, high-yield]
   - id: res.L17.041
     kind: calc
     topic: chi_square
@@ -811,3 +816,129 @@ items:
     objective: "One-sample t: df = n − 1; with n = 25 at 5%, the critical t is 2.064."
     src: { page: 33, quote: "Here to with level of significant 5% and d.f. = 24 is 2.064.\nSince 2.14 > to\n(2.064), so we accept H1, i.e.: pregnancy has a significant effect on Hb level." }
     status: unverified
+  - id: res.L17.053
+    kind: mcq
+    topic: significance
+    stem: "A trial asks only whether new drug B lowers blood pressure more than drug A (Ha: mean fall with B > mean fall with A), with α = 0.05 fixed in advance. Where does the rejection region lie?"
+    options:
+      - "All 0.05 in the one tail on the side that Ha points to"
+      - "0.025 in each tail, as for an Ha of 'different from'"
+      - "0.05 in each tail, so 0.10 in total for the test"
+      - "In the middle 0.95 of the curve, around the mean"
+      - "Nowhere: a directional Ha cannot be tested at all"
+    answer: 0
+    why:
+      - "Correct. A **directional** Ha (B > A) can only be supported by a difference in one direction, so the whole α = 0.05 sits in **one tail**, the critical region of the slide 15 curve (0.50 + 0.45 = 0.95 not rejected, 0.05 rejected on one side). It would be split only if a difference in either direction counted."
+      - "Wrong here: α/2 = 0.025 in each tail is the two-sided test, used when Ha says only 'different from' (≠), as in the slide's drug A vs drug B example, where either mean could be the larger (slides 10 and 11)."
+      - "Wrong here: α is the total rejection area. 0.05 in each tail would make the test's α 0.10, twice the level that was chosen."
+      - "Wrong here: the middle 1 − α = 0.95 is the non-rejection region; a result there keeps H0 (slides 11 and 15)."
+      - "Wrong here: a directional (one-sided) Ha is tested in the usual way, with the rejection region in the one tail it points to; Ha may contain <, ≠ or > (slide 8)."
+    explanation:
+      - "The sign in Ha decides how α is placed on the H0 curve (slides 8, 10, 11 and 15):"
+      - table:
+          columns: ["Ha", "Called", "Where α = 0.05 goes"]
+          rows:
+            - ["μ1 ≠ μ2 ('different')", "Two-tailed, non-directional", "α/2 = 0.025 in each tail (slides 10 and 11)"]
+            - ["**μ1 > μ2 or μ1 < μ2**", "**One-tailed, directional**", "**All 0.05 in the one tail Ha points to (slide 15 figure)**"]
+      - "The choice is made when the question and plan are written, **before** the data are seen, like α itself (slide 10); choosing the tail after seeing which mean came out larger is not allowed (Biostatistics Revision notes; Dr Heba's revision slides 25 and 26 call these **directional** and **non-directional** hypotheses). Because the whole 0.05 sits in one tail, a one-tailed test has a smaller critical value: on the slide 16 table the columns are two-tailed levels, so one-tailed 5% is read in the 10% column (1.645 at ∞ instead of 1.960)."
+    objective: "A directional Ha (> or <) puts all of α in one tail; a non-directional Ha (≠) splits it, α/2 in each tail."
+    src: { page: 15, quote: "Critical value\nThe critical value is the tabulated value of the test that indicates whether the results obtained by the appropriate statistical test lies in the non-rejection area of the curve according to the chosen value of (α).\nThe critical value is compared to the value obtained by the test statistics.\n0.5000\n0.45\n0.05\nCritical region" }
+    status: unverified
+    tags: [revision]
+  - id: res.L17.054
+    kind: mcq
+    topic: significance
+    stem: "A trial fixed α = 0.05 in advance and finds P = 0.03 for the difference between two drugs. Which interpretation is correct?"
+    options:
+      - "Significant: H0 is rejected and the difference is likely real"
+      - "Not significant: P must be below 0.01 to reject H0 here"
+      - "There is a 3% chance that the null hypothesis is true"
+      - "The new drug is proven to be 97% better than the old one"
+      - "The difference between the drugs must be large, as P is small"
+    answer: 0
+    why:
+      - "Correct. The P value, the observed level of significance, is compared with the α chosen before the study: **P ≤ 0.05 → significant**, the relation is likely to be real and H0 is rejected (slide 17; Biostatistics Revision slide 69). The smaller the P, the stronger the evidence against H0 (Biostatistics Revision slide 68)."
+      - "Wrong here: the level was fixed at 0.05, and in medicine α is 0.05 or smaller (slide 13). 0.01 would apply only if it had been chosen in advance; it cannot be raised or lowered after the result."
+      - "Wrong here: P is worked out assuming H0 is true; it is the probability of a result at least this extreme by chance, not the probability that H0 is true."
+      - "Wrong here: 1 − P is not the size of a drug's benefit, and a test of significance shows a difference is unlikely to be chance; it does not prove anything."
+      - "Wrong here: P says how surprising the result is under H0, not how big the difference is; a small difference in a large trial can give a small P."
+    explanation:
+      - "The revision lecture's decision tree (Biostatistics Revision slide 69), with the slides' α = 0.05 (slide 13):"
+      - table:
+          columns: ["P value", "Reading", "Decision"]
+          rows:
+            - ["P > 0.05", "Relation is **not** likely to be real", "Insignificant: not enough evidence to reject H0"]
+            - ["**P ≤ 0.05**", "**Relation is likely to be real**", "**Significant: reject H0, accept H1**"]
+      - "Here **P = 0.03 ≤ 0.05**, so the result is significant. Comparing P with α gives the same decision as comparing the calculated test value with the critical value (slide 19). The slide prefers reporting the exact P (P = 0.03) rather than only 'significant' (slide 17)."
+    objective: "P ≤ α (0.05) means significant: reject H0; the smaller the P, the stronger the evidence against H0."
+    update: { text: "Precisely, P is the probability of a result at least as extreme as the one observed if H0 were true. It is not the probability that H0 is true, nor a measure of the size of the effect.", ref: "Wasserstein and Lazar, ASA statement on p-values, 2016" }
+    src: { page: 17, quote: "P-value\nP-value is known as the observed level of significance (probability of the chance).\nInstead of stating our findings in the form of there is a significant difference or there is no significant difference, it is preferable to report the exact probability (referred to by P-value)" }
+    status: unverified
+    tags: [revision, numbers, high-yield]
+  - id: res.L17.055
+    kind: mcq
+    topic: significance
+    stem: "Making a decision regarding the rejecting of the null hypothesis and accepting the alternative hypothesis (or vice versa) depends on:"
+    options:
+      - "Level of significance"
+      - "Critical value"
+      - "P-value"
+      - "Degree of freedom"
+      - "All of the above"
+    answer: 4
+    why:
+      - "True, but not alone: α sets the rejection region and, with df, the critical value (slides 10 and 18)."
+      - "True, but not alone: the calculated value is compared with the critical value, which itself comes from α and df (slides 18 and 19)."
+      - "True, but not alone: the P value, the observed level of significance, is the other way to reach the same decision (slide 17)."
+      - "True, but not alone: df picks the row of the table that gives the critical value (slides 16 and 18)."
+      - "Correct. The decision uses all four: compare the calculated value with the **critical value**, which depends on the **level of significance** and the **degree of freedom**, or compare the **P value** with α (slides 17 and 18; Biostatistics Revision slide 89)."
+    explanation:
+      - "Slide 18: \"Making a decision depends on the critical value which, in turn, depends on the level of significance and degree of freedom.\" The P value is the second route to the same decision: P ≤ α means the calculated value has reached the critical value (slide 17). This question is printed in the Biostatistics Revision (slide 89) with 'All of the above' as its answer."
+    objective: "The decision on H0 rests on the critical value (from α and df) or on the P value compared with α: all four."
+    src: { page: 18, quote: "Making a decision\nMaking a decision depends on the critical value which, in turn, depends on the level of significance and degree of freedom." }
+    status: unverified
+    tags: [revision, slide-question, high-yield]
+  - id: res.L17.056
+    kind: mcq
+    topic: choosing
+    stem: "An instructor of an anatomy course wants to know if student marks are different on the second midterm compared to the first exam after a new teaching intervention, TBL (team-based learning). The first and second midterm marks of 35 students were taken and the mean difference in marks determined. The most appropriate statistical test would be:"
+    options:
+      - "Student's t-test"
+      - "Paired t test"
+      - "Correlation analysis"
+      - "Chi-square test"
+      - "F-test (Analysis of variance = ANOVA)"
+    answer: 1
+    why:
+      - "Wrong here: Student's t compares two **independent** groups; here the same 35 students sit both exams."
+      - "Correct. The **same 35 students** are measured twice (first and second midterm), so the two sets of marks are **related samples**, like before and after, and the test works on each student's difference: the paired t-test (slide 12; Biostatistics Revision slide 86). df = n − 1 = 34."
+      - "Wrong here: correlation asks whether the two marks rise together, not whether the mean mark changed."
+      - "Wrong here: marks are quantitative; chi-square is for a qualitative dependent variable."
+      - "Wrong here: ANOVA compares more than two group means; there are two measurements of one group."
+    explanation:
+      - "The trap is that the stem never says 'before and after'. Ask: **same people or different people?** Two marks from the same students are two related samples, exactly the slide's 'Two related samples (Before and After)' row, so the paired t-test is used, as for Hb before and after drug X (slides 12 and 21)."
+    objective: "Two measurements on the same subjects (first vs second exam) are related samples: use the paired t-test."
+    src: { page: 12, quote: "Type of statistical test\n| Variables and groups to be compared | Appropriate statistical tests of difference |\n|---|---|\n| Dependent variable is qualitative | Chi-square test |\n| Dependent variable is quantitative, presented as mean, and is normally distributed: if | Parametric test: e.g., |\n| One group | t-test with population |\n| Two different (independent) samples | Student's t-test |\n| Two related samples (Before and After) | Paired t-test |\n| More than two groups | F-test (Analysis of variance = ANOVA) |" }
+    status: unverified
+    tags: [revision, slide-question, high-yield]
+  - id: res.L17.057
+    kind: mcq
+    topic: choosing
+    stem: "A study assessed the association between simvastatin therapy and serum fibrinogen in patients who underwent percutaneous coronary intervention. Fibrinogen was recorded as either high or normal, based on a cutoff point: with simvastatin 43 high and 67 normal (110); without simvastatin 32 high and 58 normal (90); 200 in all. What is the best statistical test for assessing an association between the studied variables?"
+    options:
+      - "Analysis of variance (ANOVA)"
+      - "Independent sample t"
+      - "Paired t"
+      - "Chi-square"
+    answer: 3
+    why:
+      - "Wrong here: ANOVA compares the means of a quantitative variable across more than two groups; here there are two groups and no means."
+      - "Wrong here: the independent t-test would fit if fibrinogen were kept as a number (mean mg/dL in each group); here it was recorded only as high or normal."
+      - "Wrong here: the paired t-test needs the same subjects measured twice on a quantitative scale."
+      - "Correct. Fibrinogen was turned into **categories** (high or normal) by a cutoff, and simvastatin is yes or no: two **qualitative** variables in a 2 × 2 table, so the association is tested with chi-square, df = (2 − 1)(2 − 1) = 1 (slides 12 and 23; Biostatistics Revision slide 90)."
+    explanation:
+      - "The trap: fibrinogen is measured as a number, but the study **recorded it as high or normal**. The test follows how the dependent variable is recorded: qualitative goes to chi-square (slide 12). Each expected count is at least 5 (110 × 75 / 200 = 41.25, 110 × 125 / 200 = 68.75, 90 × 75 / 200 = 33.75, 90 × 125 / 200 = 56.25), as the chi-square test requires (slide 28)."
+    objective: "A quantitative measure recorded as categories (high/normal) becomes qualitative: test the association with chi-square."
+    src: { page: 23, quote: "Chi – Square test (X2- test)\nX2- test is used to test an association between categorical variables which include a condition and characteristic.\nIt is used when we want to study whether there is a relation between two qualitative variables.\nDegree of freedom = (c-1) (r-1)" }
+    status: unverified
+    tags: [revision, slide-question, high-yield]

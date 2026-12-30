@@ -166,7 +166,7 @@ items:
     objective: "Two independent groups with non-normal data are compared with the Mann-Whitney test, the non-parametric Student t-test (slides 4 and 34)."
     src: { page: 34, quote: "To compare the mean knowledge score about osteoporosis among a group of working females and another group of housewives, knowing that the knowledge score was not normally distributed, the most suitable test is:\n1. Student t test\n2. Wilcoxon signed rank test\n3. Mann whitney test\n4. ANOVA" }
     status: unverified
-    tags: [high-yield, past-paper]
+    tags: [high-yield, past-paper, slide-question]
   - id: res.L18.010
     kind: case
     topic: nonparametric
@@ -427,7 +427,7 @@ items:
     objective: "The direction and strength of a linear relation between two quantitative variables are measured by Pearson's correlation coefficient r (slides 12 and 35)."
     src: { page: 35, quote: "To estimate the direction and strength of the linear relationship between the systolic blood pressure (dependent variable) and blood cholesterol (independent variable) among a group of workers, which of the following tests is most suitable:\nA. Student t test\nB. Pearson correlation\nC. Chi-square test\nD. None of the above" }
     status: unverified
-    tags: [past-paper]
+    tags: [past-paper, slide-question, high-yield]
   - id: res.L18.025
     kind: card
     topic: correlation
@@ -486,7 +486,7 @@ items:
     objective: "From r, read direction from the sign, strength from |r|, and the share of variation explained from r²: r = −0.829 is strong, inverse, and explains about 69% (slide 33)."
     src: { page: 33, quote: "The correlation coefficient (r) computed for two parameters measured in 429 patients is =- 0.829. This means that:\n1. The two parameters are positively correlated, and the link is weak\n2. The two parameters are inversely correlated, and the link is Weak\n3. The two parameters are positively correlated, and the link is strong\n4. 69% of variation in the dependent parameter could be explained by variation in the independent one" }
     status: unverified
-    tags: [past-paper, high-yield]
+    tags: [past-paper, slide-question, high-yield]
   # ---------------- regression (slides 19-22) ----------------
   - id: res.L18.028
     kind: card
@@ -567,7 +567,7 @@ items:
     objective: "The regression line fits the scatter and predicts the dependent variable; the strength of the correlation is given by r, not by the line (slides 20 and 36)."
     src: { page: 36, quote: "All the followings are TRUE for regression line EXCEPT:\n1. It give an idea about the strength of correlation between two quantitative parameters\n2. It represent the best fit of dots in the scatter plot\n3. It can be used to predict the value of the dependent variable when the independent variable is known\n4. In positive correlation it runs upward and forward." }
     status: unverified
-    tags: [past-paper]
+    tags: [past-paper, slide-question, high-yield]
   - id: res.L18.034
     kind: mcq
     topic: regression
@@ -650,7 +650,7 @@ items:
     objective: "Multiple linear regression needs a quantitative dependent variable; a dichotomous one needs multiple logistic regression (slides 26 and 37)."
     src: { page: 37, quote: "In multiple linear regression analysis the dependent variable should be:\n1. Nominal dichotomous\n2. Nominal multi-chotomous\n3. Quantitative\n4. Dummy coded" }
     status: unverified
-    tags: [past-paper, high-yield]
+    tags: [past-paper, slide-question, high-yield]
   - id: res.L18.039
     kind: cloze
     topic: multivariate
@@ -768,3 +768,80 @@ items:
       - Fit the regression line Y = a + bX to predict y from x
     src: { page: 7, quote: "In conducting correlation, we initially start by scatter plot to identify non linear relationship." }
     status: unverified
+  - id: res.L18.047
+    kind: mcq
+    topic: nonparametric
+    stem: "A pain score (skewed) is recorded in the same 20 patients at baseline, after 1 week and after 1 month of a new analgesic. Which test compares the three time points?"
+    options:
+      - "Friedman test"
+      - "Kruskal-Wallis test"
+      - "Wilcoxon signed rank test"
+      - "Repeated measures ANOVA"
+    answer: 0
+    why:
+      - "Correct. The **same patients** are measured **three times** (repeated measurements, 3 or more) and the score is **not normal**, so the non-parametric test for repeated measurements is used: the Friedman test (Biostatistics Revision slide 92, the slide 4 table with a repeated-measurements row added)."
+      - "Wrong here: Kruskal-Wallis compares 3 or more **independent** groups (different patients in each group), the non-parametric ANOVA of slide 4."
+      - "Wrong here: Wilcoxon signed rank compares the same people **twice** (paired, one group, slide 4); here there are three time points."
+      - "Wrong here: repeated measures ANOVA is the **parametric** test for the same design; it would fit if the pain score were normally distributed."
+    explanation:
+      - "The lecture's table (slide 4) has no row for measuring the same people three or more times; the Biostatistics Revision table (slide 92) adds one:"
+      - table:
+          columns: ["Comparison", "Parametric", "Non-parametric"]
+          rows:
+            - ["Paired comparison, one group (2 measurements)", "Paired t-test", "Wilcoxon signed rank"]
+            - ["3 or more independent groups", "ANOVA", "Kruskal-Wallis"]
+            - ["**Repeated measurements (3 or more)**", "**Repeated measures ANOVA**", "**Friedman test**"]
+      - "Two questions pick the row: **same people or different people?** and **how many measurements or groups?** Then normal data take the parametric column and skewed data the non-parametric one."
+    objective: "Three or more repeated measurements on the same subjects: repeated measures ANOVA if normal, Friedman test if not."
+    src: { page: 4, quote: "| Comparison | Parametric Test | Non parametric test |\n|---|---|---|\n| One sample against the population | One sample t test | Kolmogrov Sminrov test |\n| Paired comparison (mean difference)--------one group | Paired t-test | Wilcoxon signed rank test |\n| 2 independent groups | Student t-test | Mann whitney |\n| 3 or more groups (A means) | ANOVA | Kruskall wallis |\n| Correlation (r) | Pearson | Spearman |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L18.048
+    kind: mcq
+    topic: correlation
+    stem: "In one group of diabetic patients, a researcher studies whether age (normally distributed) is related to the grade of retinopathy (none, mild, moderate, severe). Which test fits?"
+    options:
+      - "Spearman rank correlation"
+      - "Pearson correlation coefficient"
+      - "Chi-square test of association"
+      - "Paired t-test on the two variables"
+    answer: 0
+    why:
+      - "Correct. Spearman rank correlation is used when the two variables are not both normally distributed **or one is qualitative ordinal** (Biostatistics Revision slide 99). Retinopathy grade is ordinal (ranked categories), so the relation is measured on ranks (slide 17)."
+      - "Wrong here: Pearson needs two **quantitative**, normally distributed variables (slide 17); a grade of none to severe is ordered categories, not a measurement."
+      - "Wrong here: chi-square relates two **qualitative** variables (slide 23 of res.L17); age is quantitative, and the question asks for the strength and direction of a ranked relation."
+      - "Wrong here: the paired t-test compares one quantitative variable measured twice in the same people; age and grade are two different variables."
+    explanation:
+      - "The lecture slide (slide 17) gives the rule for two quantitative variables: both normal → **Pearson**, not normal → **Spearman rank**. The revision adds a second reason for Spearman: **one variable is qualitative ordinal**, such as a severity grade (Biostatistics Revision slide 99). The lecture's spoken explanation says the same: Spearman can be used with an ordinal variable such as grades of disease severity."
+    objective: "Use Spearman rank correlation when the variables are not normally distributed or one of them is ordinal (a grade)."
+    src: { page: 17, quote: "Types of correlation tests\nIf the two variables are normally distributed Pearson correlation is calculated while if not normally distributed Spearman rank correlation is calculated." }
+    status: unverified
+    tags: [revision]
+  - id: res.L18.049
+    kind: mcq
+    topic: correlation
+    stem: "In 5,000 adults, the correlation between daily salt intake and systolic blood pressure is r = +0.15, with P < 0.001. How is this result best described?"
+    options:
+      - "A weak positive correlation that is statistically significant"
+      - "A strong positive correlation, because P is below 0.001"
+      - "No real correlation, because r is below the 0.4 cut-off"
+      - "Proof that salt causes 15% of the rise in blood pressure"
+    answer: 0
+    why:
+      - "Correct. **Strength** is read from the size of r: 0 < 0.15 < 0.4 is **weak** (slide 15), and the plus sign is **positive** (slide 12). **Significance** is read from P: P < 0.001 says such a correlation is very unlikely to be chance alone. In 5,000 people even a weak r is significant."
+      - "Wrong here: a small P is not a measure of strength; strength comes from |r| on the slide 15 scale, and 0.15 is weak. It would be strong at |r| ≥ 0.6."
+      - "Wrong here: below 0.4 is weak, not absent; only r = 0 means no association (slide 15). The tiny P also shows the weak correlation is real."
+      - "Wrong here: r² = 0.15² = 0.0225, so salt explains about 2% of the variation in pressure, not 15% (slide 18); and a correlation, however significant, does not by itself prove causation (Revision Dr Eman Anwar slide 62)."
+    explanation:
+      - "r and P answer **two different questions**:"
+      - table:
+          columns: ["Question", "Read from", "Here"]
+          rows:
+            - ["How strong, which direction?", "Size and sign of r (slides 12 and 15)", "+0.15: **weak, positive**"]
+            - ["Could it be chance?", "P value", "P < 0.001: **significant**"]
+            - ["How much of the variation is explained?", "r² (slide 18)", "0.0225: about **2%**"]
+      - "The lecture's spoken explanation stresses this: a small P is not a measure of the size of a correlation, and a non-significant one does not prove the population r is zero. A large sample makes a weak correlation significant; a small sample can leave a strong one non-significant."
+    objective: "The size of r gives strength and its sign direction; P only says whether it could be chance, so a weak r can be highly significant."
+    src: { page: 15, quote: "Strength of Correlation coefficient \"r\"\nr = 0 : no association\n0 < r <0.4 : weak association\n0.6 > r ≥ 0.4 : moderate association\n1 > r ≥ 0.6 : strong association\nr = 1 : perfect association" }
+    status: unverified
+    tags: [revision]

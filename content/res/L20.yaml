@@ -108,7 +108,7 @@ items:
   options:
   - Cross-sectional study
   - Case-control study
-  - Prospective cohort study (long follow-up)
+  - Prospective cohort study
   - Randomized controlled trial
   answer: 3
   why:
@@ -133,6 +133,7 @@ items:
     quote: "What is the best epidemiological design to study the efficacy of an intervention?\nA. Cross-sectional study\nB. Case-control study\nC. Prospective cohort study\nD. Randomized controlled trial\n\
       D"
   status: unverified
+  tags: [slide-question]
 - id: res.L20.007
   kind: mcq
   topic: appraisal
@@ -531,7 +532,7 @@ items:
   topic: studytype
   stem: In construction of a clinical question (PICO method) it would only be possible to apply the P (patient) and O (outcome) in which study design?
   options:
-  - Randomized controlled trials (RCTs) only
+  - Randomized controlled trials
   - Cohort studies
   - Case control studies
   - Systematic reviews/meta-analysis
@@ -1958,4 +1959,52 @@ items:
     page: 69
     quote: "Key points\nCritical appraisal is a systematic process used to identify the strengths and weaknesses of a research article\nCritical appraisal provides a basis for decisions on whether to use\
       \ the results of a study in clinical practice\nDifferent study designs are prone to various sources of systematic bias"
+  status: unverified
+- id: res.L20.102
+  kind: mcq
+  topic: discussion
+  stem: In the lecture's forest plot, one study's square lies right of the 0 line with a long horizontal line that stays wholly right of 0. How is it labelled?
+  options:
+  - Positive effect, significant, small sample
+  - Positive effect, significant, large sample
+  - Positive effect, non-significant, small sample
+  - No effect, non-significant, large sample
+  answer: 0
+  why:
+  - "Correct. The square (point estimate) is right of 0, so the effect is **positive**; the whole CI line stays right of 0, so it is **significant**; and the line is **long** (wide CI, low precision), which marks a **small sample**. Slide 39 labels exactly this row «Positive Effect, Significant, Small Sample»."
+  - "Wrong here: a large sample gives a short line (narrow CI). That label goes with the short line wholly right of 0 at the bottom of slide 39, and with the summary diamond at the top."
+  - "Wrong here: non-significant needs the CI line to cross 0; this line stays wholly right of it."
+  - "Wrong here: no effect means the square sits on the 0 line; this one lies right of it."
+  explanation:
+  - "Read each row of a forest plot in three steps (slides 38-39):"
+  - table:
+      columns: ["Look at", "Tells you", "On slide 39"]
+      rows:
+      - ["Where the square (point estimate) sits", "Direction: right of 0 positive, left negative, on 0 no effect", "Positive, negative or no effect"]
+      - ["Whether the CI line crosses 0", "Crosses 0 = non-significant; wholly on one side = significant", "Significant or non-significant"]
+      - ["How long the line is", "Long line = wide CI = small sample; short line = large sample", "Small or large sample"]
+  - "The **diamond** at the top is the **summary of point estimate**, the pooled result of all the studies: positive, significant, with a short line."
+  objective: "In a forest plot the square's side of 0 gives the direction, a CI line crossing 0 means non-significant, and a long line means a small sample (slide 39)."
+  src:
+    page: 39
+    quote: |-
+      Summary of Point Estimate:
+      Positive effect, Significant, Large Sample
+      No Effect, Non-significant, Large Sample
+      Negative Effect, Non-significant, Large Sample
+      Positive Effect, Significant, Small Sample
+      Negative Effect, Non-significant, Small Sample
+      Positive Effect, Significant, Large Sample
+      -1 0 +1 Effect Size
+      Figure 6. Forest plot used in meta-analysis studies to summarize the effects of different studies.
+  status: unverified
+  tags: [high-yield]
+- id: res.L20.103
+  kind: card
+  topic: designs
+  front: Is a meta-analysis part of a systematic review? How do res.L20 and res.L19 put it?
+  back: 'Here (slide 26) a meta-analysis is «a subset of systematic reviews»: it statistically combines the data of the studies a systematic review selected into one conclusion with greater power. res.L19 slide 69 adds that a meta-analysis is data synthesis, a re-analysis of pooled data from similar studies, and «may be carried out alone without systematic reviews». So every meta-analysis pools data, but not every systematic review ends in one (the results may be too different to combine; slide 58 asks whether combining was appropriate).'
+  src:
+    page: 26
+    quote: '| Meta-analysis | A subset of systematic reviews; a method for systematically combining pertinent qualitative and quantitative study data from several selected studies to develop a single conclusion that has greater statistical power. This conclusion is statistically stronger than the analysis of any single study because of: Increased numbers of subjects; Greater diversity among subjects; Accumulated effects and results |'
   status: unverified

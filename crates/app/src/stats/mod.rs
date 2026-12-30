@@ -9,13 +9,14 @@ mod period;
 pub mod time;
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use batna_core::content::{Lecture, Status};
 use batna_core::review::{ReviewEvent, StudyStore};
 use batna_core::stats::{self, Clock, Counts, LectureStats, Ratio, WeakTopic};
 use dioxus::prelude::*;
 
-use crate::content::{Library, lecture_no};
+use crate::content::{Derived, Library, lecture_no};
 use crate::i18n::stats as tx;
 use crate::look::{Css, css};
 use crate::plan::Planner;
@@ -28,9 +29,9 @@ const STATS_CSS: Css = css!("src/stats/stats.css");
 
 /// What the stats read: the content, the review log, Mohamed's marks and the
 /// scheduler's due forecast. Rebuilt after every answer or verdict.
-#[derive(PartialEq)]
 pub struct StudyData {
-    pub lectures: Vec<Lecture>,
+    /// Every written lecture in book order, shared: [`book_lectures`].
+    pub lectures: Arc<[Lecture]>,
     /// The answers that count as progress (a reset leaves older ones out).
     pub events: Vec<ReviewEvent>,
     /// Every answer, a reset's left-out ones too, for activity counts;
@@ -48,10 +49,7 @@ pub struct StudyData {
 impl StudyData {
     /// Today's data from the review store, or demo numbers for previews.
     pub fn load(store: &dyn StudyStore) -> StudyData {
-        let lib = Library::get();
-        // Book order, from the index.
-        let lectures: Vec<Lecture> =
-            lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect();
+        let lectures = book_lectures();
         let now_ms = web_time::SystemTime::now()
             .duration_since(web_time::UNIX_EPOCH)
             .map(|d| d.as_millis() as i64)
@@ -98,6 +96,31 @@ impl StudyData {
     pub fn stats(&self) -> Vec<LectureStats> {
         stats::lecture_stats(&self.lectures, &self.events, &self.marks, self.clock)
     }
+}
+
+/// Two loads of one library share the lectures, so the props compare a
+/// re-render makes skips them; anything else is compared in full.
+impl PartialEq for StudyData {
+    fn eq(&self, other: &Self) -> bool {
+        let StudyData { lectures, events, history, marks, forecast, clock, demo } = self;
+        (Arc::ptr_eq(lectures, &other.lectures) || **lectures == *other.lectures)
+            && *events == other.events
+            && *history == other.history
+            && *marks == other.marks
+            && *forecast == other.forecast
+            && *clock == other.clock
+            && *demo == other.demo
+    }
+}
+
+/// The library's written lectures in book order (the index's), built once
+/// per library and shared: Today, the lecture page and the progress screen
+/// load [`StudyData`] on every render, and copying all the content each time
+/// cost more than the stats themselves (`stats::perf`).
+pub fn book_lectures() -> Arc<[Lecture]> {
+    static BOOK: Derived<Arc<[Lecture]>> = Derived::new();
+    BOOK.get(|lib| lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect())
+        .clone()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -429,6 +452,8 @@ pub fn pct(r: Ratio) -> String {
     r.percent().map_or_else(|| tx::NO_DATA.to_string(), |p| format!("{p}%"))
 }
 
+#[cfg(test)]
+mod perf;
 #[cfg(test)]
 mod tests;
 

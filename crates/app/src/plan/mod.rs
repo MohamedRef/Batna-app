@@ -902,7 +902,7 @@ mod date_tests {
             reason: None,
         };
         let data = |events: Vec<ReviewEvent>| StudyData {
-            lectures: vec![lecture.clone()],
+            lectures: vec![lecture.clone()].into(),
             events,
             history: None,
             marks: Default::default(),

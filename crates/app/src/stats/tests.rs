@@ -25,7 +25,7 @@ fn studied() -> StudyData {
     let lectures = lectures();
     let events = demo::events(&lectures, NOW_MS);
     StudyData {
-        lectures,
+        lectures: lectures.into(),
         events,
         history: None,
         marks: demo::marks(),
@@ -37,7 +37,7 @@ fn studied() -> StudyData {
 
 fn fresh() -> StudyData {
     StudyData {
-        lectures: lectures(),
+        lectures: lectures().into(),
         events: Vec::new(),
         history: None,
         marks: Default::default(),
@@ -327,7 +327,7 @@ fn sure_misses() -> StudyData {
     };
     let events = vec![miss(&card.id, 3, ErrorReason::Misread), miss(&mcq.id, 1, ErrorReason::Knowledge)];
     StudyData {
-        lectures,
+        lectures: lectures.into(),
         events,
         history: None,
         marks: Default::default(),
@@ -363,4 +363,22 @@ fn sure_misses_lead_the_log_and_come_back_for_a_retest() {
     // The card missed three days ago is due for one more try.
     t.click(mc::RETEST_START);
     assert_eq!(moved(&t), crate::Screen::Study);
+}
+
+/// Loads share one copy of the lectures, in the index's book order.
+#[test]
+fn book_lectures_are_shared_and_in_book_order() {
+    let a = super::book_lectures();
+    let b = super::book_lectures();
+    assert!(std::sync::Arc::ptr_eq(&a, &b));
+    let lib = Library::get();
+    let want: Vec<&str> = lib
+        .index
+        .lectures
+        .iter()
+        .filter(|e| lib.lectures.contains_key(&e.id))
+        .map(|e| e.id.as_str())
+        .collect();
+    let got: Vec<&str> = a.iter().map(|l| l.lecture.as_str()).collect();
+    assert_eq!(got, want);
 }

@@ -245,11 +245,11 @@ items:
     topic: hypo-volume
     stem: A man with decompensated cirrhosis has ascites and leg edema. Serum Na 124 mmol/L, urine Na 6 mmol/L. How is his hyponatremia classified?
     options:
-      - Hypervolemic, urine Na below 20 (cirrhosis, nephrotic, heart failure)
-      - Hypervolemic, urine Na above 20 (acute or chronic kidney injury)
-      - Euvolemic, urine Na above 20 (SIADH, hypothyroidism)
-      - Hypovolemic, urine Na above 20 (renal losses, diuretics)
-      - Hypovolemic, urine Na below 20 (extrarenal losses, vomiting)
+      - "Hypervolemic, urine Na below 20 (cirrhosis, nephrotic, HF)"
+      - "Hypervolemic, urine Na above 20 (acute or chronic kidney injury)"
+      - "Euvolemic, urine Na above 20 (SIADH, hypothyroidism)"
+      - "Hypovolemic, urine Na above 20 (renal losses, diuretics)"
+      - "Hypovolemic, urine Na below 20 (extrarenal losses, vomiting)"
     answer: 0
     why:
       - "Correct. He is **hypervolaemic** (ascites and oedema) and his **urine Na is 6 (below 20)**. In cirrhosis the effective arterial volume is low although total body water is high, so RAAS and ADH switch on and the kidney avidly keeps sodium and even more water: the book's oedematous group of **cirrhosis, nephrotic syndrome and heart failure** (p129)."
@@ -553,6 +553,9 @@ items:
     objective: "Correcting chronic hyponatraemia by more than 12 mmol/L in 24 hours risks osmotic demyelination, which appears days later with dysarthria, dysphagia and quadriparesis."
     src: { page: 132, quote: "While a brain cell depleted of its organic osmolytes resists swelling in a hypotonic environment, it may dehydrate and shrink if its surrounding tonicity increases faster than it can reaccumulate effective osmoles. Osmotic demyelin- ation syndrome (ODS) can occur if correction of hypo-natremia is achieved too rapidly. Sequelae of ODS are often irreversible and include dysphagia, dysarthria, spasticity, behavioral disturbance, cognitive impairment, delirium, seizures, quadriparesis, coma, and \"locked in\" syndrome." }
     status: unverified
+    update:
+      text: "The 2014 European guideline (ESE/ESICM/ERBP) sets a lower limit: no more than 10 mmol/L in the first 24 h and 8 mmol/L in each later 24 h. In the exam give the book's 12 mmol/L."
+      ref: "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP) 2014"
   # ---------- p133-134: hypernatremia ----------
   - id: neph.L06.047
     kind: card
@@ -733,7 +736,7 @@ items:
           - "Desmopressin is for central DI."
       - reveal: The Na has been high for days.
         question: How fast may Na fall?
-        options: [No more than 0.5 mmol/L/h (about 10 mmol/L/day), No more than 1 mmol/L/h (about 24 mmol/L/day), No more than 2 mmol/L/h (about 48 mmol/L/day), As fast as possible to protect the brain]
+        options: ["No more than 0.5 mmol/L/h (10 mmol/L/day)", "No more than 1 mmol/L/h (about 24 mmol/L/day)", "No more than 2 mmol/L/h (about 48 mmol/L/day)", "As fast as possible to protect the brain"]
         answer: 0
         why: "Chronic (over 24 h) hypernatremia is corrected slowly to prevent rehydration injury to the brain (p135)."
         why_options:
@@ -1006,11 +1009,11 @@ items:
     topic: hyperk-treat
     stem: A patient with heart failure on spironolactone has K 6.0 mmol/L and a normal ECG. You want a binder with the fastest onset that works along the whole intestine. Which one?
     options:
-      - Sodium zirconium cyclosilicate
-      - Patiromer sorbitex calcium
-      - Sodium polystyrene sulfonate
-      - "Calcium gluconate 10% IV"
-      - Nebulized albuterol 10 mg
+      - "Sodium zirconium cyclosilicate"
+      - "Patiromer sorbitex calcium"
+      - "Sodium polystyrene sulfonate (SPS)"
+      - "Calcium gluconate 10% 10 mL IV"
+      - "Nebulized albuterol 10–20 mg"
     answer: 0
     why:
       - "Correct. In the book's binder table, **sodium zirconium cyclosilicate** has the **fastest onset (about 1 hour)** and binds K **along the entire intestinal tract**, exchanging it for hydrogen and sodium (p139). Watch for oedema, from its sodium content."
@@ -1037,7 +1040,7 @@ items:
     stem: A 70-year-old diabetic with CKD on lisinopril plus losartan and daily ibuprofen comes in weak. K 7.2 mmol/L; ECG shows peaked T waves and wide QRS. He is oliguric.
     steps:
       - question: First drug?
-        options: ["Calcium gluconate 10 mL of 10% IV", Sodium polystyrene sulfonate, Furosemide 40 mg IV bolus, Patiromer 8.4 g by mouth]
+        options: ["Calcium gluconate 10 mL of 10% IV", "Sodium polystyrene sulfonate by mouth", "Furosemide 40 mg as an IV bolus", "Patiromer 8.4 g by mouth once daily"]
         answer: 0
         why: "ECG changes: stabilize the myocardial membrane first with calcium gluconate (p139)."
         why_options:
@@ -1245,7 +1248,7 @@ items:
           - "Renal losses come from diuretics or aldosterone."
           - "Pseudohypokalaemia is a lab artefact."
       - question: Why is she polyuric?
-        options: [Hypokalemia reduces renal concentrating ability, Hyperglycemia with glycosuria, Central diabetes insipidus, Osmotic diuresis from laxatives]
+        options: ["Hypokalemia reduces renal concentrating ability", "Hyperglycemia causing an osmotic glycosuria", "Central diabetes insipidus with low ADH release", "Osmotic diuresis from the absorbed laxatives"]
         answer: 0
         why: "Hypokalemia causes polyuria and polydipsia by impairing urine concentration (p141)."
         why_options:
@@ -1465,7 +1468,7 @@ items:
     topic: hypo-treat
     stem: A 40-year-old has a seizure 12 hours after a marathon with heavy water drinking. Na 118 mmol/L. Which plan matches the book?
     options:
-      - "Emergency 3% saline (100 mL boluses or 1–2 mL/kg/h) with furosemide"
+      - "3% saline now (100 mL boluses or 1–2 mL/kg/h) with furosemide"
       - "Fluid restriction alone, with close monitoring of the serum sodium"
       - "Demeclocycline started now as long-term therapy for the SIADH"
       - "No immediate correction; recheck the serum sodium in 24 hours"
@@ -1490,6 +1493,9 @@ items:
     objective: "Acute symptomatic hyponatraemia (seizure) needs emergency 3% saline boluses or 1–2 mL/kg/h with furosemide, without exceeding 12 mmol/L in 24 hours."
     src: { page: 132, quote: "In patients with severe hyponatremia, serum sodium should undergo correction by 4 to 6 mEq/L per day, which can be achieved with 100 mL boluses of 3% HS at 10-minute intervals up to three total boluses." }
     status: unverified
+    update:
+      text: "The 2014 European guideline (ESE/ESICM/ERBP) gives 150 mL boluses of 3% saline over 20 minutes, repeated until Na rises by 5 mmol/L, then limits the rise to 10 mmol/L in the first 24 h. In the exam give the book's plan."
+      ref: "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP) 2014"
   - id: neph.L06.117
     kind: case
     topic: siadh
@@ -1510,12 +1516,12 @@ items:
         why: "Small cell carcinoma of the lung is the commonest malignant cause (p130)."
         why_options:
           - "Correct. Small cell lung carcinoma is the commonest (p130)."
-          - "Colon cancer is not the commonest."
-          - "Renal cell carcinoma is not the commonest."
-          - "HCC is not the commonest."
+          - "Colon cancer is not on the book's SIADH list; after small cell lung cancer the book names head and neck cancer and non-small cell lung cancer. A smoker's cough and weight loss point to the lung."
+          - "Renal cell carcinoma is not on the book's SIADH list; it is linked with paraneoplastic polycythaemia and hypercalcaemia (background), not with SIADH."
+          - "HCC is not on the book's SIADH list, and nothing in the stem points to liver disease."
       - reveal: He is mildly symptomatic and the duration is unknown.
         question: Maximum Na rise in 24 h?
-        options: [12 mmol/L (goal 8), 20 mmol/L, 4 mmol/L only, No limit]
+        options: ["12 mmol/L (goal 8)", "20 mmol/L in 24 hours", "4 mmol/L in 24 hours", "No limit on the rise"]
         answer: 0
         why: "Chronic or unknown duration: do not exceed 12 mmol/L in 24 h; goal 8 (p131)."
         why_options:
@@ -1529,9 +1535,9 @@ items:
         why: "Long-term: treat the cause, water restriction, demeclocycline, urea 15–60 g/day or a V2 antagonist (p131)."
         why_options:
           - "Correct. Urea 15–60 g/day (p131)."
-          - "Home hypertonic saline is not used."
-          - "Furosemide alone is not listed."
-          - "Thiazides worsen hyponatraemia."
+          - "Hypertonic saline is an emergency IV treatment for severe symptoms, given with close Na checks in hospital; it is never a home therapy."
+          - "The book does not list furosemide alone; a loop diuretic helps only with salt intake (the 2014 European guideline pairs it with oral NaCl)."
+          - "Thiazides are a cause of hyponatraemia (they impair urine dilution), so they would make SIADH worse."
     src: { page: 130, quote: "Box 4: Common Causes of SIADH\nCNS disease:\n  Brain abscess, encephalitis, head trauma, intracranial hemorrhage, meningitis, tumor\nDrugs:\n  Amiodarone, carbamazepine, oxcarbazepine, 3,4-methylenedioxy-methamphetamine (MDMA, \"Ecstasy\"), nicotine, phenothiazines, opioids, selective serotonin re-uptake inhibitors, tricyclic antidepressants, cyclophosphamide, chlorpropamide, vincristine\nMalignancy:\n  Most commonly small cell carcinoma of the lung followed by head and neck cancer and non−small cell lung cancer\nPulmonary disease:\n  Acute respiratory failure, COPD, pneumonia, tuberculosis\nOther:\n  HIV infection, idiopathic, postoperative state, reset osmostat" }
     status: unverified
     update:

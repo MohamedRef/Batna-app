@@ -61,7 +61,7 @@ fn target(focus: Focus) -> DailyTarget {
         took_ms: 4000,
     }];
     let data = StudyData {
-        lectures,
+        lectures: lectures.into(),
         events,
         history: None,
         marks: Default::default(),

@@ -235,11 +235,11 @@ items:
       In a well-designed trial of ovarian cancer treatment, remission at one year is similar for a new drug and usual care, p = 0.4.
       This means that
     options:
-      - Both treatments are effective
-      - Neither treatment is effective
+      - Both treatments are effective in ovarian cancer
+      - Neither treatment is effective in ovarian cancer
       - The statistical power of this study is 60%
       - The best estimate of the treatment effect is 0.4
-      - It is not possible to decide which treatment is better from this information
+      - Which treatment is better cannot be decided from this
     answer: 4
     why:
       - "Comparing two treatments with each other says nothing about whether either works against no treatment; both could be equally useless. 'Both effective' would need a placebo comparison."
@@ -319,7 +319,7 @@ items:
     explanation:
       - "The stem has two clues: the **true value differs substantially** from the null (H0 is false) and the test is **not significant** (H0 is not rejected). That combination is the **type II error** (slide 4). The cause is the **small sample**: power (1 − β) depends on sample size, so a small study can miss even a large true effect. Slide 2 says the most feasible way to reduce random error is to recruit enough subjects according to a sample-size or power calculation."
     objective: "Missing a real difference because the sample is small (low power) is a type 2 error."
-    src: { page: 7, quote: "Minimal clinically relevant difference (MCRD) δ:\n  For continuous outcome (body weight) the MCRD may be 5 Kg\n  For a trial with a binary outcome, for example the effect of a drug on the development of a myocardial infarction (yes/no), an investigator could choose a difference of 10% between the treatment group and the control group as MCRD" }
+    src: { page: 21, quote: "A significance test based on a small sample may not produce a statistically significant result even if the true value differs substantially from the null value. This type of result is known as\n  A. the significance level of the test.\n  B. the power of the study.\n  C. a Type I error.\n  D. a Type 2 error.\nAnswer: D" }
     status: unverified
     tags: [slide-question]
   # ---------------- conduct (slides 22-25, 45-50) ----------------
@@ -626,10 +626,10 @@ items:
     topic: concealment
     stem: Allocation concealment reduces bias because
     options:
-      - It prevents researchers from influencing which participants are assigned to the intervention or control group.
+      - It stops researchers influencing who is assigned to the intervention or control group.
       - It prevents the participants from knowing which arm of the trial they are on.
-      - It makes the placebo look identical to the active drug.
-      - It increases the power of the trial.
+      - It makes the placebo look identical to the active drug in shape, colour and taste.
+      - It increases the power of the trial to detect a real difference.
     answer: 0
     why:
       - "Correct. Allocation concealment hides the random sequence until each patient is assigned, so recruiters cannot steer particular patients into one arm (slide 40). It protects the randomisation before and until allocation and prevents selection bias (slide 37)."
@@ -1110,7 +1110,7 @@ items:
       - question: What does each analysis show, as relative risk reduction (RRR), per protocol and by intention-to-treat (ITT)?
         options: ["Per protocol RRR 0.45; ITT RRR 0", "Both analyses show RRR 0.45", "Per protocol RRR 0; ITT RRR 0.45", "Both analyses show RRR 0"]
         answer: 0
-        why: Per protocol 0.11 vs 0.20 gives RRR 0.45; ITT counts everyone, 20/100 vs 20/100, so RRR 0.
+        why: "Per protocol 0.11 vs 0.20 gives RRR 0.45 (the slide's figure: 1 − 0.11/0.20 with the rounded rate; unrounded, 1 − 0.111/0.20 = 0.44). ITT counts everyone, 20/100 vs 20/100, so RRR 0."
         why_options:
           - "Right: per protocol 0.11 vs 0.20 gives RRR 0.45; ITT 20/100 vs 20/100 gives RRR 0."
           - "Wrong: ITT counts the early strokes, so its RRR is 0."
@@ -1160,7 +1160,7 @@ items:
     stem: Intention-to-treat analysis of a clinical trial means
     options:
       - Subjects are enrolled only if they really intend to take the treatment, proven in a run-in period.
-      - Anyone randomized must be included in the final analysis in the group to which they were originally randomized, whether or not they adhered.
+      - Everyone randomized is analysed in the group originally assigned, whether or not they adhered.
       - Anyone randomized is included only if they actually took the assigned drug throughout the study.
       - All subjects must agree to be randomized and to take the treatment of their group.
     answer: 1
@@ -1425,7 +1425,8 @@ items:
     front: Describe the Jadad quality score shown in the lecture.
     back: >-
       Questions: described as randomised? described as double blind? withdrawals and dropouts described?
-      1 point for each yes, 0 for each no. The slide gives a range of 0-5, with poor quality below 3.
+      1 point for each yes, 0 for each no; then 1 extra point each if the randomisation or the blinding method is appropriate,
+      and 1 point off each if it is inappropriate. Range 0-5; poor quality is below 3.
     src: { page: 95, quote: "Quality Score Approach (Figure 4.1, Validated quality scale, from Jadad et al.):\n  1. Was the study described as randomised?\n  2. Was the study described as double blind?\n  3. Was there a description of withdrawals and drop outs?\nGive a score of 1 point for each \"yes\" or 0 points for each \"no\". Give 1 additional point each if randomisation/blinding appropriate; deduct 1 point each if randomisation/blinding inappropriate.\nScoring range: 0-5. Poor quality <3\nJadad AR, et al. Assessing the quality of reports on randomized clinical trials: Is blinding necessary? Controlled Clin Trials 1996;17:1-12." }
     status: unverified
   - id: res.L07.094
@@ -1564,10 +1565,10 @@ items:
     topic: practice
     stem: The major purpose of random assignment in a randomized controlled trial (RCT) is to
     options:
-      - Facilitate double blinding
+      - Facilitate double blinding of subjects and observers
       - Facilitate measurement of outcome variables
-      - Ensure study groups are comparable on baseline characteristics
-      - Reduce ascertainment bias
+      - Make the study groups comparable at baseline
+      - Reduce ascertainment bias in outcome assessment
     answer: 2
     why:
       - "Randomisation does facilitate blinding (slide 27), but that is a secondary benefit, not its major purpose."
@@ -1588,7 +1589,7 @@ items:
       - Trials that recruit large numbers of subjects to compare treatments
       - Done after approval for post-marketing surveillance of rare effects
       - Multi-centred trials of efficacy against the standard treatment
-      - Small studies of 20-80 subjects looking at the toxic and pharmacological effects of drugs
+      - Small studies (20-80 subjects) of a drug's toxic and pharmacological effects
     answer: 3
     why:
       - "Large numbers of subjects comparing treatments belong to phase 3 (1,000–5,000 patients)."
@@ -1653,11 +1654,11 @@ items:
     kind: mcq
     topic: practice
     stem: Phase IV of a clinical trial is
-    options: [Post-marketing surveillance, Clinical trial, Animal studies, None of the above]
+    options: [Post-marketing surveillance, A pre-licensing clinical trial, Animal (preclinical) studies, None of the above]
     answer: 0
     why:
       - "Correct. Phase IV follows the drug after approval and marketing, post-marketing surveillance, to detect rare and long-term side effects (slide 115; L06 slide 39)."
-      - "'Clinical trial' describes phases I to III, the pre-approval trials in humans."
+      - "Pre-licensing clinical trials in humans are phases I to III; phase IV comes after approval."
       - "Animal studies are preclinical laboratory testing, before phase I."
       - "Post-marketing surveillance is correct, so 'none of the above' is wrong."
     explanation:
@@ -1906,3 +1907,209 @@ items:
     objective: "For appraising RCTs, the checklist approach is preferred; quality scores are discouraged because they vary with the instrument used."
     src: { page: 94, quote: "Quality assessment of RCTs. Various approaches used:\n  Checklist approach\n  Quality scoring system approach\nQuality scores are complicated and tend to vary depending on the instrument used, so, not encouraged" }
     status: unverified
+  # ---------- 2026-12-30: gaps from the lecture notes and the revisions ----------
+  - id: res.L07.124
+    kind: mcq
+    topic: effect-measures
+    stem: >-
+      A trial of 400,000 people shows that a vaccine lowers a rare complication from 0.05% to 0.025% (p < 0.001).
+      Which conclusion is best?
+    options:
+      - "Significant, but NNT 4,000: a small absolute benefit"
+      - "Clinically important, as the relative risk reduction is 50%"
+      - "Not significant, as the absolute reduction is under 1%"
+      - "Clinically important, as the p value is very small"
+    answer: 0
+    why:
+      - "Correct. p < 0.001 makes the result statistically significant, but ARR = 0.05% − 0.025% = 0.025%, so NNT = 1/0.00025 = 4,000 people vaccinated to prevent one complication: the last row of slide 56. Whether that is worth it is a clinical judgement, not a statistical one."
+      - "A 50% RRR sounds large, but slide 55 warns that the RRR does not discriminate between huge absolute effects and trivial ones; the same 50% gives an NNT of 4 at a 50% baseline risk and 4,000 here (slide 56)."
+      - "Significance comes from the p value or the confidence interval (slide 64), not from the size of the ARR; with 400,000 people even a tiny difference is significant."
+      - "A small p value says the difference is unlikely to be chance (slide 64); it does not measure how big or useful the benefit is."
+    explanation:
+      - "Slide 53 asks **'Are the results clinically significant?'** and answers with the ARR and NNT, not the p value. Two separate questions:"
+      - table:
+          columns: ["Question", "Answered by", "Here"]
+          rows:
+            - ["Is the difference real, or chance?", "p value, confidence interval (slide 64)", "p < 0.001: **statistically significant**"]
+            - ["Is the difference big enough to matter?", "ARR and NNT (slide 53, slide 56)", "ARR 0.025%, **NNT 4,000**: small absolute benefit"]
+      - "A very large trial can make a trivial difference significant; a small trial can miss an important one (a type II error, slide 4). Judge the size of the effect and its precision as well as the p value."
+    objective: "Statistical significance (p value, CI) and clinical significance (ARR, NNT) are different questions; a significant result can have a trivial absolute benefit."
+    src: { page: 56, quote: "Importance of NNT\n| CER | EER | RRR | ARR | NNT |\n|---|---|---|---|---|\n| 50% | 25% | 50% | 25% | 4 |\n| 5% | 2.50% | 50% | 2.50% | 40 |\n| 0.05% | 0.025% | 50% | 0.03% | 4000 |" }
+    status: unverified
+    tags: [lecturer, high-yield]
+  - id: res.L07.125
+    kind: mcq
+    topic: effect-measures
+    stem: >-
+      An advertisement says a statin "reduced heart attacks by 10%". In the trial, 30% of the control group and 20% of the treated group
+      had a heart attack. Which statement is correct?
+    options:
+      - "The ARR is 10 percentage points; the RRR is 33%"
+      - "The RRR is 10%; the ARR is 33 percentage points"
+      - "The NNT is 1/10 = 0.1 patients per heart attack"
+      - "The relative risk is 1.5, so the drug is harmful"
+    answer: 0
+    why:
+      - "Correct. ARR = CER − EER = 30% − 20% = 10 percentage points; RRR = 10/30 = 33%; NNT = 1/0.10 = 10 (slide 53). The advertisement's '10%' is the absolute reduction."
+      - "The two are swapped. The absolute difference is 10 points; dividing it by the control rate gives the relative reduction, 33%."
+      - "The ARR must be used as a fraction: 1/0.10 = 10 patients, not 1/10 = 0.1. With percentages, divide 100 by the ARR: 100/10 = 10."
+      - "1.5 is CER/EER, the ratio upside down. RR = EER/CER = 20/30 = 0.67, below 1, so the drug lowers the risk."
+    explanation:
+      - "Work every measure from CER = 30% and EER = 20% (slide 53):"
+      - table:
+          columns: ["Measure", "Working", "Result"]
+          rows:
+            - ["ARR", "30% − 20%", "**10 percentage points**"]
+            - ["RRR", "(30 − 20)/30", "**33%**"]
+            - ["RR", "20/30", "0.67"]
+            - ["NNT", "1/0.10", "**10**"]
+      - "The trap is the word **'%'**: a fall of 10 percentage points (absolute) is not a 10% fall (relative). Here the absolute fall is 10 points and the relative fall is 33%. Dr Heba's revision works the same numbers (a bad event, CER 30%, EER 20%, NNT 10)."
+    objective: "Keep absolute (percentage points) and relative (percent of the control risk) reductions apart; NNT = 1/ARR with the ARR as a fraction."
+    src: { page: 53, quote: "Are the results Clinically Significant?\n| | Outcome Present | Outcome Absent | Totals |\n|---|---|---|---|\n| Experimental group | a | b | a+b |\n| Control group | c | d | c+d |\n| Totals | a+c | b+d | a+b+c+d |\n  Control Event Rate: CER = c / c+d\n  Experimental Event Rate: EER = a / a+b\n  Relative Risk Reduction = CER - EER / CER\n  Absolute Risk Reduction: ARR = CER - EER\n  Number Needed to Treat: NNT = 1 / ARR" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L07.126
+    kind: card
+    topic: randomization
+    front: Random sampling and random allocation are different steps. What does each one decide?
+    back: >-
+      Sampling decides who from the population enters the study (how representative the sample is).
+      Random allocation decides which intervention each enrolled participant receives, so the groups are comparable.
+      One does not imply the other, and randomisation does not mean every participant receives the new treatment.
+    src: { page: 28, quote: "How to Do Random Allocation of subjects:\n  Simple randomization\n  Block randomization: to randomize subjects into groups that result in equal sample sizes\n  Stratified randomization" }
+    status: unverified
+    tags: [lecturer]
+  - id: res.L07.127
+    kind: mcq
+    topic: practice
+    stem: >-
+      A new antihypertensive has passed phases I and II. Before licensing, it is compared with the standard drug
+      in 3,000 patients at 40 centres. Which phase is this?
+    options: [Phase I, Phase II, Phase III, Phase IV]
+    answer: 2
+    why:
+      - "Phase I is the first use in humans: a small study (20–80 subjects on slide 111) of safety, dose and pharmacology."
+      - "Phase II tests efficacy in selected patients at the dose found in phase I (slide 120); it is still small, in the hundreds, not thousands."
+      - "Correct. A large, multicentre comparison with the current standard treatment before approval is phase III, the 'large number of subjects' and 'multi-centered' options of slide 111 (L06 slides 36 and 38: about 1,000–5,000 patients, randomised, active-controlled)."
+      - "Phase IV is post-marketing surveillance after approval (slide 115); this trial comes before licensing."
+    explanation:
+      - "Each phase answers one question, and the size grows with it (L06 slides 36–39):"
+      - table:
+          columns: ["Phase", "Question", "Who and how many"]
+          rows:
+            - ["I", "Is it safe? Dose, pharmacology", "20–80 (to 100) volunteers (slide 111)"]
+            - ["II", "Does it work?", "100–500 selected patients"]
+            - ["III", "Is it better than the standard?", "**1,000–5,000**, multicentre, randomised"]
+            - ["IV", "Rare and long-term harms", "Real-life patients, after marketing"]
+      - "The clues here are **before licensing**, **compared with the standard drug** and **thousands of patients at many centres**: phase III."
+    objective: "Phase III is the large multicentre comparison with the standard treatment before licensing; phase IV comes after approval."
+    src: { page: 111, quote: "Phase 1 trials are:\n  a. Trials with large number of subjects are recruited\n  b. Done for post marketing surveillance\n  c. Multi-centered\n  d. Small studies with 20-80 patients looking at toxic & pharmacological effects of drugs\nAnswer: d" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.128
+    kind: mcq
+    topic: practice
+    stem: >-
+      A planned crossover trial compares two analgesics in 24 patients with stable knee osteoarthritis. Each patient takes both drugs,
+      in random order, with a washout between them. What is its main advantage over a parallel trial?
+    options:
+      - Each patient is his own control, so fewer are needed
+      - No washout period is needed between the two drugs
+      - It suits acute illnesses that resolve within days
+      - The order of the two drugs cannot affect the result
+    answer: 0
+    why:
+      - "Correct. Comparisons are within the same individual, so differences between patients drop out and a smaller sample is needed (L06 slides 25 and 27). The price is the point of slide 19: residual (carryover) effects must be allowed for."
+      - "A washout is needed, about five half-lives of the drug, so that the first drug's residual effect does not carry into the second period (slide 19; L06 slide 27)."
+      - "A crossover needs a chronic, stable disease such as osteoarthritis or asthma; an acute illness may be cured or changed before the second period (L06 slide 27)."
+      - "The order can matter (carryover, psychological response), which is why the order is randomised and its effect considered in the analysis (L06 slide 25)."
+    explanation:
+      - "In a **parallel** trial each patient gets one treatment, and the groups are compared. In a **planned crossover** each patient gets both, one after the other, so he is compared **with himself**:"
+      - table:
+          columns: ["Crossover", "Detail"]
+          rows:
+            - ["Advantage", "Within-patient comparison, **smaller sample**, subjective outcomes usable with blinding"]
+            - ["Price", "**Residual (carryover) effect**, so a **washout** of about 5 half-lives; order effects; dropouts before the second drug"]
+            - ["Needs", "Chronic, stable disease (asthma, osteoarthritis); not vaccines"]
+    objective: "A planned crossover uses each patient as his own control, so it needs fewer patients, at the cost of carryover and the need for a washout."
+    src: { page: 19, quote: "Question 5: In a RCT, a planned crossover design:\n  a. Requires standardization\n  b. Must take into account possible residual effects\n  c. Enhances generalisability of the study\n  d. Eliminates need for monitoring compliance/non compliance" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.129
+    kind: mcq
+    topic: appraisal
+    stem: >-
+      4,000 adults are randomised to aspirin or placebo, and each is also randomised to vitamin D or placebo, so that one trial
+      answers both questions. Item 3a of the CONSORT checklist asks the report to name the trial design. Which design is this?
+    options: [A factorial design, A crossover design, A cluster randomised design, A split-body design]
+    answer: 0
+    why:
+      - "Correct. Two interventions, each compared with its control in one experiment, give four groups (both, aspirin only, vitamin D only, neither): a factorial design, the second example CONSORT item 3a names beside 'parallel' (slide 90; L06 slides 28–30, the aspirin and beta-carotene trial)."
+      - "In a crossover each participant receives both treatments in turn, with a washout; here each person stays on one allocation for the whole trial."
+      - "A cluster trial randomises pre-existing groups such as villages or schools; here individuals were randomised."
+      - "A split-body trial randomises parts of one person's body, such as the two sides of the face."
+    explanation:
+      - "A **two-by-two factorial** trial randomises twice, so everyone lands in one of four cells:"
+      - table:
+          columns: ["", "Vitamin D", "Vitamin D placebo"]
+          rows:
+            - ["**Aspirin**", "both", "aspirin only"]
+            - ["**Aspirin placebo**", "vitamin D only", "neither"]
+      - "Half the participants get each drug, so one trial answers two questions: **efficient** and less expensive (L06 slide 30; the slide 31 question keys 'study efficiency'). The cost: an **interaction** between the two drugs would complicate the analysis and the sample size, and polypharmacy can hurt compliance and add side effects."
+    objective: "A factorial design tests two (or more) interventions against control in one trial (both, either, neither); CONSORT item 3a names it beside parallel."
+    src: { page: 90, quote: "Trial design 3a Description of trial design (such as parallel, factorial) including allocation ratio" }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.130
+    kind: mcq
+    topic: concealment
+    stem: >-
+      A hand-washing education programme is to be tested in 30 primary schools. The team randomises whole schools, not individual pupils,
+      to the programme or to no programme. What is the main reason?
+    options:
+      - To stop control pupils picking up the programme
+      - To make it easier to blind the pupils to their group
+      - To need fewer pupils for the same statistical power
+      - To let each school serve as its own control
+    answer: 0
+    why:
+      - "Correct. Pupils in one school share classrooms, teachers and playgrounds, so if they were randomised one by one the programme would leak into the control children: contamination, the lecturer's own health-education example (slide 41). Randomising whole schools, a cluster randomised trial (L06 slide 32), keeps the arms apart; CONSORT has an extension for reporting such trials (slide 91)."
+      - "Pupils and teachers know whether their school runs the programme; randomising schools does not make blinding easier."
+      - "The opposite: pupils in one school resemble each other, so a cluster trial needs more participants than individual randomisation, and the sample size and analysis must allow for the clustering (L06)."
+      - "Acting as one's own control is the crossover idea; here each school stays in one arm for the whole trial."
+    explanation:
+      - "**Contamination** means part of the intervention reaches the control group, which shrinks the real difference between the arms (slide 41). It is likely whenever the intervention is education, behaviour or the environment and the people share a place."
+      - "The fix is to randomise **pre-existing groups** (schools, villages, clinics) instead of people: a **cluster randomised trial** (L06 slide 32). Programmes delivered to whole communities, such as safe water for a village, are tested the same way. The unit of allocation is the group, so the sample size and the analysis must allow for the clustering, and CONSORT has a separate extension for these trials (slide 91)."
+    objective: "Cluster (group) randomisation of schools or villages prevents contamination of the control group by an educational or community intervention."
+    src: { page: 91, quote: "We strongly recommend reading this statement in conjunction with the CONSORT 2010 Explanation and Elaboration for important clarifications on all the items. If relevant, we also recommend reading CONSORT extensions for cluster randomised trials, non-inferiority and equivalence trials, non-pharmacological treatments, herbal interventions, and pragmatic trials." }
+    status: unverified
+    tags: [revision]
+  - id: res.L07.131
+    kind: mcq
+    topic: itt
+    stem: >-
+      300 women with osteoporosis are randomised to a new drug and 300 to placebo. In the drug arm, 240 take it throughout and 12 have a fracture;
+      60 stop it early and 15 of them have a fracture. In the placebo arm, 36 have a fracture. Which statement is correct?
+    options:
+      - "ITT 9% vs 12%, NNT 34; per protocol overstates the benefit"
+      - "ITT 5% vs 12%, NNT 15; this is the true benefit"
+      - "Per protocol 5% vs 12%, NNT 15, is the fair estimate"
+      - "ITT 9% vs 12%, NNT 33; both analyses agree"
+    answer: 0
+    why:
+      - "Correct. ITT keeps all 300 in the drug arm: (12 + 15)/300 = 9% vs 36/300 = 12%, ARR 3%, NNT = 1/0.03 = 33.3, rounded up to 34. Per protocol drops the 60 who stopped: 12/240 = 5% vs 12%, ARR 7%, NNT 14.3, so 15, a benefit more than twice as large."
+      - "5% is the per-protocol rate (12/240), not the ITT rate; the ITT denominator is all 300 randomised."
+      - "Per protocol removed the 60 who stopped, and they were at high risk (15/60 = 25% fractured), so it overstates the benefit; slide 73 calls ITT the optimal estimate of the true benefit."
+      - "The ITT rates are right, but 33.3 is rounded up to 34, and the two analyses clearly disagree (NNT 34 vs 15)."
+    explanation:
+      - "Work both analyses from the same trial (slide 69):"
+      - table:
+          columns: ["Analysis", "Drug arm", "Placebo", "ARR", "RRR", "NNT"]
+          rows:
+            - ["**Intention to treat**", "27/300 = **9%**", "36/300 = 12%", "3%", "25%", "33.3 → **34**"]
+            - ["Per protocol", "12/240 = 5%", "36/300 = 12%", "7%", "58%", "14.3 → 15"]
+      - "The women who stopped the drug were not a random 60: a quarter of them fractured. Removing them after randomisation leaves the drug arm with the healthier women, the same trap as the surgery example (slides 70–71) and the cancer-prevention diet (slide 75). ITT keeps the randomised groups comparable and gives the fair estimate of what offering the drug achieves."
+    objective: "ITT analyses everyone as randomised and gives the fair estimate of benefit; per protocol can overstate it when those who stop differ in risk."
+    src: { page: 69, quote: "Intention-to-treat analysis: all study participants are included in the analyses as part of the groups to which they were randomized regardless of whether they completed the study or not\nPer protocol analysis: excludes patients who deviate from protocol" }
+    status: unverified
+    tags: [revision, high-yield]

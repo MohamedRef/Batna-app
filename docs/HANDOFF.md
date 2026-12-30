@@ -976,6 +976,12 @@ Settings › بياناتك shows the last backup saved on this device (time and
 rows, device-only `local.backup.last`, written by every export and the
 reset's backup) and, when it is over two weeks old (or none was made) and he
 has answered something since, one quiet line suggesting a new one (#1353).
+
+Restore (`import.rs`) refuses a file over 50 MB only when it isn't a Batna
+export; a backup Batna wrote itself (`"format": "batna-export"` in its first
+4 KB) is read up to 1 GB. A backup from a newer Batna with tables this build
+doesn't have merges the rest and says so (`ImportPlan::unknown`, «حدّث التطبيق
+وادمجها تاني»).
 ### Back to where I was (2026-11-29)
 
 A jump across the curriculum («اشرحهولي», a book page's lesson step or
@@ -1258,6 +1264,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Restore: a backup Batna wrote is never refused as too big (the 50 MB guess applies only to other files, its own read up to 1 GB); a backup from a newer Batna says which part stays behind until the app is updated (§ 10 Start over).
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

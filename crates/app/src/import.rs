@@ -37,8 +37,22 @@ fn found_in(dir: &Path) -> Vec<PathBuf> {
     out
 }
 
-/// A real export is a few MB; anything this big is the wrong file.
+/// Past this, a file that isn't a Batna export is the wrong file.
 const MAX_IMPORT_BYTES: u64 = 50 * 1024 * 1024;
+/// A backup Batna wrote itself is read up to this size (a long year of
+/// study with big notes): never refused by the guess above.
+const MAX_EXPORT_BYTES: u64 = 1024 * 1024 * 1024;
+
+/// Whether the file starts like a Batna export: its `format` key comes
+/// before the tables, so the first few KB are enough.
+fn looks_like_export(path: &Path) -> bool {
+    use std::io::Read;
+    let mut head = Vec::with_capacity(4096);
+    let read = std::fs::File::open(path).and_then(|f| f.take(4096).read_to_end(&mut head));
+    let head = String::from_utf8_lossy(&head);
+    let compact: String = head.chars().filter(|c| !c.is_whitespace()).collect();
+    read.is_ok() && compact.contains(&format!("\"format\":\"{}\"", store::export::EXPORT_FORMAT))
+}
 
 /// Reads, parses and plans a backup file off the UI thread.
 async fn read_plan(path: PathBuf) -> Result<(Value, ImportPlan), String> {
@@ -49,7 +63,7 @@ async fn read_plan(path: PathBuf) -> Result<(Value, ImportPlan), String> {
 /// not an export is an error to show.
 fn plan_file(path: &Path, store: &store::Store) -> Result<(Value, ImportPlan), String> {
     let len = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
-    if len > MAX_IMPORT_BYTES {
+    if len > MAX_EXPORT_BYTES || (len > MAX_IMPORT_BYTES && !looks_like_export(path)) {
         return Err(tx::IMPORT_TOO_BIG.to_string());
     }
     let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
@@ -198,6 +212,9 @@ fn ImportFlow(start: Step) -> Element {
                     " · {tx::IMPORT_AT} " bdi { dir: "ltr", "{rfc3339(plan.exported_at_ms)}" }
                 }
                 PlanTable { plan: plan.clone() }
+                if !plan.unknown.is_empty() {
+                    p { class: "muted small", role: "note", {tx::IMPORT_NEWER} }
+                }
                 if changes == 0 {
                     p { {tx::IMPORT_NOTHING} }
                     button { class: "verify-btn plain", onclick: move |_| step.set(Step::Pick), {tx::IMPORT_BACK} }
@@ -340,6 +357,44 @@ mod tests {
         let big = dir.path().join("big.json");
         std::fs::File::create(&big).unwrap().set_len(MAX_IMPORT_BYTES + 1).unwrap();
         assert_eq!(plan_file(&big, &tablet).unwrap_err(), tx::IMPORT_TOO_BIG);
+    }
+
+    /// A long year of study (or many big notes) makes a backup past the
+    /// old 50 MB guess: the file this app wrote itself is never refused.
+    #[test]
+    fn a_backup_this_app_wrote_is_never_too_big_to_restore() {
+        let phone = store::Store::open_in_memory().unwrap();
+        let mb = "x".repeat(1024 * 1024);
+        for i in 0..52 {
+            phone.put_setting(&format!("big.{i}"), &mb).unwrap();
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let (path, _) = crate::data_export::save(&phone, dir.path(), "2026-12-30", 1).unwrap();
+        assert!(std::fs::metadata(&path).unwrap().len() > 50 * 1024 * 1024);
+        let tablet = store::Store::open_in_memory().unwrap();
+        let (_, plan) = plan_file(&path, &tablet).expect("its own backup reads back");
+        assert_eq!(plan.table("settings").unwrap().new, 52);
+    }
+
+    /// A backup from a newer Batna holds a table this build doesn't know:
+    /// the preview says so instead of merging the rest as if it were all.
+    #[test]
+    fn a_backup_from_a_newer_batna_says_what_stays_behind() {
+        let mut doc: Value = serde_json::from_str(&backup()).unwrap();
+        doc["tables"]["future_feature"] = serde_json::json!({
+            "columns": ["id", "value", "device_id", "hlc_wall", "hlc_counter", "deleted"],
+            "rows": [{"id": "a", "value": "{}", "device_id": "d", "hlc_wall": 1, "hlc_counter": 0, "deleted": 0}],
+        });
+        let tablet = store::Store::open_in_memory().unwrap();
+        let plan = tablet.plan_import(&doc).unwrap();
+        assert_eq!(plan.unknown, ["future_feature"]);
+        let page = render(Step::Preview { name: "b.json".into(), doc: doc.clone(), plan });
+        assert!(page.contains(tx::IMPORT_NEWER), "{page}");
+        // An ordinary backup has nothing left behind and no warning.
+        let doc: Value = serde_json::from_str(&backup()).unwrap();
+        let plan = tablet.plan_import(&doc).unwrap();
+        assert!(plan.unknown.is_empty(), "{:?}", plan.skipped);
+        assert!(!render(Step::Preview { name: "b.json".into(), doc, plan }).contains(tx::IMPORT_NEWER));
     }
 
     #[test]

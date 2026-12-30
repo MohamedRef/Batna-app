@@ -147,10 +147,7 @@ mod compact_tests {
             .expect("compact rule");
         let block = &css[at..at + css[at..].find("\n}\n").unwrap()];
         assert!(block.contains(".st-grades .st-suggest { display: none; }"), "hint goes");
-        assert!(
-            block.contains(".st-grades .mc-chips { flex-wrap: nowrap; overflow-x: auto;"),
-            "reasons in one row"
-        );
+        assert!(!block.contains("overflow-x"), "no control scrolls off screen");
         assert!(!block.contains("min-block-size"), "buttons keep their 48dp");
     }
 }

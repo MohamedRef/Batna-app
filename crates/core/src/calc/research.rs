@@ -161,8 +161,11 @@ pub const PREVALENCE_ID: CalcSpec = CalcSpec {
     compute: |i| {
         let inc = i.get_num("incidence")?;
         let dur = i.get_num("duration_years")?;
-        if inc < 0.0 || dur < 0.0 {
+        if inc < 0.0 {
             return Err(CalcError::Invalid { field: "incidence", reason: "can't be below zero" });
+        }
+        if dur < 0.0 {
+            return Err(CalcError::Invalid { field: "duration_years", reason: "can't be below zero" });
         }
         let p = round2(inc * dur);
         Ok(Outcome {
@@ -444,8 +447,11 @@ pub const ATTRIBUTABLE_RISK: CalcSpec = CalcSpec {
     compute: |i| {
         let ie = i.get_num("incidence_exposed")?;
         let io = i.get_num("incidence_unexposed")?;
-        if ie < 0.0 || io < 0.0 {
+        if ie < 0.0 {
             return Err(CalcError::Invalid { field: "incidence_exposed", reason: "can't be below zero" });
+        }
+        if io < 0.0 {
+            return Err(CalcError::Invalid { field: "incidence_unexposed", reason: "can't be below zero" });
         }
         let ar = round2(ie - io);
         let mut notes = Vec::new();
@@ -493,11 +499,24 @@ pub const NNT: CalcSpec = CalcSpec {
         // Up to a whole patient, ignoring float dust: 33.3 − 13.3 is
         // 19.999999999999996, and 100 / that must stay 5, not 6.
         let n = (100.0 / arr.abs() - 1e-9).ceil();
-        let mut notes = vec![format!("ARR = CER − EER = {}%", show2(arr))];
+        // A harm is named as an increase (EER − CER), never as a negative
+        // reduction (Straus 2018). The unrounded value is shown first, as
+        // the slides work it (L07 slides 59–60: 7.69, 6.67).
+        let (short, abs_name, rel, rel_name, nn) = if arr > 0.0 {
+            ("ARR = CER − EER", "ARR", "RRR = ARR / CER", "NNT", arr)
+        } else {
+            ("ARI = EER − CER", "ARI", "RRI = ARI / CER", "NNH", -arr)
+        };
+        let mut notes = vec![format!("{short} = {}%", show2(nn))];
         if cer > 0.0 {
-            notes.push(format!("RRR = ARR / CER = {}%", show2(arr / cer * 100.0)));
+            notes.push(format!("{rel} = {}%", show2(nn / cer * 100.0)));
         }
-        notes.push("Rounded up to a whole patient.".to_owned());
+        notes.push(format!(
+            "{rel_name} = 100 / {abs_name}% = 100 / {} = {}, rounded up to a whole patient: {}",
+            show2(nn),
+            show2(100.0 / nn),
+            show(n, 0)
+        ));
         let (band, label, meaning) = if arr > 0.0 {
             ("nnt.benefit", "NNT: number needed to treat", "Treat this many patients to prevent one event.")
         } else {
@@ -552,7 +571,9 @@ pub const DIAGNOSTIC: CalcSpec = CalcSpec {
                 ("npv", &["negative_predictive_value"]),
                 ("accuracy", &[]),
                 ("lr_positive", &["lr+", "plr"]),
-                ("lr_negative", &["lr-", "nlr"]),
+                // "LR−" typed as "lr-" reaches here as "lr_": get_option turns
+                // hyphens into underscores.
+                ("lr_negative", &["lr_", "nlr"]),
             ],
         )?;
         let pct = |n: f64, d: f64| if d > 0.0 { Some(n / d * 100.0) } else { None };
@@ -620,9 +641,17 @@ pub const DIAGNOSTIC: CalcSpec = CalcSpec {
                 false,
             ),
         };
-        let v = round2(
-            value.ok_or(CalcError::Invalid { field: "tp", reason: "a needed row or column is all zero" })?,
-        );
+        let v = round2(value.ok_or(match (measure, spec) {
+            ("lr_positive", Some(sp)) if sp >= 100.0 => CalcError::Invalid {
+                field: "fp",
+                reason: "no false positives, so specificity is 100%: LR+ has no finite value (a strong rule-in)",
+            },
+            ("lr_negative", Some(sp)) if sp <= 0.0 => CalcError::Invalid {
+                field: "tn",
+                reason: "no true negatives, so specificity is 0%: LR− has no finite value",
+            },
+            _ => CalcError::Invalid { field: "tp", reason: "a needed row or column is all zero" },
+        })?);
         let all = |o: Option<f64>, unit: &str| {
             o.map_or("—".to_owned(), |v| format!("{}{unit}", show2(round2(v))))
         };
@@ -1167,6 +1196,43 @@ mod tests {
         assert_eq!(run(&DIAGNOSTIC, base.clone().choice("measure", "ppv")).score, Some(69.23));
         assert_eq!(run(&DIAGNOSTIC, base.clone().choice("measure", "npv")).score, Some(98.85));
         assert_eq!(run(&DIAGNOSTIC, base.choice("measure", "lr+")).score, Some(20.25));
+    }
+
+    #[test]
+    fn nnt_shows_the_unrounded_value() {
+        // L07 slide 60: CER 22%, EER 7% → NNT = 100 / 15 = 6.67, so 7 patients.
+        let o = run(&NNT, Inputs::new().num("control_event_rate", 22.0).num("experimental_event_rate", 7.0));
+        assert_eq!(o.score, Some(7.0));
+        assert!(o.notes.iter().any(|n| n.contains("100 / 15 = 6.67")), "{:?}", o.notes);
+        // Harm: the notes name the absolute risk increase, not a negative reduction.
+        let o = run(&NNT, Inputs::new().num("control_event_rate", 10.0).num("experimental_event_rate", 13.0));
+        assert!(o.notes.iter().any(|n| n.starts_with("ARI = EER − CER = 3%")), "{:?}", o.notes);
+        assert!(o.notes.iter().all(|n| !n.contains("-")), "{:?}", o.notes);
+    }
+
+    #[test]
+    fn an_infinite_likelihood_ratio_says_why() {
+        // No false positives: specificity 100%, LR+ has no finite value.
+        let i = Inputs::new().num("tp", 90.0).num("fp", 0.0).num("fn", 10.0).num("tn", 900.0);
+        let e = (DIAGNOSTIC.compute)(&i.choice("measure", "lr+")).unwrap_err();
+        assert!(e.to_string().contains("specificity is 100%"), "{e}");
+        // No true negatives: specificity 0%, LR− has no finite value.
+        let i = Inputs::new().num("tp", 90.0).num("fp", 50.0).num("fn", 10.0).num("tn", 0.0);
+        let e = (DIAGNOSTIC.compute)(&i.choice("measure", "lr_negative")).unwrap_err();
+        assert!(e.to_string().contains("specificity is 0%"), "{e}");
+        // "LR-" is accepted as a name for LR−.
+        let i = Inputs::new().num("tp", 90.0).num("fp", 40.0).num("fn", 10.0).num("tn", 860.0);
+        assert_eq!(run(&DIAGNOSTIC, i.choice("measure", "LR-")).band, "diagnostic_accuracy.lr_negative");
+    }
+
+    #[test]
+    fn a_negative_input_names_its_own_field() {
+        let e = (PREVALENCE_ID.compute)(&Inputs::new().num("incidence", 10.0).num("duration_years", -1.0));
+        assert!(matches!(e, Err(CalcError::Invalid { field: "duration_years", .. })));
+        let e = (ATTRIBUTABLE_RISK.compute)(
+            &Inputs::new().num("incidence_exposed", 10.0).num("incidence_unexposed", -1.0),
+        );
+        assert!(matches!(e, Err(CalcError::Invalid { field: "incidence_unexposed", .. })));
     }
 
     #[test]

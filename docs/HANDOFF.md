@@ -1148,6 +1148,12 @@ Ignored diagnostics run in main CI only (not on PRs) and print to the job summar
 | Checkpoint marker, `v1` full hash (#759) | 0.90 / 8.87 / 26.98 ms |
 | Checkpoint marker, `v2` revision (#763) | 9 / 11 / 9 µs |
 
+`StudyData::load` (Today, lecture page, progress, plan; every render) and the
+props compare of the result, release build, 141 lectures / 16,186 items, empty
+log (`stats::perf`, ignored, run by hand): 11.7 ms and 4.5 ms when each load
+copied every lecture; 0.04 ms and ~0 once the book-order lectures are one
+shared `Arc<[Lecture]>` per library (`stats::book_lectures`, 2026-12-30).
+
 Next: profile real interaction latency on the S24 Ultra before optimizing
 further; don't change FSRS or Undo speculatively.
 
@@ -1261,6 +1267,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. `StudyData` shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`) instead of copying every lecture on each Today, lecture page and progress render: load 11.7 ms → 0.04 ms, props compare 4.5 ms → ~0 (release, 16,186 items; `stats::perf`).
 - 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
 - 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.

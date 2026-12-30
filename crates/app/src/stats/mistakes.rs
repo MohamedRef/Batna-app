@@ -122,7 +122,7 @@ pub fn Mistakes(data: Rc<StudyData>) -> Element {
 #[component]
 fn RetestCard(ids: Vec<String>, data: Rc<StudyData>) -> Element {
     let mut ui = use_context::<crate::Ui>();
-    let pool: Vec<batna_core::exam::Mcq> = batna_core::exam::mcqs(&data.lectures)
+    let pool: Vec<batna_core::exam::Mcq> = batna_core::exam::mcqs(data.lectures.iter())
         .into_iter()
         .filter(|q| ids.iter().any(|id| id == q.id))
         .collect();

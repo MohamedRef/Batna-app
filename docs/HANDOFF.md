@@ -1164,6 +1164,12 @@ Ignored diagnostics run in main CI only (not on PRs) and print to the job summar
 | Checkpoint marker, `v1` full hash (#759) | 0.90 / 8.87 / 26.98 ms |
 | Checkpoint marker, `v2` revision (#763) | 9 / 11 / 9 µs |
 
+`StudyData::load` (Today, lecture page, progress, plan; every render) and the
+props compare of the result, release build, 141 lectures / 16,186 items, empty
+log (`stats::perf`, ignored, run by hand): 11.7 ms and 4.5 ms when each load
+copied every lecture; 0.04 ms and ~0 once the book-order lectures are one
+shared `Arc<[Lecture]>` per library (`stats::book_lectures`, 2026-12-30).
+
 Next: profile real interaction latency on the S24 Ultra before optimizing
 further; don't change FSRS or Undo speculatively.
 
@@ -1277,6 +1283,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. `StudyData` shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`) instead of copying every lecture on each Today, lecture page and progress render: load 11.7 ms → 0.04 ms, props compare 4.5 ms → ~0 (release, 16,186 items; `stats::perf`).
 - 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
 - 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.
 - 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.

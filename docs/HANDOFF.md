@@ -266,6 +266,13 @@ Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
 - The content pack has its own lock (`Updater::content_job`), apart from the
   check/download/install lock (`job`): a tap on «نزّلها» or «ثبّتها» waits
   for a running job instead of being dropped, and never waits for the pack.
+- Offline at a check: the loop looks again at its next half-hourly step
+  (`RETRY_OFFLINE`), not six hours later, and in automatic mode on Wi-Fi a
+  download the network cut resumes at the next step. Every content and
+  update file is written to `<name>.part`, flushed (`sync_all`) and then
+  renamed (`write_whole`). A pack found torn or missing on disk at start is
+  dropped for that start but not refused, so the next check fetches it
+  again; only a pack that fails to open or stops Batna starting is refused.
 
 ### Secrets (names only, values never in git)
 
@@ -1258,6 +1265,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Updates: a check the network stopped is tried again at the loop's next step (30 min, was 6 h) and an automatic download the network cut resumes then; content files are flushed to disk before their rename, and a pack torn on disk is fetched again instead of being refused for good (§ 6).
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

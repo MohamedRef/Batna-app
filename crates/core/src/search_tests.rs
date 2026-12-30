@@ -106,3 +106,18 @@ fn words_are_folded_and_deduplicated() {
     assert_eq!(fold("Child–Pugh"), fold("child pugh"));
     assert_eq!(fold("كُلَى ٤٨"), "كلي 48");
 }
+
+#[test]
+fn latin_accents_fold_so_plain_letters_find_them() {
+    assert_eq!(fold("Sjögren Behçet Ménétrier Løken"), "sjogren behcet menetrier loken");
+    // Decomposed text (a base letter and a combining accent) folds the same.
+    assert_eq!(fold("Sjo\u{0308}gren"), "sjogren");
+    let card = item(
+        "id: hb.L02.001\nkind: card\nfront: Dry eyes in Sjögren syndrome?\nback: Anti-Ro.\nsrc: { page: 1 }\nstatus: unverified",
+    );
+    let ix = Index::build([], [&card]);
+    assert_eq!(ix.find(&words("sjogren")).items, vec!["hb.L02.001".to_string()]);
+    assert_eq!(ix.find(&words("Sjögren")).items, vec!["hb.L02.001".to_string()]);
+    let s = snippet(&item_text(&card), &words("sjogren"), 40, 80).unwrap();
+    assert_eq!(s.hit, "Sjögren", "the quote keeps the accent as written");
+}

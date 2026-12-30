@@ -146,7 +146,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `settings-browser.yml`, `screens-browser.yml` | every 4 h + manual; PR only when the test file changes | Playwright checks of Settings / screens on the web build |
 | `lesson-figures.yml` | PRs that touch `content/lessons/**` (+ manual) | the `figures` group of `screens-browser.cjs` alone (`--figures-only`): no drawn label may run past its picture at phone width (#980). Every new or changed figure passes it before merging |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
-| `mac.yml` | nightly 02:17 UTC + a second try at 14:23 UTC that builds only when no Mac run passed that day, on `macos-26` + manual (input `runner`: `macos-15` or `macos-26`) (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
+| `mac.yml` | manual only (input `runner`: `macos-15` or `macos-26`; no schedule since 2026-12-30) (+ once when `mac.yml` itself changes on main), **never on PRs** | macOS build; manual runs on main also upload a signed `Batna-Mac-preview-<sha>` artifact (§ 10). Don't wait on it to merge. |
 | `cloud-e2e-regression.yml` | PR only when `crates/server/tests/e2e.mjs` or this file changes + manual | full local Worker e2e (fake Google, two devices) |
 | `web-deploy.yml` | push to main touching app/content/web, and after a release | builds wasm, deploys Worker `batna-web` (every file must stay under Cloudflare's 25 MiB asset limit: the content pack goes in 20 MiB parts) |
 | `cloud-deploy.yml` | push to main touching server/protocol/Cargo + manual | deploys Worker `batna-cloud` |
@@ -1262,7 +1262,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
-
+- 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

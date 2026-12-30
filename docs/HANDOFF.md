@@ -266,6 +266,13 @@ Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
 - The content pack has its own lock (`Updater::content_job`), apart from the
   check/download/install lock (`job`): a tap on «نزّلها» or «ثبّتها» waits
   for a running job instead of being dropped, and never waits for the pack.
+- Offline at a check: the loop looks again at its next half-hourly step
+  (`RETRY_OFFLINE`), not six hours later, and in automatic mode on Wi-Fi a
+  download the network cut resumes at the next step. Every content and
+  update file is written to `<name>.part`, flushed (`sync_all`) and then
+  renamed (`write_whole`). A pack found torn or missing on disk at start is
+  dropped for that start but not refused, so the next check fetches it
+  again; only a pack that fails to open or stops Batna starting is refused.
 
 ### Secrets (names only, values never in git)
 
@@ -1290,6 +1297,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-30. Restore: a backup Batna wrote is never refused as too big (the 50 MB guess applies only to other files, its own read up to 1 GB); a backup from a newer Batna says which part stays behind until the app is updated (§ 10 Start over).
+- 2026-12-30. Updates: a check the network stopped is tried again at the loop's next step (30 min, was 6 h) and an automatic download the network cut resumes then; content files are flushed to disk before their rename, and a pack torn on disk is fetched again instead of being refused for good (§ 6).
 - 2026-12-30. `StudyData` shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`) instead of copying every lecture on each Today, lecture page and progress render: load 11.7 ms → 0.04 ms, props compare 4.5 ms → ~0 (release, 16,186 items; `stats::perf`).
 - 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
 - 2026-12-30. Review fixes: `same_as` twins share one weak mark; Today's «بكرة» counts reviews due on tomorrow's study day (not later today); a catch-up share is cut only from reviews the session can play, and an explicit-id session plays a twin pair once.

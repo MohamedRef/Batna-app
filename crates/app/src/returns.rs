@@ -59,6 +59,28 @@ pub fn here(ui: Ui) -> Option<Spot> {
     }
 }
 
+/// Whether a spot on the trail still holds what he left: a review session
+/// that has ended since (or a question paper handed in and closed) is not
+/// offered, since going back would open a finished session.
+fn alive(spot: &Spot) -> bool {
+    match spot {
+        Spot::Screen(Screen::Study) => crate::study::in_session(),
+        Spot::Screen(Screen::Bank) => crate::bank::in_paper(),
+        _ => true,
+    }
+}
+
+/// The latest spot worth going back to; finished sessions are let go.
+fn live_top() -> Option<Spot> {
+    loop {
+        let top = TRAIL.peek().top().cloned()?;
+        if alive(&top) {
+            return Some(top);
+        }
+        TRAIL.write().take();
+    }
+}
+
 /// Call before a jump moves away: remembers where he is, when that is a
 /// spot worth coming back to. Reopening a spot from the bar is not a jump.
 pub fn leave(ui: Ui) {
@@ -71,6 +93,9 @@ pub fn leave(ui: Ui) {
 
 /// Goes back to the latest spot; the one before it is offered next.
 pub fn go_back(ui: Ui) {
+    if live_top().is_none() {
+        return;
+    }
     let Some(spot) = TRAIL.write().take() else { return };
     RETURNING.set(true);
     reopen(ui, spot);
@@ -111,7 +136,8 @@ fn place(spot: &Spot) -> String {
         },
         Spot::Page { stack, .. } => match stack.last().map(String::as_str) {
             Some(crate::lecture::REFERENCES) => tx::REFERENCES.to_string(),
-            Some(id) => lib.title(id).to_string(),
+            // A tool's page (notes, the course map…) by the name the nav shows.
+            Some(id) => crate::more::page_label(id).unwrap_or_else(|| lib.title(id)).to_string(),
             None => String::new(),
         },
         Spot::Case(case) => crate::case::spot_title(case)
@@ -131,7 +157,15 @@ pub fn ReturnBar() -> Element {
     let _ = ui.screen.read();
     let _ = crate::learn::spot_rev();
     let now = here(ui);
-    let top = TRAIL.read().top().cloned();
+    let top = TRAIL.read().top().cloned().filter(alive);
+    let stale = TRAIL.peek().top().is_some_and(|t| !alive(t));
+    // A session that ended under the trail is let go, so the bar offers
+    // the spot before it (or goes).
+    use_effect(use_reactive!(|stale| {
+        if stale {
+            live_top();
+        }
+    }));
     let arrived = matches!((&top, &now), (Some(t), Some(n)) if t == n);
     use_effect(use_reactive!(|arrived| {
         if arrived {
@@ -178,5 +212,34 @@ mod tests {
             place(&Spot::Lesson { id: "nope.L1.x".into(), step: 0, from: Screen::Today }),
             "nope.L1.x"
         );
+        // Tool pages by the name the nav gives them, never their raw id.
+        for (id, label) in [
+            (crate::notes::PAGE, crate::more::NOTES.label),
+            (crate::examnight::PAGE, crate::more::EXAM_NIGHT.label),
+            (crate::courses::MAP, crate::more::COURSES.label),
+            (crate::abbrdict::PAGE, crate::more::ABBREVIATIONS.label),
+        ] {
+            let page = Spot::Page { stack: vec![id.into()], on: Screen::Study };
+            assert_eq!(place(&page), label, "{id}");
+        }
+    }
+
+    #[test]
+    fn a_session_that_has_ended_is_not_offered() {
+        fn app() -> Element {
+            use_hook(|| {
+                let page = Spot::Page { stack: vec![crate::notes::PAGE.into()], on: Screen::Today };
+                TRAIL.write().leave(page.clone());
+                // No review session runs now: the Study spot left earlier is stale.
+                TRAIL.write().leave(Spot::Screen(Screen::Study));
+                assert!(!alive(&Spot::Screen(Screen::Study)));
+                assert_eq!(live_top(), Some(page), "the spot before it is offered");
+                assert_eq!(TRAIL.peek().len(), 1);
+                TRAIL.write().clear();
+            });
+            rsx! { "ok" }
+        }
+        let mut dom = VirtualDom::new(app);
+        dom.rebuild_in_place();
     }
 }

@@ -201,6 +201,18 @@
     border-block-start: 1px solid var(--line-soft);
   }
 }
+/* Phones, and short tablet windows: the sticky panel took 42% of a
+   360x800 screen and hid the answer. The hint under the title goes (the
+   suggested grade still says so on its own button), and the "why" reason
+   chips scroll in one row instead of three; every button stays 48dp. */
+@media (max-width: 599.98px), (max-width: 839.98px) and (max-height: 699.98px) {
+  .st-grades { gap: var(--sp-1); padding-block: var(--sp-1) max(var(--sp-1), env(safe-area-inset-bottom, 0px)); }
+  .st-grades .st-suggest { display: none; }
+  .st-grades .mc-reason { gap: var(--sp-1); }
+  .st-grades .mc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
+  .st-grades .mc-chips::-webkit-scrollbar { display: none; }
+  .st-grades .mc-chip { flex: none; white-space: nowrap; }
+}
 
 /* ---------- summary ---------- */
 .st-summary h1:focus { outline: none; }

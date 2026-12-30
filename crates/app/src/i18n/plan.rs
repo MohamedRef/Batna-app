@@ -114,11 +114,12 @@ pub const AGENDA_NO_QUIZ_END: &str = " لسه.";
 pub fn agenda_reserve(minutes: u32) -> String {
     format!("{} متاحة للمراجعة وحل الأسئلة.", super::time::short(minutes))
 }
-/// "فاضل 5 دقايق دروس خارج الوقت المتاح. …"
+/// "فاضل 5 دقايق دروس خارج الوقت المتاح. …"; past an hour in hours
+/// ("فاضل 55 ساعة و36 دقيقة دروس …"), never "3336 دقيقة".
 pub fn agenda_over(minutes: u32) -> String {
     format!(
         "فاضل {} دروس خارج الوقت المتاح. تقدر تزود هدفك اليومي أو تغيّر موعد الامتحان.",
-        super::count::count(minutes, &super::count::MINUTE)
+        super::time::duration(minutes)
     )
 }
 

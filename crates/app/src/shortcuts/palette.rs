@@ -381,6 +381,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn palette_rows_never_shrink_under_their_text() {
+        let css = crate::desk::DESK_CSS.text();
+        let start = css.find(".palette-result {").expect("palette row rule");
+        let rule = &css[start..start + css[start..].find('}').unwrap()];
+        assert!(rule.contains("flex: none"), "rows keep their height in the scroll list");
+    }
+
+    #[test]
     fn mobile_search_button_opens_shared_palette() {
         fn app() -> Element {
             use_hook(|| open_palette(false));

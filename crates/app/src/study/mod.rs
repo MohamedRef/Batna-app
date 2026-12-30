@@ -194,10 +194,11 @@ enum Phase {
     Summary,
 }
 
-/// A review session is running or its summary is on show: a spot to come
-/// back to after a jump (`returns.rs`).
+/// A review session is running: a spot to come back to after a jump
+/// (`returns.rs`). A finished one (its summary) is not: going back to it
+/// would only show «الجلسة خلصت».
 pub fn in_session() -> bool {
-    !matches!(*PHASE.peek(), Phase::Setup)
+    matches!(*PHASE.peek(), Phase::Running)
 }
 
 #[component]

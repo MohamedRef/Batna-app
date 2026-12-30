@@ -1205,3 +1205,14 @@ fn a_jump_from_the_lessons_list_leaves_nothing_to_return_to() {
     assert_eq!(d.read(|| OPEN.peek().clone()), Some(b.id.clone()));
     assert!(!shows(&d, "study-return"));
 }
+
+#[test]
+fn on_a_phone_search_gets_its_own_line_above_the_chips() {
+    let css = CSS.text();
+    let at = css.find(".ls-find .ls-search { flex-basis: 100%; }").expect("search takes a full line");
+    let media = css[..at].rfind("@media").expect("inside a media query");
+    assert!(css[media..at].starts_with("@media (max-width: 599.98px)"), "compact only");
+    assert!(css.contains(
+        ".ls-tools .xn-open { display: inline-flex; align-items: center; min-block-size: var(--target"
+    ));
+}

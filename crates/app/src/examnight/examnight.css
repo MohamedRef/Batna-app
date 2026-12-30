@@ -5,5 +5,20 @@
 .xn-row { display: flex; flex-wrap: wrap; gap: var(--sp-2, .5rem); }
 .xn-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2, .5rem); }
 .xn-lecture select { max-inline-size: 100%; min-inline-size: 0; flex: 1 1 14rem; }
+/* The lecture picker looks like the app's other selects (parts.css .field):
+   a full 48dp control, not the bare platform one. background-color only,
+   so the drawn caret stays. */
+.xn-lecture select {
+  min-block-size: var(--target, 3rem); padding: var(--sp-2, .5rem) var(--sp-3, .75rem);
+  padding-inline-end: 2.5rem;
+  border: 1px solid var(--line); border-radius: var(--radius-control, var(--radius));
+  background-color: var(--surface); color: var(--text); font: inherit;
+}
+.xn-lecture select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+/* Course and part chips are taps: full touch targets. */
+.xn-row > button.tap-chip {
+  display: inline-flex; align-items: center;
+  min-block-size: var(--target, 3rem); padding-inline: var(--sp-3, .75rem);
+}
 .xn-print { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2, .5rem); }
 .xn-print p { margin: 0; }

@@ -240,6 +240,9 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 @media (max-width: 459.98px) {
   .ls-bar:has(.study-timer) { gap: var(--sp-1); }
 }
+/* «فاضل 1س»: study-ui dims it to 85% of --muted, 4.15:1 on the light
+   bar. Full --muted keeps it quiet and readable (at least 4.5:1). */
+.ls-bar .study-timer-left { opacity: 1; }
 /* Name the lesson and keep its English lecture label separate. */
 .ls-context { display: flex; flex-direction: column; gap: var(--sp-1); min-inline-size: 0; }
 .ls-context.study-lesson-heading { display: grid; }
@@ -995,7 +998,14 @@ button.ls-slot:hover { border-color: var(--accent); }
 /* Search and the dictionary chip on one row; the field takes the rest. */
 .ls-tools.ls-find { flex-wrap: nowrap; align-items: center; margin-block: 0; }
 .ls-find .ls-search { flex: 1 1 auto; min-inline-size: 0; }
-.ls-find .abd-open { flex: none; }
+.ls-find :is(.abd-open, .xn-open) { flex: none; }
+.ls-tools .xn-open { display: inline-flex; align-items: center; min-block-size: var(--target, 48px); }
+/* Phones: three in one row left search a sliver (no placeholder), so the
+   field takes its own line and the two chips sit under it. */
+@media (max-width: 599.98px) {
+  .ls-tools.ls-find { flex-wrap: wrap; }
+  .ls-find .ls-search { flex-basis: 100%; }
+}
 
 /* ---------- your own highlights (highlight.js) ---------- */
 /* Bright marker colours on every theme; the words on a fill turn dark

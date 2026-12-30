@@ -87,9 +87,10 @@ pub const READY_Q: &str = "جاهز لجلسة هادية؟";
 pub const DONE_Q: &str = "خلّصت النهارده. عاش!";
 pub const TIME_Q: &str = "معاك قد إيه؟";
 pub const TIME_HINT: &str = "طول الجلسة. بيتحفظ كاختيارك العادي.";
-/// "5 د" on a session-length chip.
+/// "5د" on a session-length chip, written as every other short time
+/// (`time::short`).
 pub fn minutes_short(m: u32) -> String {
-    format!("{m} د")
+    super::time::short(m)
 }
 pub const HERO_KICKER: &str = "المراجعة المستحقة";
 pub const HERO_KICKER_NEW: &str = "خطوة جديدة";

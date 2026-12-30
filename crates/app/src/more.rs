@@ -27,6 +27,11 @@ fn never(_: Ui) -> bool {
     false
 }
 
+/// Whether the page `id` is on top of the current screen.
+fn page_shown(ui: Ui, id: &str) -> bool {
+    crate::lecture::shown(*ui.screen.read()).as_deref() == Some(id)
+}
+
 pub const CALCULATORS: Tool = Tool {
     label: i18n::calc::TITLE,
     icon: icons::calculator,
@@ -37,15 +42,19 @@ pub const REFERENCES: Tool = Tool {
     label: i18n::refs::TITLE,
     icon: icons::references,
     open: crate::lecture::open_references,
-    shown: never,
+    shown: |ui| page_shown(ui, crate::lecture::REFERENCES),
 };
-pub const COURSES: Tool =
-    Tool { label: i18n::courses::TITLE, icon: icons::courses, open: crate::courses::open_map, shown: never };
+pub const COURSES: Tool = Tool {
+    label: i18n::courses::TITLE,
+    icon: icons::courses,
+    open: crate::courses::open_map,
+    shown: |ui| page_shown(ui, crate::courses::MAP),
+};
 pub const ABBREVIATIONS: Tool = Tool {
     label: i18n::abbr::DICT_TITLE,
     icon: icons::abbreviations,
     open: |ui| crate::abbrdict::open(ui, None),
-    shown: never,
+    shown: |ui| page_shown(ui, crate::abbrdict::PAGE),
 };
 // A sheet over the screen, not a page.
 pub const GO_PAGE: Tool =
@@ -74,6 +83,26 @@ pub const ADD_CARD: Tool = Tool {
 pub const TOOLS: [Tool; 8] =
     [COURSES, GO_PAGE, REFERENCES, ABBREVIATIONS, NOTES, EXAM_NIGHT, ADD_CARD, CALCULATORS];
 
+/// The tool on show now, if any: it takes the nav mark from the screen
+/// under it, so only one item is ever the current page.
+pub fn open_tool(ui: Ui) -> Option<&'static str> {
+    TOOLS.iter().find(|t| (t.shown)(ui)).map(|t| t.label)
+}
+
+/// The nav name of a tool's page (`lecture::shown` ids), for the return
+/// bar: the page id itself ("notes") means nothing to him.
+pub fn page_label(id: &str) -> Option<&'static str> {
+    [
+        (crate::courses::MAP, COURSES.label),
+        (crate::lecture::REFERENCES, REFERENCES.label),
+        (crate::abbrdict::PAGE, ABBREVIATIONS.label),
+        (crate::notes::PAGE, NOTES.label),
+        (crate::examnight::PAGE, EXAM_NIGHT.label),
+    ]
+    .into_iter()
+    .find_map(|(page, label)| (page == id).then_some(label))
+}
+
 /// One row in More.
 #[derive(Clone, Copy)]
 pub enum Row {
@@ -96,6 +125,15 @@ impl Row {
 
     fn is(self, screen: Screen) -> bool {
         matches!(self, Row::Screen(s) if s == screen)
+    }
+
+    /// Whether this row is the page on show (one row at most).
+    fn current(self, ui: Ui, screen: Screen) -> bool {
+        match self {
+            Row::Screen(_) => self.is(screen) && open_tool(ui).is_none(),
+            Row::Tool(t) => (t.shown)(ui),
+            Row::Settings => false,
+        }
     }
 }
 
@@ -140,7 +178,7 @@ pub fn More() -> Element {
     rsx! {
         button {
             class: "nav-item nav-more",
-            "aria-current": if holds(current) { "page" } else { "false" },
+            "aria-current": if holds(current) || open_tool(ui).is_some() { "page" } else { "false" },
             "aria-expanded": if open() { "true" } else { "false" },
             "aria-haspopup": "dialog",
             "aria-label": i18n::nav::MORE,
@@ -166,7 +204,7 @@ pub fn More() -> Element {
                             button {
                                 key: "{k}",
                                 class: "more-row",
-                                "aria-current": if row.is(current) { "page" } else { "false" },
+                                "aria-current": if row.current(ui, current) { "page" } else { "false" },
                                 onclick: move |_| {
                                     open.set(false);
                                     match row {
@@ -208,6 +246,41 @@ mod tests {
     fn phone_bar_is_today_lessons_review_questions_more() {
         let bar: Vec<Screen> = Screen::NAV.into_iter().filter(|s| !holds(*s)).collect();
         assert_eq!(bar, [Screen::Today, Screen::Learn, Screen::Study, Screen::Bank]);
+    }
+
+    #[test]
+    fn a_tool_page_takes_the_nav_mark_from_the_screen_under_it() {
+        crate::store::use_memory_store();
+        fn app() -> Element {
+            use_context_provider(settings::SettingsNav::new);
+            use_context_provider(|| Ui {
+                screen: Signal::new(Screen::Stats),
+                prefs: Signal::new(Default::default()),
+                focus: Signal::new(false),
+            });
+            rsx! {
+                for screen in Screen::NAV {
+                    crate::NavButton { key: "{screen:?}", screen, class: nav_class(screen) }
+                }
+                More {}
+                ToolButtons {}
+            }
+        }
+        let mut t = crate::testdom::TestDom::new(app);
+        let marked = |t: &crate::testdom::TestDom| t.texts("[aria-current=page] .label");
+        assert_eq!(marked(&t), [Screen::Stats.label(), i18n::nav::MORE], "the screen alone");
+        for (open, label) in [
+            (crate::courses::open_map as fn(Ui), COURSES.label),
+            (crate::notes::open_list, NOTES.label),
+            (crate::examnight::open_tool, EXAM_NIGHT.label),
+        ] {
+            t.in_root(|| open(use_context::<Ui>()));
+            t.settle();
+            // The phone's More tab and the rail's tool (each shows at its own width).
+            assert_eq!(marked(&t), [i18n::nav::MORE, label], "{label} is the one page marked");
+            t.in_root(crate::lecture::close_all);
+            t.settle();
+        }
     }
 
     #[test]

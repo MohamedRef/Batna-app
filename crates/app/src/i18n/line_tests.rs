@@ -27,7 +27,9 @@ fn todays_lines_follow_the_counts() {
     assert_eq!(today::plan_line(4, 2), format!("4 {} + مراجعتين", today::PLAN_NEW));
     assert_eq!(today::plan_reviews_only(7), "7 مراجعات بس");
     assert_eq!(today::checked_sub(1), "راجعت صحة سؤال واحد لحد دلوقتي");
-    assert_eq!(today::minutes_short(15), "15 د");
+    assert_eq!(today::minutes_short(15), "15د");
+    assert_eq!(plan::agenda_over(3336).split(" دروس").next(), Some("فاضل 55 ساعة و36 دقيقة"));
+    assert!(plan::agenda_over(5).contains("5 دقايق"));
     assert_eq!(today::start_session(10), "ابدأ الجلسة · 10 دقايق");
     assert_eq!(today::start_session(2), "ابدأ الجلسة · دقيقتين");
     assert_eq!(today::minutes_all_label(45), "45 دقيقة للكل تقريبًا");

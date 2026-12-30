@@ -3,8 +3,8 @@
 //! every step shows ([`Step::shown_text`]) and every item asks and answers
 //! ([`item_text`]) is folded once into an [`Index`] and scanned per query.
 //!
-//! Folding evens out case and Arabic spelling (hamza forms, ة/ه, ى/ي,
-//! tashkeel, Arabic digits), the same as the calculator search. Every
+//! Folding evens out case, Latin accents (ö/o, ç/c) and Arabic spelling
+//! (hamza forms, ة/ه, ى/ي, tashkeel, Arabic digits), the same as the calculator search. Every
 //! typed word must appear: in one step for a lesson (else anywhere in the
 //! lesson), anywhere in an item.
 
@@ -15,6 +15,17 @@ use crate::lesson::{Lesson, Step, StepBody};
 fn fold_char(c: char) -> Option<char> {
     match c {
         '\u{064B}'..='\u{065F}' | '\u{0670}' | '\u{0640}' => None,
+        // Latin accents: "sjogren" finds Sjögren, "behcet" Behçet. A
+        // combining accent (text typed or pasted decomposed) is dropped.
+        '\u{0300}'..='\u{036F}' => None,
+        'à'..='å' | 'À'..='Å' => Some('a'),
+        'ç' | 'Ç' => Some('c'),
+        'è'..='ë' | 'È'..='Ë' => Some('e'),
+        'ì'..='ï' | 'Ì'..='Ï' => Some('i'),
+        'ñ' | 'Ñ' => Some('n'),
+        'ò'..='ö' | 'ø' | 'Ò'..='Ö' | 'Ø' => Some('o'),
+        'ù'..='ü' | 'Ù'..='Ü' => Some('u'),
+        'ý' | 'ÿ' | 'Ý' => Some('y'),
         'أ' | 'إ' | 'آ' | 'ٱ' => Some('ا'),
         'ة' => Some('ه'),
         'ى' | 'ئ' => Some('ي'),

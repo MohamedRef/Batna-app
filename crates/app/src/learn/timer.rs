@@ -332,8 +332,13 @@ mod tests {
     fn a_course_reset_keeps_todays_answer_time_on_the_timer() {
         let clock =
             Clock { now_ms: 1_800_000_000_000, zone: batna_core::zone::Zone::fixed(0), rollover_hour: 4 };
-        let store =
-            AfterReset(vec![ReviewEvent::new("a", Grade::Good, Origin::Study, clock.now_ms - 60_000, 45_000)]);
+        let store = AfterReset(vec![ReviewEvent::new(
+            "a",
+            Grade::Good,
+            Origin::Study,
+            clock.now_ms - 60_000,
+            45_000,
+        )]);
         assert!(store.log().is_empty());
         assert_eq!(store_answers_ms(&store, clock), 45_000);
     }

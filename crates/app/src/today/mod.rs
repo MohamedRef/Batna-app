@@ -87,11 +87,11 @@ pub fn Today() -> Element {
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0, minutes }
                 if let Some(t) = &target {
                     crate::ui::Card { element: crate::ui::CardElement::Disclosure, class: "td-lesson-settings",
-                        summary { "وقت المذاكرة واختبارات الدروس" }
+                        summary { {tx::LESSON_SETTINGS} }
                         crate::plan::LessonAgenda { plan: t.plan.clone(), today_view: true }
                     }
                 } else {
-                    button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
+                    button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), {tx::SET_PLAN} }
                 }
                 if !final_courses.is_empty() {
                     final_review::FinalReviewCard { courses: final_courses.clone(), data: data.clone() }
@@ -328,9 +328,9 @@ fn Hero(
                 } else {
                     h2 { {tx::ALL_DONE} }
                     if unseen > 0 {
-                        p { class: "td-body", "{tx::NEW_CAP_REACHED} · {tx::TOMORROW} {due_tomorrow}" }
+                        p { class: "td-body", "{tx::NEW_CAP_REACHED} · {tx::tomorrow(due_tomorrow)}" }
                     } else {
-                        p { class: "td-body", "{tx::TOMORROW} {due_tomorrow}" }
+                        p { class: "td-body", {tx::tomorrow(due_tomorrow)} }
                     }
                     if target.is_some() && unseen > 0 {
                         crate::stats::SessionButton { label: tx::AHEAD, ids: unseen_ids(&review, unseen) }
@@ -573,7 +573,7 @@ fn Progress(lecture: LectureProgress) -> Element {
                 span { class: "num", "{number}" }
                 span { class: "tap-row-main",
                     bdi { class: "lecture-title", dir: "ltr", "{lecture.title}" }
-                    study_ui::StudyProgress { done: lecture.seen as u64, total: lecture.total as u64 }
+                    study_ui::StudyProgress { done: lecture.seen as u64, total: lecture.total as u64, label: lecture.title.clone() }
                     span { class: "muted small", "{course} · {lecture.seen} {tx::OF} {lecture.total} {tx::STARTED}" }
                 }
                 if lecture.due > 0 {

@@ -11,6 +11,10 @@ pub const STUDIED_BODY: &str = "علّم اللي قريته قبل كده. لو
 pub const ALL: &str = "كلهم";
 pub const NONE: &str = "ولا واحدة";
 pub const UP_TO_HERE: &str = "لحد هنا";
+/// "لحد هنا" read aloud with the lecture it marks up to.
+pub fn up_to(title: &str) -> String {
+    format!("{UP_TO_HERE}: {title}")
+}
 pub const REMIND_TITLE: &str = "أفكّرك إمتى؟";
 pub const REMIND_BODY: &str = "إشعار هادي فيه عدد المراجعات المستنياك. بيرن على الموبايل بس.";
 pub const ADD_TIME: &str = "زوّد معاد";

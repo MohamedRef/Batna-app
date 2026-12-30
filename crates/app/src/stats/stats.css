@@ -12,7 +12,7 @@
 }
 .tab {
   flex: 1;
-  min-height: var(--tap);
+  min-height: max(var(--target, 48px), var(--tap));
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
@@ -36,8 +36,12 @@
 
 /* ---------- lecture stats ---------- */
 .stat-lectures { display: grid; gap: var(--sp-2); }
-@media (min-width: 600px) { .stat-lectures { grid-template-columns: 1fr 1fr; align-items: start; } }
-@media (min-width: 1100px) { .stat-lectures { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* As many columns as the canvas really holds: by the window width alone,
+   two or three columns beside the sidebar (840-1100px) left a topic name
+   a few letters wide in the per-lecture table. */
+@media (min-width: 600px) {
+  .stat-lectures { grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); align-items: start; }
+}
 .stat-lecture {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -77,13 +81,14 @@
 .topic-table { margin-block-start: var(--sp-3); display: grid; gap: 2px; font-size: var(--fs-sm); }
 .topic-row {
   display: grid;
-  grid-template-columns: 1fr 4rem 4rem 4rem;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 3.75rem);
   gap: var(--sp-2);
   padding-block: var(--sp-1);
   border-block-end: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 .topic-row > span:not(:first-child) { text-align: end; }
+.topic-row > span:first-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .topic-row.head { color: var(--muted); font-weight: 600; }
 
 /* ---------- mistakes ---------- */
@@ -108,7 +113,7 @@
 }
 .weekday-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .weekday {
-  min-height: var(--tap);
+  min-height: max(var(--target, 48px), var(--tap));
   min-inline-size: 4.5rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);

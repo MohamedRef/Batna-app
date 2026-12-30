@@ -17,6 +17,10 @@ pub const TIMES: &str = "المواعيد";
 pub const TIME: &str = "معاد التذكير";
 pub const ADD: &str = "زوّد معاد";
 pub const REMOVE: &str = "شيل";
+/// The remove button read aloud: "شيل معاد 19:00".
+pub fn remove_time(hhmm: &str) -> String {
+    format!("شيل معاد {hhmm}")
+}
 pub const HERE: &str = "يرن على الجهاز ده";
 pub const BLOCKED: &str = "الإشعارات مقفولة لباطنة، فالتذكير مش هيظهر.";
 pub const ALLOW: &str = "اسمح بالإشعارات";

@@ -7,6 +7,13 @@ pub fn due_cases(n: usize) -> String {
 pub const ALL_DONE: &str = "خلّصت المستحق النهارده. شغل حلو.";
 pub const NEW_CAP_REACHED: &str = "وخلّصت الجديد اللي محدّده لليوم";
 pub const TOMORROW: &str = "بكرة:";
+/// "بكرة: 12 مراجعة" under the all-done headline.
+pub fn tomorrow(due: u32) -> String {
+    match due {
+        0 => format!("{TOMORROW} مفيش مراجعات مستحقة"),
+        n => format!("{TOMORROW} {}", super::count::count(n, &super::count::REVIEW)),
+    }
+}
 pub const NOTHING_WRITTEN: &str = "المحتوى لسه بيتكتب. أول ما محاضرة تجهز هتلاقيها هنا.";
 pub const WRITE_FAILED: &str = "في اختيار ما اتحفظش على الجهاز، جرّبه تاني:";
 pub const IN_PROGRESS: &str = "محاضرات شغّال فيها";
@@ -24,6 +31,10 @@ pub const NEW_HINT: &str = "ابدأ جلسة على الجديد";
 pub const FORECAST_HINT: &str = "شوف الخطة والأيام الجاية";
 pub const CHECKED_HINT: &str = "علاماتك وتصديرها في الإعدادات";
 pub const PLAN_HINT: &str = "افتح خطة المذاكرة";
+/// The folded lesson agenda on Today, when there is a plan.
+pub const LESSON_SETTINGS: &str = "وقت المذاكرة واختبارات الدروس";
+/// The way to the planner when there is no plan yet.
+pub const SET_PLAN: &str = "ظبّط موعد الامتحان وخطة الدروس";
 
 // The exam plan on Today (#99).
 /// `which` names the courses of the nearest exam when the plan has more than
@@ -31,6 +42,7 @@ pub const PLAN_HINT: &str = "افتح خطة المذاكرة";
 pub fn exam_in(days: i32, which: Option<&str>) -> String {
     let exam = super::plan::exam_name(which);
     match days {
+        ..=0 => format!("{exam} النهارده. بالتوفيق!"),
         1 => format!("{exam} بكرة. إنت جاهز أكتر مما فاكر."),
         2 => format!("فاضل يومين على {exam}"),
         n => format!("فاضل {} على {exam}", super::count::count(n, &super::count::DAY)),

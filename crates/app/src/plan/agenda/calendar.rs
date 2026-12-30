@@ -70,7 +70,8 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
                 workload: (minutes > 0).then(|| crate::i18n::time::short(minutes)),
                 date,
                 number: day.ymd().2.to_string(),
-                label: tx::cell(&day.iso(), phase, assigned, done, reviewed),
+                // Read aloud: «أربع 20 يناير», as the planner writes dates, not ISO.
+                label: tx::cell(&super::super::short_date(day), phase, assigned, done, reviewed),
                 planned: if practice { assigned.clamp(1, 4) as u8 } else { 0 },
                 completed: (done + (reviewed as usize).div_ceil(10)).min(4) as u8,
                 deadline,

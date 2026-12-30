@@ -246,6 +246,8 @@ fn RemindView(local: bool, mac: bool, allowed: Option<bool>, unrestricted: Optio
                             if prefs.times.len() > 1 {
                                 button {
                                     class: "btn btn-secondary",
+                                    // Every row says «شيل»: read aloud, it names its time.
+                                    aria_label: tx::remove_time(&hhmm(t)),
                                     onclick: {
                                         let prefs = prefs.clone();
                                         move |_| prefs.clone().without_time(i).save()
@@ -402,7 +404,9 @@ mod tests {
             assert!(page.contains(text), "missing {text}: {page}");
         }
         assert!(page.contains("value=\"08:00\"") && page.contains("value=\"19:00\""), "{page}");
-        assert_eq!(page.matches(tx::REMOVE).count(), 2, "{page}");
+        assert_eq!(page.matches(&format!(">{}<", tx::REMOVE)).count(), 2, "{page}");
+        // Read aloud, each remove button names its time.
+        assert!(page.contains(&tx::remove_time("19:00")), "{page}");
         assert!(!page.contains(tx::BLOCKED) && !page.contains(tx::BATTERY), "all allowed: {page}");
 
         // Three times: no more to add. One time: nothing to remove.

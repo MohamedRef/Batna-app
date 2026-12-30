@@ -308,15 +308,19 @@ impl Attempt {
     }
 
     /// The saved attempt made whole for `lesson`: or a fresh one when there
-    /// is none, it doesn't fit the lesson any more, or the lesson was
-    /// finished after it began (a leftover, not a retake).
+    /// is none or the lesson was finished after it began (a leftover, not a
+    /// retake). When the lesson gained or lost steps since, he keeps his
+    /// place ([`Attempt::regrown`]) instead of starting over at step 1.
     pub fn restore(lesson: &Lesson, saved: Option<Self>, finished_ms: Option<i64>, now_ms: i64) -> Self {
         let n = lesson.steps.len();
         let Some(mut a) = saved else { return Self::new(n, now_ms) };
-        let fits = a.at < n && a.answers.len() == n && a.skipped.len() == n;
         let leftover = finished_ms.is_some_and(|done| a.started_ms <= done);
-        if !fits || leftover {
+        if leftover || n == 0 {
             return Self::new(n, now_ms);
+        }
+        let fits = a.at < n && a.answers.len() == n && a.skipped.len() == n;
+        if !fits {
+            a = a.regrown(lesson);
         }
         a.v = VERSION;
         a.tries.resize(n, TryLog::default());
@@ -340,6 +344,33 @@ impl Attempt {
             }
         }
         a
+    }
+
+    /// This attempt on a lesson whose steps changed in number (a content
+    /// update): the steps he answered that are still there (found by their
+    /// fingerprint, [`sig`]) keep their result and response, and he reopens
+    /// on the step he was on, or about as far in. `lesson` has steps.
+    fn regrown(self, lesson: &Lesson) -> Self {
+        let n = lesson.steps.len();
+        let mut b = Self::new(n, self.started_ms);
+        b.at = self.at.min(n - 1);
+        let sigs: Vec<String> = lesson.steps.iter().map(|s| sig(&s.body)).collect();
+        let mut taken = vec![false; n];
+        for (k, s) in self.drafts.iter().enumerate() {
+            if s.draft == Draft::None {
+                continue;
+            }
+            let Some(j) = (0..n).find(|&j| !taken[j] && sigs[j] == s.sig) else { continue };
+            taken[j] = true;
+            b.drafts[j] = s.clone();
+            b.answers[j] = self.answers.get(k).copied().flatten();
+            b.skipped[j] = self.skipped.get(k).copied().unwrap_or(false);
+            b.tries[j] = self.tries.get(k).cloned().unwrap_or_default();
+            if k == self.at {
+                b.at = j;
+            }
+        }
+        b
     }
 
     pub fn state(&self, lesson: &Lesson, k: usize) -> StepState {
@@ -662,6 +693,36 @@ mod tests {
         // Finished at 600, after this attempt began: start over.
         let fresh = Attempt::restore(&l, back(), Some(600), 900);
         assert_eq!((fresh.at, fresh.started_ms), (0, 900));
+    }
+
+    /// A content update added a step before where he was: he reopens on the
+    /// same step, with his answers to the steps still there.
+    #[test]
+    fn a_lesson_that_gained_a_step_keeps_his_place_and_answers() {
+        let l = lesson();
+        let mut a = Attempt::new(l.steps.len(), 500);
+        a.put(1, sig(&l.steps[1].body), Draft::Check { pick: Some(1), checked: true });
+        a.answer(1, true);
+        a.put(2, sig(&l.steps[2].body), Draft::Order { placed: vec![0], checked: false });
+        a.at = 2;
+        let mut grown = l.clone();
+        grown.steps.insert(0, step(StepBody::Explain { title: None, text: "New intro".into() }));
+        let b = reopen(&grown, &a);
+        assert_eq!((b.at, b.started_ms), (3, 500), "still on the order step, now step 4");
+        assert_eq!(b.answers[2], Some(true));
+        assert_eq!(b.state(&grown, 2), StepState::Done);
+        assert_eq!(b.drafts[3].draft, Draft::Order { placed: vec![0], checked: false });
+        assert_eq!(b.answers.len(), grown.steps.len());
+        // A lesson that lost steps keeps him near where he was, never past its end.
+        let mut short = l.clone();
+        short.steps.truncate(2);
+        a.at = 6;
+        let c = reopen(&short, &a);
+        assert_eq!((c.at, c.answers[1]), (1, Some(true)));
+        // Nothing left of the lesson: a fresh, empty attempt.
+        let mut empty = l.clone();
+        empty.steps.clear();
+        assert_eq!(reopen(&empty, &a).at, 0);
     }
 
     #[test]

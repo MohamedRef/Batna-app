@@ -618,3 +618,19 @@ fn mixed_sessions_take_new_items_in_book_order_from_the_courses_he_takes_now() {
     assert!(!later.is_empty());
     assert_eq!(new_in_mixed(&later), None);
 }
+
+#[test]
+fn mixed_sessions_start_nothing_new_in_a_course_in_final_review() {
+    use batna_core::final_review::Course;
+    use batna_core::plan::Day;
+    let ready = ready_lectures();
+    let res = |id: &str| Course { id: id.into(), exam: Day(20_009), days_left: 9 };
+    // Research is 9 days from its exam: its new items wait, the others go on.
+    let taking = new_in_outside(&ready, &[res("res")]).expect("some course is taken now");
+    assert!(taking.contains("hb.L01") && taking.contains("hem.L01"), "{taking:?}");
+    assert!(!taking.iter().any(|id| id.starts_with("res.")), "{taking:?}");
+    // Every course he takes in final review: nothing new at all, rather
+    // than new items from every course.
+    let all = [res("hb"), res("res"), res("hem")];
+    assert_eq!(new_in_outside(&ready, &all), Some(HashSet::new()));
+}

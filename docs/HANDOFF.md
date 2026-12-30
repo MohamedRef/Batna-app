@@ -771,7 +771,13 @@ Add a bullet here when a PR adds something a later agent must know.
   with one session (`batna_core::final_review`): per course, nearest exam
   first, its mistakes log, its weak items (last answer a miss) and the seen
   items of its weakest topics, then its `high-yield` items (seen first),
-  40 items at most. The days alternate mock and final review as before.
+  40 items at most. Courses sharing an exam day go together, source by
+  source, so one course's long high-yield list never crowds out another's
+  mistakes; a `same_as` pair is one item; items answered today wait for
+  tomorrow, so a second tap brings the next 40 and an empty card says the
+  day's review is done. Today's mixed session starts no new items in a
+  course in final review (`study::new_in_outside`). The days alternate
+  mock and final review as before.
 - **Weakest topics on Today** (2026-12-26): a card with the three weakest
   topics (`stats::weakest_topics`), each row opening a session on that topic
   (`stats::TopicButton`); hidden until there are enough answers.
@@ -1264,6 +1270,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
 - 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
 - 2026-12-30. Research course pre-exam polish (exam 2027-01-04): 11 review lanes re-checked res.L01–L20 items and lessons against the slides, lecture notes and the four revision PDFs; 85 new items (mostly `revision`), slide-reference and explanation fixes, ~40 lesson checks that copied bank stems rewritten, long keys evened out; book-refs re-verified (verdict rows outside git). Open for Mohamed: res.L06.091 and res.L03.118 keys (no key on the revision slides; kept).
 - 2026-12-30. Sync: a remote op that can never merge here (bad or newer row) is set aside in `meta` and reported instead of stopping its page, so one bad op no longer stalls sync for good (`docs/CLOUD.md` § sync paragraph).

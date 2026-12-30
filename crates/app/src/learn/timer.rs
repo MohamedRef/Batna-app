@@ -203,10 +203,23 @@ fn counted(delta_ms: i64) {
     add_lesson_time(delta_ms, false);
 }
 
-/// Answer time in the log on `today`.
+/// Answer time in the log on `today`, each answer capped like the time
+/// dashboard caps it (`study_ui::time_stats::answer_ms`: a card left open
+/// over lunch is not an hour of study).
 pub fn answers_ms(log: &[batna_core::review::ReviewEvent], clock: Clock) -> u64 {
     let today = clock.today();
-    log.iter().filter(|e| clock.day_of(e.at_ms) == today).map(|e| u64::from(e.took_ms)).sum()
+    log.iter()
+        .filter(|e| clock.day_of(e.at_ms) == today)
+        .map(|e| study_ui::time_stats::answer_ms(u64::from(e.took_ms)))
+        .sum()
+}
+
+/// Today's answer time in the store: every answer he gave, a reset's
+/// left-out answers included (`StudyStore::history`), the same answers the
+/// time dashboard counts, so a course reset never takes today's minutes
+/// back off the timer.
+fn store_answers_ms(store: &dyn StudyStore, clock: Clock) -> u64 {
+    answers_ms(&store.history(), clock)
 }
 
 fn words(t: TimerText) -> String {
@@ -233,10 +246,13 @@ fn words(t: TimerText) -> String {
 pub fn LessonTimer(lesson: String) -> Element {
     let review = try_use_context::<crate::store::Review>();
     let revision = review.as_ref().map(|r| (r.revision)());
-    let answers = use_memo(use_reactive!(|(revision)| {
-        let _ = revision;
+    // Recounted after each answer and when the study day rolls over (4 am),
+    // so the pill never carries yesterday's answers into today.
+    let today = clock().today().0;
+    let answers = use_memo(use_reactive!(|(revision, today)| {
+        let _ = (revision, today);
         try_consume_context::<crate::store::Review>()
-            .map_or(0, |r| answers_ms(&r.backend.borrow().log(), clock()))
+            .map_or(0, |r| store_answers_ms(&*r.backend.borrow(), clock()))
     }));
     use_hook(|| *SINCE_ANSWER.write() = 0);
     if *LESSON.peek() != lesson {
@@ -245,7 +261,6 @@ pub fn LessonTimer(lesson: String) -> Element {
         *LESSON.write() = lesson.clone();
     }
     use_drop(|| add_lesson_time(0, true));
-    let today = clock().today().0;
     let lessons: u64 = LESSON_TIME.read().values().filter(|l| l.day == today).map(DayLog::total_ms).sum();
     let goal = crate::plan::SETTINGS.read().daily_minutes.clamp(5, 720);
     rsx! {
@@ -276,6 +291,51 @@ mod tests {
             ReviewEvent::new("c", Grade::Good, Origin::Study, clock.now_ms - 3 * 86_400_000, 99_000),
         ];
         assert_eq!(answers_ms(&log, clock), 60_000);
+    }
+
+    #[test]
+    fn an_answer_left_open_counts_at_most_the_dashboards_cap() {
+        let clock =
+            Clock { now_ms: 1_800_000_000_000, zone: batna_core::zone::Zone::fixed(0), rollover_hour: 4 };
+        // A question left open for three hours, then answered.
+        let log = vec![
+            ReviewEvent::new("a", Grade::Good, Origin::Bank, clock.now_ms - 60_000, 3 * 3_600_000),
+            ReviewEvent::new("b", Grade::Good, Origin::Bank, clock.now_ms - 30_000, 30_000),
+        ];
+        assert_eq!(answers_ms(&log, clock), study_ui::time_stats::ANSWER_CAP_MS + 30_000);
+    }
+
+    /// A store whose reset left today's answer out of the log but not out
+    /// of what he did (`history`).
+    struct AfterReset(Vec<ReviewEvent>);
+
+    impl StudyStore for AfterReset {
+        fn record(&mut self, _: ReviewEvent) {}
+        fn due(&self, _: i64) -> Vec<String> {
+            Vec::new()
+        }
+        fn is_new(&self, _: &str) -> bool {
+            true
+        }
+        fn is_hidden(&self, _: &str) -> bool {
+            false
+        }
+        fn next_due_ms(&self, _: i64) -> Option<i64> {
+            None
+        }
+        fn history(&self) -> Vec<ReviewEvent> {
+            self.0.clone()
+        }
+    }
+
+    #[test]
+    fn a_course_reset_keeps_todays_answer_time_on_the_timer() {
+        let clock =
+            Clock { now_ms: 1_800_000_000_000, zone: batna_core::zone::Zone::fixed(0), rollover_hour: 4 };
+        let store =
+            AfterReset(vec![ReviewEvent::new("a", Grade::Good, Origin::Study, clock.now_ms - 60_000, 45_000)]);
+        assert!(store.log().is_empty());
+        assert_eq!(store_answers_ms(&store, clock), 45_000);
     }
 
     #[test]

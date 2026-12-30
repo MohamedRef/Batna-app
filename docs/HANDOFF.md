@@ -563,7 +563,10 @@ Add a bullet here when a PR adds something a later agent must know.
   time not yet written when the study day rolls over at 4 am is written to
   its own day's record first, 2026-12-24);
   answers come from the review log (`history()`, a reset's older answers
-  too). Tiles open what they show (today → Today, goal days → the plan,
+  too; the lesson timer counts the same answers, 2026-12-30). One answer
+  counts at most 20 minutes (`time_stats::answer_ms`: a card left open over
+  lunch is not an hour), and minutes are whole minutes on the timer and the
+  dashboard alike (study-libs #79). Tiles open what they show (today → Today, goal days → the plan,
   streak → the calendar, total → the day chart), a bar or calendar cell
   opens that day's panel, courses open to lectures. Goal streak: one rest
   day a week keeps it, today never breaks it, a broken streak is never
@@ -1257,6 +1260,8 @@ Mohamed can paste this into any new chat or account to continue:
 > behaviour, process or state.
 
 ## 13. Log
+
+- 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
 
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).

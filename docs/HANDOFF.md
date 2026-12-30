@@ -768,7 +768,13 @@ Add a bullet here when a PR adds something a later agent must know.
   with one session (`batna_core::final_review`): per course, nearest exam
   first, its mistakes log, its weak items (last answer a miss) and the seen
   items of its weakest topics, then its `high-yield` items (seen first),
-  40 items at most. The days alternate mock and final review as before.
+  40 items at most. Courses sharing an exam day go together, source by
+  source, so one course's long high-yield list never crowds out another's
+  mistakes; a `same_as` pair is one item; items answered today wait for
+  tomorrow, so a second tap brings the next 40 and an empty card says the
+  day's review is done. Today's mixed session starts no new items in a
+  course in final review (`study::new_in_outside`). The days alternate
+  mock and final review as before.
 - **Weakest topics on Today** (2026-12-26): a card with the three weakest
   topics (`stats::weakest_topics`), each row opening a session on that topic
   (`stats::TopicButton`); hidden until there are enough answers.
@@ -1258,6 +1264,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

@@ -1193,7 +1193,9 @@ further; don't change FSRS or Undo speculatively.
   crash (`WebViewGuard`) and the last Rust panic (`last-panic.txt` in the data
   folder, `diag::keep_panics_in`).
 
-## 11. Current state (2026-12-26)
+## 11. Current state (2026-12-30)
+
+UI round 2026-12-30 (Batna + Steps + study-libs #81): shared controls size to `--target` (48dp), sheets take and return keyboard focus, one nav mark per page, Arabic page names on the return bar, count-correct headings and English kept whole in Arabic lines. Open UI leftovers: the «وقتي» goal calendar and 30-day bars are under 48dp (needs a redesign), and the bank auto-scroll at 1280 hides the stem after checking.
 
 Mac nightly (2026-12-24): when no macOS arm64 runner picks the nightly up, `mac.yml` tries again hours later (14:23 UTC, on `macos-26`) instead of right away, and the alert issue now opens for a job no runner picked up. The 12-17 immediate retry failed together with the first try on Steps (12-22, 12-23).
 
@@ -1261,6 +1263,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. UI round (study-libs #81 bumped for study-ui/update-ui): quick search rows no longer squeeze (`.palette-result` keeps its height); only the open page carries the nav mark (a tool page such as the course map, notes or exam night takes it from the screen under it, `more::open_tool`); the return bar names tool pages in Arabic and never offers an ended session; info sheets take focus and hand it back to their opener; case and order go two-column only with room (1100px beside the sidebar, 840px with the slim rail); exam-night picker and chips, order move buttons, device sign-out, onboarding, Today chips and pill, Progress tabs and weekdays at 48dp; lessons search gets its own line on phones; the grade panel is shorter on phones; counts agree past 100 and for 1–2 weakest topics; Today says «بكرة: N مراجعات» and the exam-day line; Progress names its rolling 7/30-day windows; the recap hides «0 learned» and says the exam is tomorrow; «high-yield», «Save as PDF» and English titles stay whole in Arabic lines; screen readers hear Arabic calendar dates, which time «شيل» removes, which lecture «لحد هنا» marks, and each lecture's progress.
 - 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
 - 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.

@@ -103,76 +103,78 @@ lessons:
       - kind: check
         page: 13
         quote: "QUESTION 3: A RCT comparing the efficacy of 2 drugs showed a difference between the two (p<0.05). Assume in reality, however, the 2 groups do not differ. This is therefore an example of:\n  a. Type 1 error (α error)\n  b. Type 2 error (β error)\n  c. 1- α\n  d. 1- β\nAnswer: a"
-        question: "An RCT finds a difference between two drugs (p < 0.05), but in reality they do not differ. This is:"
+        question: "Before a trial starts, the team sets alpha at 0.05. What does this number mean?"
         options:
-          - "Type 1 error (alpha)"
-          - "Type 2 error (beta)"
-          - "Power"
-          - "1 - alpha"
+          - "A 5% chance of finding a difference that does not really exist"
+          - "A 5% chance of missing a difference that really exists"
+          - "The trial has 95% power to find a real difference"
+          - "The p value the trial will report at the end"
         answer: 0
         why:
-          - "صح: لقينا فرق مش موجود في الحقيقة، يعني false positive."
-          - "الـ type 2 هو إن يفوتك فرق موجود، وهنا مفيش فرق أصلًا."
-          - "الـ power هو إنك تلاقي فرق موجود فعلًا."
-          - "الـ 1 - alpha هو إنك صح تقول مفيش فرق."
+          - "صح: الـ alpha هي احتمال الـ type I error: نرفض null صح ونقول فيه فرق وهو مش موجود (false positive). بنحددها قبل الدراسة."
+          - "ده الـ beta (type II error): فرق موجود وفاتنا."
+          - "الـ power = 1 − beta، مالوش دعوة بالـ alpha؛ الـ 95% هنا هي 1 − alpha."
+          - "الـ p value بتطلع من الداتا في الآخر؛ الـ alpha هي الحد اللي بنقارنها بيه، وبنثبّتها من الأول."
       - kind: check
         page: 14
         quote: "Which of the following best describes a Type I error?\na. The null is true, but we mistakenly reject it.\nb. The null is false and we reject it.\nc. The null is false, but we fail to reject it.\na"
-        question: "Which of the following best describes a type I error?"
+        question: "A trial finds that vitamin D lowers fracture risk (p = 0.03). A much larger, well-run trial later shows it has no effect at all. If the large trial is right, the first trial made:"
         options:
-          - "The null is true, but we mistakenly reject it"
-          - "The null is false and we reject it"
-          - "The null is false, but we fail to reject it"
+          - "A type I error (alpha)"
+          - "A type II error (beta)"
+          - "A correct decision (power)"
+          - "A correct decision (1 − alpha)"
         answer: 0
         why:
-          - "صح (a في السلايد): رفضنا null صح = لقينا فرق مش موجود."
-          - "ده القرار الصح، مش error."
-          - "ده type II error."
+          - "صح: لقى فرق مش موجود في الحقيقة، يعني رفض null صح = false positive. ده اللي السلايد بيسميه «put an useless medicine into the market»."
+          - "الـ type II العكس: فرق موجود فعلًا والتجربة ماشافتهوش."
+          - "الـ power إنك تلاقي فرق **موجود فعلًا**؛ هنا الفرق مش موجود."
+          - "الـ 1 − alpha إنك تقول «مفيش فرق» لما فعلًا مفيش؛ التجربة الأولانية قالت العكس."
       - kind: check
         page: 15
         quote: "In a statistical test of hypotheses, a Type II error is committed if:\n  a. We reject the null hypothesis when, in fact, the null hypothesis is valid.\n  b. We fail to reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  c. We reject the null hypothesis when, in fact, the null hypothesis is invalid.\n  d. We fail to reject the null hypothesis when, in fact, the null hypothesis is valid."
-        question: "In a test of hypotheses, a type II error is committed if:"
+        question: "A small trial of a new anticoagulant finds no significant difference from aspirin (p = 0.30). Later, large trials show it truly halves strokes. The small trial made:"
         options:
-          - "We fail to reject the null hypothesis when it is in fact invalid"
-          - "We reject the null hypothesis when it is valid"
-          - "We reject the null hypothesis when it is invalid"
-          - "We fail to reject the null hypothesis when it is valid"
+          - "A type II error (beta)"
+          - "A type I error (alpha)"
+          - "A correct decision (1 − alpha)"
+          - "A correct decision (power)"
         answer: 0
         why:
-          - "صح: الفرق موجود وإحنا مالقيناهوش (false negative، β)."
-          - "ده type I."
-          - "ده القرار الصح."
-          - "ده القرار الصح برضه."
+          - "صح: الـ null كانت غلط (الفرق موجود) والتجربة فشلت ترفضها = false negative = type II. واحتماله beta = 1 − power، فلو الـ power 90% يبقى 10%."
+          - "الـ type I إنك تلاقي فرق **مش** موجود؛ هنا العكس."
+          - "الـ 1 − alpha قرار صح لما مفيش فرق فعلًا؛ هنا الفرق موجود."
+          - "الـ power إنك **تلاقي** الفرق الموجود؛ التجربة الصغيرة ماشافتهوش."
       - kind: check
         page: 16
         quote: "Which alpha level provides the smallest chance of committing a Type I error?\na. α = .025\nb. α = .10\nc. α = .01\nd. α = .05\nc"
-        question: "Which alpha level gives the smallest chance of a type I error?"
+        question: "Trial A uses alpha 0.05 and trial B alpha 0.01; the power, effect size and SD are the same. Which is true?"
         options:
-          - "α = .01"
-          - "α = .025"
-          - "α = .05"
-          - "α = .10"
+          - "B risks fewer false positives but needs more patients"
+          - "B carries a higher chance of a false positive than A"
+          - "A needs a larger sample than B for the same power"
+          - "Both carry the same chance of a type I error"
         answer: 0
         why:
-          - "صح (c في السلايد): α هي نفسها احتمال الـ type I، فأصغر α = أصغر احتمال."
-          - "أكبر من .01."
-          - "ده المعتاد، بس مش الأصغر."
-          - "الأكبر هنا."
+          - "صح: alpha هي نفسها احتمال الـ type I، و0.01 أقل من 0.05. بس Zα/2 بيكبر (2.58 بدل 1.96)، فالعيّنة لازم تكبر علشان تحافظ على نفس الـ power."
+          - "بالعكس: alpha أصغر = فرصة أقل لـ false positive."
+          - "بالعكس: alpha الأكبر (A) بيحتاج عيّنة **أصغر**؛ ده اللي سؤال slide 18 بيلعب عليه."
+          - "alpha هي احتمال الـ type I نفسه، فلو اختلفت alpha اختلف الاحتمال."
       - kind: check
         page: 21
         quote: "A significance test based on a small sample may not produce a statistically significant result even if the true value differs substantially from the null value. This type of result is known as\nA. the significance level of the test.\nB. the power of the study.\nC. a Type 1 error.\nD. a Type 2 error.\nD"
-        question: "A test on a small sample is not significant even though the true value differs substantially from the null. This is:"
+        question: "A pilot of 30 patients finds a 12 mmHg fall in blood pressure with a new drug, but p = 0.20. Which change would most raise the chance of detecting a real effect of this size?"
         options:
-          - "A type 2 error"
-          - "A type 1 error"
-          - "The power of the study"
-          - "The significance level of the test"
+          - "Recruit more patients"
+          - "Lower alpha from 0.05 to 0.01"
+          - "Accept a beta of 40% instead of 20%"
+          - "Choose a smaller difference (MCRD) to detect"
         answer: 0
         why:
-          - "صح (D في السلايد): الفرق موجود ومالقيناهوش، والسبب عيّنة صغيرة = power ضعيف."
-          - "الـ type 1 فرق وهمي، هنا العكس."
-          - "الـ power هو فرصة إننا نلاقيه؛ هنا الفرصة ضاعت، بس النتيجة نفسها اسمها type 2."
-          - "ده α، رقم بنختاره قبل الدراسة."
+          - "صح: الـ power بيعتمد على حجم العيّنة؛ عيّنة صغيرة ممكن يفوتها فرق كبير (type II error، شريحة 21). زوّد العدد."
+          - "alpha أصغر بتصعّب رفض الـ null، فالـ power يقل مع نفس العدد."
+          - "beta 40% يعني power 60% بس، أقل من الأول."
+          - "فرق أصغر أصعب يتلاقى، فمع نفس العدد الـ power يقل."
       - kind: try
         items: [res.L07.002, res.L07.005, res.L07.014, res.L07.015, res.L07.115]
     recap:
@@ -294,50 +296,48 @@ lessons:
       - kind: check
         page: 18
         quote: "All of the followings can be increased to get smaller sample size in RCT EXCEPT?\n  a. α error\n  b. Power\n  c. (MCRD) δ"
-        question: "All of the following can be increased to get a smaller sample size EXCEPT:"
+        question: "A sample-size calculation asks for 900 patients, more than the clinic can recruit. Keeping everything else the same, which change lowers the number?"
         options:
-          - "Alpha error"
-          - "Power"
-          - "MCRD (delta)"
-          - "Beta error"
-        answer: 1
+          - "Detect a fall of 10 mmHg instead of 5 mmHg"
+          - "Raise the power from 80% to 90%"
+          - "Lower alpha from 0.05 to 0.01"
+          - "Use an outcome with a larger standard deviation"
+        answer: 0
         why:
-          - "لو قبلت alpha أكبر، الـ Z alpha يقل والعيّنة تصغر."
-          - "صح: power أعلى يعني Z beta أكبر فوق الكسر، يعني عيّانين أكتر."
-          - "الـ delta تحت الكسر؛ لما تكبر العيّنة تصغر."
-          - "beta أكبر يعني power أقل، يعني عيّنة أصغر."
+          - "صح: الـ MCRD (δ) تحت الكسر؛ فرق أكبر بيتلاقى بعدد أقل. بس لازم الـ 10 تكون فرق مهم إكلينيكيًا فعلًا، مش رقم نختاره علشان العيّنة تصغر."
+          - "power أعلى يعني Z beta أكبر فوق الكسر، يعني عيّانين أكتر."
+          - "alpha أصغر يعني Z alpha أكبر فوق الكسر، يعني عيّانين أكتر."
+          - "الـ SD (σ²) فوق الكسر؛ تشتت أكبر يعني عيّانين أكتر."
       - kind: check
         page: 19
         quote: "Question 5: In a RCT, a planned crossover design:\n  a. Requires standardization\n  b. Must take into account possible residual effects\n  c. Enhances generalisability of the study\n  d. Eliminates need for monitoring compliance/non compliance"
-        question: "In an RCT, a planned crossover design:"
+        question: "In a planned crossover, each asthma patient uses inhaler A for 4 weeks, then switches straight to inhaler B. Patients still benefit from A during B's first week. What should the design have allowed for?"
         options:
-          - "Must take into account possible residual effects"
-          - "Requires standardization"
-          - "Enhances generalisability of the study"
-          - "Eliminates the need for monitoring compliance"
+          - "Residual (carryover) effects, with a washout period"
+          - "Stratified randomisation by asthma severity"
+          - "Standardised measurement of peak flow"
+          - "A larger sample of patients"
         answer: 0
         why:
-          - "صح: العلاج الأول ممكن يسيب أثر (carry-over) في الفترة التانية، وده سبب الـ washout."
-          - "مش ميزة خاصة بالـ crossover."
-          - "الـ crossover مابيوسّعش التعميم."
-          - "الـ compliance لازم تتتابع في أي trial."
+          - "صح: أثر العلاج الأول بيكمّل في الفترة التانية (residual أو carryover effect)، فلازم washout بين الفترتين (في L06: حوالي 5 أضعاف الـ half-life)."
+          - "الـ stratification بتوازن الـ prognostic factors بين الجروبات، ومش هتمنع أثر A إنه يكمّل."
+          - "الـ standardisation مطلوبة في أي trial، ومش هي اللي هتشيل الأثر اللي فاضل من A."
+          - "عدد أكبر مش هيشيل أثر A من فترة B؛ والـ crossover أصلًا بيقلّل العدد المطلوب."
       - kind: check
         page: 20
         quote: "For your RCT, you want 80% power to detect a reduction of 10 points or more in the treatment group relative to placebo. What is 10 in your sample size formula?\na. Standard deviation\nb. mean change\nc. Effect size\nd. Standard error\ne. Significance level\nc"
-        question: "You want 80% power to detect a reduction of 10 points or more versus placebo. What is 10 in the sample size formula?"
+        question: "A diabetes trial wants to detect a fall in HbA1c at least 0.5% greater than with the comparison drug; the SD of HbA1c is 1.2%. In the sample-size formula, 0.5% is the:"
         options:
-          - "Effect size"
-          - "Standard deviation"
-          - "Mean change"
-          - "Standard error"
-          - "Significance level"
+          - "Effect size (MCRD, delta)"
+          - "Standard deviation (sigma)"
+          - "Significance level (alpha)"
+          - "Power (1 − beta)"
         answer: 0
         why:
-          - "صح (c في السلايد): الفرق اللي عايز تلاقيه = effect size (δ)، المقام في المعادلة."
-          - "الـ SD هو الـ variability، رقم تاني."
-          - "قريبة في المعنى بس السلايد بيسميها effect size."
-          - "الـ standard error بيتحسب من الـ SD والعيّنة."
-          - "ده α (عادة 0.05)."
+          - "صح: الفرق اللي عايز تلاقيه هو الـ effect size أو MCRD (δ)، وده تحت الكسر في المعادلة. في سؤال شريحة 20 الـ 10 points كانت نفس الحاجة."
+          - "الـ SD هنا 1.2%: تشتت الأفراد جوه الجروب، مش الفرق بين الجروبين."
+          - "الـ alpha حد الـ type I error (عادة 0.05)، مش فرق إكلينيكي."
+          - "الـ power احتمال إنك تلاقي الفرق ده لو موجود، عادة 80% أو 90%."
       - kind: try
         items: [res.L07.009, res.L07.010, res.L07.004, res.L07.099]
     recap:
@@ -511,18 +511,18 @@ lessons:
       - kind: check
         page: 34
         quote: "Which of the following statements about the advantages of randomized design is INCORRECT?\n  (A) Randomization removes selection bias in the allocation of participants to the intervention group or to the control;\n  (B) Randomization guarantee that all participants will receive the intervention;\n  (C) Randomization tends to produce comparable groups on measured as well as unknown or unmeasured confounding factors;"
-        question: "Which statement about the advantages of randomization is INCORRECT?"
+        question: "A resident tells a patient: 'Because this trial is randomised, you will certainly get the new drug at some point.' What is wrong with this?"
         options:
-          - "It removes selection bias in allocation"
-          - "It guarantees that all participants will receive the intervention"
-          - "It tends to balance both measured and unmeasured confounders between the groups"
-          - "It lets probability theory judge the role of chance"
-        answer: 1
+          - "Randomisation decides which arm a patient joins, not that all get the drug"
+          - "Nothing: randomisation guarantees every patient the intervention"
+          - "It is only true when block randomisation is used"
+          - "It is only true when the trial is double blind"
+        answer: 0
         why:
-          - "دي ميزة حقيقية."
-          - "صح، دي الغلط: القرعة بتحدد مين ياخد إيه، والـ control مش هياخد الـ intervention أصلًا."
-          - "دي ميزة حقيقية، وأهم واحدة."
-          - "دي ميزة حقيقية، من شريحة 27."
+          - "صح: القرعة بتحدد كل واحد يروح أنهي جروب؛ اللي في الـ control مش هياخد الـ intervention خالص (إلا في crossover مخطط). دي الجملة الغلط في سؤال شريحة 34 (B)."
+          - "دي بالظبط الجملة الغلط في شريحة 34: القرعة مابتضمنش إن الكل ياخد العلاج."
+          - "الـ block randomisation بتساوي عدد الجروبين، مش بتدّي العلاج للكل."
+          - "الـ blinding بيخبّي الجروب، مش بيغيّر مين ياخد إيه."
       - kind: try
         items: [res.L07.035, res.L07.037, res.L07.038]
     recap:
@@ -530,7 +530,7 @@ lessons:
       - "Step 7: flow chart فيه n عند كل خطوة."
       - "الـ randomization: الـ assignment مش متوقع، الـ baseline متوازن، والطريقة الوحيدة للـ unknown confounders."
       - "Block = عدد متساوي (block of 4 = 6 ترتيبات). Stratified = block لكل combination من الـ covariates وقرعة جوّاه."
-    practice: [res.L07.021, res.L07.022, res.L07.023, res.L07.030, res.L07.031, res.L07.032, res.L07.033, res.L07.034, res.L07.035, res.L07.036, res.L07.037, res.L07.038, res.L07.039, res.L07.040, res.L07.050, res.L07.112]
+    practice: [res.L07.021, res.L07.022, res.L07.023, res.L07.030, res.L07.031, res.L07.032, res.L07.033, res.L07.034, res.L07.035, res.L07.036, res.L07.037, res.L07.038, res.L07.039, res.L07.040, res.L07.050, res.L07.112, res.L07.126]
   # ------------------------------------------------------------------
   - id: res.L07.lesson3
     title: "الظرف المقفول: concealment ضد blinding"
@@ -613,18 +613,18 @@ lessons:
       - kind: check
         page: 40
         quote: "Allocation concealment reduces bias as...\n  a. It prevents researchers from influencing which participants are assigned to the intervention/ control group.\n  b. prevents the participants from knowing which arm of the trial they are on"
-        question: "Allocation concealment reduces bias because:"
+        question: "A trial uses sequentially numbered, opaque, sealed envelopes that are opened only after each patient is enrolled. What does this mainly prevent?"
         options:
-          - "It prevents researchers from influencing which participants are assigned to each group"
-          - "It prevents participants and outcome assessors from knowing which arm each participant is on"
-          - "It makes the placebo identical to the drug"
-          - "It increases the power of the trial"
+          - "Researchers steering who gets which treatment"
+          - "Patients learning which arm they are on"
+          - "Patients dropping out before the end"
+          - "Chance imbalance in a small trial"
         answer: 0
         why:
-          - "صح: الباحث مايقدرش يختار مين يدخل الجروب ده، فبيمنع الـ selection bias."
-          - "ده blinding، وبيحصل بعد الـ allocation."
-          - "الـ placebo المتطابق جزء من الـ blinding."
-          - "الـ power بيعتمد على الـ sample size والـ alpha والـ effect size."
+          - "صح (slide 40): الظرف المقفول بيخبّي الجروب الجاي، فاللي بيضمّ العيانين مايقدرش يختار مين ياخد إيه = allocation concealment ضد الـ selection bias. والظروف دي أول طريقة في slide 35."
+          - "ده blinding، بعد الـ allocation؛ والعيان ممكن يعرف جروبه بعد ما الظرف يتفتح."
+          - "الـ dropout بيتعالج بمتابعة كويسة و intention-to-treat، مش بالظروف."
+          - "الصدفة في عيّنة صغيرة بتقل بعيّنة أكبر أو بالـ stratification، مش بالـ concealment."
       - kind: aside
         tone: tip
         page: 41
@@ -636,29 +636,33 @@ lessons:
       - kind: check
         page: 42
         quote: "Difference between groups at the start e.g. more severe illness is:\n  a. Bias\n  b. Chance\n  c. Random error"
-        question: "A difference between groups at the start, e.g. more severe illness in one group, is:"
+        question: "A 40-patient trial uses central, properly concealed randomisation. By the luck of the draw, the treated group ends up with more diabetics. This imbalance is best explained by:"
         options:
-          - "Bias"
           - "Chance"
-          - "Random error"
+          - "Selection bias from unconcealed allocation"
+          - "Recall bias"
+          - "Observer bias in measuring the outcome"
         answer: 0
         why:
-          - "صح (slide 42): فرق في البداية بيتلخبط مع أثر العلاج = bias. ودي الحاجة اللي القرعة والـ concealment بيمنعوها."
-          - "ممكن يحصل بالصدفة في عيّنة صغيرة، بس الإجابة في السلايد bias."
-          - "الـ random error بيتوزع في الاتجاهين، مش في جروب واحد."
+          - "صح: الـ allocation مخفي ومحدش اختار، يبقى الفرق ده صدفة، وفي عيّنة صغيرة الصدفة دي أسهل (slide 26: كل ما الجروبات تكبر، فرصة الـ baseline risks المتساوية تزيد). سؤال slide 42 من غير أي تفاصيل إجابته «bias»؛ هنا السياق بيقول صدفة."
+          - "الـ selection bias محتاج حد يعرف الجروب الجاي ويختار؛ هنا الـ concealment سليم."
+          - "الـ recall bias في الدراسات اللي بتسأل الناس عن الماضي، مش في الـ allocation."
+          - "الـ observer bias في قياس الـ outcome بعد العلاج، مش في مين دخل أي جروب."
       - kind: check
         page: 43
         quote: "When people are asked to take part in a trial based on knowledge of which study group they will be allocated:\n  a. Detection bias\n  b. Sampling bias\n  c. Selection bias"
-        question: "People are asked to take part based on knowledge of which group they will be allocated to. This is:"
+        question: "The statistician makes a proper random list, but the recruiting nurse can read it on the ward computer and enrols fitter patients when 'new drug' is next. Which bias results?"
         options:
           - "Selection bias"
           - "Detection bias"
           - "Sampling bias"
+          - "Recall bias"
         answer: 0
         why:
-          - "صح: لما اللي بيضمّ العيانين عارف الجروب، بيختار مين يدخل = selection bias. علاجه concealment."
-          - "الـ detection bias في قياس الـ outcome، والعلاج blinding."
-          - "الـ sampling bias في اختيار العيّنة من الـ population، مش في التوزيع."
+          - "صح: الترتيب عشوائي بس **مش مخفي**، فالممرضة بتختار مين يدخل الجروب ده = selection bias. العلاج allocation concealment (slide 37)."
+          - "الـ detection bias في قياس الـ outcome، وعلاجه الـ blinding."
+          - "الـ sampling bias إن العيّنة كلها مش ممثلة للـ population، مش توزيعها على الجروبين."
+          - "الـ recall bias في تذكّر exposure قديم؛ هنا مفيش تذكّر."
       - kind: sort
         page: 44
         quote: "6. In a randomized controlled trial, the following types of biases are reduced by randomization:\n  a. Ascertainment bias\n  b. Selection bias\n  c. Recall bias\n  d. Publication bias\n  e. Bias in handling dropout\nAnswer: b"
@@ -678,7 +682,7 @@ lessons:
       - "Blinding: بعد الـ allocation، مش دايمًا ممكن، وبيمنع الـ ascertainment والـ performance bias."
       - "الـ placebo: نفس الشكل واللون والحجم والطعم. والـ data بنفس الجودة في الجروبين، وإلا observer bias."
       - "Stopping rules: benefit أو harm أكبر من المتوقع، مفيش فرق، أو mortality عالية."
-    practice: [res.L07.041, res.L07.042, res.L07.043, res.L07.044, res.L07.045, res.L07.046, res.L07.047, res.L07.048, res.L07.049, res.L07.116, res.L07.118]
+    practice: [res.L07.041, res.L07.042, res.L07.043, res.L07.044, res.L07.045, res.L07.046, res.L07.047, res.L07.048, res.L07.049, res.L07.116, res.L07.118, res.L07.130]
   # ------------------------------------------------------------------
   - id: res.L07.lesson10
     title: "الـ placebo والـ blinding وجمع الداتا"
@@ -738,18 +742,18 @@ lessons:
       - kind: check
         page: 47
         quote: "Step 10 - Ensure Blinding:\n  Knowledge of whether the participant is in a treatment or control group can influence behaviour\n  Overcome through blinding the participants and/or observer and/or data reviewer"
-        question: "The purpose of a double-blind (double-masked) study is to:"
+        question: "In a trial of a new painkiller, neither the patients nor the nurse who scores their pain know the group. This mainly protects against:"
         options:
-          - "Avoid observer and subject bias"
-          - "Achieve comparability of treated and untreated subjects"
-          - "Reduce the effects of sampling variation"
-          - "Avoid selection bias at enrolment"
+          - "Subject and observer bias in reporting and scoring pain"
+          - "Unequal distribution of confounders between the groups"
+          - "Random error (sampling variation) from a small sample"
+          - "Selection bias when patients are being enrolled"
         answer: 0
         why:
-          - "صح: step 10، معرفة الجروب بتأثر على سلوك المشارك وعلى حكم الـ observer؛ التعمية للاتنين بتمنع ده."
+          - "صح (step 10): العيان اللي عارف إنه خد الدوا الجديد ممكن يقول الوجع أقل، والممرضة اللي عارفة ممكن تقيّم أحسن. الـ double blinding بيخبّي الجروب عن الاتنين."
           - "ده شغل الـ randomization."
-          - "ده بيتحل بعيّنة أكبر."
-          - "ده شغل الـ concealment قبل القرعة."
+          - "ده بيتحل بعيّنة أكبر، مش بالتعمية."
+          - "ده شغل الـ concealment **قبل** القرعة."
       - kind: aside
         tone: exam
         page: 48
@@ -886,67 +890,67 @@ lessons:
       - kind: check
         page: 61
         quote: "In a randomized trial, the event rate (or risk) in the treatment group was 1%, compared to 5% to the control group. The measure that best describes by how much in relative terms the event rate was decreased by the treatment is:\na. the control event rate\nb. the relative risk reduction\nc. the absolute risk reduction\nd. the number needed to treat\nb"
-        question: "Event rate 1% with treatment vs 5% in controls. Which measure says by how much, in relative terms, the treatment decreased the event rate?"
+        question: "Stroke occurs in 10% of controls and 4% of treated patients. Which set of results is right?"
         options:
-          - "The relative risk reduction"
-          - "The absolute risk reduction"
-          - "The number needed to treat"
-          - "The control event rate"
+          - "RRR 60%, ARR 6%, NNT 17"
+          - "RRR 6%, ARR 60%, NNT 2"
+          - "RRR 60%, ARR 6%, NNT 0.17"
+          - "RRR 40%, ARR 6%, NNT 16"
         answer: 0
         why:
-          - "صح (b في السلايد): «relative terms» = RRR = (5 − 1) ÷ 5 = 80%."
-          - "الـ ARR فرق مطلق: 5% − 1% = 4%."
-          - "الـ NNT = 1 ÷ ARR = 25، عدد مش نسبة."
-          - "ده 5% بس، مش مقياس للتخفيض."
+          - "صح: RRR = (10 − 4) ÷ 10 = 60%. ARR = 10 − 4 = 6%. NNT = 1 ÷ 0.06 = 16.7، والـ NNT بيتقرّب لفوق: 17."
+          - "الاتنين متبدلين: الـ 6% فرق مطلق (ARR)، والـ 60% نسبة (RRR)."
+          - "غلطة القسمة: 1 ÷ 6 = 0.17. حوّل الـ ARR لكسر الأول (0.06)، أو اقسم 100 ÷ 6."
+          - "الـ 40% ده الـ RR (4 ÷ 10)، مش الـ RRR؛ والـ 16.7 بيتقرّب لفوق مش لتحت."
       - kind: check
         page: 62
         quote: "With respect to the influence of the relative risk reduction (RRR) and baseline risk on the NNT, which scenario results in the lowest NNT?\n  a. A greater RRR and higher base-line risk\n  b. A lower RRR and lower base-line risk\n  c. A lower RRR and higher base-line risk\n  d. A lower RRR regardless of base-line risk\n  e. A greater RRR and lower base-line risk\nAnswer: a"
-        question: "Which scenario gives the lowest NNT?"
+        question: "Drug X has an RRR of 25% in patients whose baseline risk is 40%. Drug Y has an RRR of 50% in patients whose baseline risk is 4%. Which drug has the lower NNT?"
         options:
-          - "Greater RRR and higher baseline risk"
-          - "Lower RRR and lower baseline risk"
-          - "Lower RRR and higher baseline risk"
-          - "Greater RRR and lower baseline risk"
+          - "Drug X: NNT 10"
+          - "Drug Y: NNT 50"
+          - "Drug Y, because its RRR is double"
+          - "Neither: the two NNTs are equal"
         answer: 0
         why:
-          - "صح: ARR = RRR × baseline risk، فالاتنين عاليين يدّوا أكبر ARR وأصغر NNT."
-          - "الاتنين واطيين = أصغر ARR = أكبر NNT."
-          - "الـ RRR الواطي بيصغّر الـ ARR."
-          - "الـ baseline risk الواطي بيصغّر الـ ARR."
+          - "صح: ARR = RRR × baseline risk. X: 0.25 × 0.40 = 0.10، يعني NNT = 10. Y: 0.50 × 0.04 = 0.02، يعني NNT = 50."
+          - "ده فعلًا الـ NNT بتاع Y، بس 50 أكبر من 10."
+          - "الـ RRR الأكبر مايكفيش: الـ baseline risk الواطي بيصغّر الـ ARR (slide 56)."
+          - "حاصل الضرب مختلف: 0.10 ضد 0.02."
       - kind: case
         page: 59
         quote: "| | Got TB | Did not get TB | Total |\n|---|---|---|---|\n| INH | 3 | 42 | 45 |\n| No INH | 9 | 36 | 45 |\n  CER = 9/45 = 20%\n  EER = 3/45 = 6.67%\n  Calculate ARR = 13.33%\n  Calculate RRR = 0.67\n  Calculate NNT = 1 / 13.33 = 7.69"
-        stem: "100 أطفال contacts لعيانين tuberculosis (TB). 10 عندهم TB أصلًا. من الـ 90 الباقيين: 45 خدوا isoniazid و 3 منهم جالهم TB، و 45 ماخدوش و 9 منهم جالهم TB."
+        stem: "130 contact لعيانين meningococcal disease. 10 منهم كانوا عيانين أصلًا أول ما الدراسة بدأت. الـ 120 الباقيين اتقرعوا: 60 خدوا rifampicin و 2 منهم جالهم المرض، و 60 ماخدوش و 8 منهم جالهم. (أرقام للتدريب.)"
         steps:
           - question: "What are CER and EER?"
-            options: ["CER 20%, EER 6.67%", "CER 6.67%, EER 20%", "CER 9%, EER 3%", "CER 10%, EER 3%"]
+            options: ["CER 13.3%, EER 3.3%", "CER 3.3%, EER 13.3%", "CER 6.2%, EER 1.5%", "CER 8%, EER 2%"]
             answer: 0
-            why: "الـ control هم اللي ماخدوش: 9/45 = 20%. الـ experimental خدوا isoniazid (INH): 3/45 = 6.67%. والـ 10 اللي عندهم TB أصلًا برّه الحسبة."
+            why: "الـ control هم اللي ماخدوش: 8/60 = 13.3%. الـ experimental خدوا rifampicin: 2/60 = 3.3%. والـ 10 اللي كانوا عيانين أصلًا برّه الحسبة، زي الـ 10 اللي عندهم TB في مثال شريحة 59. (6.2% و1.5% قسمة على الـ 130 كلهم، و8% و2% قسمة على 100.)"
           - question: "ARR and RRR?"
-            options: ["ARR 13.33%, RRR 0.67", "ARR 0.67, RRR 13.33%", "ARR 6.67%, RRR 0.33", "ARR 20%, RRR 0.5"]
+            options: ["ARR 10%, RRR 75%", "ARR 75%, RRR 10%", "ARR 3.3%, RRR 25%", "ARR 13.3%, RRR 25%"]
             answer: 0
-            why: "ARR = 20 - 6.67 = 13.33%. RRR = 13.33 / 20 = 0.67."
+            why: "ARR = 13.3 − 3.3 = 10%. RRR = 10 ÷ 13.3 = 75% (أو 1 − RR، والـ RR = 3.3 ÷ 13.3 = 0.25). الـ 25% ده الـ RR نفسه، مش الـ RRR."
           - question: "NNT?"
-            options: ["7.5, so treat 8 children", "13, so treat 13 children", "20, so treat 20 children", "3, so treat 3 children"]
+            options: ["10, so treat 10 contacts", "7.5, so treat 8 contacts", "4, so treat 4 contacts", "1.3, so treat 2 contacts"]
             answer: 0
-            why: "NNT = 1 / 0.1333 = 7.5 (السلايد كاتب 7.69، وده 1 / 0.13)، والـ NNT دايمًا بيتقرّب لفوق: 8 أطفال علشان نمنع حالة TB واحدة."
+            why: "NNT = 1 ÷ 0.10 = 10 contacts ناخدهم rifampicin علشان نمنع حالة واحدة. الـ 7.5 هي 100 ÷ 13.3، يعني قسمت على الـ CER بدل الـ ARR. في مثال شريحة 59 (INH): 1 ÷ 0.1333 = 7.5 تتقرّب لـ 8، والسلايد كاتب 7.69 (ده 1 ÷ 0.13)."
       - kind: case
         page: 60
         quote: "| Outcome | Zidovudine | Placebo | Total |\n|---|---|---|---|\n| Infants HIV infected | 13 | 40 | 53 |\n| Non HIV Infected Infants | 167 | 143 | 11 |\n| Total | 180 | 183 | 363 |\nCompute all possible measures of association. Interpret the obtained results:\n  EER = 13 / 180 = 0.07\n  CER = 40 / 183 = 0.22\n  RR = 3.14\n  RRR = 0.22 - 0.07 / 0.22 = 68%\n  ARR = 0.22 - 0.07 = 0.15\n  NNT = 1 / 15% = 100 / 15 = 6"
-        stem: "Zidovudine للحوامل: 13 من 180 طفل اتعدوا بالـ human immunodeficiency virus (HIV) في جروب الـ zidovudine، و 40 من 183 في الـ placebo."
+        stem: "Trial لـ flu vaccine جديدة: 12 من 200 اللي خدوا الـ vaccine جالهم flu، و 30 من 200 اللي خدوا placebo. (أرقام للتدريب.)"
         steps:
           - question: "EER and CER?"
-            options: ["EER 0.07, CER 0.22", "EER 0.22, CER 0.07", "EER 0.13, CER 0.40", "EER 0.07, CER 0.15"]
+            options: ["EER 0.06, CER 0.15", "EER 0.15, CER 0.06", "EER 0.12, CER 0.30", "EER 0.06, CER 0.09"]
             answer: 0
-            why: "EER = 13/180 = 0.07. CER = 40/183 = 0.22."
-          - question: "RRR and ARR?"
-            options: ["RRR 68%, ARR 0.15", "RRR 15%, ARR 0.68", "RRR 32%, ARR 0.15", "RRR 68%, ARR 0.22"]
+            why: "EER = 12/200 = 0.06. CER = 30/200 = 0.15. الـ 0.12 و0.30 قسمة على 100 بدل 200، والـ 0.09 ده الـ ARR."
+          - question: "RR, RRR and ARR?"
+            options: ["RR 0.4, RRR 60%, ARR 0.09", "RR 2.5, RRR 60%, ARR 0.09", "RR 0.4, RRR 9%, ARR 0.60", "RR 0.6, RRR 40%, ARR 0.09"]
             answer: 0
-            why: "RRR = 0.15 / 0.22 = 68%. ARR = 0.22 - 0.07 = 0.15."
-          - question: "The slide prints RR = 3.14 and NNT = 100/15 = 6. What is right?"
-            options: ["RR = 0.33; NNT = 7", "RR = 3.14; NNT = 6", "RR = 0.68; NNT = 15", "RR = 3.14; NNT = 7"]
+            why: "RR = EER/CER = 0.06/0.15 = 0.4. الـ 2.5 هي CER/EER، مقلوبة، زي الـ 3.14 في شريحة 60 (الصح هناك 0.07/0.22 = 0.33). RRR = 1 − 0.4 = 60%، وفي الـ vaccine الرقم ده اسمه vaccine efficacy. ARR = 0.15 − 0.06 = 0.09."
+          - question: "NNT?"
+            options: ["11.1, so vaccinate 12", "11.1, so vaccinate 11", "9, so vaccinate 9", "1.7, so vaccinate 2"]
             answer: 0
-            why: "الـ 3.14 هي CER/EER، مقلوبة. الـ RR = EER/CER = 0.07/0.22 = حوالي 0.33، يعني الدوا بيحمي. و 100/15 = 6.7، والـ NNT بيتقرّب لفوق: 7."
+            why: "NNT = 1 ÷ 0.09 = 11.1، والـ NNT بيتقرّب لفوق: 12. نفس النقطة في شريحة 60: 100/15 = 6.7، السلايد كتبها 6، والصح 7."
       - kind: aside
         tone: exam
         page: 63
@@ -975,7 +979,7 @@ lessons:
       - "17% ضد 12%: RRR 29%، ARR 5%، NNT 20."
       - "الـ RRR مابيفرّقش بين أثر ضخم وتافه. ARR = RRR × baseline risk."
       - "INH: CER 20%، EER 6.67%، ARR 13.33%، RRR 0.67، NNT 7.5 (السلايد كاتب 7.69) يعني 8. Zidovudine: الـ RR الصح 0.33 مش 3.14، والـ NNT 7."
-    practice: [res.L07.051, res.L07.052, res.L07.053, res.L07.054, res.L07.055, res.L07.056, res.L07.057, res.L07.058, res.L07.059, res.L07.060, res.L07.061, res.L07.062, res.L07.119, res.L07.120]
+    practice: [res.L07.051, res.L07.052, res.L07.053, res.L07.054, res.L07.055, res.L07.056, res.L07.057, res.L07.058, res.L07.059, res.L07.060, res.L07.061, res.L07.062, res.L07.119, res.L07.120, res.L07.124, res.L07.125]
   # ------------------------------------------------------------------
   - id: res.L07.lesson5
     title: "صدفة ولا حقيقة؟ وحلّل زي ما قرعت"
@@ -1065,18 +1069,18 @@ lessons:
       - kind: check
         page: 66
         quote: "P-values (Hypothesis Testing) in DVT study:\n  Confidence interval of Relative risk = 0.12 - 0.18 (P=0.001)\n  Confidence interval does not include 1: statistically significant\n  If the confidence interval is 0.12 - 1.5 (includes 1) this is not statistically significant (P=0.6)"
-        question: "In the deep vein thrombosis (DVT) study, the relative risk has a 95% confidence interval of 0.12-1.5. What do you conclude?"
+        question: "A trial reports a relative risk of death of 0.80 with the new drug, 95% CI 0.62–1.04. What do you conclude?"
         options:
           - "Not statistically significant, because the interval includes 1"
-          - "Significant, because the point estimate of the relative risk is below 1"
-          - "Significant, because the lower limit of 0.12 is very far from 1"
-          - "The drug doubles the risk of DVT, whatever the interval may show"
+          - "Significant, because the relative risk is below 1"
+          - "Significant, because most of the interval lies below 1"
+          - "The drug raises the risk of death by 4%"
         answer: 0
         why:
-          - "صح: الـ CI فيه الـ 1، يعني ممكن مفيش أثر خالص (p = 0.6 في المحاضرة)."
-          - "الـ point estimate لوحده مش كفاية؛ المهم الـ CI عدّى الـ 1 ولا لأ."
-          - "طرف واحد بعيد مش كفاية؛ الطرف التاني عدّى الـ 1."
-          - "الـ CI بيروح من حماية لزيادة بسيطة، مفيش حاجة بتقول ضعف."
+          - "صح: الـ 1 (no effect) جوه الـ CI، يعني الداتا متوافقة مع إن مفيش أثر، زي الـ 0.12–1.5 في مثال الـ DVT (شريحة 66). وده مش إثبات إن مفيش أثر؛ ممكن العيّنة صغيرة."
+          - "الـ point estimate لوحده مش كفاية؛ المهم الـ CI فيه الـ 1 ولا لأ."
+          - "كفاية إن الـ CI يعدّي الـ 1 ولو بشوية؛ مش بنبص أغلبه فين."
+          - "الـ 1.04 ده الطرف الأعلى للـ CI، مش النتيجة؛ والـ point estimate 0.80 تحت الـ 1."
       - kind: explain
         page: 69
         quote: "Intention-to-treat analysis: all study participants are included in the analyses as part of the groups to which they were randomized regardless of whether they completed the study or not\nPer protocol analysis: excludes patients who deviate from protocol"
@@ -1091,27 +1095,27 @@ lessons:
       - kind: case
         page: 71
         quote: "Per protocol analysis of the treatment group (surgery + acetylsalicylic acid [ASA]) includes only those patients who adhered to the protocol (in this case, those who received surgery); \"nonadherent\" patients (those who died before having the opportunity to undergo surgery) are excluded.\nWith this analysis, the event rate is 0.11 in the surgery + ASA arm and 0.20 in the control arm, which represents a relative risk reduction (RRR) of 0.45.\nThe intention-to-treat analysis, which counts all events in all randomized patients, shows equal event rates (0.20) in both arms and no risk reduction. This analysis suggests the underlying truth, a treatment effect of zero."
-        stem: "100 عيان cerebrovascular disease اتقرعوا على surgery + aspirin، و 100 على aspirin بس. في جروب العملية، 10 جالهم stroke قبل ما يلحقوا يعملوا العملية، ومن الـ 90 اللي اتعملّهم 10 جالهم stroke. في جروب الـ aspirin، 20 جالهم stroke."
+        stem: "200 عيان heart failure اتقرعوا على دوا جديد و200 على placebo. في جروب الدوا، 40 وقفوا الدوا بدري بسبب الـ side effects، و14 منهم دخلوا المستشفى؛ ومن الـ 160 اللي كمّلوا، 16 دخلوا. في جروب الـ placebo، 30 دخلوا المستشفى. (أرقام للتدريب.)"
         steps:
-          - question: "Per-protocol stroke rate in the surgery arm?"
-            options: ["10/90 = 0.11", "20/100 = 0.20", "10/100 = 0.10", "20/90 = 0.22"]
+          - question: "Per-protocol hospitalisation rate in the drug arm?"
+            options: ["16/160 = 0.10", "30/200 = 0.15", "16/200 = 0.08", "30/160 = 0.19"]
             answer: 0
-            why: "الـ per protocol بيشيل اللي ماتعملّهمش العملية، فالـ 10 اللي جالهم stroke بدري اختفوا من البسط والمقام."
-          - question: "What does each analysis show, as relative risk reduction (RRR)?"
-            options: ["Per protocol RRR 0.45; ITT RRR 0", "Both analyses give RRR 0.45", "Per protocol RRR 0; ITT RRR 0.45", "Both analyses show no effect"]
+            why: "الـ per protocol بيحسب اللي كمّلوا الدوا بس: 16/160 = 0.10. الـ 30/200 ده الـ ITT (14 + 16 على كل اللي اتقرعوا)، والـ 16/200 شال الأحداث وساب الناس في المقام، والـ 30/160 خلط ده بده."
+          - question: "Against placebo (30/200 = 0.15), what relative risk reduction (RRR) does each analysis show?"
+            options: ["Per protocol RRR 0.33; ITT RRR 0", "Both analyses give RRR 0.33", "Per protocol RRR 0; ITT RRR 0.33", "Both analyses show no effect"]
             answer: 0
-            why: "Per protocol: 0.11 ضد 0.20، RRR 0.45. ITT: 20/100 ضد 20/100، RRR صفر."
-          - question: "Which one shows the underlying truth?"
+            why: "Per protocol: 1 − 0.10/0.15 = 0.33. ITT: 30/200 ضد 30/200، يعني 0.15 ضد 0.15 و RRR صفر."
+          - question: "Which one is the fair estimate of offering the drug?"
             options: ["Intention to treat", "Per protocol"]
             answer: 0
-            why: "الـ ITT بيقول الأثر الحقيقي صفر. الـ per protocol خلّى العملية تبان كويسة لأنه شال أسوأ العيانين (Montori, Canadian Medical Association Journal (CMAJ) 2001)."
+            why: "الـ ITT. اللي وقفوا الدوا كانوا أعيى (14 من 40 = 35% دخلوا المستشفى)، فشيلهم خلّى الدوا يبان أحسن. نفس اللي حصل في شريحة 71: per protocol RRR 0.45 والـ ITT صفر."
       - kind: figure
         page: 70
         title: "شريحة 70: per protocol ضد intention to treat"
         image: { file: res/L07-s70-itt.webp, book: true }
         alt: "Diagram from Montori et al., CMAJ 2001. Patients with cerebrovascular disease are randomised (R) to surgery plus ASA or ASA alone, 100 each, on a time line of 1 month then 1 year. In the surgery plus ASA arm, 10 strokes happen before surgery and 10 after it; in the ASA arm 10 and 10. Right columns: per protocol 10/90 = 0.11 vs 20/100 = 0.20, circled RRR = 0.45 in red; intention-to-treat 20/100 = 0.20 vs 20/100 = 0.20, circled RRR = 0 in blue."
         caption: |
-          دي الرسمة اللي الـ case فوق جاي منها:
+          دي رسمة السلايد الأصلية (Montori 2001)، بنفس فكرة الـ case اللي فوق:
 
           - **شمال**: **Patients with cerebro-vascular disease** → **R** (القرعة) → فوق **Surgery + ASA** وتحت **ASA** بس، 100 في كل واحد.
           - **الجروب اللي فوق**: **10 Stroke** قبل ما العملية تحصل (السهم **Surgery** عند الشهر)، و**10** بعدها.
@@ -1142,18 +1146,18 @@ lessons:
       - kind: check
         page: 74
         quote: "Intention-to-Treat analysis of a clinical trial means which of the following?\nB. Anyone randomized into one of the study groups must be included in the final analysis in the group to which they were originally randomized, regardless of whether they adhered to the protocol or not.\nB"
-        question: "Intention-to-treat analysis means:"
+        question: "In a drug-versus-placebo trial, 15 patients randomised to the drug never take it. How does an intention-to-treat analysis count them?"
         options:
-          - "Anyone randomized is analysed in the group they were randomized to, whether they adhered or not"
-          - "Only subjects who really intend to take the treatment are enrolled (run-in period)"
-          - "Randomized subjects are analysed only if they took the assigned drug throughout"
-          - "All subjects must agree to be randomized and to take the assigned treatment"
+          - "In the drug arm, as they were randomised"
+          - "In the placebo arm, as they took no drug"
+          - "Excluded, as they did not follow the protocol"
+          - "As a separate third group of non-compliers"
         answer: 0
         why:
-          - "صح (B في السلايد)."
-          - "ده run-in، حاجة تانية خالص رغم الاسم."
-          - "ده per protocol."
-          - "ده consent، مش طريقة تحليل."
+          - "صح: الـ ITT بيحلّل كل واحد في الجروب اللي اتقرع عليه، التزم ولا لأ (شريحة 69، وإجابة B في شريحة 74)."
+          - "ده تحليل حسب العلاج اللي أخده فعلًا، وبيبوّظ القرعة: اللي ماخدوش الدوا غالبًا مختلفين عن الباقي."
+          - "ده الـ per protocol: بيشيل اللي خالفوا الـ protocol."
+          - "مفيش جروب تالت في الـ ITT؛ كل اللي اتقرعوا بيفضلوا في جروبهم."
       - kind: aside
         tone: analogy
         page: 75
@@ -1165,33 +1169,33 @@ lessons:
       - kind: check
         page: 76
         quote: "Investigators worry about lost-to-follow-up:\n  a. Because it reduces the power of the study.\n  b. Because it often has a negative influence on internal validity.\n  c. Because subjects lost-to-follow-up may have a higher rate of side effects than those that remain in the study resulting in biased conclusions.\n  d. All of the above\nAnswer: d"
-        question: "Investigators worry about loss to follow-up because:"
+        question: "A weight-loss drug trial loses 30% of the drug arm, mostly people with nausea, but only 5% of the placebo arm. What is the main problem?"
         options:
-          - "All of these"
-          - "It reduces the power of the study"
-          - "It often harms internal validity"
-          - "Those lost may have more side effects, biasing conclusions"
+          - "Lower power and a biased, less internally valid comparison"
+          - "Only lower power; the remaining results stay unbiased"
+          - "Only lower external validity (generalisability)"
+          - "None, if only the completers are analysed per protocol"
         answer: 0
         why:
-          - "صح (d في السلايد): التلاتة."
-          - "صح، بس مش لوحده."
-          - "صح، بس مش لوحده."
-          - "صح، بس مش لوحده."
+          - "صح: الفقد بيقلّل العدد (power أقل)، وكمان مش عشوائي: اللي فضلوا في جروب الدوا هم اللي استحملوه، فالمقارنة اتحيّزت والـ internal validity قلت. والدكتورة قالت الفقد مايعديش 20%، وهنا 30%."
+          - "الفقد هنا مرتبط بالدوا نفسه (nausea)، فهو bias مش بس power."
+          - "المشكلة الأساسية جوه التجربة نفسها (internal validity)، مش في التعميم."
+          - "الـ per protocol بيشيل اللي مشيوا، فبيكبّر الـ bias بدل ما يحلّه."
       - kind: check
         page: 78
         quote: "Which of the followings is CORRECT about Intention to treat?\n  a. Analysis is according to whether they comply with treatment or not\n  b. Optimal estimate of the true harm of the intervention\n  c. Performing the analysis of RCTs according to original randomised assignment\n  d. Not optimal for measuring benefit of the intervention"
-        question: "Which is CORRECT about intention to treat?"
+        question: "A trial of a new antiepileptic has two aims: the best estimate of its real benefit when offered to patients, and a fair look at its rash risk. Which plan fits the lecture?"
         options:
-          - "Analysis depends on whether patients complied"
-          - "It is the optimal estimate of the true harm"
-          - "Analysis follows the original randomised assignment"
-          - "It is not optimal for measuring benefit"
-        answer: 2
+          - "ITT for benefit; those who took it for harm"
+          - "ITT for both the benefit and the harm"
+          - "Per protocol for benefit; ITT for the harm"
+          - "Per protocol for both benefit and harm"
+        answer: 0
         why:
-          - "الـ ITT بيتجاهل الـ compliance."
-          - "هو أحسن تقدير للـ benefit، مش للـ harm."
-          - "صح: حلّل زي ما قرعت."
-          - "بالعكس، هو الـ optimal للـ benefit."
+          - "صح: الـ ITT هو الـ optimal estimate للـ benefit، بس not optimal للـ harm (شريحة 73)، لأن اللي ماخدوش الدوا بيتحسبوا عليه فبيخففوا الـ side effects."
+          - "الـ ITT مش optimal للـ harm: اللي وقفوا الدوا بدري محسوبين عليه وبيخففوا الـ rash."
+          - "مقلوبة: الـ per protocol بيكسر القرعة فمش أحسن تقدير للـ benefit، والـ ITT مش optimal للـ harm."
+          - "الـ per protocol للـ benefit بيكسر توازن القرعة وممكن يكبّر الأثر."
       - kind: aside
         tone: trap
         page: 77
@@ -1207,7 +1211,7 @@ lessons:
       - "CI ضيّق = precise. عيّنة أكبر = CI أضيق."
       - "ITT: حلّل الكل في الجروب اللي اتقرع فيه. أحسن تقدير للـ benefit، مش للـ harm."
       - "Per protocol بيشيل المخالفين فبيبالغ في الأثر (Montori: RRR 0.45 ضد 0)."
-    practice: [res.L07.063, res.L07.064, res.L07.065, res.L07.066, res.L07.067, res.L07.068, res.L07.069, res.L07.070, res.L07.071, res.L07.072, res.L07.121, res.L07.073, res.L07.074, res.L07.075, res.L07.076, res.L07.077]
+    practice: [res.L07.063, res.L07.064, res.L07.065, res.L07.066, res.L07.067, res.L07.068, res.L07.069, res.L07.070, res.L07.071, res.L07.072, res.L07.121, res.L07.073, res.L07.074, res.L07.075, res.L07.076, res.L07.077, res.L07.131]
   # ------------------------------------------------------------------
   - id: res.L07.lesson6
     title: "أخلاقيات التجربة: Helsinki و equipoise والموافقة"
@@ -1277,18 +1281,18 @@ lessons:
       - kind: check
         page: 102
         quote: "16. Which of the following best describes \"equipoise\" as the rationale for a randomized trial of two drugs?\n  A. The drugs are known to be equally effective.\n  B. One of the drugs is known to be more toxic.\n  C. Neither drug is known to be more effective than the other.\n  D. Although one drug is more effective, the other drug is easier to take with fewer side effects.\nAnswer: C"
-        question: "Which best describes equipoise as the rationale for a trial of two drugs?"
+        question: "A committee reviews a placebo-controlled trial of drug X in septic shock. Which situation makes the trial ethical?"
         options:
-          - "The drugs are known to be equally effective"
-          - "One drug is known to be more toxic"
-          - "Neither drug is known to be more effective than the other"
-          - "One drug is more effective but the other is easier to take"
-        answer: 2
+          - "Experts genuinely disagree whether X helps or harms"
+          - "A large trial has already proven that X saves lives"
+          - "X is known to be harmful, but it is very cheap"
+          - "Only the investigator is unsure; guidelines recommend X"
+        answer: 0
         why:
-          - "لو عارفين إنهم زي بعض، مفيش سؤال نجرّبه."
-          - "لو عارفين إنه أسمّ، مش أخلاقي ندّيه."
-          - "صح: محدش عارف مين الأحسن، ودي الـ genuine uncertainty."
-          - "لو واحد معروف إنه أحسن، مش أخلاقي نمنعه."
+          - "صح: ده الـ equipoise: شك حقيقي في الـ expert community، فيه belief كفاية تبرر إننا نديه وdoubt كفاية تبرر إننا نمنعه."
+          - "لو اتثبت إنه بينقذ، منعه عن جروب الـ placebo مش أخلاقي."
+          - "لو معروف إنه مضر، إدّيه لحد مش أخلاقي مهما كان رخيص."
+          - "الـ equipoise لازم يكون في الـ expert community (slide 82)، مش شك شخصي في دماغ الباحث والـ guidelines بتقول العكس."
       - kind: explain
         page: 83
         quote: "Consent Process:\n  All eligible subjects must voluntarily agree to participate in a trial\n  The investigator must describe in a simple language the nature and objectives of the study, the treatment being investigated, tasks and procedures and tests required, method of treatment assignment and data to be collected\n  Likely benefits and risks of participation\n  Ensuring confidentiality\n  Participants may withdraw from the study at any time without losing their medical care\n  Written or oral consent according to a protocol that has been approved by the ethics committee"
@@ -1520,18 +1524,18 @@ lessons:
       - kind: check
         page: 100
         quote: "Quasi-experiments are subject to concerns regarding internal validity, because the treatment and control groups may not be comparable at baseline (pre-intervention characteristics).\nInternal validity refers to the degree to which a researcher can be sure that the treatment was responsible for the change in the experimental group."
-        question: "Why are quasi-experiments a concern for internal validity?"
+        question: "A health team opens a smoking-cessation clinic in one town and compares quit rates, before and after, with a neighbouring town of its own choosing. What most limits the conclusion that the clinic worked?"
         options:
-          - "The groups may not be comparable at baseline"
-          - "They always have too few subjects to analyse"
-          - "They cannot measure outcomes before the intervention"
-          - "They never have a comparison group of any kind"
+          - "The towns may differ at baseline, as they were not randomised"
+          - "Quit rates cannot be measured before the clinic opens"
+          - "The design has no comparison group"
+          - "Too few smokers live in a whole town to analyse"
         answer: 0
         why:
-          - "صح: من غير قرعة، الجروبين ممكن يختلفوا من الأول، فمش متأكد إن العلاج هو اللي عمل الفرق."
-          - "العدد مش هو المشكلة الأساسية."
-          - "بالعكس، فيها pre-test."
-          - "الـ classical design فيه comparison group."
+          - "صح: ده quasi-experiment من غير قرعة؛ البلدين ممكن يختلفوا من الأول (عادات، دخل، حملات تانية)، فمش متأكد إن العيادة هي اللي عملت الفرق: ده internal validity (شريحة 100)."
+          - "بالعكس: التصميم فيه قياس before و after."
+          - "فيه comparison group: البلد الجارة."
+          - "العدد مش المشكلة؛ بلد كاملة فيها مدخنين كتير."
       - kind: try
         items: [res.L07.089, res.L07.090, res.L07.097]
     recap:
@@ -1539,7 +1543,7 @@ lessons:
       - "CONSORT: 1996، و CONSORT 2010 فيه 25 item و flow diagram للـ two-group parallel trials."
       - "Quality: checklist أحسن من الـ scores. Jadad: 3 أسئلة، range 0-5، أقل من 3 poor."
       - "Quasi-experimental: ناقصه randomization أو control منفصل، فالـ internal validity في خطر."
-    practice: [res.L07.086, res.L07.087, res.L07.088, res.L07.089, res.L07.090, res.L07.091, res.L07.092, res.L07.093, res.L07.094, res.L07.095, res.L07.096, res.L07.097, res.L07.098, res.L07.122, res.L07.123]
+    practice: [res.L07.086, res.L07.087, res.L07.088, res.L07.089, res.L07.090, res.L07.091, res.L07.092, res.L07.093, res.L07.094, res.L07.095, res.L07.096, res.L07.097, res.L07.098, res.L07.122, res.L07.123, res.L07.129]
   # ------------------------------------------------------------------
   - id: res.L07.lesson8
     title: "تمارين المحاضرة: جولة سريعة"
@@ -1568,33 +1572,33 @@ lessons:
       - kind: check
         page: 110
         quote: "The major purpose of random assignment in a RCT is to:\n  a. Facilitate double blinding\n  b. Facilitate measurement of outcome variables\n  c. Ensure study groups are comparable on baseline characteristics\n  d. Reduce ascertainment bias."
-        question: "The major purpose of random assignment in a randomized controlled trial (RCT) is to:"
+        question: "In an audit, surgeons chose the fitter patients for surgery and the rest got medical treatment. Allocating by randomisation instead would mainly:"
         options:
-          - "Facilitate double blinding of the trial"
-          - "Facilitate measurement of the outcomes"
-          - "Ensure groups are comparable on baseline characteristics"
-          - "Reduce ascertainment (detection) bias"
-        answer: 2
+          - "Balance known and unknown factors between the groups"
+          - "Let the patients be blinded to whether they had surgery"
+          - "Make the outcome easier and more accurate to measure"
+          - "Remove the need for a separate control group"
+        answer: 0
         why:
-          - "بتساعد في الـ blinding، بس مش ده الهدف الأساسي."
-          - "القياس بيعتمد على الـ protocols."
-          - "صح: القرعة بتخلي الجروبين شبه بعض في البداية، حتى في الحاجات اللي مش بنقيسها."
-          - "الـ ascertainment bias بيتمنع بالـ blinding."
+          - "صح (slide 26، slide 110): القرعة بتقلّل الفروق في الـ baseline بين الجروبين، وهي الطريقة الوحيدة اللي بتسيطر على العوامل المجهولة. فأي فرق في الآخر يترد للعلاج."
+          - "العيان بيعرف إنه اتعمله عملية؛ الـ blinding هنا صعب، والقرعة مابتعملوش."
+          - "قياس الـ outcome بيتحسن بالـ protocol (step 6)، مش بالقرعة."
+          - "القرعة بتوزّع بين جروبين، فالـ control group لسه موجود."
       - kind: check
         page: 108
         quote: "When comparing randomized controlled trials (RCT) to cohort studies, which of the following is generally true?\n  a. Both are prospective\n  b. The results of the RCT are less likely to be generalisable than the results of the cohort study.\n  c. The results of the RCT are less likely to be affected by confounding\n  d. A, B and C are all true\n  e. None of the above statements is true"
-        question: "Comparing RCTs with cohort studies, which is generally true?"
+        question: "A cohort finds that coffee drinkers get less diabetes. A large RCT that assigns coffee or no coffee finds no difference. Which explanation is most likely?"
         options:
-          - "RCT results are less likely to be affected by confounding"
-          - "Both are prospective"
-          - "RCT results are generally more generalisable than cohort results"
-          - "None of the statements is true"
+          - "Confounding in the cohort: coffee drinkers differ in other ways"
+          - "Randomisation added bias to the RCT"
+          - "The cohort is more generalisable, so it must be right"
+          - "RCTs cannot study everyday exposures like coffee"
         answer: 0
         why:
-          - "صح: القرعة بتوزّع الـ confounders المعروفة والمجهولة بالتساوي."
-          - "مش generally true: الـ cohort ممكن يبقى retrospective. وإجابة السلايد هي الـ confounding (c)."
-          - "بالعكس: الـ RCT بمعاييره الضيقة غالبًا أقل generalisable."
-          - "فيه جملة صح."
+          - "صح: في الـ cohort الناس هي اللي اختارت تشرب قهوة، فممكن يختلفوا في حاجات تانية (رياضة، وزن، دخل). القرعة بتوزّع الـ confounders المعروفة والمجهولة، فنتايج الـ RCT أقل تأثرًا بالـ confounding (شريحة 108)."
+          - "القرعة بتقلّل الـ bias مش بتزوّده."
+          - "الـ generalisability مش بتخلّي النتيجة صح؛ الـ confounding بيبوّظ الـ internal validity."
+          - "ينفع تقرع على القهوة: مش مؤذية، فمفيش مشكلة أخلاقية."
       - kind: sort
         page: 117
         quote: "In single blinding, … is unaware of the status of the subject?\n  (a) Analyzer\n  (b) Observer\n  (c) Subject\n  (d) All of the above"
@@ -1662,7 +1666,7 @@ lessons:
       - kind: check
         page: 112
         quote: "Does using a cell phone while driving make an accident more likely? Researchers compared telephone company and police records to find 699 people who had cell phones and were also involved in an auto accident. Using phone billing records, they compared cell phone use in the period of the accident with cell phone use the same period on a previous day. Result: the risk of an accident was four times higher when using a cell phone. This study is:\n  a. A randomized comparative experiment\n  b. An experiment but without randomization\n  c. An observational study\n  d. A simple random sample\nAnswer: c"
-        question: "699 drivers with accidents; phone use just before the crash compared with the same time on a previous day. This study is:"
+        question: "Using pharmacy and hospital records, researchers compare hip fractures in older people who take sleeping pills with those who do not. This study is:"
         options:
           - "A randomized comparative experiment"
           - "An experiment without randomization"
@@ -1670,55 +1674,55 @@ lessons:
           - "A simple random sample"
         answer: 2
         why:
-          - "محدش اتقال له «اتكلم في التليفون وانت سايق»."
-          - "التجربة لازم الباحث يدّي الـ exposure بإيده."
-          - "صح: الباحثين اتفرجوا على سجلات اللي الناس عملوه، يعني observational."
+          - "محدش اتقرع على الحبوب؛ الناس هي اللي كانت بتاخدها."
+          - "التجربة، حتى من غير قرعة، لازم الباحث يدّي الـ exposure بإيده."
+          - "صح: الباحثين اتفرجوا على سجلات اللي الناس عملوه، زي سؤال الـ 699 سوّاق في شريحة 112، يعني observational."
           - "الـ simple random sample طريقة sampling، مش design."
       - kind: check
         page: 111
         quote: "Phase 1 trials are:\n  a. Trials with large number of subjects are recruited\n  b. Done for post marketing surveillance\n  c. Multi-centered\n  d. Small studies with 20-80 patients looking at toxic & pharmacological effects of drugs\nAnswer: d"
-        question: "Phase 1 trials are:"
+        question: "A new antiviral is given for the first time in humans to 40 healthy volunteers, to find a safe dose and how it is absorbed and cleared. Which phase is this?"
         options:
-          - "Small studies of 20-80 patients looking at toxic and pharmacological effects"
-          - "Trials with a large number of subjects are recruited"
-          - "Done for post-marketing surveillance"
-          - "Multi-centered"
+          - "Phase I"
+          - "Phase II"
+          - "Phase III"
+          - "Phase IV"
         answer: 0
         why:
-          - "صح (d في السلايد)."
-          - "ده phase III."
-          - "ده phase IV."
-          - "مش صفة الـ phase 1."
+          - "صح (slide 111): phase I دراسة صغيرة (20–80) لأول مرة في الإنسان، بتدوّر على الـ toxicity والـ pharmacology والـ safe dose، وغالبًا على healthy volunteers."
+          - "phase II بتختبر الـ efficacy في عيانين مختارين بالجرعة اللي طلعت من phase I."
+          - "phase III كبيرة، بتقارن الدوا بالعلاج المعتاد."
+          - "phase IV بعد ما الدوا ينزل السوق."
       - kind: check
         page: 113
         quote: "8. Experimental study can be used in the following setting except:\n  (a) Study of risk factors\n  (b) Preventive trial\n  (c) Therapeutic trial\n  (d) Health system evaluation trial\nAnswer: a"
-        question: "An experimental study can be used in all of the following EXCEPT:"
+        question: "Which of these questions could NOT ethically be answered by an experimental study?"
         options:
-          - "Study of risk factors"
-          - "Preventive trial"
-          - "Therapeutic trial"
-          - "Health system evaluation trial"
+          - "Does passive smoking cause asthma in children?"
+          - "Does a school hand-washing programme cut diarrhoea?"
+          - "Does drug A lower HbA1c more than drug B?"
+          - "Does a nurse-led clinic reduce readmissions?"
         answer: 0
         why:
-          - "صح: مينفعش نعرّض ناس لـ risk factor بقصد؛ ده شغل الـ observational."
-          - "مستخدم."
-          - "مستخدم."
-          - "مستخدم."
+          - "صح (slide 113): مينفعش تعرّض أطفال لعامل ضار علشان تثبت ضرره؛ الـ risk factors بتتدرس observational (cohort أو case-control). ود. هبة في المراجعة رفضت نفس الفكرة مع التدخين."
+          - "ده preventive trial، والتدخل متوقع يفيد."
+          - "ده therapeutic trial."
+          - "ده health system evaluation trial."
       - kind: check
         page: 115
         quote: "Phase IV of clinical trial is:\n  (a) Post marketing surveillance\n  (b) Clinical trial\n  (c) Animal studies\n  (d) None of the above\nAnswer: a"
-        question: "Phase IV of a clinical trial is:"
+        question: "Two years after approval, reports of rare liver failure lead to a new drug's withdrawal. Which phase produced these reports?"
         options:
-          - "Post-marketing surveillance"
-          - "Animal studies"
-          - "A clinical trial before approval"
-          - "None of the above"
+          - "Phase IV"
+          - "Phase III"
+          - "Phase II"
+          - "Phase I"
         answer: 0
         why:
-          - "صح."
-          - "ده preclinical."
-          - "قبل الـ approval = phases I-III."
-          - "فيه إجابة صح."
+          - "صح (slide 115): phase IV = post-marketing surveillance: بتتابع الدوا في الاستعمال الحقيقي علشان تلاقي الآثار النادرة والطويلة المدى، وممكن تسحبه من السوق."
+          - "phase III قبل الموافقة، وعددها مايكفيش يطلّع أثر نادر."
+          - "phase II صغيرة وقبل الموافقة."
+          - "phase I أول مرة في الإنسان، على عدد صغير."
       - kind: order
         page: 116
         quote: "Arrange the followings ascending according to the level of evidence.\n  A. Cohort study\n  B. Randomized controlled study\n  C. Case control study\n  D. Case series\n  E. Expert opinion\nAnswer: E, D, C, A, B"
@@ -1743,33 +1747,33 @@ lessons:
       - kind: check
         page: 119
         quote: "What is the tool for control of confounders in experimental design?\n(a) Blinding\n(b) Statistical analysis\n(c) Randomization\n(d) None of the above\nc"
-        question: "What is the tool for controlling confounders in an experimental design?"
+        question: "In a trial of a new antihypertensive, the investigators worry about unmeasured factors such as diet and stress. What protects the comparison against them?"
         options:
-          - "Randomization"
-          - "Blinding"
-          - "Statistical analysis"
-          - "None of the above"
+          - "Random allocation of the patients"
+          - "Blinding the patients and the assessors"
+          - "Adjusting for them in the statistical analysis"
+          - "Measuring the blood pressure twice"
         answer: 0
         why:
-          - "صح (c في السلايد): بتوزّع الـ confounders بالتساوي حتى اللي مانعرفهاش."
-          - "الـ blinding بيمنع bias في القياس."
-          - "التحليل بيعدّل للـ confounders المعروفة بس."
-          - "فيه إجابة."
+          - "صح (slide 119، slide 26): القرعة هي الطريقة الوحيدة اللي بتوزّع العوامل المجهولة بالتساوي بين الجروبين."
+          - "الـ blinding بيحمي القياس، مش توزيع العوامل."
+          - "الـ adjustment بيصلّح بس اللي اتقاس؛ الأكل والضغط النفسي ماتقاسوش."
+          - "قياس أدق بيقلّل الـ measurement error، مش الـ confounding."
       - kind: check
         page: 121
         quote: "Which of the following research methods is best suited to comparing cognitive behavioural therapy with a selective reuptake inhibitor in anxiety disorder:\n  a. Double blind and placebo controlled\n  b. Randomization and open label\n  c. Randomization and placebo controlled (un blinded)\n  d. Randomization and triple blind"
-        question: "Best method to compare cognitive behavioural therapy (CBT) with a selective serotonin reuptake inhibitor (SSRI) in anxiety disorder?"
+        question: "A trial will compare physiotherapy with a steroid knee injection for osteoarthritis pain. Which design fits best?"
         options:
-          - "Double blind and placebo controlled"
-          - "Randomization and open label"
-          - "Randomization and placebo controlled, unblinded"
-          - "Randomization and triple blind"
-        answer: 1
+          - "Randomised and open label"
+          - "Double blind, placebo controlled"
+          - "Randomised and triple blind"
+          - "Patients pick their own arm"
+        answer: 0
         why:
-          - "العيان عارف هو بيعمل جلسات ولا بياخد حباية، فمستحيل double blind."
-          - "صح: قرعة، بس الـ label مفتوح لأن العلاجين مختلفين في الشكل."
-          - "الاتنين علاجات فعّالة؛ مفيش placebo."
-          - "مستحيل والعيان شايف علاجه."
+          - "صح (زي slide 121): القرعة دايمًا ممكنة، بس العيان والمعالج عارفين ده علاج طبيعي ولا حقنة، فالتجربة open label. وممكن نخبّي الجروب عن اللي بيقيس الوجع."
+          - "مينفعش تعمي العيان عن جلسات علاج طبيعي، ومفيش placebo هنا: الاتنين علاج فعّال."
+          - "الـ triple blinding مستحيل لما العيان والمعالج شايفين العلاج."
+          - "لو العيان اختار، يبقى مش randomised، والجروبين هيختلفوا من البداية (selection bias)."
       - kind: aside
         tone: exam
         page: 120
@@ -1789,4 +1793,4 @@ lessons:
       - "هدف القرعة الأساسي: جروبين متشابهين في الـ baseline. وهي أداة الـ confounders."
       - "Single = العيان. Double = + observer. Triple = + analyzer. CBT ضد SSRI = randomized open label."
       - "Phase 1 = 20-80، toxicity. Phase 2 = single dose من phase 1. Phase 4 = post marketing."
-    practice: [res.L07.100, res.L07.101, res.L07.103, res.L07.104, res.L07.105, res.L07.106, res.L07.107, res.L07.108, res.L07.109, res.L07.110, res.L07.111, res.L07.113, res.L07.114]
+    practice: [res.L07.100, res.L07.101, res.L07.103, res.L07.104, res.L07.105, res.L07.106, res.L07.107, res.L07.108, res.L07.109, res.L07.110, res.L07.111, res.L07.113, res.L07.114, res.L07.127, res.L07.128]

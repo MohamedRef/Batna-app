@@ -563,7 +563,10 @@ Add a bullet here when a PR adds something a later agent must know.
   time not yet written when the study day rolls over at 4 am is written to
   its own day's record first, 2026-12-24);
   answers come from the review log (`history()`, a reset's older answers
-  too). Tiles open what they show (today → Today, goal days → the plan,
+  too; the lesson timer counts the same answers, 2026-12-30). One answer
+  counts at most 20 minutes (`time_stats::answer_ms`: a card left open over
+  lunch is not an hour), and minutes are whole minutes on the timer and the
+  dashboard alike (study-libs #79). Tiles open what they show (today → Today, goal days → the plan,
   streak → the calendar, total → the day chart), a bar or calendar cell
   opens that day's panel, courses open to lectures. Goal streak: one rest
   day a week keeps it, today never breaks it, a broken streak is never
@@ -1268,6 +1271,10 @@ Mohamed can paste this into any new chat or account to continue:
 ## 13. Log
 
 - 2026-12-30. Final review fixes: a second tap brings the next items (today's answers wait for tomorrow), `same_as` pairs come once, courses sharing an exam day bring every mistake before any high-yield, and Today's mixed session starts no new items in a course in final review.
+- 2026-12-30. Study time fixes (study-libs #79): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard, the timer counts `history()` answers like the dashboard (a course reset no longer takes today's time off it), and its answer time is recounted at the 4 am rollover.
+- 2026-12-30. Research course pre-exam polish (exam 2027-01-04): 11 review lanes re-checked res.L01–L20 items and lessons against the slides, lecture notes and the four revision PDFs; 85 new items (mostly `revision`), slide-reference and explanation fixes, ~40 lesson checks that copied bank stems rewritten, long keys evened out; book-refs re-verified (verdict rows outside git). Open for Mohamed: res.L06.091 and res.L03.118 keys (no key on the revision slides; kept).
+- 2026-12-30. Sync: a remote op that can never merge here (bad or newer row) is set aside in `meta` and reported instead of stopping its page, so one bad op no longer stalls sync for good (`docs/CLOUD.md` § sync paragraph).
+- 2026-12-30. Clinical content round (Mohamed «اصلاحات وتحسينات»): 13 lanes reviewed every hb, neph, endo, rheum, geri, dm, git and hem lecture against the book (#1593 #1595–#1602 #1604 #1606–#1608). About 240 `update:` notes added or moved to current guidelines (ADA 2026, Baveno VII, GOLD 2025, EULAR 2023, AHA/ASA 2026 stroke, Rome V, WHO 2024 HBV and others), with the book's answer kept as the key; key-by-length cues cut in MCQs, case steps, lesson checks and mini-cases (lesson checks 12.8% → 7.4%, mini-cases 9.8% → 6.9%); fuller wrong-option whys in neph cases; one wrong distractor fact (neph.L11.048, postpartum HELLP) and one wrong arithmetic why (rheum SSc score) fixed. Lane reports: medstudy/critique/round-2026-12-30/ (outside git).
 - 2026-12-30. Bank and lessons fixes: search folds Latin accents (sjogren finds Sjögren, the step highlight too); a calc answer typed in Arabic digits or with a decimal comma (١٫٨, 1,8) counts; KFRE bands on the risks as shown (3.0% is never "below 3%"); a lesson whose step count changed after a content update reopens on the same step with its answers (`Attempt::regrown`), not at step 1.
 - 2026-12-30. Research calculators checked against the L02/L05/L07/L11/L14/L16/L17 slides: NNT notes show the unrounded 100 / ARR and name ARI/RRI for a harm; clear errors for an infinite LR+ or LR−; "LR-" alias fixed (get_option turns '-' into '_'); negative P = I × D and attributable-risk inputs name their own field.
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.

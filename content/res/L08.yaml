@@ -224,7 +224,7 @@ items:
         why_options:
           - "Right: 75% ÷ 33.3% = 2.25, a prevalence ratio because the study is cross-sectional."
           - "Wrong: 6 is the odds ratio (60 × 80)/(20 × 40)."
-          - "Wrong: 1.5 is not a ratio of these prevalences."
+          - "Wrong: 1.5 is 60/40, the ratio of the case counts; it ignores that the groups differ in size (80 smokers vs 120 non-smokers)."
           - "Wrong: 0.44 is the ratio turned upside down."
     src: { page: 12, quote: "| Smoking | CHD YES + | CHD NO - | Total |\n|---|---|---|---|\n| YES + (Exposed) | ++ a: 60 | -+ b: 20 | a+b: 80 |\n| NO - (Not exposed) | +- c: 40 | -- d: 80 | c+d: 120 |\n| Total | a+c: 100 | b+d: 100 | a+b+c+d: 200 |\nFind out different prevalence rates" }
     status: unverified
@@ -264,7 +264,7 @@ items:
         why_options:
           - "Right: cases 60/100 = 60%, controls 20/100 = 20%."
           - "Wrong: 75% and 25% divide by the number of smokers (80), not by each group's total."
-          - "Wrong: 40% has no basis here; 80% of controls did not smoke and 20% did."
+          - "Wrong: 40% is the share of cases who did not smoke (c/(a+c) = 40/100); the controls' exposure rate is 20/100."
           - "Wrong: 30% and 10% divide by 200, the whole study."
       - question: What is the odds ratio?
         options: ["6", "3", "2.25", "0.17"]
@@ -273,7 +273,7 @@ items:
         why_options:
           - "Right: OR = ad/bc = (60 × 80)/(20 × 40) = 6."
           - "Wrong: 3 is the ratio of exposure proportions (60% ÷ 20%), not of odds."
-          - "Wrong: 2.25 is a prevalence ratio from another table."
+          - "Wrong: 2.25 is what the same four numbers give as a prevalence ratio when read as a cross-sectional survey (slide 12), not an odds ratio."
           - "Wrong: 0.17 is bc/ad, the inverse."
       - question: What does it mean?
         options: ["Cases were 6 times more exposed to smoking than controls", "Smokers have 6 times the incidence of CHD", "6% of all CHD in the population is due to smoking", "Smoking protects against CHD by a factor of 6"]
@@ -304,23 +304,23 @@ items:
       A cohort of 200 smokers and 200 non-smokers is followed: 20 smokers and 2 non-smokers develop lung cancer.
     steps:
       - question: What are the incidences in the exposed (Ie) and non-exposed (I0)?
-        options: ["Ie 100 per 1000, I0 10 per 1000", "Ie 20 per 1000, I0 2 per 1000", "Ie 91 per 1000, I0 9 per 1000", "Ie 10%, I0 10%"]
+        options: ["Ie 100 per 1000, I0 10 per 1000", "Ie 20 per 1000, I0 2 per 1000", "Ie 91%, I0 9%", "Ie 10%, I0 10%"]
         answer: 0
         why: Ie = 20/200 = 0.1 (100 per 1000); I0 = 2/200 = 0.01 (10 per 1000).
         why_options:
           - "Right: Ie = 20/200 = 100 per 1000; I0 = 2/200 = 10 per 1000."
           - "Wrong: 20 and 2 are the counts of cases, not rates."
-          - "Wrong: 91 and 9 do not come from these numbers."
+          - "Wrong: 91% and 9% split the 22 cases (20/22 and 2/22), the share of cases who smoked or not; incidence divides each group's cases by its own 200."
           - "Wrong: the two incidences are 10% and 1%, not equal."
       - question: What is the relative risk?
-        options: ["10", "9", "0.1", "11"]
+        options: ["10", "9", "0.1", "90"]
         answer: 0
         why: Relative risk (RR) = Ie / I0 = 0.1 / 0.01 = 10. Smokers are 10 times more liable to lung cancer.
         why_options:
           - "Right: RR = Ie/I0 = 0.1/0.01 = 10."
           - "Wrong: 9 is a difference (10% − 1%) in percent, not a ratio."
           - "Wrong: 0.1 is I0/Ie, upside down."
-          - "Wrong: 11 does not come from these numbers."
+          - "Wrong: 90 per 1000 is the attributable risk (Ie − I0), a difference, not a ratio."
       - question: What are the attributable risk (AR) and the attributable risk percent (ARP)?
         options: ["AR 90 per 1000; ARP 90%", "AR 10 per 1000; ARP 10%", "AR 90 per 1000; ARP 10%", "AR 0.9 per 1000; ARP 9%"]
         answer: 0
@@ -616,14 +616,14 @@ items:
           - "Wrong: there is 5 years of follow-up, not one moment."
           - "Wrong: the follow-up runs forward from baseline, not from old records."
       - question: What is the relative risk for ever-smokers?
-        options: ["1.29", "3.0", "0.77", "2.25"]
+        options: ["1.29", "3.0", "0.77", "1.32"]
         answer: 0
         why: Ie = 79/864 = 9.1%; I0 = 26/368 = 7.1%; relative risk (RR) = 9.1/7.1 = 1.29.
         why_options:
           - "Right: Ie = 79/864 = 9.1%, I0 = 26/368 = 7.1%; RR = 1.29."
           - "Wrong: 3.0 is 79/26, the ratio of counts, ignoring group sizes."
           - "Wrong: 0.77 is the ratio upside down."
-          - "Wrong: 2.25 does not come from these numbers."
+          - "Wrong: 1.32 is the odds ratio, (79 × 342)/(785 × 26); a cohort measures incidence, so it reports the relative risk."
     src: { page: 37, quote: "Macular degeneration is a leading cause of blindness. City residents aged 43 to 86 years were asked to participate in a recent study to determine the relation between smoking and macular degeneration. At a baseline examination, 1232 participant were found to be free from macular degeneration and were asked to report their life time smoking habits. After 5 years, participants had an examination to determine the development of macular degeneration. Out of 368 never smoked, 26 developed macular degeneration and out of 864 ever smoked,79 developed macular degeneration at the end of the study.\n  a) Cross sectional\n  b) Case control\n  c) Correlation study\n  d) Prospective cohort\n  e) Retrospective cohort" }
     status: unverified
   - id: res.L08.034
@@ -688,14 +688,14 @@ items:
           - "Wrong: people were not selected by hypertension."
           - "Wrong: no past records are used."
       - question: What is the prevalence ratio of hypertension, smokers vs non-smokers?
-        options: ["5", "3.3", "0.2", "2.5"]
+        options: ["5", "3.3", "0.2", "6.3"]
         answer: 0
         why: 20/80 = 25% vs 6/120 = 5%, so 25/5 = 5. It is a prevalence, not an incidence, ratio.
         why_options:
           - "Right: 20/80 = 25% vs 6/120 = 5%, ratio 5, a prevalence ratio."
           - "Wrong: 3.3 is 20/6, the ratio of counts."
           - "Wrong: 0.2 is the ratio upside down."
-          - "Wrong: 2.5 does not follow from these prevalences."
+          - "Wrong: 6.3 is the odds ratio, (20 × 114)/(60 × 6); it overstates the prevalence ratio because hypertension is common among the smokers."
     src: { page: 40, quote: "During pre-placement examination of 200 new employees , 20 persons were hypertensive among 80 smokers while 6 hypertensive persons were detected among the remainder non-smoker employees.\n  a) Cross sectional\n  b) Case control\n  c) Correlation study\n  d) Prospective cohort\n  e) Retrospective cohort" }
     status: unverified
   - id: res.L08.037
@@ -1563,5 +1563,301 @@ items:
       - "Both cohorts start from the **exposure**; they differ in when the study begins (slide 171). The **prospective** cohort runs present to future: the outcome has not happened yet, so it is time-consuming, expensive and suffers attrition, but its information is complete and confounding can be controlled. The **retrospective** cohort runs past to present from records in which the outcome has already happened: it is quick and cheap with no attrition, but the **information is incomplete and confounding is not controlled**."
     objective: "A retrospective cohort is quick and cheap without attrition, but its information is incomplete and confounding uncontrolled."
     src: { page: 171, quote: "Comparing prospective to retrospective cohort\n| | prospective | retrospective |\n|---|---|---|\n| Direction | present to future | past to present |\n| Exposure | yes | yes |\n| Outcome | no | yes |\n| Confounding | controlled | not controlled |\n| Attrition | yes | no |\n| Information | complete | incomplete |\n| Time | consuming | quick |\n| Budget | expensive | cheap |" }
+    status: unverified
+    tags: [revision]
+  # ---------- 2026-12-30: Dr Sahar's revision points that had no item ----------
+  - id: res.L08.095
+    kind: mcq
+    topic: rates
+    stem: "If a drug prevents mortality but does not affect cure, which of the following will be true?"
+    options: [Incidence will decrease, Incidence will increase, Prevalence will decrease, Prevalence will increase]
+    answer: 3
+    why:
+      - "Incidence counts new cases among the population at risk (slide 77); a drug given to people who already have the disease cannot stop new cases from arising."
+      - "Nothing in the stem makes more people fall ill; the drug acts only after the disease has started, so incidence is unchanged."
+      - "Prevalence falls when cases leave the pool faster (cure or death). Here fewer die and none are cured faster, so cases leave more slowly."
+      - "Correct (the slide's key, d). Prevalence ≈ incidence × duration (slide 86). Incidence is unchanged, but patients who would have died now live on with the disease, so the duration rises and so does the prevalence (slide 87)."
+    explanation:
+      - "Use the **bathtub** of slide 86: incidence is the water flowing in, prevalence the water in the tub, and **recovery and death** are the drain. **Prevalence ≈ incidence × duration**. A drug that **prevents death but does not cure** blocks one exit from the tub: the inflow (incidence) is the same, but each patient stays ill longer, so the tub fills and **prevalence increases**. Insulin in type 1 diabetes and antiretrovirals in HIV are the classic real examples."
+    objective: "A treatment that prolongs life without curing raises prevalence and leaves incidence unchanged (P ≈ I × D)."
+    src: { page: 87, quote: "If a drug prevents mortality but does not affect cure, then which of the following will be true:\n  (a) Incidence will decrease\n  (b) Incidence will increase\n  (c) Prevalence will decrease\n  (d) Prevalence will increase" }
+    status: unverified
+    tags: [slide-question, revision, high-yield]
+  - id: res.L08.096
+    kind: mcq
+    topic: rates
+    stem: >-
+      A graph of pneumococcal pneumonia in children under five in a defined community, 1981-1992, shows the incidence
+      fluctuating around 10 per 100,000 with no trend, while the prevalence falls steadily from about 53 to about 10 per 100,000.
+      Which conclusion can be drawn from the data?
+    options:
+      - "Primary prevention is successful due to vaccination"
+      - "The duration of the disease is increasing"
+      - "Incidence is decreasing"
+      - "Recovery from the disease is becoming rapid"
+      - "The rate of recovery remains the same"
+    answer: 3
+    why:
+      - "Successful primary prevention (vaccination) would prevent new cases and lower the incidence; the incidence line stays flat."
+      - "A longer duration would raise prevalence at a steady incidence; here prevalence falls."
+      - "The incidence line fluctuates between about 5 and 13 per 100,000 with no downward trend."
+      - "Correct. Prevalence ≈ incidence × duration (slide 86). With incidence steady and prevalence falling, the duration of each case must be getting shorter: children leave the pool of cases faster, so recovery is becoming rapid (slide 88)."
+      - "If recovery stayed the same with a steady incidence, prevalence would stay level, not fall."
+    explanation:
+      - "Read the two lines separately. **Incidence** (new cases) is roughly **flat**; **prevalence** (existing cases) **falls**. Since **prevalence ≈ incidence × duration** (slide 86), a falling prevalence with an unchanged incidence can only mean a **shorter duration**: cases leave the pool sooner, by recovering faster (better treatment). A shorter duration could in theory also come from faster death, but no option offers that, and for treated childhood pneumonia faster recovery is the reading. Vaccination (primary prevention) acts on the inflow and would have pulled the incidence line down."
+    objective: "Steady incidence with falling prevalence means a shorter duration of disease, such as faster recovery."
+    src: { page: 88, quote: "The incidence and prevalence rates of pneumococcal pneumonia in children under five years of age in a defined community are illustrated in the following figure:\nFig. 5.1. Pneumococcal Pneumonia in Children Under Age Five.\nQ 42. Possible conclusions that can be obtained from the data include:\n  (A) Primary prevention is successful due to vaccination\n  (B) The duration of the disease is increasing\n  (C) Incidence is decreasing\n  (D) Recovery from the disease is becoming rapid\n  (E) The rate of recovery remains the same" }
+    update: { text: "The slide prints no key for this question; D is read from the graph with prevalence ≈ incidence × duration (slide 86). Check it against Dr Sahar's answer if one comes.", ref: "Dr Sahar revision deck slides 86 and 88" }
+    status: unverified
+    tags: [slide-question, revision]
+  - id: res.L08.097
+    kind: card
+    topic: rates
+    front: "How are incidence and prevalence related, and what does Dr Sahar's bathtub show?"
+    back: "Prevalence = incidence x duration (approximately). Incidence is the flow of water into the tub (new cases); prevalence is the proportion of the tub filled with water (existing cases). Recovery and death drain the tub, so anything that lengthens the disease (a drug that prevents death but not cure) raises prevalence, and anything that shortens it lowers prevalence."
+    src: { page: 86, quote: "Incidence\nPrevalence = Incidence x Duration (approx.)\nSource: Eric Notebook (1999) Issue 2: Incidence vs. Prevalence. Available at: http://cphp.sph.unc.edu/trainingpackages/ERIC/eric notebook 2.pdf\nis a measure of the flow of water into the tub\nPrevalence measures the proportion of the tub (the total population) filled with water (the prevalent cases)" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.098
+    kind: enumerate
+    topic: rates
+    prompt: "Prevalence rates: what four points does Dr Sahar's revision ask you to notice?"
+    points:
+      - They indicate the amount of illness requiring care
+      - They are affected by migration of diseased people
+      - They are easier to measure than the incidence rate
+      - Low-incidence diseases become important public health problems because of a high prevalence
+    pass: 3
+    src: { page: 82, quote: "Notice the following:\nThey indicate amount of illness requiring care.\nAffected by migration of diseased people.\nEasier to measure than incidence rate.\nLow incidence diseases become important public health problems due to high prevalence." }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.099
+    kind: card
+    topic: rates
+    front: "Give the formulas of the secondary attack rate and the recovery rate in Dr Sahar's revision. What matters most for the secondary attack rate?"
+    back: "Secondary attack rate = number of secondary cases / number of susceptibles x 100; the incubation period (IP) and the state of immunity are important. Recovery rate = number of recoveries from a disease in a certain period and area / number of ill persons in the same period and area x 100. Both are per 100, not per 1000."
+    src: { page: 83, quote: "Secondary Attack Rate\nThe no. of secondary cases\n*100\nNo. of susceptibles\nNotice: IP & state of immunity are important." }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.100
+    kind: mcq
+    topic: descriptive
+    stem: "In what range does the correlation coefficient lie?"
+    options: ["0 to +1", "-1 to 0", "-1 to +1", "> 1"]
+    answer: 2
+    why:
+      - "This leaves out negative correlation: r is negative whenever one variable falls as the other rises (slide 104)."
+      - "This leaves out positive correlation, such as meat consumption and colon cancer (slide 108)."
+      - "Correct (circled on slide 107). r runs from −1, a perfect negative correlation, through 0, no correlation, to +1, a perfect positive correlation (slide 104)."
+      - "r can never exceed 1 in absolute value; ±1 means every point lies exactly on the line."
+    explanation:
+      - "The correlation coefficient **r** has a **sign** and a **size** (slide 104). The sign gives the direction: + when both variables rise together, − when one falls as the other rises. The size gives the strength: 1 means every point lies on the line, 0 means no linear relationship. So **r lies between −1 and +1**."
+    objective: "The correlation coefficient r lies between −1 and +1."
+    src: { page: 107, quote: "MCQs\n  In what range does correlation coefficient lie?\n    A. 0 to +1\n    B. -1 to 0\n    C. -1 to +1\n    D. >1" }
+    status: unverified
+    tags: [slide-question, revision]
+  - id: res.L08.101
+    kind: mcq
+    topic: descriptive
+    stem: "In measuring the association between exposure and outcome in correlational studies, which of the following correlation coefficients (r) is the strongest?"
+    options: ["+.10", "-.95", "+.90", "-1.00"]
+    answer: 3
+    why:
+      - "+0.10 is a weak positive correlation: its absolute value is close to zero."
+      - "−0.95 is a strong negative correlation, but 0.95 is still less than 1.00 in absolute value."
+      - "+0.90 is strong, but weaker than 0.95 or 1.00; a plus sign does not make it stronger."
+      - "Correct (circled on slide 107). Strength is the absolute value of r: |−1.00| = 1, a perfect negative correlation, the strongest possible."
+    explanation:
+      - "Judge strength by the **absolute value** of r and ignore the sign: the sign only gives the direction. Ranked: |−1.00| = 1 > |−0.95| > |+0.90| > |+0.10|. A coefficient of **−1.00** is a **perfect negative correlation**, every point on a falling line, so it is the strongest of the four (slide 107). Dr Sahar stressed it: do not mix up the sign with the strength."
+    objective: "The strength of a correlation is the absolute value of r, whatever its sign."
+    src: { page: 107, quote: "In measuring the association between exposure and outcome in correlational studies, which of the following correlation coefficients (r) is the strongest?\n  A. +.10\n  B. -.95\n  C. +.90\n  D. -1.00" }
+    status: unverified
+    tags: [slide-question, revision, high-yield]
+  - id: res.L08.102
+    kind: order
+    topic: designs
+    prompt: "Order the study designs from the strongest to the weakest evidence of causality, as on Dr Sahar's «Important» slide."
+    steps:
+      - Meta-analysis
+      - Systematic review
+      - Randomized controlled trial
+      - Non-randomized controlled trial
+      - Prospective cohort
+      - Retrospective cohort
+      - Cross-sectional
+      - Case series
+      - Case report
+      - Opinionated review
+      - Expert opinion
+    src: { page: 129, quote: "Hierarchy of study designs in determining causality (Strength of evidence)\nImportant\nStrongest evidence\nMeta-analysis\nSystematic review\nRandomized controlled trial\nNon-randomized controlled trial\nProspective cohort\nRetrospective cohort\nCross-sectional\nCase series\nCase report\nOpinionated review\nExpert opinion\nWeakest evidence" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.103
+    kind: mcq
+    topic: designs
+    stem: "On Dr Sahar's hierarchy of study designs in determining causality, which design gives the strongest evidence of the four listed?"
+    options: [Prospective cohort, Retrospective cohort, Cross-sectional, Case series]
+    answer: 0
+    why:
+      - "Correct. Of these four, the prospective cohort sits highest (slide 129): disease-free people grouped by exposure are followed forward, so exposure certainly came before disease, and the information is complete."
+      - "The retrospective cohort sits just below the prospective one: it relies on old records, with incomplete information and uncontrolled confounding (slide 171)."
+      - "A cross-sectional study measures exposure and disease at the same time, so it cannot show which came first."
+      - "A case series has no comparison group, so it can only suggest a hypothesis."
+    explanation:
+      - "Slide 129 ranks designs by the strength of their evidence for causality: meta-analysis, systematic review, RCT, non-randomized trial, **prospective cohort**, retrospective cohort, cross-sectional, case series, case report, opinionated review, expert opinion. Two ideas explain most of the order: **temporality** (does the exposure surely come before the disease?) and a **comparison group** (descriptive designs have none). The prospective cohort wins among observational designs because it has both and records the outcome as it happens."
+    objective: "Among observational designs the prospective cohort gives the strongest evidence of causality."
+    src: { page: 129, quote: "Hierarchy of study designs in determining causality (Strength of evidence)\nImportant\nStrongest evidence\nMeta-analysis\nSystematic review\nRandomized controlled trial\nNon-randomized controlled trial\nProspective cohort\nRetrospective cohort\nCross-sectional\nCase series\nCase report\nOpinionated review\nExpert opinion\nWeakest evidence" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.104
+    kind: table
+    topic: cohort
+    title: Case-control versus cohort (Dr Sahar's comparison)
+    columns: [Feature, Case-control, Cohort]
+    rows:
+      - [Time, Quick, Long term]
+      - [Cost, Relatively cheap, Costly]
+      - [Sample size, Small, Larger]
+      - [Ethical problem, "-", "+"]
+      - [Rare disease, Best, "-"]
+      - [Disease with long latent period, Best, "-"]
+      - [Rare exposure, "-", Best]
+      - [Multiple outcomes, "-", Best]
+      - [Several risk factors, Best, "-"]
+      - [Selection bias, Always present, "-"]
+      - [Recall bias, Present, "-"]
+      - [Temporal relationship, Not certain, Certain]
+      - [Attrition problem, Little, Problematic]
+      - [Changes in the environment or behaviour, Not a problem, Problematic]
+      - [Incidence rate, Cannot be calculated, "Yes"]
+      - [Relative risk, Approximation (OR), "Yes"]
+      - [Attributable risk, Cannot be calculated, "Yes"]
+      - [Dose response ratio, "No", Best]
+    blanks: [[4, 1], [6, 2], [7, 2], [8, 1], [9, 1], [11, 1], [13, 1], [15, 1], [16, 1], [17, 2]]
+    src: { page: 169, quote: "Comparing case control to cohort\n| | case control | cohort |\n|---|---|---|\n| Problems | | |\n| Selection bias | always present | - |\n| Recall bias | present | - |\n| Temporal relationship | not certain | certain |\n| Attrition problem | little | problematic |\n| Changes in the environment or behavior | not a problem | problematic |\n| Measurements | | |\n| Incidence rate | cannot be calculated | yes |\n| Relative risk | approximation OR | yes |\n| Attributable risk | cannot be calculated | yes |\n| Dose response ratio | no | best |" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.105
+    kind: enumerate
+    topic: cohort
+    prompt: Enumerate the strengths of cohort studies in Dr Sahar's revision.
+    points:
+      - Incidence rate and risks
+      - Multiple outcomes
+      - Dose response ratio
+      - Temporal relationship
+      - Rare exposure
+      - Minimal selection and information bias
+    pass: 5
+    hook: "الـ cohort بيكسب في 6: «بيحسب الـ incidence، بيشوف نتايج كتير، بيقيس الجرعة، عارف مين سبق مين، بيلحق الـ exposure النادر، وbias قليل»."
+    src: { page: 167, quote: "Cohort studies\n| Strengths | Weaknesses |\n|---|---|\n| Incidence rate and risks | Attrition |\n| Multiple outcomes | Large sample |\n| Dose response ratio | Not for rare diseases |\n| Temporal relationship | Long time |\n| Rare exposure | Expensive |\n| Minimal selection and information bias | Ethical problem |" }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.106
+    kind: enumerate
+    topic: cohort
+    prompt: Enumerate the weaknesses of cohort studies in Dr Sahar's revision.
+    points: [Attrition, Large sample, Not for rare diseases, Long time, Expensive, Ethical problem]
+    pass: 5
+    hook: "الـ cohort بيخسر في 6: «الناس بتتسرّب، محتاج عدد كبير، مش للمرض النادر، بياخد وقت، غالي، وفيه مشكلة أخلاقية»."
+    src: { page: 167, quote: "Cohort studies\n| Strengths | Weaknesses |\n|---|---|\n| Incidence rate and risks | Attrition |\n| Multiple outcomes | Large sample |\n| Dose response ratio | Not for rare diseases |\n| Temporal relationship | Long time |\n| Rare exposure | Expensive |\n| Minimal selection and information bias | Ethical problem |" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.107
+    kind: mcq
+    topic: cohort
+    stem: "An investigator wants to study the effects of working in a uranium mine (a rare exposure) on lung cancer, kidney disease and cataract. Which design best suits, according to Dr Sahar's comparison?"
+    options:
+      - "Cohort, because it is best for a rare exposure and multiple outcomes"
+      - "Case-control, because it is best for rare diseases and long latency"
+      - "Case-control, because it is best for studying several risk factors"
+      - "Cross-sectional, because it is quick, easy and cheap to carry out"
+    answer: 0
+    why:
+      - "Correct. Slide 168 marks the cohort as best for a rare exposure and for multiple outcomes: start from the miners (exposed) and a comparison group and follow both for every outcome."
+      - "Rare diseases and long latent periods favour case-control (slide 168), but here the rare thing is the exposure, and a case-control study looks at one disease at a time."
+      - "Case-control is best for several risk factors of one disease; here there is one exposure and several diseases, the reverse."
+      - "Being quick and cheap does not help: a one-day survey of a rare exposure finds few miners and cannot show that the exposure came first."
+    explanation:
+      - "Ask what is rare and what is multiple (slide 168). A **rare exposure** must be the starting point, or a random sample would contain almost no exposed people, so **start from the exposure: cohort**. One exposure followed for **many outcomes** is also a cohort strength. The mirror image: a **rare disease** with **several risk factors** is best studied by **case-control**, which starts from the cases."
+    objective: "A rare exposure or multiple outcomes call for a cohort; a rare disease or several risk factors call for a case-control study."
+    src: { page: 168, quote: "Comparing case control to cohort\n| | case control | cohort |\n|---|---|---|\n| Logistic of the study | | |\n| Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation | | |\n| Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.108
+    kind: card
+    topic: descriptive
+    front: "Define epidemiology and name its three components, as in Dr Sahar's revision."
+    back: "Epidemiology is the study of the frequency, distribution and determinants of health-related phenomena in the human population. Frequency is measured by rates and ratios; distribution (who, when, where) is descriptive epidemiology, which formulates hypotheses; determinants are analytic epidemiology, which tests hypotheses and identifies causes or risk factors."
+    src: { page: 66, quote: "Definition\nIt is the study of\n  Frequency\n  Distribution\n  Determinants\nof health related phenomenon in the human population." }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.109
+    kind: enumerate
+    topic: descriptive
+    prompt: Enumerate the uses of epidemiology in Dr Sahar's revision.
+    points:
+      - Natural history of disease
+      - Classification of disease
+      - Identify determinants (risk factors)
+      - Planning and evaluation
+      - Data related to availability, accessibility and utilization
+    pass: 4
+    src: { page: 69, quote: "Uses of Epidemiology\n1. Natural history of disease\n2. Classification of disease\n3. Identify determinants (risk factors)\n4. Planning and evaluation\n5. Data related to availability, accessibility and utilization" }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.110
+    kind: enumerate
+    topic: descriptive
+    prompt: Enumerate the sources of epidemiological data in Dr Sahar's revision.
+    points:
+      - Census
+      - Population estimates
+      - Vital records (birth and death registration)
+      - Notification of infectious diseases
+      - Disease registers
+      - Hospital records (inpatient and outpatient)
+      - Special subgroups records
+      - Morbidity surveys
+      - Record linkage
+    pass: 7
+    src: { page: 74, quote: "7. Special subgroups records\n8. Morbidity Surveys\n9. Record Linkage" }
+    status: unverified
+    tags: [revision]
+  - id: res.L08.111
+    kind: card
+    topic: case-control
+    front: "How many controls should a case-control study take per case, according to Dr Sahar?"
+    back: "Equal to the number of cases, but if the cases are fewer than 50, take 2, 3 or 4 controls per case. In the revision she added that the gain from extra controls falls off after about 4 per case."
+    src: { page: 136, quote: "Case Control Study\n3-Selection of control\n  a- Matching: By certain confounding factors e.g. age and sex\n  b- Sources: Hospitals, relatives, spouses, friends, neighbors or general population.\n  c- Size: Equal but if less than 50, therefore 2, 3 or 4 times" }
+    status: unverified
+    tags: [revision, lecturer, numbers]
+  - id: res.L08.112
+    kind: mcq
+    topic: designs
+    stem: "On Dr Sahar's overview of study designs, which question decides whether an observational study is descriptive or analytic?"
+    options:
+      - "Did the investigator assign the exposure?"
+      - "Is there a comparison group?"
+      - "Was everything measured at one point in time?"
+      - "Were the subjects selected by their disease?"
+    answer: 1
+    why:
+      - "This is the first question on slide 130: it separates experimental studies (the investigator assigns the treatment or exposure) from observational ones, not descriptive from analytic."
+      - "Correct (slide 130). Among observational studies, no comparison group means descriptive (correlational, case series, case reports, cross-sectional); a comparison group means analytic (case-control, cohort)."
+      - "Measuring at one moment marks a cross-sectional study, which slide 130 still files as descriptive; it does not define the split."
+      - "Selecting by disease marks a case-control study, one of the two analytic designs; a cohort selects by exposure and is analytic too."
+    explanation:
+      - "Slide 130 sorts every design with **two questions**. First: **did the investigator assign the exposure** (with random allocation)? Yes means **experimental** (randomized controlled trials, community trials, laboratory trials). No means **observational**: people and exposures are studied «in nature». Second: **is there a comparison group?** No means **descriptive** (correlational, case series, case reports, cross-sectional), which suggests hypotheses; yes means **analytic** (case-control, cohort), which tests them."
+    objective: "A comparison group separates analytic from descriptive studies; assigning the exposure separates experimental from observational."
+    src: { page: 130, quote: "Overview of Epidemiologic Study Designs\nEXPERIMENTAL: Random allocation of study subjects; Investigator assigns treatment or exposure: Randomized Control Trials; Community Trials; Laboratory Trials\nOBSERVATIONAL: Investigators study people and exposures \"in nature\"\nComparison Group? NO: DESCRIPTIVE: Correlational; Case Series; Case Reports; Cross-Sectional. YES: ANALYTIC: Case-Control; Cohort" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L08.113
+    kind: card
+    topic: descriptive
+    front: "Give Dr Sahar's two extra correlation (ecological) study examples from other countries' data: fat and breast cancer, and air pollution."
+    back: "Fat intake and breast cancer by country: the incidence of breast cancer per 100,000 women rises with the per capita supply of fat calories, lowest in Japan and highest in the USA, Switzerland and Canada. Air pollution and mortality: across metropolitan areas of the USA (1979-1983), annual mortality rates adjusted for age, sex and race rise with the mean level of fine-particle air pollution. Both compare group averages, so neither links a particular exposure to a particular person."
+    src: { page: 101, quote: "Correlation between fat intake and breast cancer by country\nIncidence rate per 100,000 women against per capita supply of fat calories: Japan lowest; U.S.A., Switzerland and Canada highest." }
     status: unverified
     tags: [revision]

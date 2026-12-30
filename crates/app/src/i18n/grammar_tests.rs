@@ -79,3 +79,13 @@ fn catchup_and_weak_lines_agree() {
     assert_eq!(weak::study(2), "ذاكر كارتين دلوقتي");
     assert_eq!(weak::study(5), "ذاكر 5 كروت دلوقتي");
 }
+
+/// Counts past 100 follow the same 3–10 rule on the last two digits.
+#[test]
+fn hundreds_agree() {
+    assert_eq!(learn::lessons_n(103), "103 دروس");
+    assert_eq!(learn::lessons_n(111), "111 درس");
+    assert_eq!(study::due_elsewhere(105), "فيه 105 كروت مستحقة في مقررات تانية.");
+    assert_eq!(study::due_elsewhere(7), "فيه 7 كروت مستحقة في مقررات تانية.");
+    assert_eq!(study::due_elsewhere(12), "فيه 12 كارت مستحق في مقررات تانية.");
+}

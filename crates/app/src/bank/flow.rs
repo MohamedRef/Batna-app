@@ -426,6 +426,69 @@ fn a_new_set_replaces_an_untouched_one_and_asks_over_an_answered_tutor_set() {
 }
 
 #[test]
+fn the_question_goes_once_the_paper_on_hand_is_over() {
+    let mut t = mount();
+    t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);
+    t.click_text("button.chip.toggle", "10");
+    t.click("button.bank-go");
+    let right = right_option(&mut t);
+    tap_option(&mut t, right);
+    let id = paper(&mut t).questions[0].id.clone();
+    let search = |t: &mut TestDom| {
+        t.in_root(|| {
+            let ui = UI.with(|slot| slot.borrow().unwrap());
+            crate::search::open_item(ui, &id);
+        });
+    };
+    // Submitted while the question is up: nothing is on hand any more, so
+    // no card asks to keep it.
+    search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    t.in_root(finish);
+    assert_eq!(t.count(".bank-waiting"), 0);
+    // Left, then submitted from the setup: the same.
+    t.in_root(back_to_setup);
+    t.click("button.bank-go");
+    let right = right_option(&mut t);
+    tap_option(&mut t, right);
+    t.click("button.run-leave");
+    search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    t.click_text(".paused button", tx::SUBMIT_NOW);
+    assert_eq!(t.count(".bank-waiting"), 0);
+    assert_eq!(t.count(".paused"), 0);
+    // A tutor set ended with ✕: the same.
+    t.in_root(back_to_setup);
+    t.click_text("button[role=radio]", tx::MODE_TUTOR_NAME);
+    t.click("button.bank-go");
+    let right = right_option(&mut t);
+    tap_option(&mut t, right);
+    t.click_text("button.run-main-action", tx::CHECK);
+    search(&mut t);
+    assert_eq!(t.count(".bank-waiting"), 1);
+    t.click("button.run-leave");
+    t.click_text("[role=alertdialog] button", tx::LEAVE);
+    assert_eq!(t.count(".bank-waiting"), 0);
+}
+
+#[test]
+fn a_timed_paper_left_untouched_is_dropped_not_scored_as_zero() {
+    let mut t = mount();
+    t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);
+    t.click_text("button.chip.toggle", "10");
+    t.click("button.bank-go");
+    t.click("button.run-leave");
+    assert!(t.text().contains(tx::PAUSED_TITLE));
+    let before = saved_papers();
+    // Nothing answered: nothing to ask about, and no empty paper in his history.
+    t.click("button.bank-go");
+    assert_eq!(t.count(".bank-waiting"), 0);
+    assert_eq!(t.texts("span.run-count"), ["1 / 10"]);
+    assert_eq!(saved_papers(), before);
+    assert_eq!(t.in_root(|| HISTORY.peek().papers.len()), before);
+}
+
+#[test]
 fn leaving_a_timed_paper_keeps_it_across_a_relaunch() {
     let mut t = mount();
     t.click_text("button[role=radio]", tx::MODE_TIMED_NAME);

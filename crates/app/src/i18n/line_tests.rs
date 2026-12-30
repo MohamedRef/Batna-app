@@ -12,6 +12,7 @@ fn citations_name_the_page_or_slide() {
 #[test]
 fn todays_lines_follow_the_counts() {
     assert_eq!(today::exam_in(1, None), "الامتحان بكرة. إنت جاهز أكتر مما فاكر.");
+    assert_eq!(today::exam_in(0, None), "الامتحان النهارده. بالتوفيق!");
     assert_eq!(today::exam_in(2, None), "فاضل يومين على الامتحان");
     assert_eq!(today::due_cases(1), "حالة واحدة مستنية مراجعة في شاشة الحالات");
     assert_eq!(today::due_cases(3), "3 حالات مستنية مراجعة في شاشة الحالات");
@@ -86,9 +87,13 @@ fn bank_stats_and_plan_lines() {
     assert_eq!(bank::all_of("الكبد"), "كل محاضرات الكبد");
     assert_eq!(bank::checked(true, 'B'), "إجابتك صح.");
     assert_eq!(bank::checked(false, 'C'), "إجابتك غلط. الإجابة الصح C.");
-    assert_eq!(stats::better(true, 5), "أحسن من الأسبوع اللي فات بـ 5%");
-    assert_eq!(stats::worse(false, 3), "أقل من الشهر اللي فات بـ 3%، عادي يحصل");
-    assert_eq!(stats::same(true), "زي الأسبوع اللي فات تقريبًا");
+    assert_eq!(stats::better(true, 5), "أحسن من السبع أيام اللي قبلهم بـ 5%");
+    assert_eq!(stats::worse(false, 3), "أقل من التلاتين يوم اللي قبلهم بـ 3%، عادي يحصل");
+    assert_eq!(stats::same(true), "زي السبع أيام اللي قبلهم تقريبًا");
+    assert_eq!(stats::weak_title(2), "أضعف موضوعين دلوقتي");
+    assert_eq!(stats::weak_title(3), stats::WEAK_TITLE);
+    assert_eq!(final_review::weak_head(1), "أضعف موضوع عندك");
+    assert_eq!(final_review::weak_head(3), "أضعف 3 مواضيع عندك");
     assert_eq!(plan::tight_cap(200), "لو علّيت حد المراجعات اليومي لـ 200 هتلحق كلها.");
 }
 
@@ -157,6 +162,7 @@ fn reminders_onboarding_and_recap_lines() {
     assert_eq!(recap::week_learned(10, 3), "اتعلمت 10 حاجات جديدة في 3 أيام.");
     assert_eq!(recap::exam_in(0, None), "الامتحان النهارده. بالتوفيق.");
     assert_eq!(recap::exam_in(12, None), "فاضل على الامتحان 12 يوم.");
+    assert_eq!(recap::exam_in(1, Some("ريسيرش")), "امتحان \u{2068}ريسيرش\u{2069} بكرة.");
 }
 
 #[test]

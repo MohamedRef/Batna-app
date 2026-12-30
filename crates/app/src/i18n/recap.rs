@@ -39,6 +39,7 @@ pub fn exam_in(days: i32, which: Option<&str>) -> String {
     let exam = super::plan::exam_name(which);
     match days {
         ..=0 => format!("{exam} النهارده. بالتوفيق."),
+        1 => format!("{exam} بكرة."),
         n => format!("فاضل على {exam} {}.", count(n, &DAY)),
     }
 }

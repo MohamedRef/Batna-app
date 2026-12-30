@@ -718,7 +718,10 @@ Add a bullet here when a PR adds something a later agent must know.
   when a paper is left (paused) or running with an answer, a draft or a move;
   the Bank shows «عندك أسئلة لسه شغّالة» with keep (resumes a left paper) or
   start (a timed paper is handed in as it stands, a tutor set ends). An
-  untouched paper is replaced without asking. Study's own «study these»
+  untouched paper is replaced without asking. Once the paper on hand ends some
+  other way (submitted, a tutor set left) the card goes (`waiting::settle`),
+  and a left timed paper never answered is dropped, not saved as a 0 / N
+  paper in the history (2026-12-30). Study's own «study these»
   already asked (`PENDING`, #319).
 
 - **`same_as` twins are one review** (2026-12-24). `Scheduler::twins`
@@ -1258,6 +1261,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Bank: the «keep or start» card goes once the paper on hand is submitted or a tutor set is left, and a left timed paper never answered is dropped instead of saved as 0 / N (§ 10 Study sessions).
 - 2026-12-30. The Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Kabar and Steps match.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).

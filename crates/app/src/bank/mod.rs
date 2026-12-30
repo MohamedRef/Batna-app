@@ -407,7 +407,11 @@ pub fn start(mode: Mode, questions: Vec<Question>) {
 fn start_now(mode: Mode, questions: Vec<Question>) {
     *waiting::WAITING.write() = None;
     // A new paper never throws away one he left: that one is scored first.
-    if let Some(paused) = PAUSED.write().take() {
+    // One left untouched has nothing to score; it goes without a 0 / N paper
+    // in his history.
+    if let Some(paused) = PAUSED.write().take()
+        && waiting::touched(&paused)
+    {
         close(paused, now_ms());
     }
     if !questions.is_empty() {
@@ -573,6 +577,7 @@ pub fn finish() {
     };
     let outcome = close(paper.clone(), now);
     *PHASE.write() = Phase::Done { paper, outcome };
+    waiting::settle();
     to_top();
     keep_open();
 }
@@ -612,6 +617,7 @@ pub fn leave() {
     }
     *phase = Phase::Setup;
     drop(phase);
+    waiting::settle();
     to_top();
     keep_open();
 }

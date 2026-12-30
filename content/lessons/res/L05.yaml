@@ -218,7 +218,7 @@ lessons:
       - "Case-control: نختار على أساس **المرض** (cases vs controls) ونقارن الـ exposure في الماضي. **Backwards** (effect → cause)."
       - "الخطوات: define cases ← select cases ← select controls ← exposure ← analysis ← conclusion."
       - "Case definition موحّد، والأفضل **incident cases**."
-    practice: [res.L05.001, res.L05.002, res.L05.003, res.L05.004, res.L05.005, res.L05.006, res.L05.007, res.L05.008, res.L05.009, res.L05.010, res.L05.011, res.L05.073, res.L05.074, res.L05.075]
+    practice: [res.L05.001, res.L05.002, res.L05.003, res.L05.004, res.L05.005, res.L05.006, res.L05.007, res.L05.008, res.L05.009, res.L05.010, res.L05.011, res.L05.073, res.L05.074, res.L05.075, res.L05.076, res.L05.077]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson2
@@ -408,7 +408,7 @@ lessons:
       - "**Matching** على الـ confounder بيشيل تأثيره."
       - "Hospital controls سهلة بس not typical؛ population الأكتر representative؛ friends/siblings = **overmatching**."
       - "Controls = cases عادة، ولو cases < 50 خد **2–4** لكل case."
-    practice: [res.L05.012, res.L05.013, res.L05.014, res.L05.015, res.L05.016, res.L05.017, res.L05.018, res.L05.019, res.L05.020, res.L05.069, res.L05.070]
+    practice: [res.L05.012, res.L05.013, res.L05.014, res.L05.015, res.L05.016, res.L05.017, res.L05.018, res.L05.019, res.L05.020, res.L05.069, res.L05.070, res.L05.083]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson3
@@ -548,7 +548,7 @@ lessons:
         columns: ["OR", "Meaning"]
         rows:
           - ["= 1", "No association"]
-          - ["> 1 (e.g. 3)", "Exposure 3× more likely in cases: risk factor"]
+          - ["> 1 (e.g. 3)", "Odds of exposure 3× higher in cases: risk factor"]
           - ["< 1", "Exposure less in cases: protective"]
         hide: [[0, 1], [2, 1]]
       - kind: check
@@ -615,7 +615,7 @@ lessons:
       - "OR = 1 لا علاقة، > 1 risk factor، < 1 protective."
       - "Case-control: رخيص، سريع، للنادر والـ long latency، exposures كتير، ولما الـ randomization unethical."
       - "مايدّيش incidence ولا RR/AR، والـ temporal مش واضح، و**outcome واحد**، وفيه selection/recall bias."
-    practice: [res.L05.021, res.L05.022, res.L05.023, res.L05.024, res.L05.025, res.L05.026, res.L05.027, res.L05.028, res.L05.029, res.L05.030, res.L05.062, res.L05.071]
+    practice: [res.L05.021, res.L05.022, res.L05.023, res.L05.024, res.L05.025, res.L05.026, res.L05.027, res.L05.028, res.L05.029, res.L05.030, res.L05.062, res.L05.071, res.L05.079]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson4
@@ -776,7 +776,7 @@ lessons:
       - "Cohort: exposed vs not exposed، نتابعهم **forward** ونقارن المرض (cause → effect)."
       - "الخطوات: subjects ← exposure data ← comparison group ← follow up ← analysis."
       - "الـ exposure: من الناس، الـ records، الكشف، والـ environmental surveys. والـ follow-up: كشف دوري، records، death records، وبريد وتليفون وزيارات."
-    practice: [res.L05.031, res.L05.032, res.L05.033, res.L05.034, res.L05.035, res.L05.036, res.L05.037, res.L05.038]
+    practice: [res.L05.031, res.L05.032, res.L05.033, res.L05.034, res.L05.035, res.L05.036, res.L05.037, res.L05.038, res.L05.081]
 
   # ------------------------------------------------------------------
   - id: res.L05.lesson6
@@ -1143,7 +1143,7 @@ lessons:
       - "Cohort: incidence/RR/AR، outcomes كتير، dose-response، temporal أكيد، rare exposure. بس attrition، عينة كبيرة، وقت وفلوس، ومش للمرض النادر."
       - "**DOC**: rare Disease ← case-control؛ many Outcomes ← cohort؛ rare Cause ← cohort."
       - "Case-control: selection bias دايمًا و recall bias، والـ RR مجرد تقدير (OR)."
-    practice: [res.L05.052, res.L05.053, res.L05.054, res.L05.055, res.L05.056, res.L05.060, res.L05.063]
+    practice: [res.L05.052, res.L05.053, res.L05.054, res.L05.055, res.L05.056, res.L05.060, res.L05.063, res.L05.078, res.L05.080]
   - id: res.L05.lesson7
     title: "الـ cohort اللي بيرجع لورا: retrospective cohort"
     hook: "records مصنع من سنين، ونتتبع العمال لحد النهارده. ده cohort برضه، بس بيبدأ من الماضي. ونختم بأسئلة الدكتورة نفسها."
@@ -1196,6 +1196,11 @@ lessons:
           محتاج ==good records of past exposure== لمجموعة نقدر نوصلهم ونعرف صحتهم دلوقتي.
 
           ممتاز لـ ==unusual or occupational exposures==: industrial hazards والكيماويات، مع outcomes زي الـ mortality والـ cancer.
+
+          طب مين أحسن، الـ prospective ولا الـ retrospective؟ دكتورة سحر في المراجعة كمّلت الجدول ده بالمزايا والعيوب، وكلها طالعة من سؤال واحد: ==الدراسة بدأت قبل الـ outcome ولا بعده؟==
+
+          - **Prospective** (من النهارده للمستقبل): إنت اللي بتقرر تقيس إيه، فالـ **confounders متحكّم فيها** والمعلومات **كاملة**. التمن: وقت طويل، فلوس كتير، و**attrition** (ناس بتقع من المتابعة).
+          - **Retrospective** (من الماضي للنهارده): **سريع ورخيص** ومفيش حد يقع من المتابعة، لأن كل حاجة حصلت خلاص. التمن: إنت أسير الـ records القديمة؛ المعلومات **ناقصة**، والـ confounder اللي محدش سجّله زمان (زي التدخين في ملف المصنع) **مش هتقدر تتحكّم فيه**.
       - kind: figure
         page: 68
         title: "شريحة 68: الـ prospective والـ retrospective على خط الزمن"
@@ -1284,4 +1289,4 @@ lessons:
     recap:
       - "**Retrospective = historical = non-concurrent cohort**: نختار بالـ exposure من records قديمة ونتتبع لحد النهارده؛ للـ occupational exposures."
       - "RR 120/10 = 12، AR = 110/100,000، attributable risk percent (ARP) ≈ 92%."
-    practice: [res.L05.051, res.L05.057, res.L05.058, res.L05.059, res.L05.061, res.L05.068]
+    practice: [res.L05.051, res.L05.057, res.L05.058, res.L05.059, res.L05.061, res.L05.068, res.L05.082]

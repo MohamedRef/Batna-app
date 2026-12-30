@@ -965,6 +965,7 @@ items:
       The probability of chance: there is no real difference, yet the results show one because of sampling error. In clinical
       research the acceptable alpha for sample size calculation is 5%.
     src: { page: 69, quote: "The probability of chance (There is no difference however the results are due to sampling error)\nIn clinical research, the acceptable alpha level in sample size calculation is 5%" }
+    update: { text: "The slides label alpha 'the acceptable margin of error' (slides 64, 72); write that in a list answer. In the lecture talk the lecturer separated the two inputs: alpha is the type I error of a test (5%, which gives the 95% confidence level), while the margin of error of a prevalence survey is the precision wanted around the estimate (e.g. ±5% or ±3% in the StatCalc examples, slides 75-76). Both are often 5%, but they are different numbers in the software.", ref: "Lecture 11 video, sample-size inputs (Arabic lecture notes, slide 54 at 68:00)" }
     status: unverified
   - id: res.L11.068
     kind: enumerate
@@ -1041,7 +1042,7 @@ items:
     answer: 0
     why:
       - "Correct. Slide 72: if there are **no previous data** on the prevalence, use an **expected prevalence of 50%**. The formula contains p(1 − p), which is largest at 50% (0.25), so this gives the largest, safest sample."
-      - "5% is the usual **alpha**, the accepted margin of error (slides 69, 72), not a default prevalence. Entering 5% as prevalence would shrink the sample far below what is needed if the true prevalence is higher."
+      - "5% is the usual **alpha** (slide 69) and the usual ±5% **margin of error** of a survey (slide 75), not a default prevalence. Entering 5% as prevalence would shrink the sample far below what is needed if the true prevalence is higher."
       - "95% is the **confidence level**, which slide 72 says is always 95%; it is not a prevalence."
       - "A pilot study or expert opinion can supply an estimate (slide 72), but when none exists the slide's rule is to use 50%, not to delay the survey."
     explanation:
@@ -1366,3 +1367,34 @@ items:
     src: { page: 44, quote: "Two types of cluster sampling methods.\nOne-stage sampling. All of the elements within selected clusters are included in the sample.\nTwo-stage sampling. A subset of elements within selected clusters are randomly selected for inclusion in the sample." }
     status: unverified
     tags: [revision]
+  # ---------- 2026-12-30: revision sweep (Dr Eman Anwar revision Q37; lecture talk on loss to follow-up) ----------
+  - id: res.L11.093
+    kind: mcq
+    topic: population
+    stem: "The number of questionnaires completed, as a percentage of the number of people who were approached in the survey, is termed the:"
+    options: [Response set, Response rate, Response bias, Attrition rate]
+    answer: 1
+    why:
+      - "A response set is a respondent's habit of answering in a fixed pattern (e.g. agreeing with every statement whatever it says); it is not a percentage of people."
+      - "Correct (Dr Eman Anwar's revision key). Completed questionnaires ÷ people approached × 100 is the **response rate**, the measure of **participation**, one of the 3 factors that decide how representative a sample is (slide 12). The lecturer gave about 80% as a common target."
+      - "Response (non-response) bias is the **distortion** that appears when those who answer differ from those who do not; the percentage itself is the response rate."
+      - "The attrition rate is the share **lost to follow-up** in a cohort or trial over time (res.L12 slide 38), not the share who answer a one-time survey."
+    explanation:
+      - "Slide 12 names three factors that make a sample representative: the **sampling procedure**, the **sample size** and **participation (response rate)**. The response rate is a number (e.g. 240 completed of 300 approached = 80%); whether a low rate **biases** the result depends on whether the non-responders differ from the responders, which is non-response bias (res.L12 slide 34)."
+    objective: "Completed questionnaires as a percentage of those approached is the response rate, the participation factor of sample representativeness."
+    src: { page: 12, quote: "3 factors that influence sample representativeness\n  Sampling procedure\n  Sample size\n  Participation (response rate)" }
+    update: { text: "Revision question: Dr Eman Anwar's revision Q37 asks this term (key B, response rate). The slide names participation (response rate) as a factor of representativeness without defining the percentage.", ref: "Dr Eman Anwar revision slide 38 (Q37)" }
+    status: unverified
+    tags: [revision]
+  - id: res.L11.094
+    kind: card
+    topic: calculation
+    front: "StatCalc says 201 subjects per group must complete a cohort study, and you expect 20% to be lost to follow-up. How many do you enrol per group?"
+    back: >-
+      Enrol = required number ÷ (1 − expected loss fraction) = 201 ÷ (1 − 0.20) = 201 ÷ 0.8 = 251.25, rounded up to 252 per
+      group (504 in all). Check first whether the software's figure is per group or the total (StatCalc shows both: 201
+      per group, 402 in all).
+    src: { page: 85, quote: "3. Sample size calculation for Independent cohort studies\nUnmatched Cohort and Cross-Sectional Studies (Exposed and Nonexposed)\nTwo-sided confidence level: 95%\nPower: 80%\nRatio (Unexposed : Exposed): 1\n% outcome in unexposed group: 25\nRisk ratio: 1.52\nOdds ratio: 1.83871\n% outcome in exposed group: 38\n| | Kelsey | Fleiss | Fleiss w/ CC |\n|---|---|---|---|\n| Exposed | 201 | 200 | 215 |\n| Unexposed | 201 | 200 | 215 |\n| Total | 402 | 400 | 430 |" }
+    update: { text: "From the lecture talk, not the slides: check whether the result is per group or for the total, and inflate it for the expected loss to follow-up (enrol = required ÷ (1 − loss fraction)). Dividing by 0.8 is not the same as adding 20% (201 × 1.2 = 241.2 would leave too few after a 20% loss).", ref: "Lecture 11 video, sample-size applications (Arabic lecture notes p.86)" }
+    status: unverified
+    tags: [lecturer, numbers]

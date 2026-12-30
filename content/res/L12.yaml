@@ -84,6 +84,7 @@ items:
     pass: 3
     hook: "الـ internal validity بيقع بـ 3 «C B P»: Confounding، Bias، وPretest/post test design."
     src: { page: 7, quote: "Threats to internal validity:\n1. Potential confounding variables\n2. Bias (systematic errors)\n3. Pretest/post test design" }
+    update: { text: "Dr Heba's revision version of this slide lists the third threat as 'Random sampling error' instead of 'Pretest/post test design'. Keep the lecture's three for a list question, and know both: an MCQ offering random sampling error as a threat to internal validity follows the revision slide.", ref: "Revision Dr Heba slide 60" }
     status: unverified
     tags: [high-yield]
   - id: res.L12.007
@@ -130,6 +131,7 @@ items:
       - "Slide 7 lists three threats to **internal validity**: confounding, bias and the **pretest/post-test design**. When the same questionnaire is given before and after, the first test can change the answers to the second (the participants recall the questions, look up answers or become more alert to the topic). The improvement then mixes the session's effect with the effect of having been tested, so the result no longer reflects the truth in the study population (slide 5)."
     objective: "A pretest/post-test design threatens internal validity, because the second answers can reflect the first test rather than the intervention."
     src: { page: 7, quote: "Threats to internal validity:\n1. Potential confounding variables\n2. Bias (systematic errors)\n3. Pretest/post test design" }
+    update: { text: "Dr Heba's revision version of this slide lists the third threat as 'Random sampling error' instead of 'Pretest/post test design'. Keep the lecture's three for a list question, and know both: an MCQ offering random sampling error as a threat to internal validity follows the revision slide.", ref: "Revision Dr Heba slide 60" }
     status: unverified
   - id: res.L12.009
     kind: cloze
@@ -921,7 +923,7 @@ items:
     why:
       - "Correct. Slide 38: in a prospective cohort, long follow-up leads to losses, and **bias occurs when those lost to follow-up differ systematically from those who remain**. If the lost are, say, sicker or more exposed, the remaining group no longer represents the cohort."
       - "Losing a few participants at random reduces the sample but does not bias it; attrition bias needs a **systematic** difference (slide 38)."
-      - "There is no fixed percentage in the lecture; even 20% loss is unbiased if the lost resemble those who stay, and a small loss is biased if it is selective (slide 38)."
+      - "There is no fixed percentage on the slide. In her revision talk Dr Heba mentions 20% loss as a warning sign, but no threshold makes a smaller loss automatically safe: a selective small loss is biased, and even 20% is unbiased if the lost resemble those who stay (slide 38)."
       - "Long follow-up makes losses more likely, but the bias depends on **who** is lost, not on how long the study lasts (slide 38)."
     explanation:
       - "**Attrition bias** is a selection bias of follow-up studies (slide 38). What creates bias is the **difference** between those lost and those remaining, not the number lost. To prevent it, take a well-defined population, develop methods to retrieve those being lost, and examine both groups on pre-decided dates with similar methods (slides 49, 51)."
@@ -1333,3 +1335,127 @@ items:
     update: { text: "Off-lecture: lead-time bias is not on Dr Heba's slides; Dr Eman Anwar's revision asks it (slide 78: CA19-9 screening that seems to prolong survival, keyed lead-time bias).", ref: "Dr Eman Anwar revision slide 78" }
     status: unverified
     tags: [revision, off-book]
+  # ---------- 2026-12-30: Dr Heba revision sweep (Revision Dr Heba slides 56, 60, 69, 83, 87) ----------
+  - id: res.L12.090
+    kind: order
+    topic: validity
+    prompt: "Dr Heba's revision draws the populations of a study as nested circles. Order them from the largest (outermost) to the smallest."
+    steps:
+      - "Target population"
+      - "Source population"
+      - "Eligible subjects"
+      - "Study population"
+    src: { page: 3, quote: "Population\nSample\n1. draw sample\n2. generalize back" }
+    update: { text: "Revision slide: Dr Heba's revision adds a nested diagram before the draw-sample / generalize-back slide: target population ⊃ source population ⊃ eligible subjects ⊃ study population. Internal validity is about the truth inside the study population; external validity is about generalizing outward to the target population. In the lecture talk she contrasted the target population (all pregnant women in Egypt) with those reachable at the study site (women attending one hospital).", ref: "Revision Dr Heba slide 56; Lecture 11 Arabic notes p.79" }
+    status: unverified
+    tags: [revision]
+  - id: res.L12.091
+    kind: mcq
+    topic: control
+    stem: "Randomization is the best planning-phase method to minimize confounding. In which kind of study is it mainly suitable?"
+    options:
+      - "Clinical trials"
+      - "Case-control studies"
+      - "Cross-sectional surveys"
+      - "Retrospective cohort studies"
+    answer: 0
+    why:
+      - "Correct (Dr Heba's revision slide). Randomization means the **investigator allocates** the study population to experimental and control groups by chance (slide 17); only an experiment lets the investigator assign the exposure, so it is **suitable mainly in clinical trials, not in observational studies**."
+      - "In a case-control study the subjects are chosen by **disease status** and the exposure has already happened, so nothing can be randomly allocated; matching is the planning-phase method suited to case-control studies (slide 19)."
+      - "A cross-sectional survey measures exposure and outcome as they are at one time; the investigator assigns nothing, so confounding is handled by restriction or in analysis (slides 18, 23-24)."
+      - "In a retrospective cohort the exposure was chosen by life, not by the investigator, long before the study; restriction, stratification or multivariate analysis are used instead."
+    explanation:
+      - "Each planning-phase method fits a design (slides 15-21):"
+      - table:
+          columns: ["Method", "Suits", "Why"]
+          rows:
+            - ["**Randomization**", "**Clinical trials** (experiments)", "The investigator allocates the exposure, so chance balances known and unknown confounders (17)"]
+            - ["Restriction", "Any design", "Set in the eligibility criteria (18)"]
+            - ["Matching", "Case-control studies", "Controls chosen to resemble the cases in known confounders (19)"]
+      - "In observational studies the investigator cannot allocate the exposure, so randomization is impossible there, and confounding must be handled by restriction, matching or analysis."
+    objective: "Randomization controls confounding mainly in clinical trials; it is not applicable to observational studies, where the investigator does not allocate the exposure."
+    src: { page: 17, quote: "1. Randomization\nThe best method to minimize the effect of confounders in planning phase\nAll study population will be randomly distributed into two groups, experimental group and control group\nIt help to distribute both known and unknown confounders equal in both groups" }
+    update: { text: "Revision slide: Dr Heba's revision version of this slide adds a fourth bullet, 'Suitable mainly in clinical trials (not suitable in observational studies)'.", ref: "Revision Dr Heba slide 69" }
+    status: unverified
+    tags: [revision, high-yield]
+  - id: res.L12.092
+    kind: card
+    topic: prevention
+    front: "Which design step did Dr Heba's revision add to the 'How to avoid bias' slides, and why?"
+    back: >-
+      Specify your inclusion and exclusion criteria, to ensure an equal chance of exposure: clear, identical eligibility
+      criteria for both groups stop the way subjects are admitted to the study from favouring the exposed or the unexposed
+      (a selection problem that cannot be fixed later in analysis).
+    src: { page: 47, quote: "How to avoid bias\n1. Bias are far more difficult to evaluate than confounders.\n2. It is impossible to overcome in analysis.\n3. It is important to know its sources in order to\nPrevent bias .\nMinimize bias\nConsider them in the interpretation of results." }
+    update: { text: "Revision slide: Dr Heba's revision has an extra 'How to avoid bias' slide reading 'Specify your inclusion and exclusion criteria to ensure equal chance of exposure'; it is not in the lecture deck.", ref: "Revision Dr Heba slide 87" }
+    status: unverified
+    tags: [revision]
+  # ---------- 2026-12-30: information-bias application items (lecture slides 39, 41, 45; Dr Heba revision talk slide 84) ----------
+  - id: res.L12.093
+    kind: mcq
+    topic: information
+    stem: "A cohort study compares workers exposed to a solvent with unexposed workers. To save money, the exposed are checked for liver disease by ultrasound and liver enzymes every year, while the unexposed are only asked whether they have been told they have liver disease. More liver disease is found among the exposed. Which bias best explains part of this difference?"
+    options:
+      - "Ascertainment bias"
+      - "Detection bias"
+      - "Recall bias"
+      - "Attrition bias"
+    answer: 0
+    why:
+      - "Correct. **Ascertainment bias** occurs when data about the **outcome** are obtained by **different methods in the two comparison groups** (slide 45). Ultrasound and enzymes find silent disease that a question never finds, so the exposed group shows more disease partly because it was searched harder."
+      - "Detection bias is a **selection** bias in which the exposure affects **who is found as a case** and enters the study (slide 28). Here both groups are already in the cohort; what differs is the method used to measure their outcome, which is ascertainment bias."
+      - "Recall bias concerns **remembering past exposure** differently, typically cases versus controls in a case-control study (slide 42); here the exposure is known and the outcome is measured unequally."
+      - "Attrition bias arises when those **lost to follow-up** differ from those who stay (slide 38); no losses are described."
+    explanation:
+      - "Ascertainment bias is one of the five information biases (slide 40). In her revision talk Dr Heba warned against exactly this: examining one group with many tests and the other with a limited check, then comparing how often the disease is found as if the search were equal. The cure is the same case definition, the same tests on the same schedule in both groups (slide 51) and, where the design allows, a blinded assessor (slide 53)."
+    objective: "Measuring the outcome by different methods in the two compared groups (e.g. tests in one, questions in the other) is ascertainment bias, an information bias."
+    src: { page: 45, quote: "5. Ascertainment bias:\nIt occurs if data about the outcome of interest is obtained by using different methods in the two comparison groups." }
+    update: { text: "Revision talk: Dr Heba's revision (slide 84, at 95:00) stressed not to examine one group with many tests and the other with a limited examination to save cost, because a harder search for the outcome creates an apparent difference.", ref: "Revision Dr Heba slide 84 (Arabic notes p.280)" }
+    status: unverified
+    tags: [revision]
+  - id: res.L12.094
+    kind: mcq
+    topic: information
+    stem: "In a two-year study of blood pressure, the same sphygmomanometer is used throughout but is never checked or calibrated, and by the second year it reads about 8 mmHg too low. Which type of bias is this?"
+    options:
+      - "Instrumental bias"
+      - "Prevarication bias"
+      - "Interviewer bias"
+      - "Survival bias"
+    answer: 0
+    why:
+      - "Correct. **Instrumental bias** takes place when the **measuring instrument changes over time**, is **not tested for validity and reliability**, or is **poorly maintained** (slide 41). A device that drifts gives readings that are systematically off, not randomly scattered."
+      - "Prevarication bias is a **participant** deliberately exaggerating or minimizing answers to suit an interest (slide 44); a device has no motive."
+      - "Interviewer bias comes from the **person collecting the data** asking, recording or interpreting differently between groups (slide 43), not from the device."
+      - "Survival bias is a **selection** bias from studying only those who lived (slide 32); it concerns who is in the study, not how they are measured."
+    explanation:
+      - "Instrumental bias is the first of the five information biases (slide 40). The lecture's prevention list targets it directly: **use accurate and reliable instruments with proper maintenance**, validate questionnaires, give each variable an operational definition and train the data collectors (slide 52). If the drift hits one group more than the other (for example, a later-recruited group measured mostly in year 2), the misclassification becomes **differential** (slide 39)."
+    objective: "An instrument that changes over time, is not validated or is poorly maintained causes instrumental bias, prevented by calibrated, maintained, reliable instruments."
+    src: { page: 41, quote: "1. Instrumental bias\nSuch instrumental bias takes place when the measuring instrument (e.g., a measuring device, a survey, interviews/participant observation) that is used in a study changes over time, not tested for validity and reliability, poor maintainance..." }
+    status: unverified
+  - id: res.L12.095
+    kind: mcq
+    topic: information
+    stem: "In a case-control study, the same imperfect questionnaire wrongly classifies about 10% of smokers as non-smokers, both among the cases and among the controls. This misclassification is:"
+    options:
+      - "Non-differential"
+      - "Differential"
+      - "Selection bias"
+      - "Confounding"
+    answer: 0
+    why:
+      - "Correct. **Non-differential** misclassification is approximately **equal between the groups** (slide 39): the same 10% error in cases and in controls."
+      - "Differential misclassification means the **amount** of misclassification **differs between groups** (slide 39), e.g. cases reporting smoking more fully than controls (recall bias, slide 42)."
+      - "Selection bias concerns **who enters** the study (slide 28); here everyone is in, and the problem is how smoking is measured, an information bias."
+      - "Confounding is a **third variable** distorting the relation (slide 8), not an error in measuring the exposure."
+    explanation:
+      - "Information (measurement) bias comes from poor measurement or classification of the study variables, and slide 39 splits it into two types:"
+      - table:
+          columns: ["Type", "Misclassification", "Example"]
+          rows:
+            - ["**Non-differential**", "**About equal in the groups**", "One faulty questionnaire, same error rate in cases and controls"]
+            - ["Differential", "Differs between the groups", "Cases recall exposure better than controls (recall bias, slide 42)"]
+      - "Background, beyond the slide: non-differential misclassification of a two-level exposure usually pulls the estimate **towards no effect** (an OR closer to 1), while differential misclassification can push it either way."
+    objective: "Misclassification that is about equal in the compared groups is non-differential; misclassification that differs between them is differential."
+    src: { page: 39, quote: "II. Information bias\nOften referred to as measurement bias\nOccurs due to poor measurement (classification) of study variables (exposure)Distinguish two basic types of information bias\n1. Non-differential\nMisclassification between groups is approximately equal\n2. Differential\nAmount of misclassification differs between groups" }
+    status: unverified

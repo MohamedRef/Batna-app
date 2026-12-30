@@ -177,8 +177,8 @@ items:
     - 34.1%
   - - 1 SD to 2 SD
     - 13.6%
-  - - Beyond 2 SD (the tail)
-    - 'About 2.3% (2.15% between 2 and 3 SD + 0.13% beyond 3 SD); the slide 4 figure prints 2.2%'
+  - - 2 SD to 3 SD
+    - '2.2% on the slide 4 figure (2.15% on slide 28); a further 0.13% lies beyond 3 SD, so about 2.3% lies beyond 2 SD'
   blanks:
   - - 0
     - 1
@@ -1120,3 +1120,113 @@ items:
       Measurement 2
       X̄d, Sd
   status: unverified
+- id: res.L16.050
+  kind: mcq
+  topic: normal
+  stem: "A group of under-five children had a normal distribution for height, with a mean of 90 cm and an SD of 5 cm. About two-thirds (68%) of them will have heights ranging from:"
+  options:
+  - "85–95 cm"
+  - "80–100 cm"
+  - "75–105 cm"
+  - "87.5–92.5 cm"
+  answer: 0
+  why:
+  - "Correct. About 68%, two-thirds, of values lie within **±1 SD** of the mean: 90 − 5 = **85** and 90 + 5 = **95** cm (slide 11)."
+  - "80–100 cm is ±2 SD (90 ± 10), which holds about 95% of the children."
+  - "75–105 cm is ±3 SD (90 ± 15), which holds about 99.7% (99% on slide 11)."
+  - "87.5–92.5 cm is only ±0.5 SD (90 ± 2.5), which holds far fewer than two-thirds, about 38%."
+  explanation:
+  - "Turn the percentage into a number of SDs, then into centimetres: 68% → ±1 SD → 90 ± 5 = **85 to 95 cm**. The same children give 80–100 cm for 95% (±2 SD) and 75–105 cm for 99.7% (±3 SD), just as the exam scores with mean 75 and SD 10 give 65–85, 55–95 and 45–105 (slides 11 and 15)."
+  objective: "About two-thirds (68%) of a normal population lies within mean ± 1 SD (90 ± 5 = 85 to 95 cm)."
+  src:
+    page: 11
+    quote: |-
+      3 Approximately,
+      68% of the scores fall between ± 1 SD
+      95% of the scores fall between ± 2 SD
+      99% of the scores fall between ± 3 SD
+  status: unverified
+  tags: [revision, numbers]
+- id: res.L16.051
+  kind: mcq
+  topic: shape
+  stem: "A distribution curve rises steeply to a peak on the left and has a long tail stretching to the right. Which statement best applies to this curve?"
+  options:
+  - "The mode is larger than the mean"
+  - "The data are skewed to the left"
+  - "The skewness is negative"
+  - "The median is less than the mean"
+  answer: 3
+  why:
+  - "In this curve the mode sits at the peak on the left, the smallest of the three; the mode is larger than the mean only in a negative (left) skew."
+  - "A skew is named by its tail, and here the tail runs to the right, so it is skewed to the right, not the left."
+  - "A tail toward the large values is a positive (right-hand) skew; negative skew has its tail to the left."
+  - "Correct. A long tail to the right is a **positive (right-hand) skew**. The extreme values in the tail pull the mean toward them, so the order is **mode < median < mean**: the median is less than the mean (slide 26)."
+  explanation:
+  - "Name the skew by the **tail**, then place the three measures (slide 26): the mode stays under the peak, the mean is dragged furthest into the tail because it uses every value, and the median lies between them."
+  - table:
+      columns: ["Shape", "Tail", "Order"]
+      rows:
+      - ["Negative (left) skew", "To the left", "Mean < median < mode"]
+      - ["Normal", "None (symmetrical)", "Mean = median = mode"]
+      - ["**Positive (right) skew**", "**To the right**", "**Mode < median < mean**"]
+  - "The Biostatistics Revision puts it as: the median is similar to the mean in symmetrical data, less than the mean in data skewed to the right, and greater than the mean in data skewed to the left."
+  objective: "In a right (positive) skew the tail pulls the mean above the median: mode < median < mean."
+  src:
+    page: 26
+    quote: |-
+      (a) Negatively skewed | (b) Normal (no skew) | (c) Positively skewed
+      Negatively skewed: Mean | Median | Mode
+      Normal: Mean Median Mode
+      Positively skewed: Mode | Median | Mean
+      Negative direction
+      The normal curve represents a perfectly symmetrical distribution
+      Positive direction
+  status: unverified
+  tags: [revision, high-yield]
+- id: res.L16.052
+  kind: mcq
+  topic: shape
+  stem: "Two normal curves are centred on the same value: curve 1 is tall and narrow, curve 2 is short and wide. Which numerical summary measure would allow you to discriminate between the two distributions?"
+  options:
+  - "Mean"
+  - "Median"
+  - "Mode"
+  - "Standard deviation"
+  - "Range"
+  answer: 3
+  why:
+  - "Both curves are centred on the same value, so their means are equal; the mean tells you where a curve lies, not how wide it is."
+  - "In a normal curve the median coincides with the mean, so it is the same for both curves."
+  - "In a normal curve the mode, the peak, is at the centre with the mean, so it is the same for both curves."
+  - "Correct. The curves differ only in **spread**. A smaller SD gives a tall, narrow curve and a larger SD a short, wide one, as the slide's curves with μ = 0 and σ² = 0.2, 1.0 and 5.0 show (slide 24)."
+  - "The normal curve has an infinite range (slide 11), so in theory both ranges are the same; in a sample the range rests on the two most extreme values only, so it is not the measure that describes the curves' width."
+  explanation:
+  - "A normal curve is described by two numbers: the **mean** sets where its centre lies and the **SD** (or variance) sets how wide it is (slide 24). Here the centres are the same, so mean, median and mode (which all coincide in a normal curve, slide 11) cannot tell the curves apart; only the SD can."
+  objective: "Normal curves with the same centre but different widths differ in their standard deviation."
+  src:
+    page: 24
+    quote: |-
+      Normal distribution curve
+      μ=0, σ²=0.2
+      μ=0, σ²=1.0
+      μ=0, σ²=5.0
+      μ=−2, σ²=0.5
+  status: unverified
+  tags: [revision, high-yield]
+- id: res.L16.053
+  kind: card
+  topic: normal
+  front: "Name three everyday variables that tend to be normally distributed, and how many peaks the normal curve has."
+  back: "Height, weight and exam marks. The curve is unimodal (one peak, at the centre, where the mean, median and mode coincide), symmetrical, with relatively more values at the centre and relatively few in the tails."
+  src:
+    page: 11
+    quote: |-
+      Normal distribution curve
+      1 It is a theoretically perfect frequency polygon in which the mean, median and mode all coincide in the center.
+      2 It takes the form of a symmetrical bell-shaped curve of infinite range.
+  update:
+    text: "The examples (height, weight and exam marks) and the word 'unimodal' (it has only one peak) are from the Biostatistics Revision (slides 44 and 45); the lecture slides give intelligence, attitudes and personality as examples (slide 4)."
+    ref: "Biostatistics Revision (res course), slides 44–45: normal distribution curve"
+  status: unverified
+  tags: [revision]

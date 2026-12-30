@@ -26,7 +26,7 @@ The original plan is in `docs/SPLIT.md` (copied from `/mnt/project-files/medstud
 - `just check` = check-tracked-files, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `batna-tools validate`.
 - Keep `docs/RUN.md` current.
 - **Keep `docs/HANDOFF.md` current**: every PR that changes behaviour, process, commands, CI, secrets, deploys, content rules or the state of the work updates it in the same PR (affected section, Current state, one Log line). See `AGENTS.md`.
-- The Mac workflow runs nightly and by hand only (Mohamed, 2026-10-29), never per PR or per merge. No PR waits for it; a nightly failure is fixed in its own PR.
+- The Mac workflow runs by hand only (Mohamed, 2026-12-30: the nightly is off; the release builds and tests the Mac app itself), never per PR or per merge. No PR waits for it; a failure is fixed in its own PR.
 - Every PR adds `changes/<topic>.yaml` or appends to one (one line per change Mohamed can see: `kind` new/improved/fixed, `ar_eg`, optional `en`); the app's "What's new" is built from these (`docs/RELEASE.md` §5). Housekeeping PRs add a file holding `[]`. CI fails a PR without one.
 
 ## Code

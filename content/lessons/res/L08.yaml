@@ -6,7 +6,7 @@ lessons:
     title: "مسائل الـ rates: البسط مين والمقام مين؟"
     hook: "٤٠ عيانة سكر في يناير، ٢٠ جداد، ٥ ماتوا و٥ سافروا. احسب ٤ rates من غير ما تتلخبط."
     minutes: 8
-    pages: [4, 53]
+    pages: [4, 88]
     topics: [rates]
     goals:
       - "تفرّق بين incidence و attack rate و point و period prevalence"
@@ -22,10 +22,6 @@ lessons:
           ==Incidence rate== = عدد اللي **جالهم المرض جديد** (new cases) في وقت ومكان معيّنين ÷ **population at risk** × 1000.
 
           الكلمة المهمة في المقام: **at risk**. اللي عنده المرض أصلًا مش ممكن «يجيله» تاني، فبيطلع من المقام.
-
-          و ==attack rate== نوع من الـ incidence، بنستخدمه لما فترة الخطر **محدودة** (وباء، ولادة) أو الخطر **مقصور على سن معيّن**.
-
-          الدكتورة قالت في الشرح إن الـ attack rate بيتكتب عادة **نسبة مئوية (%)** مش per 1000، زي الـ puerperal sepsis: 100 من 2000 ولادة = 5%.
       - kind: explain
         page: 5
         quote: "2. Attack Rate. Uses:\n  limited period of risk\n  restricted to a special age group"
@@ -37,6 +33,8 @@ lessons:
           - لما الخطر ==مقصور على سن معين== (restricted to a special age group).
 
           ليه اسم خاص؟ لأن العيان بيبقى معرّض لفترة قصيرة وبعدها الخطر بيخلص، فبنحسب الحالات الجديدة على كل اللي اتعرضوا في الفترة دي من غير ما نقسم على سنين متابعة. التفسير المقبول (مش في الكتاب).
+
+          الدكتورة قالت في الشرح إن الـ attack rate بيتكتب عادة **نسبة مئوية (%)** مش per 1000، زي الـ puerperal sepsis: 100 من 2000 ولادة = 5%.
       - kind: explain
         page: 7
         quote: "Point Prevalence Rate = The no. of current cases (old+new) of a specified disease existing at a given point of time / Population on a date at the same point of time * 1000"
@@ -165,6 +163,49 @@ lessons:
           - { key: "N", text: "New cases بس = incidence. «مفيش new cases للـ Ebola» = incidence صفر." }
           - { key: "O", text: "Old + new = prevalence: point لو لحظة، period لو فترة." }
         hook: "لو السؤال قال **new**، يبقى incidence. لو قال **existing** أو **current**، يبقى prevalence."
+      - kind: explain
+        page: 86
+        quote: "Incidence\nPrevalence = Incidence x Duration (approx.)\nSource: Eric Notebook (1999) Issue 2: Incidence vs. Prevalence. Available at: http://cphp.sph.unc.edu/trainingpackages/ERIC/eric notebook 2.pdf\nis a measure of the flow of water into the tub\nPrevalence measures the proportion of the tub (the total population) filled with water (the prevalent cases)"
+        title: "الحوض: prevalence = incidence × duration"
+        text: |
+          من الـ revision: تخيّل **حوض مية**.
+
+          - الـ ==incidence== هي المية اللي **داخلة** الحوض (حالات جديدة).
+          - الـ ==prevalence== هي المية **اللي في الحوض** (الحالات الموجودة).
+          - الشفا والوفاة هما **البلاعة** اللي بتفضّي الحوض.
+
+          فـ **prevalence ≈ incidence × duration** (تقريبًا). أي حاجة تطوّل المرض (علاج بيمنع الموت ومابيشفيش) بتملا الحوض، وأي حاجة تقصّره (شفا أسرع) بتفضّيه، والـ incidence زي ما هي.
+        lecturer:
+          - tone: trap
+            text: "من شرح د. سحر في المراجعة: العلاقة دي ==تقريب== ليه شروط، مش معادلة مطلقة لكل وضع."
+      - kind: check
+        page: 87
+        quote: "If a drug prevents mortality but does not affect cure, then which of the following will be true:\n  (a) Incidence will decrease\n  (b) Incidence will increase\n  (c) Prevalence will decrease\n  (d) Prevalence will increase"
+        question: "If a drug prevents mortality but does not affect cure, which of the following will be true?"
+        options: ["Prevalence will increase", "Incidence will decrease", "Incidence will increase", "Prevalence will decrease"]
+        answer: 0
+        why:
+          - "صح (d على السلايد): الـ incidence زي ما هي، بس العيانين بيعيشوا بالمرض مدة أطول، فالـ duration بتزيد والحوض بيتملي."
+          - "الدوا بيتاخد بعد المرض ما يبدأ، فمش بيمنع حالات جديدة."
+          - "مفيش حاجة في السؤال بتخلي ناس أكتر تعيا."
+          - "الـ prevalence بتقل لو الناس بتخرج من الحوض أسرع؛ هنا بيخرجوا أبطأ."
+      - kind: check
+        page: 88
+        quote: "The incidence and prevalence rates of pneumococcal pneumonia in children under five years of age in a defined community are illustrated in the following figure:\nFig. 5.1. Pneumococcal Pneumonia in Children Under Age Five.\nQ 42. Possible conclusions that can be obtained from the data include:"
+        question: "Childhood pneumococcal pneumonia, 1981-1992: incidence stays flat around 10 per 100,000 while prevalence falls from about 53 to 10. What can you conclude?"
+        options:
+          - "Recovery from the disease is becoming rapid"
+          - "Primary prevention is successful due to vaccination"
+          - "The duration of the disease is increasing"
+          - "Incidence is decreasing"
+          - "The rate of recovery remains the same"
+        answer: 0
+        why:
+          - "صح: الـ incidence ثابتة والـ prevalence نازلة، يبقى الـ duration بتقصر: العيال بتخف أسرع (P ≈ I × D)."
+          - "الـ vaccination بتمنع حالات جديدة، فكانت هتنزّل الـ incidence، وهي ثابتة."
+          - "لو المدة بتطول كانت الـ prevalence هتطلع، مش تنزل."
+          - "خط الـ incidence بيتهز بين 5 و 13 من غير اتجاه نازل."
+          - "لو الشفا زي ما هو والـ incidence ثابتة، الـ prevalence كانت هتفضل ثابتة."
       - kind: try
         items: [res.L08.003, res.L08.004, res.L08.008]
     recap:
@@ -172,7 +213,8 @@ lessons:
       - "Attack rate = incidence لفترة خطر محدودة، زي الـ puerperium أو وباء."
       - "Point prevalence = old + new في لحظة. Period prevalence = old + new خلال فترة."
       - "مسألة الـ DM: 40/1000، 20/960، 50/990، 60/1000."
-    practice: [res.L08.001, res.L08.002, res.L08.003, res.L08.004, res.L08.005, res.L08.006, res.L08.007, res.L08.008, res.L08.055]
+      - "Prevalence ≈ incidence × duration: دوا بيمنع الموت من غير شفا ← الـ prevalence تزيد؛ شفا أسرع ← تقل."
+    practice: [res.L08.001, res.L08.002, res.L08.003, res.L08.004, res.L08.005, res.L08.006, res.L08.007, res.L08.008, res.L08.055, res.L08.095, res.L08.096, res.L08.097, res.L08.098, res.L08.099]
   # ------------------------------------------------------------------
   - id: res.L08.lesson2
     title: "الـ 2x2 table: prevalence و odds ratio"
@@ -422,7 +464,7 @@ lessons:
           - "صح: incidence في الـ high ÷ incidence في الـ normal = 0.57/0.33 = 1.71."
           - "ده odds ratio (a/b)/(c/d)."
           - "ده برضه odds ratio = ad/bc."
-          - "مقامات غلط."
+          - "حطيت كل عدد على حجم الجروب التاني: 40 على 60 بدل 70، و 30 (اللي ماجالهمش) على 70."
       - kind: sort
         page: 28
         quote: "False or true:\n  The odds ratio is an approximation to the attributable risk (F)\n  The odds ratio of one means that the exposure has no association with the disease (T)\n  The absolute risk (incidence rate) can always be estimated from a case-control study (F)\n  The relative risk can be exactly estimated from a case control study (F)"
@@ -1087,6 +1129,20 @@ lessons:
           - ["Points in a flat band", "Correlation of zero"]
           - ["Points close to a falling line", "High negative correlation"]
         why: "الميل بيقول الإشارة، والقرب من الخط بيقول القوة."
+      - kind: check
+        page: 107
+        quote: "In measuring the association between exposure and outcome in correlational studies, which of the following correlation coefficients (r) is the strongest?\n  A. +.10\n  B. -.95\n  C. +.90\n  D. -1.00"
+        question: "In a correlational study, which correlation coefficient (r) is the strongest?"
+        options: ["-1.00", "+.90", "-.95", "+.10"]
+        answer: 0
+        why:
+          - "صح (عليه دايرة في شريحة 107): القوة بالـ ==قيمة المطلقة==، و |−1.00| = 1، يعني perfect negative correlation، وده أقوى حاجة ممكنة."
+          - "قوي، بس 0.90 أقل من 1؛ علامة الـ + مش بتزوّد القوة."
+          - "قوي جدًا، بس 0.95 لسه أقل من 1.00."
+          - "قريب من الصفر، يعني ضعيف جدًا."
+        lecturer:
+          - tone: trap
+            text: "وفي نفس الشريحة: الـ r دايمًا بين ==−1 و +1==. ماتخلطش الإشارة (الاتجاه) بالقوة."
       - kind: explain
         page: 108
         quote: "Examples\n  Per capita cigarette consumption and cancer lung (+)\n  Decline in cancer cervix and increase in screening (-)\n  Meat consumption and cancer colon (+)\n  Pork consumption and cancer breast (+)"
@@ -1129,8 +1185,8 @@ lessons:
       - "الوصفي بيقترح hypotheses، والتحليلي بيختبرها."
       - "Case report/series: coincidence، false suggestion، ومايختبرش hypothesis."
       - "Correlation: بين groups في نفس الوقت، أو نفس الـ population عبر الزمن."
-      - "الميل = الإشارة، وقرب النقط من الخط = القوة."
-    practice: [res.L08.060, res.L08.061, res.L08.062, res.L08.063, res.L08.064, res.L08.065, res.L08.066]
+      - "الميل = الإشارة، وقرب النقط من الخط = القوة. r بين −1 و +1، والأقوى أكبر قيمة مطلقة (−1.00)."
+    practice: [res.L08.060, res.L08.061, res.L08.062, res.L08.063, res.L08.064, res.L08.065, res.L08.066, res.L08.100, res.L08.101, res.L08.108, res.L08.109, res.L08.110, res.L08.113]
   - id: res.L08.lesson8
     title: "مراجعة د. سحر: الـ cross-sectional وأول خيوط الأمراض"
     hook: "صورة فوتوغرافية للناس في يوم واحد: بتوريك مين عيان دلوقتي… بس مش بتقولك مين اتعب الأول."
@@ -1445,13 +1501,13 @@ lessons:
           - tone: tip
             text: "من شرح د. سحر في المراجعة: المرض النادر ← case-control أكفأ من إنك تتابع آلاف لحد ما تظهر حالات قليلة. الـ exposure النادر ← cohort على مجموعة معروف إنها ==معرّضة== (زي مهنة معيّنة)."
       - kind: try
-        items: [res.L08.075, res.L08.076, res.L08.079, res.L08.080]
+        items: [res.L08.102, res.L08.075, res.L08.079, res.L08.080]
     recap:
       - "Case-control: بنختار حسب المرض ونرجع نسأل عن الـ exposure (backwards)."
       - "Hospital controls: بيقللوا recall و selection و non-response، وبيزوّدوا admission diagnosis و volunteer."
       - "ماتعملش matching على العامل اللي بتدرسه."
       - "OR = ad/bc = نسبة odds، مش نسبة proportions."
-    practice: [res.L08.074, res.L08.075, res.L08.076, res.L08.077, res.L08.078, res.L08.079, res.L08.080, res.L08.081, res.L08.087]
+    practice: [res.L08.074, res.L08.075, res.L08.076, res.L08.077, res.L08.078, res.L08.079, res.L08.080, res.L08.081, res.L08.087, res.L08.102, res.L08.103, res.L08.111, res.L08.112]
   - id: res.L08.lesson10
     title: "مراجعة د. سحر: الـ biases التسعة والـ cohort"
     hook: "تسع طرق تخلّي الـ case-control يكدب عليك… والـ cohort بيحل معظمها بس بتمن غالي."
@@ -1599,6 +1655,48 @@ lessons:
         lecturer:
           - tone: tip
             text: "من شرح د. سحر في المراجعة: الـ ARP دي نسبة الحالات ==وسط المعرّضين== (هنا عمال الـ silica) اللي ترجع للـ exposure، مش نسبة كل حالات المجتمع؛ وماتخلطش الـ risk difference بالـ RR ولا بالـ OR."
+      - kind: check
+        page: 164
+        quote: "2-Relative risk\nRR = Incidence among exposed / Incidence among non-exposed = Ie / I0\n3-Attributable risk percent\nARP = (Ie) - (I0) / (Ie) X 100"
+        question: "A cohort of nurses is followed for a year: 60 of 100 on night shifts and 30 of 100 on day shifts develop insomnia. What is the relative risk?"
+        options: ["2", "3.5", "30", "0.5"]
+        answer: 0
+        why:
+          - "صح: Ie = 60/100 = 60%، I0 = 30/100 = 30%، RR = 60 ÷ 30 = 2. الـ cohort بيحسب incidence، فبنقسم الـ risks."
+          - "ده الـ odds ratio: (60 × 70) ÷ (40 × 30) = 4200 ÷ 1200 = 3.5. لما المرض ==شائع== (60% و 30%) الـ OR بيبعد عن الـ RR ويكبّره؛ بيقرّبوا من بعض بس لما المرض نادر."
+          - "ده الـ risk difference (60% − 30% = 30 نقطة مئوية)، فرق مش نسبة."
+          - "ده الـ RR بالمقلوب (I0 ÷ Ie)."
+      - kind: explain
+        page: 168
+        quote: "Comparing case control to cohort\n| | case control | cohort |\n|---|---|---|\n| Logistic of the study | | |\n| Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation | | |\n| Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |"
+        title: "Case-control قدّام cohort: مين الأحسن في إيه؟"
+        text: |
+          الدكتورة قارنت الاتنين في شريحتين (167 لـ 169). القاعدة اللي تلم كل حاجة: ==ابدأ من النادر==.
+
+          - **Case-control** أحسن في: المرض **النادر**، المرض اللي الـ **latent period** بتاعه طويل، و**risk factors كتير** لمرض واحد. وهو **سريع ورخيص** وعيّنته صغيرة ومفيهوش مشكلة أخلاقية.
+          - **Cohort** أحسن في: الـ **exposure النادر**، **نتايج كتير** لـ exposure واحد، والـ **dose response**. بس **طويل وغالي** وعيّنته كبيرة وفيه مشكلة أخلاقية.
+
+          والمشاكل والقياسات (شريحة 169):
+
+          - الـ **selection bias** «always present» في الـ case-control، والـ **recall bias** موجود؛ الـ cohort مفيهوش الاتنين.
+          - الـ **temporal relationship** مش أكيدة في الـ case-control، و==أكيدة== في الـ cohort.
+          - الـ **attrition** وتغيّر البيئة أو السلوك مشكلة في الـ cohort بس.
+          - الـ **incidence** والـ **attributable risk** مايتحسبوش من الـ case-control، والـ **RR** بيتقرّب بالـ **OR**؛ الـ cohort بيحسبهم كلهم.
+      - kind: check
+        page: 168
+        quote: "Comparing case control to cohort\n| | case control | cohort |\n|---|---|---|\n| Logistic of the study | | |\n| Time | quick | long term |\n| Cost | relatively cheap | costly |\n| Sample size | small | larger |\n| Ethical problem | - | + |\n| Type of investigation | | |\n| Rare disease | best | - |\n| Disease with long LP | best | - |\n| Rare exposure | - | best |\n| Multiple outcomes | - | best |\n| Several risk factors | best | - |"
+        question: "You want to test several suspected causes (diet, smoking, pesticides, family history) of a rare cancer with a long latent period. Which design suits best?"
+        options:
+          - "Case-control study"
+          - "Prospective cohort study"
+          - "Retrospective cohort study"
+          - "Cross-sectional survey"
+        answer: 0
+        why:
+          - "صح: مرض ==نادر== و latent period طويل و risk factors كتير، التلاتة «best» للـ case-control في شريحة 168."
+          - "الـ cohort محتاج آلاف يتتابعوا سنين طويلة لحد ما حالات قليلة تظهر؛ هو الأحسن للـ exposure النادر مش المرض النادر."
+          - "برضه cohort: بيبدأ من الـ exposure، ولسه هيلاقي حالات قليلة جدًا من مرض نادر."
+          - "الـ survey في يوم واحد هيلاقي حالات قليلة جدًا من مرض نادر، ومش هيعرف مين سبق مين."
       - kind: table
         page: 171
         quote: "Comparing prospective to retrospective cohort\n| | prospective | retrospective |\n|---|---|---|\n| Direction | present to future | past to present |\n| Exposure | yes | yes |\n| Outcome | no | yes |\n| Confounding | controlled | not controlled |\n| Attrition | yes | no |\n| Information | complete | incomplete |\n| Time | consuming | quick |\n| Budget | expensive | cheap |"
@@ -1624,11 +1722,13 @@ lessons:
           - tone: trap
             text: "من شرح د. سحر في المراجعة: exposure قديم (إشعاع في الطفولة) ==مش لوحده== بيخلّي الدراسة retrospective؛ اسأل الدراسة بدأت منين والنتيجة اتسجّلت إمتى."
       - kind: try
-        items: [res.L08.082, res.L08.085, res.L08.088, res.L08.093]
+        items: [res.L08.082, res.L08.104, res.L08.107, res.L08.093]
     recap:
       - "9 biases بالحكاية: اتصنّف غلط، قديم بدل جديد، اتاخد غلط، فاكر أكتر، العيلة حكت، مات، بيكدب، السائل بيوجّه، مارضيش يشارك."
       - "Neyman: الـ prevalent cases بتعكس الظهور والمدة؛ الـ incident الظهور بس."
       - "Prospective cohort: كلهم free من الـ outcome المدروس في الأول؛ heterogeneous ← internal، homogeneous ← external."
       - "شريحة 165: اقرا «OR» RR."
       - "Retrospective cohort: سريع ورخيص، بس information ناقصة و confounding مش متحكّم فيه."
-    practice: [res.L08.082, res.L08.083, res.L08.084, res.L08.085, res.L08.086, res.L08.088, res.L08.089, res.L08.090, res.L08.091, res.L08.092, res.L08.093, res.L08.094]
+      - "ابدأ من النادر: مرض نادر أو risk factors كتير ← case-control؛ exposure نادر أو نتايج كتير ← cohort."
+      - "لما المرض شائع الـ OR بيكبّر عن الـ RR (60/100 ضد 30/100: RR 2، OR 3.5)."
+    practice: [res.L08.082, res.L08.083, res.L08.084, res.L08.085, res.L08.086, res.L08.088, res.L08.089, res.L08.090, res.L08.091, res.L08.092, res.L08.093, res.L08.094, res.L08.104, res.L08.105, res.L08.106, res.L08.107]

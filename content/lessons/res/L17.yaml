@@ -478,6 +478,38 @@ lessons:
           - "الرفض محتاج test value ≥ critical."
           - "الإشارة مش بتفرق؛ الحجم هو اللي بيفرق."
           - "الـ α بتتحدد قبل البحث."
+      - kind: explain
+        page: 15
+        quote: |
+          Critical value
+          The critical value is the tabulated value of the test that indicates whether the results obtained by the appropriate statistical test lies in the non-rejection area of the curve according to the chosen value of (α).
+          The critical value is compared to the value obtained by the test statistics.
+          0.5000
+          0.45
+          0.05
+          Critical region
+        title: "طرف واحد ولا طرفين؟"
+        text: |
+          بص على رسمة سلايد 15: الـ 0.05 كلها في **طرف واحد** (0.50 + 0.45 = 0.95 من غير رفض). ده الـ ==one-tailed== test.
+
+          - الـ Ha بتقول **مختلف** (≠): مش عارف مين أكبر، فالـ α بتتقسم **α/2 = 0.025** في كل طرف (سلايد 10 و 11). ده الـ ==two-tailed==، والمراجعة بتسميه **non-directional**.
+          - الـ Ha بتقول **أكبر** أو **أصغر** (> أو <): اتجاه واحد، فالـ 0.05 كلها في الطرف اللي الـ Ha بتشاور عليه. ده الـ **directional**.
+
+          والاختيار ده بيتعمل في الخطة ==قبل ما تشوف الداتا==، زي الـ α بالظبط؛ مينفعش تختار الطرف بعد ما تعرف مين طلع أكبر. (من مراجعة الإحصاء ومراجعة د. هبة.)
+      - kind: explain
+        page: 13
+        quote: |
+          Level of significance
+          Usually a small value for α is chosen as 0.01, 0.05. In medicine, α is 0.05 or smaller.
+          Choosing a value for α of 0.05 means that we are 95% sure that we made the correct decision
+        title: "القرار ممكن يغلط: type I و type II"
+        text: |
+          أي قرار من الـ test ممكن يغلط بطريقتين (من مراجعة الإحصاء):
+
+          - **Type I error**: ترفض الـ H0 وهي ==صح== في الحقيقة، يعني false positive. احتماله هو الـ **α**.
+          - **Type II error**: متقدرش ترفض الـ H0 وهي ==غلط==، يعني false negative (فرق حقيقي ضاع منك). احتماله **β**.
+
+          والـ **Power = 1 − β** = احتمال إنك ترفض الـ H0 لما تكون غلط فعلًا (β = 0.10 يعني power 90%). بيزيد بـ 3 حاجات: ==عينة أكبر==، α أكبر، وتباين (variance) أقل. وفي الطب الـ α بتفضل 0.05، فالحل العملي عينة أكبر.
       - kind: try
         items: [res.L17.018, res.L17.023, res.L17.025, res.L17.028, res.L17.031]
     recap:
@@ -486,7 +518,9 @@ lessons:
       - "الـ critical value من الجدول وبيعتمد على α والـ df."
       - "test value ≥ critical: ارفض H0؛ أقل: اقبل H0."
       - "اكتب الـ P value بالرقم."
-    practice: [res.L17.017, res.L17.018, res.L17.019, res.L17.020, res.L17.021, res.L17.022, res.L17.023, res.L17.024, res.L17.025, res.L17.026, res.L17.027, res.L17.028, res.L17.029, res.L17.030, res.L17.031]
+      - "Ha فيها ≠ = two-tailed (α/2 في كل طرف)؛ Ha فيها > أو < = one-tailed."
+      - "Type I = ترفض H0 صح (α)؛ Type II = تسيب H0 غلط (β)؛ power = 1 − β."
+    practice: [res.L17.017, res.L17.018, res.L17.019, res.L17.020, res.L17.021, res.L17.022, res.L17.023, res.L17.024, res.L17.025, res.L17.026, res.L17.027, res.L17.028, res.L17.029, res.L17.030, res.L17.031, res.L17.053, res.L17.054, res.L17.055, res.L17.058, res.L17.059]
   # ------------------------------------------------------------------
   - id: res.L17.lesson3
     title: "أنهي test؟ chi-square ولا t ولا ANOVA"
@@ -659,7 +693,7 @@ lessons:
       - "الـ test بيتحدد بنوع الـ dependent variable وتوزيعه، وعدد المتغيرات، وعدد المجموعات."
       - "qualitative: chi-square."
       - "quantitative normal: مجموعة قصاد population = t with population؛ اتنين مستقلين = Student's t؛ before/after = paired t؛ أكتر من اتنين = ANOVA."
-    practice: [res.L17.010, res.L17.011, res.L17.032, res.L17.033, res.L17.034, res.L17.035, res.L17.036, res.L17.037]
+    practice: [res.L17.010, res.L17.011, res.L17.032, res.L17.033, res.L17.034, res.L17.035, res.L17.036, res.L17.037, res.L17.056, res.L17.057]
   # ------------------------------------------------------------------
   - id: res.L17.lesson4
     title: "Chi-square: القهوة والضغط"
@@ -916,7 +950,7 @@ lessons:
           - "No conclusion is possible here without the exact P value"
         answer: 0
         why:
-          - "صح: 2.90 أكبر من 2.045، فنرفض H0 ونقبل H1."
+          - "صح: 2.90 أكبر من 2.045، فنرفض H0 ونقبل H1. (جدول سلايد 16 كاتب 2.043 للـ df 29، والجداول القياسية 2.045؛ القرار هو هو.)"
           - "الـ H0 بتتقبل لو المحسوب أصغر من الـ critical."
           - "الـ df = n − 1 = 29، صح زي ما هو."
           - "مقارنة المحسوب بالـ critical كفاية للقرار."

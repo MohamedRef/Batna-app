@@ -132,10 +132,13 @@ await Promise.all([a.open, b.open]);
 a.send({ type: "hello", protocol: 1, last_seq: 0 });
 b.send({ type: "hello", protocol: 1, last_seq: 0 });
 await Promise.all([a.next("caught_up"), b.next("caught_up")]);
+const wallMs = Date.now();
+// The payload is the row as the device's store keeps it, stamped with the op's clock.
 const op = {
   id: "batna-e2e-1", table: "settings", row_id: "e2e",
-  kind: "upsert", hlc: { wall_ms: Date.now(), counter: 0, device: "s24u" },
-  payload: { value: "true", deleted: 0 }, relay: false,
+  kind: "upsert", hlc: { wall_ms: wallMs, counter: 0, device: "s24u" },
+  payload: { key: "e2e", value: "true", deleted: 0, hlc_wall: wallMs, hlc_counter: 0, device_id: "s24u" },
+  relay: false,
 };
 a.send({ type: "push", batch: 1, ops: [op] });
 const ack = await a.next("ack");
@@ -196,9 +199,15 @@ assert.equal((await passwordSignIn("mo.refaat", key)).status, 429);
 const key2 = randomBytes(32).toString("base64url");
 const renamed = await api("POST", "/v1/login", { token: tabletToken, body: { username: "dr.mo", password_key: key2 } });
 assert.deepEqual(renamed.json, { username: "dr.mo", needs_current: false });
+// A new password signs out every other device that signed in with the old one.
+const pcAfter = await api("POST", "/v1/auth/refresh", { body: { refresh_token: pcRefresh.json.refresh_token } });
+assert.equal(pcAfter.json.code, "device_revoked", JSON.stringify(pcAfter.json));
+assert.equal((await api("GET", "/v1/login", { token: tabletToken })).status, 200, "the phone stays signed in");
 // A session signed in with the password changes or removes it only with the
 // current one (#721): one left open on a borrowed computer can't lock him out.
-const pcToken = pcRefresh.json.access_token;
+const pc2 = await passwordSignIn("dr.mo", key2);
+assert.equal(pc2.status, 200, JSON.stringify(pc2.json));
+const pcToken = pc2.json.access_token;
 assert.deepEqual((await api("GET", "/v1/login", { token: pcToken })).json, { username: "dr.mo", needs_current: true });
 const takeover = await api("POST", "/v1/login", { token: pcToken, body: { username: "dr.mo", password_key: wrongKey } });
 assert.equal(takeover.json.code, "wrong_password", JSON.stringify(takeover.json));
@@ -208,11 +217,15 @@ const changed = await api("POST", "/v1/login", {
   token: pcToken, body: { username: "dr.mo", password_key: key2, current_key: key2 },
 });
 assert.deepEqual(changed.json, { username: "dr.mo", needs_current: true }, JSON.stringify(changed.json));
+assert.equal((await api("GET", "/v1/login", { token: pcToken })).status, 200, "the device that changed it stays");
 assert.equal((await passwordSignIn("mo.refaat", key)).json.code, "wrong_password");
-assert.equal((await passwordSignIn("dr.mo", key2)).status, 200);
+const pc3 = await passwordSignIn("dr.mo", key2);
+assert.equal(pc3.status, 200);
 const removed = await api("DELETE", "/v1/login", { token: tabletToken });
 assert.deepEqual(removed.json, { username: null, needs_current: false });
 assert.equal((await passwordSignIn("dr.mo", key2)).status, 401);
+const pcGone = await api("POST", "/v1/auth/refresh", { body: { refresh_token: pc3.json.refresh_token } });
+assert.equal(pcGone.json.code, "device_revoked", "turning the password off signs its sessions out");
 b.ws.close();
 console.log("Batna Cloud e2e: sign-in, password sign-in, refresh, sync, devices and revoke passed");
 

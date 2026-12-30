@@ -369,6 +369,39 @@ fn a_socket_gone_silent_is_noticed_and_replaced() {
 }
 
 #[test]
+fn a_remote_row_that_never_merges_is_skipped_and_sync_goes_on() {
+    let cloud = FakeCloud::start();
+    let mut phone = Device::signed_in(&cloud, "phone");
+    phone.wait_live();
+    // A settings row this build can't store (`value` is NOT NULL), as a
+    // broken or newer build could leave in the account's log.
+    let other = Store::open_in_memory().unwrap();
+    other.put_setting("sound", &2u32).unwrap();
+    let mut bad = other.outbox(1).unwrap().remove(0);
+    bad.relay = true;
+    if let Some(serde_json::Value::Object(row)) = &mut bad.payload {
+        row.insert("value".into(), serde_json::Value::Null);
+    }
+    phone.store.queue_op(&bad).unwrap();
+    phone.store.append_review(answer("hb.L03.001")).unwrap();
+    phone.send(Command::Kick);
+    phone.wait_status("pushed", |s| s.pending == 0 && s.sync == SyncState::Live);
+
+    // A new device reads past it: it gets the answer after it and goes live,
+    // rather than fetching the same page and dropping the line forever.
+    let mut tablet = Device::signed_in(&cloud, "tablet");
+    let s = tablet.wait_live();
+    assert_eq!(s.problem, None);
+    eventually("the answer after it", || tablet.store.reviews().unwrap().len() == 1);
+    assert!(tablet.store.setting::<u32>("sound").is_none());
+    assert_eq!(tablet.store.skipped_remote().unwrap(), [bad.id.clone()]);
+    // And it stays live: no reconnect loop.
+    let before = cloud.connections();
+    std::thread::sleep(Duration::from_millis(1500));
+    assert_eq!(cloud.connections(), before);
+}
+
+#[test]
 fn signing_out_another_device_stops_it() {
     let cloud = FakeCloud::start();
     let mut phone = Device::signed_in(&cloud, "phone");

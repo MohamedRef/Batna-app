@@ -1258,6 +1258,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 13. Log
 
+- 2026-12-30. Batna Cloud hardening (docs/CLOUD.md §4.1, §6): a password change signs out the other password sessions; refresh and password sign-in no longer need `GOOGLE_CLIENT_IDS`; made-up account ids and usernames store nothing; idle pings write "last seen" at most every 5 minutes; the hub refuses a payload that isn't the op's own stamped row.
 - 2026-12-26. Final review mode: the final window is at least 21 days (old 10-day plans too); in it a course gets no new lessons and Today offers «المراجعة النهائية» (mistakes, weak items, high-yield, nearest exam first, `batna_core::final_review`). Today also shows the three weakest topics, each opening its own session (§ 10 Final review).
 - 2026-12-26. Exam-night sheet per course («ملخص ليلة الامتحان», § 10): weak items, notes, highlights, تحشيشات, high-yield facts and tables on one page, by lecture, with print / Save as PDF (Android `PrintPage.kt`, Mac WebView print, web `window.print()`); layout and print copy shared in study-ui (`ExamSheet`).
 - 2026-12-26. A new question paper asks before closing one he is part-way through (bank/waiting.rs); phone focus hides marked extras (study-libs `data-study-extra`), and the phone Study focus button no longer stretches across its row.

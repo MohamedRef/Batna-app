@@ -159,14 +159,20 @@ mod tests {
         let db = db();
         let hub = Hub::open(&db);
         let mut conn = Conn { device: "s24u".into(), conn_id: "c".into(), ready: false };
-        let op = |id: &str, table: &str, row: &str, kind, wall_ms, payload| Op {
+        let op = |id: &str, table: &str, row: &str, kind, wall_ms, payload: Option<serde_json::Value>| Op {
             id: id.into(),
             table: table.into(),
             row_id: row.into(),
             kind,
             hlc: Hlc { wall_ms, counter: 0, device: "s24u".into() },
             relay: false,
-            payload,
+            // Stamped like the device's store stamps a row.
+            payload: payload.map(|mut p| {
+                p["hlc_wall"] = json!(wall_ms);
+                p["hlc_counter"] = json!(0);
+                p["device_id"] = json!("s24u");
+                p
+            }),
         };
         let status =
             |item: &str, value: &str| Some(json!({ "item_id": item, "status": "wrong", "value": value }));

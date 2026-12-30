@@ -301,6 +301,9 @@ impl<'a, S: Sql> Hub<'a, S> {
             Ok(s) => s,
             Err(reason) => return reject(&op, reason),
         };
+        if !payload_fits(&op) {
+            return reject(&op, RejectReason::MissingPayload);
+        }
         if !self.db.exec("SELECT 1 FROM ops WHERE op_id = ?", &[op.id.as_str().into()])?.is_empty() {
             return Ok(Ok((op.id, None)));
         }
@@ -360,6 +363,22 @@ impl<'a, S: Sql> Hub<'a, S> {
     }
 }
 
+/// An upsert's or append's payload is the row itself, as the device's store
+/// keeps it: an object stamped with the op's own clock. Anything else would
+/// be kept here and sent to every device, where a row that won't merge stops
+/// that device's catch-up for good (`Store::apply_remote` retries the page),
+/// and a row stamped later than its op would win there by a clock the hub
+/// never checked.
+fn payload_fits(op: &Op) -> bool {
+    if op.kind == OpKind::Delete {
+        return true;
+    }
+    let Some(serde_json::Value::Object(row)) = &op.payload else { return false };
+    row.get("hlc_wall").and_then(serde_json::Value::as_i64) == Some(op.hlc.wall_ms)
+        && row.get("hlc_counter").and_then(serde_json::Value::as_u64) == Some(u64::from(op.hlc.counter))
+        && row.get("device_id").and_then(serde_json::Value::as_str) == Some(op.hlc.device.as_str())
+}
+
 /// A stored JSON column (`None` for a missing row or NULL).
 fn parse_payload(value: Option<&Value>) -> Result<Option<serde_json::Value>, SqlError> {
     match value {
@@ -415,8 +434,16 @@ mod tests {
             kind: OpKind::Upsert,
             hlc: Hlc { wall_ms, counter: 0, device: device.into() },
             relay: false,
-            payload: Some(json!({ "item_id": item, "status": status })),
+            payload: Some(stamped(json!({ "item_id": item, "status": status }), wall_ms, device)),
         }
+    }
+
+    /// A row as the device's store sends it: stamped with the op's clock.
+    fn stamped(mut row: serde_json::Value, wall_ms: i64, device: &str) -> serde_json::Value {
+        row["hlc_wall"] = json!(wall_ms);
+        row["hlc_counter"] = json!(0);
+        row["device_id"] = json!(device);
+        row
     }
 
     fn send(hub: &Hub<'_, MemSql>, c: &mut Conn, msg: &ClientMsg) -> Outcome {
@@ -538,6 +565,30 @@ mod tests {
     }
 
     #[test]
+    fn a_row_that_would_not_merge_on_a_device_is_refused() {
+        let db = MemSql::new();
+        let hub = Hub::new(&db).unwrap();
+        let mut phone = conn("s24u");
+        send(&hub, &mut phone, &hello(0));
+        let fine = word("ok", "s24u", NOW_I, "rumah", "known");
+        let with = |id: &str, payload| Op { id: id.into(), payload: Some(payload), ..fine.clone() };
+        let not_a_row = with("a", json!("known"));
+        let empty = with("b", json!({}));
+        let later_stamp = with("c", stamped(json!({ "item_id": "rumah" }), NOW_I + 60_000, "s24u"));
+        let other_device = with("d", stamped(json!({ "item_id": "rumah" }), NOW_I, "tab"));
+        let out = send(
+            &hub,
+            &mut phone,
+            &ClientMsg::Push { batch: 1, ops: vec![not_a_row, empty, later_stamp, other_device, fine] },
+        );
+        let ServerMsg::Ack { done, rejected, .. } = &out.replies[0] else { panic!("{out:?}") };
+        assert_eq!(done, &["ok".to_owned()]);
+        assert_eq!(rejected.iter().map(|r| r.op_id.as_str()).collect::<Vec<_>>(), ["a", "b", "c", "d"]);
+        assert!(rejected.iter().all(|r| r.reason == RejectReason::MissingPayload));
+        assert_eq!(hub.head_seq().unwrap(), 1, "nothing a device can't merge reaches the log");
+    }
+
+    #[test]
     fn protocol_errors() {
         let db = MemSql::new();
         let hub = Hub::new(&db).unwrap();
@@ -654,7 +705,7 @@ mod tests {
             kind: OpKind::Append,
             hlc: Hlc { wall_ms: NOW_I, counter: 0, device: "tab".into() },
             relay: false,
-            payload: Some(json!({ "item_id": "hb.L01.001", "took_ms": 0.5 })),
+            payload: Some(stamped(json!({ "item_id": "hb.L01.001", "took_ms": 0.5 }), NOW_I, "tab")),
         };
         let erase = Op { id: "s2".into(), kind: OpKind::Delete, payload: None, ..stroke.clone() };
         let out = send(&hub, &mut tab, &ClientMsg::Push { batch: 1, ops: vec![stroke, erase] });

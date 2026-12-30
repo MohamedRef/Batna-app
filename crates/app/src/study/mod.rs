@@ -114,12 +114,29 @@ fn ready_lectures() -> Vec<&'static Lecture> {
 /// courses he takes now (`courses::takes_new`). `None` (no narrowing) when
 /// none of them is, so picking only a later course still teaches it.
 fn new_in_mixed(lectures: &[&Lecture]) -> Option<HashSet<String>> {
-    let taking: HashSet<String> = lectures
-        .iter()
-        .filter(|l| crate::courses::takes_new(&l.lecture))
-        .map(|l| l.lecture.clone())
-        .collect();
-    (!taking.is_empty()).then_some(taking)
+    new_in_outside(lectures, &[])
+}
+
+/// [`new_in_mixed`] leaving out the courses in final review (no new items
+/// in the 21 days before a course's exam), as Today's mixed session does.
+/// A course in final review starts nothing, even when it is the only one
+/// taken.
+fn new_in_outside(
+    lectures: &[&Lecture],
+    review: &[batna_core::final_review::Course],
+) -> Option<HashSet<String>> {
+    let taking: Vec<&str> =
+        lectures.iter().map(|l| l.lecture.as_str()).filter(|l| crate::courses::takes_new(l)).collect();
+    if taking.is_empty() {
+        return None;
+    }
+    Some(
+        taking
+            .into_iter()
+            .filter(|l| !batna_core::final_review::covers(review, l))
+            .map(str::to_string)
+            .collect(),
+    )
 }
 
 /// A lecture the setup offers: one of the course in view, or his own deck.
@@ -298,8 +315,13 @@ pub fn Study() -> Element {
                 .filter(|l| req.lectures.as_ref().is_none_or(|ids| ids.contains(&l.lecture)))
                 .collect();
             // Lectures he named start their new items; a mixed session
-            // (Today's) starts them only in the courses he takes now.
-            let new_in = if req.lectures.is_none() { new_in_mixed(&picked) } else { None };
+            // (Today's) starts them only in the courses he takes now that
+            // are not in final review.
+            let new_in = if req.lectures.is_none() {
+                new_in_outside(&picked, &crate::today::final_review::courses_now())
+            } else {
+                None
+            };
             minutes.set(req.minutes);
             let mut begin = begin.clone();
             begin(picked, HashSet::new(), req.minutes, new_in);

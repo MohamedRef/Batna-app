@@ -1029,6 +1029,9 @@ fn a_password_session_needs_the_current_password_to_change_it() {
         current: Some(PASSWORD.into()),
     });
     pc.login("changed", |l| l.saved);
+    // The old password's other session ends with it (#540).
+    let s = other.wait_status("signed out by the change", |s| s.sync == SyncState::SignedOut);
+    assert_eq!(s.problem, Some(Problem::SignedOutRemotely));
 
     // Mohamed's own Google device needs none, so a forgotten one can be reset.
     phone.send(Command::LoadLogin);

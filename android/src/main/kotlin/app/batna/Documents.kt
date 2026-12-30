@@ -96,7 +96,7 @@ class DocumentActivity : Activity() {
         if (isFinishing && Documents.state() == Documents.BUSY) Documents.done(Documents.CANCELLED, null, null)
     }
 
-    /** A backup is a few MB; stop a wrong pick (a video, a big PDF) early. */
+    /** Stop a pick bigger than any Batna backup early; Rust refuses the wrong file past 50 MB (`import::plan_file`). */
     private fun copyCapped(input: java.io.InputStream, out: java.io.OutputStream) {
         val buffer = ByteArray(64 * 1024)
         var total = 0L
@@ -121,8 +121,8 @@ class DocumentActivity : Activity() {
     companion object {
         private const val TAG = "BatnaDocuments"
         private const val REQUEST = 3
-        // A real backup is a few MB.
-        private const val MAX_RESTORE_BYTES = 50L * 1024 * 1024
+        // A long year's backup can pass 50 MB: the same 1 GB as `import::MAX_EXPORT_BYTES`.
+        private const val MAX_RESTORE_BYTES = 1024L * 1024 * 1024
         const val EXTRA_PATH = "app.batna.documents.PATH"
         const val EXTRA_NAME = "app.batna.documents.NAME"
     }

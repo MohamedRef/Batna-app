@@ -38,7 +38,7 @@ fn data(n: usize) -> StudyData {
         });
     }
     StudyData {
-        lectures,
+        lectures: lectures.into(),
         events,
         history: None,
         marks: Default::default(),
@@ -412,7 +412,7 @@ fn the_plan_spreads_new_items_of_the_courses_he_takes_now_only() {
     let lib = crate::content::Library::get();
     let hb = lib.lectures.get("hb.L01").cloned().expect("hb.L01");
     let dm = lib.lectures.get("dm.L01").cloned().expect("dm.L01");
-    let data = StudyData { lectures: vec![hb.clone(), dm.clone()], ..data(1) };
+    let data = StudyData { lectures: vec![hb.clone(), dm.clone()].into(), ..data(1) };
     let p = plan_for(&data, &exam_in(200));
     // Hepatology is a semester-1 course; Diabetes waits for its own semester.
     assert_eq!(

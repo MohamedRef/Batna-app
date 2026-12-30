@@ -369,6 +369,12 @@ fn manage_login(s: &mut State, method: &str, account: &str, device: &str, body: 
         }
     };
     AccountLogin::open(&s.db).set_username(username.as_deref()).unwrap();
+    if method != "GET" {
+        // The password changed or went: its other sessions end.
+        for other in Devices::open(&s.db).revoke_password_sessions(device, now).unwrap() {
+            close_device(s, &other);
+        }
+    }
     ok(&PasswordLogin { username, needs_current })
 }
 

@@ -138,13 +138,24 @@ lessons:
           - "ده الاختيار لو الـ score كان normal."
           - "ده للـ paired: نفس الستات مرتين."
           - "الـ ANOVA لـ 3 مجموعات أو أكتر، وparametric كمان."
+      - kind: aside
+        tone: exam
+        page: 4
+        quote: "| Paired comparison (mean difference)--------one group | Paired t-test | Wilcoxon signed rank test |\n| 2 independent groups | Student t-test | Mann whitney |\n| 3 or more groups (A means) | ANOVA | Kruskall wallis |"
+        text: |
+          **زيادة من مراجعة الإحصاء**: الجدول بتاع المراجعة زوّد صف سادس مش في سلايد المحاضرة: نفس الناس اتقاسوا **3 مرات أو أكتر** (repeated measurements).
+
+          - Normal ← **Repeated measures ANOVA**.
+          - مش normal ← ==Friedman test==.
+
+          يعني مرتين لنفس الناس = Wilcoxon، و3 مرات أو أكتر لنفس الناس = Friedman، و3 مجموعات **مختلفة** = Kruskal-Wallis.
       - kind: try
         items: [res.L18.001, res.L18.003, res.L18.006, res.L18.007, res.L18.009]
     recap:
       - "الـ non-parametric: مش بتفترض normal (distribution free)، وتنفع للـ small samples، وبتقارن medians/mean ranks."
       - "الـ normal curve: ±1 SD = 68%، ±1.96 = 95%، ±2.58 = 99%."
       - "Paired ← Wilcoxon، 2 groups ← Mann-Whitney، 3+ ← Kruskal-Wallis، correlation ← Spearman، one sample ← Kolmogorov-Smirnov."
-    practice: [res.L18.001, res.L18.002, res.L18.003, res.L18.004, res.L18.005, res.L18.006, res.L18.007, res.L18.008, res.L18.009, res.L18.010]
+    practice: [res.L18.001, res.L18.002, res.L18.003, res.L18.004, res.L18.005, res.L18.006, res.L18.007, res.L18.008, res.L18.009, res.L18.010, res.L18.047]
   # ------------------------------------------------------------------
   - id: res.L18.lesson2
     title: "الـ scatter والـ r: علاقة قوية ولا ضعيفة؟"
@@ -354,7 +365,7 @@ lessons:
         page: 33
         quote: "The correlation coefficient (r) computed for two parameters measured in 429 patients is =- 0.829. This means that:\n1. The two parameters are positively correlated, and the link is weak\n2. The two parameters are inversely correlated, and the link is Weak\n3. The two parameters are positively correlated, and the link is strong\n4. 69% of variation in the dependent parameter could be explained by variation in the independent one"
         question: "r = −0.829 in 429 patients. This means that:"
-        options: ["69% of variation in the dependent parameter is explained by the independent one", "They are positively correlated and the link is weak", "They are inversely correlated and the link is weak", "They are positively correlated and the link is strong"]
+        options: ["69% of variation in the dependent parameter is explained by the independent one", "The two parameters are positively correlated, and the link between them is weak", "The two parameters are inversely correlated, and the link between them is weak", "The two parameters are positively correlated, and the link between them is strong"]
         answer: 0
         why:
           - "صح: 0.829² ≈ 0.687 ≈ 69%. (والعلاقة عكسية قوية، بس مفيش اختيار بيقول كده.)"
@@ -367,6 +378,14 @@ lessons:
         quote: "Example: if (r) is 0.9 between temperature & pulse, it means that 81% of variation in pulse is explained by temperature."
         text: |
           الـ r² زي ما تقول «81% من زعل مراتك سببه إنك نسيت عيد الجواز». الـ 19% الباقيين؟ لسه بتدوّر عليهم. 😄
+      - kind: aside
+        tone: trap
+        page: 15
+        quote: "Strength of Correlation coefficient \"r\"\nr = 0 : no association\n0 < r <0.4 : weak association\n0.6 > r ≥ 0.4 : moderate association\n1 > r ≥ 0.6 : strong association\nr = 1 : perfect association"
+        text: |
+          **القوة غير الـ significance**: الـ r بيقولك العلاقة قوية ولا ضعيفة، والـ P value بتقولك ممكن تكون صدفة ولا لأ. دول سؤالين مختلفين (من شرح المحاضرة).
+
+          في 5000 شخص، r = +0.15 مع P < 0.001 = ==weak association== (لأن 0 < r < 0.4) بس significant: العينة الكبيرة بتخلي حتى العلاقة الضعيفة significant. وr² = 0.0225، يعني حوالي 2% بس من التغير اتفسر.
       - kind: try
         items: [res.L18.012, res.L18.016, res.L18.021, res.L18.022, res.L18.046]
     recap:
@@ -375,7 +394,7 @@ lessons:
       - "r = 0: مفيش علاقة خطية (ممكن تكون منحنية)."
       - "Normal ← Pearson، مش normal ← Spearman."
       - "r² = % من تغير الـ dependent اللي بيفسره الـ independent (0.9 ← 81%)."
-    practice: [res.L18.011, res.L18.012, res.L18.013, res.L18.014, res.L18.015, res.L18.016, res.L18.017, res.L18.018, res.L18.019, res.L18.020, res.L18.021, res.L18.022, res.L18.023, res.L18.024, res.L18.025, res.L18.026, res.L18.027, res.L18.045, res.L18.046]
+    practice: [res.L18.011, res.L18.012, res.L18.013, res.L18.014, res.L18.015, res.L18.016, res.L18.017, res.L18.018, res.L18.019, res.L18.020, res.L18.021, res.L18.022, res.L18.023, res.L18.024, res.L18.025, res.L18.026, res.L18.027, res.L18.045, res.L18.046, res.L18.048, res.L18.049]
   # ------------------------------------------------------------------
   - id: res.L18.lesson3
     title: "الـ regression: من الوصف للتوقّع"

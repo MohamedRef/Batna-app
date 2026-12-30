@@ -60,6 +60,7 @@ pub fn FinalReviewCard(courses: Vec<Course>, data: Rc<StudyData>) -> Element {
         mistakes: &mistakes,
         weak: &weak,
         playable: &playable,
+        clock: data.clock,
     };
     let (ids, counts) = final_review::session(&courses, input, SESSION_ITEMS);
     let mix = tx::mix(counts.mistakes, counts.weak, counts.high_yield).join(" · ");
@@ -78,7 +79,7 @@ pub fn FinalReviewCard(courses: Vec<Course>, data: Rc<StudyData>) -> Element {
             }
             p { class: "muted small", {tx::BODY} }
             if ids.is_empty() {
-                p { class: "muted", {tx::EMPTY} }
+                p { class: "muted", {if counts.done_today > 0 { tx::DONE_TODAY } else { tx::EMPTY }} }
             } else {
                 p { class: "small td-final-mix", {mix} }
                 button {

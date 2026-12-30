@@ -2,7 +2,7 @@
 //! plan's target for the day (#99). Then what's due, what's new, one button
 //! for a short session, the lectures in progress, and the library.
 
-mod final_review;
+pub(crate) mod final_review;
 mod settings;
 
 use dioxus::prelude::*;
